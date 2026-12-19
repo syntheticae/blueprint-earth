@@ -88,6 +88,36 @@ class TestV6Governance(unittest.TestCase):
         ):
             self.assertIn(token, src, f"produce_batch.py missing required v6 requirement: {token}")
 
+    def test_v7_single_episode_workflow_and_public_repo_zero_leak_hygiene(self) -> None:
+        wf_ep = ROOT / "workflows" / "produce_episode.py"
+        self.assertTrue(wf_ep.exists(), "workflows/produce_episode.py must exist")
+        src = wf_ep.read_text(encoding="utf-8")
+        compile(src, str(wf_ep), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+        for token in ("evolution-log.md", "min_critic_score", "seamlessLoop", "90", "entry.ts", "MechanismSimKit"):
+            self.assertIn(token, src, f"produce_episode.py missing v7 requirement: {token}")
+
+        # Public-repo zero-leak guard across active governance, workflows & scripts (regex patterns — zero literal private IDs)
+        import re
+
+        forbidden_patterns = (
+            ("google_sheet_url", re.compile(r"docs\.google\.com/spreadsheets/d/[A-Za-z0-9_-]{20,}")),
+            ("google_api_key", re.compile(r"AIza[0-9A-Za-z_-]{35}")),
+            ("github_token", re.compile(r"(ghp_|gho_|github_pat_)[0-9A-Za-z_]{20,}")),
+            ("vps_ssh_alias", re.compile(r"blueprint\-vps")),
+            ("vps_srv_dir", re.compile(r"/srv/[a-z0-9_-]+-worker")),
+        )
+        for rel in (
+            "AGENTS.md",
+            ".agents/skills/blueprint-earth-pipeline/SKILL.md",
+            ".agents/skills/blueprint-earth-pipeline/references/evolution-log.md",
+            "workflows/produce_episode.py",
+            "workflows/produce_batch.py",
+            "scripts/topic_scout_v2.py",
+        ):
+            txt = (ROOT / rel).read_text(encoding="utf-8")
+            for label, rx in forbidden_patterns:
+                self.assertIsNone(rx.search(txt), f"Public-repo leak ({label}) detected in {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()

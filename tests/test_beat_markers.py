@@ -71,6 +71,26 @@ class TestBeatMarkers(unittest.TestCase):
             self.assertGreaterEqual(b["durationFrames"], 45)
             self.assertEqual(b["durationFrames"], b["endFrame"] - b["startFrame"])
 
+    def test_quota_summary_and_locked_state_update(self) -> None:
+        import tempfile
+        from unittest import mock
+        import gemini_tts_pool
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_out = pathlib.Path(td)
+            with (
+                mock.patch.object(gemini_tts_pool, "OUT_DIR", tmp_out),
+                mock.patch.object(gemini_tts_pool, "QUOTA_STATE_PATH", tmp_out / "tts_quota_state.json"),
+                mock.patch.object(gemini_tts_pool, "QUOTA_LOCK_PATH", tmp_out / "tts_quota_state.lock"),
+                mock.patch.object(gemini_tts_pool, "_load_keys", return_value=["k1", "k2", "k3", "k4"]),
+            ):
+                gemini_tts_pool._update_quota_state(lambda st: st["calls"].__setitem__("acct_1", 3))
+                summary = gemini_tts_pool.get_quota_summary(rpd_per_key=10, calls_per_episode=15)
+                self.assertEqual(summary["totalKeys"], 4)
+                self.assertEqual(summary["totalUsedToday"], 3)
+                self.assertEqual(summary["estimatedRemainingPrimaryCalls"], 37)
+                self.assertEqual(summary["estimatedRemainingPrimaryEpisodes"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

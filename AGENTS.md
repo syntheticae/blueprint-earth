@@ -4,7 +4,16 @@ description: Mandatory craft invariants and continuous post-video self-improveme
 
 # Blueprint Earth — Studio Guardrails & Continuous Evolution Rules
 
-## 1. Mandatory Post-Video Self-Critique & Evolution Loop (NEVER SKIP)
+## 1. Single-Episode Flagship Mode & Bidirectional Evolution Loop (NEVER SKIP)
+Blueprint Earth operates in **Single-Episode Flagship Craft Mode** (1 episode per cycle — never dilute creative quality across parallel 2–3 episode assembly lines). Every episode MUST be measurably better than the previous episode (`Ep(N) > Ep(N-1)`), enforced by a **2-Sided Evolution Loop**:
+
+### 1A. Pre-Flight Lesson-Learned Inheritance Gate (BEFORE Scripting Any New Episode)
+Before authoring scripts, assets, or TSX for Episode `N`:
+1. Read the latest critique row in `.agents/skills/blueprint-earth-pipeline/references/evolution-log.md` and `data/episode_registry.json`.
+2. Explicitly commit to **(a) fixing 100% of logged defects/bottlenecks from Episode `N-1`** AND **(b) introducing at least 1 brand-new elevated visual, physics-simulator, camera, or sound-design craft upgrade** that no prior episode had.
+3. Never skip this gate — the Adversarial Art Director Critic auto-fails any episode that repeats a logged defect from `N-1`.
+
+### 1B. Mandatory Post-Video 4-Pillar Self-Critique (AFTER Rendering & Inspecting QA Sheets)
 Immediately after finishing EVERY rendered video (Milestone preview OR full episode) and inspecting its QA contact sheets, you MUST run a brutal **4-Pillar Self-Critique** before declaring the video ready:
 
 1. **Visual Authenticity & Anti-Toy Audit:** Does ANY object, cutaway, or graphic look like plastic CG, a flat PowerPoint slide, or a toy? If yes, log the exact shot and replace/upgrade it with photorealistic layered studio cutouts, tactile print/desk materials, or real cartography.
@@ -30,5 +39,7 @@ Immediately after finishing EVERY rendered video (Milestone preview OR full epis
 - **100% Free Hybrid B-Roll & Motion Law (v6 Mandatory):** Every episode MUST integrate `>= 4` free, commercial-safe moving HD video B-roll clips (`3–6s`, muted, pre-graded, `<= 18 MB/ep` total via `scripts/broll_fetcher.py`), mandatory on Frame 0 of both 9:16 teasers and 0–5s of 16:9 `Ch01`. Approved \$0 sources ONLY: `PIXABAY_API_KEY` (active in untracked `.env`), optional `PEXELS_API_KEY`, and zero-key Public Domain APIs (**NASA Image & Video Library**, **Wikimedia Commons CC0/PD**, **Internet Archive**). **NEVER use Unsplash for video** (photos-only, no video API, strict attribution). Every clip MUST be logged in `public/media/<ep>/broll_manifest.json`.
 - **Show-How-It-Works & Grounded Craft Law (v6 Mandatory):** Every episode MUST ship `>= 2` custom animated physics/mechanism simulators (`MechanismSimKit` — NEVER substitute a static photo + red `ScribbleCircle` for a physical mechanism explanation), grounded cutouts with floor contact shadow & environmental light-wrap (`GroundedCutout`), continuous spatial camera staging (`ContinuousCameraStage`), and `>= 4` distinct zero-blur transitions per chapter from `src/components/v6/v6Transitions.tsx` (retiring the repetitive 3-blur loop and avoiding per-frame CSS `blur()`/`gradeFilter`).
 - **Micro-Beat Curiosity & Auto-Timing Law:** Author 2–3 smooth continuous TTS segments/chapter embedded with 5–6 `[[BEAT:role]]` curiosity markers (*Paradox → Failed Naive Idea → Mechanism Sim → Human-Scale Analogy → Failure Stakes → Bridge*), aligned automatically into `src/lib/autoBeatTimeline.ts` (zero manual frame arithmetic), with visual stimulus updates every 3–5 seconds inside every beat.
-- **Market-First Topic Selection Law:** Every new production batch MUST pull ranked, market-validated candidates from live `scripts/topic_scout_v2.py` (YouTube competitor outlier velocity + Google Trends + Reddit engineering signals) filtered against `data/episode_registry.json` rather than hardcoded static lists.
-- **Strict Channel Isolation:** Never modify `HarusnyaHorror/`, `Paijo/`, their skills/rules, or their Google Sheet tabs. Never commit or log raw API keys outside untracked `.env`.
+- **Flagship Single-Episode Critic Bar (`>= 90/100`):** Every episode MUST pass an independent fresh-context Adversarial Art Director Critic audit scoring **`>= 90/100`** (with zero auto-fail defects and verified inheritance of `N-1` lessons) before cloud rendering.
+- **Seamless B-Roll Looping Law:** Atmospheric B-roll clips looped over beats longer than 6 seconds MUST be trimmed with `--seamless-loop` (`scripts/broll_fetcher.py`, 0.5s crossfade-wrap) so `check.py --content` achieves `0` loop-seam flash warnings.
+- **Market-First Topic Selection Law:** Every new episode MUST pull ranked, viral market-validated candidates from live `scripts/topic_scout_v2.py` (YouTube competitor outlier velocity + Google Trends + Reddit engineering signals) filtered against `data/episode_registry.json` rather than hardcoded static lists.
+- **Strict Workspace Isolation & Public-Repo Zero-Leak Law:** Work exclusively inside this repository; never modify unrelated local workspaces or sheets. Because `syntheticae/blueprint-earth` is **Public** (unlocking unlimited GitHub Actions cloud render minutes), NEVER commit `.env`, raw API keys, private spreadsheet IDs/URLs (`BLUEPRINT_SHEET_ID` stays in untracked `.env`), VPS hostnames/IPs, or unrelated local project/channel names anywhere in tracked files.

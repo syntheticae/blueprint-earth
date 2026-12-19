@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import contextlib
 import datetime as dt
 import json
 import os
@@ -30,6 +31,7 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT_DIR / "out"
 QUOTA_STATE_PATH = OUT_DIR / "tts_quota_state.json"
+QUOTA_LOCK_PATH = OUT_DIR / "tts_quota_state.lock"
 SAMPLE_RATE = 48000
 FPS = 30
 
@@ -71,6 +73,83 @@ def _save_quota_state(state: dict[str, Any]) -> None:
     tmp = QUOTA_STATE_PATH.with_suffix(f".tmp.{os.getpid()}")
     tmp.write_text(json.dumps(state, indent=2), encoding="utf-8")
     os.replace(tmp, QUOTA_STATE_PATH)
+
+
+@contextlib.contextmanager
+def _quota_file_lock():
+    """Cross-process exclusive lock guarding out/tts_quota_state.json read-modify-write."""
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    with open(QUOTA_LOCK_PATH, "a+b") as lock_fh:
+        lock_fh.seek(0)
+        if lock_fh.tell() == 0 and lock_fh.read(1) == b"":
+            lock_fh.write(b"0")
+            lock_fh.flush()
+        if os.name == "nt":
+            import msvcrt
+
+            for _ in range(100):
+                try:
+                    lock_fh.seek(0)
+                    msvcrt.locking(lock_fh.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    time.sleep(0.05)
+            else:
+                lock_fh.seek(0)
+                msvcrt.locking(lock_fh.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                lock_fh.seek(0)
+                msvcrt.locking(lock_fh.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+
+
+def _update_quota_state(mutator) -> dict[str, Any]:
+    with _quota_file_lock():
+        state = _load_quota_state()
+        mutator(state)
+        _save_quota_state(state)
+        return state
+
+
+def get_quota_summary(rpd_per_key: int = 10, calls_per_episode: int = 15) -> dict[str, Any]:
+    """Compute remaining daily Gemini TTS capacity across configured API keys (0 API calls)."""
+    keys = _load_keys()
+    state = _load_quota_state()
+    calls_map = state.get("calls") or {}
+    exhausted_map = state.get("exhausted") or {}
+    accounts: dict[str, dict[str, Any]] = {}
+    total_used = 0
+    total_remaining = 0
+    for idx in range(len(keys)):
+        kid = f"acct_{idx + 1}"
+        used = int(calls_map.get(kid, 0))
+        is_exh = bool(exhausted_map.get(kid, False))
+        rem = 0 if is_exh else max(0, rpd_per_key - used)
+        accounts[kid] = {"used": used, "exhausted": is_exh, "estimatedRemaining": rem}
+        total_used += used
+        total_remaining += rem
+    return {
+        "pacificDate": state.get("date", _today_pacific()),
+        "dailyResetWib": "15:00 WIB (00:00 PST)",
+        "primaryModel": os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts"),
+        "fallbackModel": os.getenv("GEMINI_TTS_FALLBACK_MODEL", "gemini-3.8-flash-lite-tts"),
+        "totalKeys": len(keys),
+        "rpdAssumptionPerKey": rpd_per_key,
+        "callsPerEpisode": calls_per_episode,
+        "totalUsedToday": total_used,
+        "estimatedRemainingPrimaryCalls": total_remaining,
+        "estimatedRemainingPrimaryEpisodes": total_remaining // max(1, calls_per_episode),
+        "accounts": accounts,
+    }
 
 
 def encode_wav_to_mp3(src_wav: Path, dst_mp3: Path, bitrate: str = "256k") -> None:
@@ -455,10 +534,13 @@ def synthesize_segment(
                         _ffmpeg_convert_wav(tmp_raw, dst_wav, archival_filter=archival_filter)
                         tmp_raw.unlink(missing_ok=True)
                         dur = _probe_wav_duration(dst_wav)
-                        state["vertex_mode"] = bool(vmode)
-                        state["rr_index"] = (idx + 1) % len(keys)
-                        state["calls"][key_id] = int(state["calls"].get(key_id, 0)) + 1
-                        _save_quota_state(state)
+
+                        def _record_success(st: dict[str, Any]) -> None:
+                            st["vertex_mode"] = bool(vmode)
+                            st["rr_index"] = (idx + 1) % len(keys)
+                            st.setdefault("calls", {})[key_id] = int(st.get("calls", {}).get(key_id, 0)) + 1
+
+                        state = _update_quota_state(_record_success)
                         words = align_words_with_transcribe(dst_wav, clean_text, dur)
                         out_meta: dict[str, Any] = {
                             "engine": f"gemini:{model}:{'vertex' if vmode else 'aistudio'}",
@@ -478,8 +560,10 @@ def synthesize_segment(
                         last_errors.append(f"{key_id}/{model}/v={vmode}: {err_str[:160]}")
                         low = err_str.lower()
                         if "429" in low or "resource_exhausted" in low or "quota" in low:
-                            state["exhausted"][key_id] = True
-                            _save_quota_state(state)
+                            def _record_exhausted(st: dict[str, Any]) -> None:
+                                st.setdefault("exhausted", {})[key_id] = True
+
+                            state = _update_quota_state(_record_exhausted)
                             break
                         if "api key not valid" in low or "invalid_argument" in low or "permission_denied" in low:
                             continue
@@ -586,7 +670,9 @@ def self_test() -> None:
 
 
 if __name__ == "__main__":
-    if "--self-test" in sys.argv:
+    if "--quota" in sys.argv:
+        print(json.dumps(get_quota_summary(), indent=2))
+    elif "--self-test" in sys.argv:
         self_test()
     else:
-        print("Usage: py scripts/gemini_tts_pool.py --self-test")
+        print("Usage: py scripts/gemini_tts_pool.py --quota | --self-test")

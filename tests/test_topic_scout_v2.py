@@ -148,13 +148,17 @@ class TestTopicScoutV2(unittest.TestCase):
         self.assertEqual(rpm_noise, 58.0)
         self.assertEqual(vis_noise, 55.0)
 
-        # Must detect completed ASML & Panama Canal topics even with varied phrasing
+        # Must detect completed ASML, Panama Canal, Stealth & Fusion topics even with varied phrasing
         completed = [
             "How the Panama Canal Lifts 100,000-Ton Ships Over Mountains Without Pumps",
             "Why the World's Most Important Machine Is Made by Only One Company (ASML EUV)",
+            "How Stealth Bombers Hide From Radar — The Impossible Physics of Invisibility",
+            "How Pulsed Magnetic Fusion Crushes Plasma to 100 Million Degrees in Nanoseconds",
         ]
         self.assertTrue(topic_scout_v2._is_already_covered("How ASML Makes the Most Advanced Chip Machines", completed))
         self.assertTrue(topic_scout_v2._is_already_covered("Inside the 5 Billion Expansion of the Panama Canal Locks", completed))
+        self.assertTrue(topic_scout_v2._is_already_covered("Stealth is so much weirder than I thought...", completed))
+        self.assertTrue(topic_scout_v2._is_already_covered("A New Way to Achieve Nuclear Fusion: Pacific Fusion", completed))
 
     def test_total_feed_outage_preserves_prior_queue_and_ignores_draft_last_archetype(self) -> None:
         import topic_scout_v2

@@ -32,13 +32,17 @@ class TestCloudPipelineContracts(unittest.TestCase):
         # Legacy ep01-ep03 fallback (when src/episodes/<ep>/entry.ts is absent) must expand sparse-checkout
         self.assertIn("git sparse-checkout add", wf)
 
-        # Episode entry point support + Chromium cache
+        # Episode entry point support + Chromium cache + public-repo least-privilege permissions
         self.assertIn("src/episodes/${{ inputs.episode }}/entry.ts", wf)
-        self.assertIn("actions/cache@v4", wf)
+        self.assertIn("actions/cache@v6", wf)
+        self.assertIn("actions/checkout@v7", wf)
+        self.assertIn("permissions:\n  contents: read", wf.replace("\r\n", "\n"))
 
-        # Parallel mastering split into master-16x9 + master-teasers with --x264-preset faster
+        # Parallel mastering split into master-16x9 + master-teasers with dedicated chunk prefixes & --x264-preset faster
         self.assertIn("master-16x9:", wf)
         self.assertIn("master-teasers:", wf)
+        self.assertIn("chunk-ch-*-${{ github.run_id }}", wf)
+        self.assertIn("chunk-ts-*-${{ github.run_id }}", wf)
         self.assertIn("--x264-preset", wf)
         self.assertIn("faster", wf)
         self.assertIn("blueprint-${{ inputs.episode }}-final-16x9-${{ github.run_id }}", wf)

@@ -286,6 +286,32 @@ def _search_internet_archive(query: str, limit: int) -> list[dict[str, Any]]:
     return out
 
 
+def _redact_secrets(msg: str, cfg: dict[str, str]) -> str:
+    """Scrub API keys from warning/error text before logging to stderr."""
+    clean = msg
+    for k in ("PIXABAY_API_KEY", "PEXELS_API_KEY", "GEMINI_API_KEYS"):
+        raw = cfg.get(k, "")
+        for part in (p.strip() for p in raw.split(",") if len(p.strip()) >= 6):
+            clean = clean.replace(part, "***REDACTED***")
+    clean = re.sub(r"([?&]key=)[^&\s\"']+", r"\1***REDACTED***", clean)
+    return clean
+
+
+def _probe_video_duration(src: Path) -> float | None:
+    try:
+        out = subprocess.check_output(
+            [
+                "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1", str(src),
+            ],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        return float(out) if out else None
+    except Exception:
+        return None
+
+
 def search_all_sources(
     query: str,
     limit: int = 4,
@@ -310,7 +336,7 @@ def search_all_sources(
             rows = fn()
             candidates.extend(rows)
         except Exception as exc:
-            errors.append(f"{name}: {exc}")
+            errors.append(f"{name}: {_redact_secrets(str(exc), cfg)}")
         if len(candidates) >= limit * 2:
             break
 
@@ -336,37 +362,75 @@ def trim_and_grade_clip(
     duration_sec: float = 4.5,
     vertical: bool = False,
     crf: int = 23,
+    seamless_loop: bool = False,
+    loop_fade_sec: float = 0.5,
 ) -> dict[str, Any]:
-    """Trim clip to 3-6s muted 30fps CFR H.264 with pre-baked editorial contrast/desat LUT."""
+    """Trim clip to 3-6s muted 30fps CFR H.264 with pre-baked editorial LUT & optional seamless loop wrap."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     clamped_dur = max(2.5, min(6.0, float(duration_sec)))
+    safe_start = max(0.0, float(start_sec))
+    fade = max(0.25, min(1.0, float(loop_fade_sec)))
     if vertical:
         scale_crop = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
     else:
         scale_crop = "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720"
-    vf = (
-        f"{scale_crop},fps=30,eq=contrast=1.10:saturation=0.72,"
-        "format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
-    )
-    cmd = [
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-ss", f"{max(0.0, float(start_sec)):.2f}",
-        "-i", str(src),
-        "-t", f"{clamped_dur:.2f}",
-        "-an",
-        "-vf", vf,
-        "-c:v", "libx264", "-preset", "fast", "-crf", str(crf),
-        "-profile:v", "high", "-pix_fmt", "yuv420p",
-        "-r", "30", "-fps_mode", "cfr",
-        "-movflags", "+faststart",
-        str(dst),
-    ]
+    base_grade = f"{scale_crop},fps=30,eq=contrast=1.10:saturation=0.72,format=yuv420p"
+    color_tags = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
+
+    use_seamless = False
+    if seamless_loop and clamped_dur > fade * 2.5:
+        src_dur = _probe_video_duration(src)
+        if src_dur is None or src_dur >= safe_start + clamped_dur + fade + 0.05:
+            use_seamless = True
+
+    if use_seamless:
+        # Crossfade-wrap [0..fade] onto [clamped_dur..clamped_dur+fade] so frame(D) === frame(0)
+        offset = round(clamped_dur - fade, 3)
+        read_dur = round(clamped_dur + fade, 3)
+        fc = (
+            f"[0:v]{base_grade},split[s1][s2];"
+            f"[s1]trim=start={fade:.3f}:end={read_dur:.3f},setpts=PTS-STARTPTS[body];"
+            f"[s2]trim=start=0:end={fade:.3f},setpts=PTS-STARTPTS[head];"
+            f"[body][head]xfade=transition=fade:duration={fade:.3f}:offset={offset:.3f},"
+            f"fps=30,format=yuv420p,{color_tags}[outv]"
+        )
+        cmd = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-ss", f"{safe_start:.2f}",
+            "-i", str(src),
+            "-t", f"{read_dur + 0.15:.2f}",
+            "-an",
+            "-filter_complex", fc,
+            "-map", "[outv]",
+            "-t", f"{clamped_dur:.2f}",
+            "-c:v", "libx264", "-preset", "fast", "-crf", str(crf),
+            "-profile:v", "high", "-pix_fmt", "yuv420p",
+            "-r", "30", "-fps_mode", "cfr",
+            "-movflags", "+faststart",
+            str(dst),
+        ]
+    else:
+        vf = f"{base_grade},{color_tags}"
+        cmd = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-ss", f"{safe_start:.2f}",
+            "-i", str(src),
+            "-t", f"{clamped_dur:.2f}",
+            "-an",
+            "-vf", vf,
+            "-c:v", "libx264", "-preset", "fast", "-crf", str(crf),
+            "-profile:v", "high", "-pix_fmt", "yuv420p",
+            "-r", "30", "-fps_mode", "cfr",
+            "-movflags", "+faststart",
+            str(dst),
+        ]
     subprocess.run(cmd, check=True)
     return {
         "file": str(dst.relative_to(ROOT_DIR)).replace("\\", "/") if dst.is_relative_to(ROOT_DIR) else str(dst),
-        "startSec": round(max(0.0, float(start_sec)), 2),
+        "startSec": round(safe_start, 2),
         "durationSec": round(clamped_dur, 2),
         "vertical": vertical,
+        "seamlessLoop": use_seamless,
         "sizeBytes": dst.stat().st_size,
     }
 
@@ -425,7 +489,12 @@ def run_search_mode(episode: str, queries: list[str], per_query: int) -> Path:
     return cand_path
 
 
-def run_trim_mode(episode: str, selections_path: Path, max_mb: float = MAX_EPISODE_MB) -> Path:
+def run_trim_mode(
+    episode: str,
+    selections_path: Path,
+    max_mb: float = MAX_EPISODE_MB,
+    default_seamless_loop: bool = False,
+) -> Path:
     selections = json.loads(selections_path.read_text(encoding="utf-8"))
     if isinstance(selections, dict):
         selections = selections.get("selections", [])
@@ -467,6 +536,7 @@ def run_trim_mode(episode: str, selections_path: Path, max_mb: float = MAX_EPISO
                     duration_sec=float(sel.get("durationSec", 4.5)),
                     vertical=bool(sel.get("vertical", False)),
                     crf=crf,
+                    seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
                 )
                 staged_paths.append(dst_stage)
                 final_rel = f"public/media/{episode}/{out_name}"
@@ -512,6 +582,7 @@ def main() -> None:
     ap.add_argument("--per-query", type=int, default=3)
     ap.add_argument("--selections", default="")
     ap.add_argument("--max-mb", type=float, default=MAX_EPISODE_MB)
+    ap.add_argument("--seamless-loop", action="store_true", help="Crossfade-wrap 0.5s tail onto head for zero-seam looping")
     args = ap.parse_args()
     if args.mode == "search":
         if not args.queries:
@@ -520,7 +591,7 @@ def main() -> None:
     else:
         if not args.selections:
             raise SystemExit("--selections required for --mode trim")
-        run_trim_mode(args.episode, Path(args.selections), max_mb=args.max_mb)
+        run_trim_mode(args.episode, Path(args.selections), max_mb=args.max_mb, default_seamless_loop=args.seamless_loop)
 
 
 if __name__ == "__main__":

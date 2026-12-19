@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-19
 **Status:** Approved by User (2026-12-19)
-**Workspace:** `D:\Project\Facebook\BlueprintEarth` (strictly isolated from `HarusnyaHorror/` and `Paijo/`)
+**Workspace:** Dedicated Blueprint Earth repository (strictly isolated from unrelated local workspaces)
 
 ---
 
@@ -12,7 +12,7 @@ An evidence-based audit of Episodes 01–03 (`Ep01` Undersea Cables, `Ep02` Pana
 
 1. **Opening & Template Monotony:** All 6 vertical teasers (Ep01–Ep03) opened on Frame 0 with the exact same cream beige newspaper (`TiltShiftNewspaperSpread`) + tilted red stamp, and all 3 `Ch01` scripts repeated the exact same 5-beat loop (`Dark dolly-in` → `Cream broadsheet` → `MapLibre` → `DepthLayeredHero` → `Grey workbench / red ScribbleCircle` → `BLUEPRINT` outro).
 2. **Slideshow Feel & Weak Visual Explanations:** `CinemaMediaPlate` ran slow linear Ken Burns over static JPGs with **0 seconds of real moving video** (despite already supporting `videoSrc`), cutouts floated on flat radial gradients without ground contact shadows or environmental light-wrap, only 3 blur-heavy transitions (`zoomBlur`/`whipPan`/`pushThrough`) were looped, and narration used 2 long 45-second monologue blocks per chapter that *described* mechanisms verbally instead of *simulating* them visually.
-3. **Non-Market Topic Selection:** `blueprint-vps:/srv/blueprint-earth-worker/topic_scout.py` had a broken `IEEE Spectrum` feed (`HTTP 403`), off-topic `HackerNews` coding/gaming items, and a 100% hardcoded backlog (`Ep04–Ep06`) with zero YouTube outlier velocity or Google Trends signals.
+3. **Non-Market Topic Selection:** Legacy headless `topic_scout.py` had a broken `IEEE Spectrum` feed (`HTTP 403`), off-topic `HackerNews` coding/gaming items, and a 100% hardcoded backlog (`Ep04–Ep06`) with zero YouTube outlier velocity or Google Trends signals.
 4. **Speed Bottlenecks & Repo Bloat Time Bomb:** Heavy per-frame CSS blur transitions + live `gradeFilter` + stacked `MapLibre + clipPath` pushed `Ep03Ch01` to `32m 50s`; sequential mastering took `23m 12s`; 8 GitHub Actions runners reinstalled `npm ci` + `apt-get` Chromium libs every run and checked out ALL historical `public/media/` + `public/audio/` folders (which will grow to gigabytes by Ep10+); and beat frame math was hand-calculated in `.tsx`.
 
 ---
@@ -30,7 +30,7 @@ An evidence-based audit of Episodes 01–03 (`Ep01` Undersea Cables, `Ep02` Pana
 - Paid stock video subscriptions (Storyblocks, Envato, Artgrid, Shutterstock) or paid AI video generation APIs.
 - Full 3D PBR Blender/Three.js scenes rendered per frame on CPU-only GitHub Actions runners.
 - Re-rendering or modifying already-shipped Ep01–Ep03 final MP4 masters.
-- Touching `HarusnyaHorror/`, `Paijo/`, their rules/skills, or their Google Sheet tabs.
+- Touching unrelated local workspaces, skills/rules, or external Google Sheet tabs.
 
 ### Anti-Goals (Hard Failures Even If Technical QA Passes)
 - **NEVER** open any 9:16 teaser (Frame 0) or the first 25 seconds of any 16:9 episode on a cream/beige newspaper background (`TiltShiftNewspaperSpread`).
@@ -134,7 +134,7 @@ An evidence-based audit of Episodes 01–03 (`Ep01` Undersea Cables, `Ep02` Pana
 ### Pillar 5 — Live Market-Driven Topic Intelligence (`scripts/topic_scout_v2.py` + Canonical Registry)
 - **Canonical State Split (Architect Call — Eliminating VPS/Local Drift):**
   - **`data/episode_registry.json` (Git-Tracked Single Source of Truth):** Stores `completedEpisodes[]`, `openingArchetype` per episode (for consecutive non-repetition checks), and `signatureTechniques[]`. Read directly by local `workflows/produce_batch.py`, Critic Gate, and `scripts/topic_scout_v2.py` (and synced to VPS on deploy).
-  - **`scripts/topic_scout_v2.py` (Git-Tracked & Deployed to `blueprint-vps:/srv/blueprint-earth-worker/topic_scout.py`):** Produces ephemeral `topic_queue.json` (`out/topic_queue.json` locally; `/srv/blueprint-earth-worker/topic_queue.json` on VPS) preserving backward-compatible keys (`updatedUtc`, `completedEpisodes`, `curatedBacklog`, `rankedCandidates`, `liveFeeds`):
+  - **`scripts/topic_scout_v2.py` (Git-Tracked & Optional Headless Worker):** Produces ephemeral `topic_queue.json` (`out/topic_queue.json` locally; `$BLUEPRINT_SCOUT_DIR/topic_queue.json` on headless cron worker) preserving backward-compatible keys (`updatedUtc`, `completedEpisodes`, `curatedBacklog`, `rankedCandidates`, `liveFeeds`):
   - **Source 1 — YouTube Engineering Competitor Outlier Feed (100% Free, Zero API Key):** Polls official YouTube channel Atom XML feeds (`/feeds/videos.xml?channel_id=...`) + public watch-page view count metadata for 10 Tier-1 benchmark channels (*Real Engineering, Neo, The B1M, Veritasium, Practical Engineering, Fern, Cleo Abram, Kurzgesagt, MegaBuilds, Mustard*). Computes **Outlier Velocity** (`views / days_since_publish` relative to channel median) to surface themes exploding *right now*.
   - **Source 2 — Google Trends Rising Queries (Free RSS):** Polls Google Trends Daily/Realtime RSS feeds filtered for infrastructure, energy, AI hardware, megaprojects, aerospace, climate engineering, and defense tech keywords.
   - **Source 3 — Reddit Public JSON Signals (Free, Custom User-Agent):** Pulls top weekly posts (`sort=top&t=week`) from `r/engineering`, `r/megaprojects`, `r/energy`, and `r/InfrastructurePorn` to catch emerging engineering feats before mainstream YouTube saturates them.
@@ -152,7 +152,7 @@ An evidence-based audit of Episodes 01–03 (`Ep01` Undersea Cables, `Ep02` Pana
    - Cache Remotion's headless Chrome binary (`~/.cache/remotion` / `node_modules/.remotion`) via `actions/cache@v4` keyed on `package-lock.json` + OS, avoiding redownloading Chromium across all 8 matrix runners.
 3. **Parallel Mastering (`master-16x9` + `master-teasers` jobs) + Faster x264 Preset + Downloader Contract:**
    - Split the single `23m` sequential `master-and-qa` job into two parallel jobs (`master-16x9` uploading `blueprint-<ep>-final-16x9-<run_id>` and `master-teasers` uploading `blueprint-<ep>-final-teasers-<run_id>`) and add `--x264-preset faster` (defaulting to `faster` on CI, `medium` optional locally) to `scripts/master_v5_singlepass.py` while keeping identical `-crf 18`, `-maxrate 18M`, `bt709/bt709`, `-14 LUFS`, and `alimiter=0.79` (`<= -1.0 dBTP`). Expected cloud mastering drops from **`23m` → `~6–8m`**.
-   - Update BOTH local `scripts/pull_cloud_artifacts.py` and VPS `/srv/blueprint-earth-worker/pull_and_sync.py` to match the prefix `blueprint-<ep>-final-` (downloading both 16:9 and teaser artifacts seamlessly without breaking single-artifact legacy runs).
+   - Update BOTH local `scripts/pull_cloud_artifacts.py` and optional headless worker `pull_and_sync.py` to match the prefix `blueprint-<ep>-final-` (downloading both 16:9 and teaser artifacts seamlessly without breaking single-artifact legacy runs).
 4. **Pre-Baked Plate Color Grading & Chapter Weight Balancing:**
    - Bake editorial desaturation/contrast directly into generated plates & B-roll clips during asset prep (`prep_epXX_assets.py` / `broll_fetcher.py`) so Remotion renders ZERO runtime CSS `filter: saturate(...) contrast(...)`.
    - Enforce a **max 1 heavy composited scene (`MapLibre` OR complex multi-mask simulator)** per chapter so all 6 cloud matrix runners finish evenly in **`~12–16m`** (total cloud wall-clock **`~18–22m`** end-to-end!).

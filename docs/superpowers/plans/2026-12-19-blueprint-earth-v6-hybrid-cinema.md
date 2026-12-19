@@ -4,15 +4,15 @@
 
 **Goal:** Upgrade Blueprint Earth from v5.1 to v6 Hybrid Cinema — eliminating repetitive cream openings and static slideshow feel, adding a 100% free multi-source moving B-roll pipeline, spatial motion/physics-simulator/zero-blur transition kits, auto-synced micro-beat timing, live market-driven topic scouting, sparse-checkout parallel cloud rendering, and condensed `/learn` governance rules.
 
-**Architecture:** Six cleanly decoupled subsystems wired together through canonical JSON contracts (`data/episode_registry.json`, `broll_manifest.json`, `*_timeline.json`, `topic_queue.json`) so local Windows pre-production, autonomous `workflows/produce_batch.py` subagents, GitHub Actions 4-vCPU `--gl=swangle` matrix runners, and the Singapore VPS worker (`blueprint-vps`) stay 100% synchronized with zero manual frame arithmetic and zero repo checkout bloat.
+**Architecture:** Six cleanly decoupled subsystems wired together through canonical JSON contracts (`data/episode_registry.json`, `broll_manifest.json`, `*_timeline.json`, `topic_queue.json`) so local pre-production, autonomous workflow subagents, GitHub Actions 4-vCPU `--gl=swangle` matrix runners, and optional headless cron workers stay 100% synchronized with zero manual frame arithmetic and zero repo checkout bloat.
 
-**Tech Stack:** TypeScript / React 19 / Remotion 4 (`@remotion/media`, `@remotion/transitions`, `remotion-bits`), Python 3.14 (`C:\Users\afa\AppData\Local\Python\bin\python.exe`, stdlib + `numpy` + FFmpeg), GitHub Actions (`ubuntu-latest`), SSH/Cron on `blueprint-vps`.
+**Tech Stack:** TypeScript / React 19 / Remotion 4 (`@remotion/media`, `@remotion/transitions`, `remotion-bits`), Python 3.12+ (stdlib + `numpy` + FFmpeg), GitHub Actions (`ubuntu-latest`), optional companion cron worker.
 
-**Spec:** [2026-12-19-blueprint-earth-v6-hybrid-cinema-design.md](file:///d:/Project/Facebook/BlueprintEarth/docs/superpowers/specs/2026-12-19-blueprint-earth-v6-hybrid-cinema-design.md)
+**Spec:** [2026-12-19-blueprint-earth-v6-hybrid-cinema-design.md](./specs/2026-12-19-blueprint-earth-v6-hybrid-cinema-design.md)
 
 ## Global Constraints
 
-- **Workspace Isolation:** Work exclusively inside `D:\Project\Facebook\BlueprintEarth`; never modify `HarusnyaHorror/`, `Paijo/`, their rules/skills, or their Google Sheet tabs.
+- **Workspace Isolation:** Work exclusively inside this Blueprint Earth repository; never modify unrelated local workspaces or spreadsheets.
 - **Zero Incremental Cost:** Use strictly \$0 B-roll sources (`PIXABAY_API_KEY` active in untracked `.env`, optional `PEXELS_API_KEY`, zero-key NASA / Wikimedia Commons / Internet Archive — NEVER Unsplash for video).
 - **Secrets Hygiene:** Never print, log, or commit `.env`, raw API keys, `out/`, or `Final/*.mp4`.
 - **Windows Python Path:** Invoke Python explicitly as `C:\Users\afa\AppData\Local\Python\bin\python.exe` (never bare `python`/`python3`).
@@ -178,13 +178,13 @@
 
 **Files:**
 - Create: `scripts/topic_scout_v2.py`
-- Deploy (via SSH): `blueprint-vps:/srv/blueprint-earth-worker/topic_scout.py` + `blueprint-vps:/srv/blueprint-earth-worker/episode_registry.json`
+- Deploy (optional headless worker): `$BLUEPRINT_SCOUT_DIR/topic_scout.py` + `$BLUEPRINT_SCOUT_DIR/episode_registry.json`
 - Test: `tests/test_topic_scout_v2.py`
 
 **Interfaces:**
 - Consumes: `data/episode_registry.json` (`completedEpisodes`, `openingArchetypes`).
 - Produces:
-  - `out/topic_queue.json` (local) / `/srv/blueprint-earth-worker/topic_queue.json` (VPS) with backward-compatible keys: `{ updatedUtc, completedEpisodes, curatedBacklog, rankedCandidates: [{ title, source, sourceUrl, marketVelocity, rpmTier, visualPhysicsPotential, totalScore, suggestedOpeningArchetype, brollQueries }], liveFeeds }`.
+  - `out/topic_queue.json` (local) / `$BLUEPRINT_SCOUT_DIR/topic_queue.json` (headless worker) with backward-compatible keys: `{ updatedUtc, completedEpisodes, curatedBacklog, rankedCandidates: [{ title, source, sourceUrl, marketVelocity, rpmTier, visualPhysicsPotential, totalScore, suggestedOpeningArchetype, brollQueries }], liveFeeds }`.
   - Functions: `score_candidate(...) -> float`, `fetch_youtube_channel_outliers(channels: list[dict]) -> list[dict]`, `fetch_google_trends_rising() -> list[dict]`, `fetch_reddit_engineering() -> list[dict]`, `run_scout(registry_path: Path, out_path: Path) -> dict`.
 
 - [ ] **Step 1: Write failing tests in `tests/test_topic_scout_v2.py`**
@@ -196,10 +196,10 @@
   - Expected: FAIL (`ModuleNotFoundError: No module named 'topic_scout_v2'`).
 - [ ] **Step 3: Implement `scripts/topic_scout_v2.py`**
   - Poll official YouTube Atom XML feeds (`/feeds/videos.xml?channel_id=...`) for 10 verified engineering/explainer benchmark channels + Google Trends Daily RSS + Reddit public JSON (`r/engineering`, `r/megaprojects`, `r/energy`, `r/InfrastructurePorn`), compute outlier velocity & RPM/visual scores, deduplicate against `data/episode_registry.json`, and emit `topic_queue.json`.
-- [ ] **Step 4: Run unit tests, live local scout, and deploy to `blueprint-vps`**
-  - Run: `C:\Users\afa\AppData\Local\Python\bin\python.exe -m unittest tests/test_topic_scout_v2.py -v`
-  - Run live locally: `C:\Users\afa\AppData\Local\Python\bin\python.exe scripts/topic_scout_v2.py --out out/topic_queue.json`
-  - Deploy `scripts/topic_scout_v2.py` + `data/episode_registry.json` to `blueprint-vps:/srv/blueprint-earth-worker/` via `scp` and run remote smoke verification via `ssh -o ConnectTimeout=8 blueprint-vps "python3 /srv/blueprint-earth-worker/topic_scout.py"`.
+- [ ] **Step 4: Run unit tests, live local scout, and optional headless worker deploy**
+  - Run: `python -m unittest tests/test_topic_scout_v2.py -v`
+  - Run live locally: `python scripts/topic_scout_v2.py --out out/topic_queue.json`
+  - Optionally deploy `scripts/topic_scout_v2.py` + `data/episode_registry.json` to your headless worker directory (`$BLUEPRINT_SCOUT_DIR`) and run smoke verification.
   - Expected: Unit tests PASS; live run outputs `>= 10` market-ranked engineering topics both locally and on VPS!
 - [ ] **Step 5: Commit**
   - `git add scripts/topic_scout_v2.py tests/test_topic_scout_v2.py`
@@ -213,7 +213,7 @@
 - Modify: `scripts/master_v5_singlepass.py:54-205` (add `--x264-preset` flag defaulting to `medium`, supporting `faster` on CI)
 - Modify: `.github/workflows/render-episode.yml` (per-episode `sparse-checkout`, Chromium binary cache, episode-scoped bundle entry fallback, parallel `master-16x9` + `master-teasers` jobs using `--x264-preset faster`)
 - Modify: `scripts/pull_cloud_artifacts.py` (support prefix matching `blueprint-<ep>-final-` to download both 16:9 and teaser artifacts from a run ID, while keeping exact-name legacy CLI compatible)
-- Deploy (via SSH): update `blueprint-vps:/srv/blueprint-earth-worker/pull_and_sync.py` to support multi-artifact downloads cleanly
+- Deploy (optional headless worker): update `$BLUEPRINT_SCOUT_DIR/pull_and_sync.py` to support multi-artifact downloads cleanly
 - Test: `tests/test_cloud_pipeline_contracts.py`
 
 **Interfaces:**

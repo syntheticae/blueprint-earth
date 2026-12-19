@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Blueprint Earth v6 — Live Market-Driven Topic Scout (Zero-Key YouTube Outliers + Google Trends + Reddit).
+"""Blueprint Earth v7 — Live Market-Driven Topic Scout (Zero-Key YouTube Outliers + Google Trends + Reddit).
 
-Runs identically on local Windows (`scripts/topic_scout_v2.py`) and 24/7 Singapore VPS
-(`/srv/blueprint-earth-worker/topic_scout.py`), reading canonical `episode_registry.json`
+Runs identically on local workstations (`scripts/topic_scout_v2.py`) and optional
+headless cron workers (`$BLUEPRINT_SCOUT_DIR`), reading canonical `episode_registry.json`
 to exclude completed episodes and enforce non-repeating opening archetypes.
 """
 
@@ -88,7 +88,11 @@ def _tokenize_title(title: str) -> set[str]:
     return {_stem_token(w) for w in words if len(w) >= 3 and w not in STOPWORDS}
 
 
-DISTINCTIVE_ENTITIES = {"asml", "euv", "panama", "cern", "lhc", "starship", "g-cans", "tokamak", "iter"}
+DISTINCTIVE_ENTITIES = {
+    "asml", "euv", "panama", "cern", "lhc", "starship", "g-cans",
+    "tokamak", "iter", "stealth", "b-2", "fusion", "z-machine",
+    "submarine", "undersea",
+}
 
 
 def _is_already_covered(title: str, completed_titles: list[str]) -> bool:
@@ -361,11 +365,16 @@ def run_scout(
 
 def main() -> None:
     default_root = Path(__file__).resolve().parent.parent
-    vps_reg = Path("/srv/blueprint-earth-worker/episode_registry.json")
-    default_reg = vps_reg if vps_reg.exists() else (default_root / "data" / "episode_registry.json")
+    scout_dir_env = os.getenv("BLUEPRINT_SCOUT_DIR", "").strip()
+    scout_dir = Path(scout_dir_env) if scout_dir_env else None
+    default_reg = (
+        scout_dir / "episode_registry.json"
+        if scout_dir and (scout_dir / "episode_registry.json").exists()
+        else (default_root / "data" / "episode_registry.json")
+    )
     default_out = (
-        Path("/srv/blueprint-earth-worker/topic_queue.json")
-        if Path("/srv/blueprint-earth-worker").exists()
+        scout_dir / "topic_queue.json"
+        if scout_dir and scout_dir.exists()
         else (default_root / "out" / "topic_queue.json")
     )
     ap = argparse.ArgumentParser(description="Blueprint Earth v6 Live Market Topic Scout")

@@ -1,20 +1,23 @@
-name: Blueprint Earth — Parallel Cloud Render Farm (v6)
+name: Blueprint Earth — Parallel Cloud Render Farm (v7 Public)
 
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Episode ID (e.g. ep04, ep05)"
+        description: "Episode ID (e.g. ep06)"
         required: true
-        default: "ep04"
+        default: "ep06"
       master_chapters:
-        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep04Ch01,Ep04Ch02)"
+        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep06Ch01,Ep06Ch02)"
         required: true
-        default: "Ep04Ch01"
+        default: "Ep06Ch01"
       teasers:
-        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep04Teaser1Vertical,Ep04Teaser2Vertical)"
+        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep06Teaser1Vertical,Ep06Teaser2Vertical)"
         required: false
         default: ""
+
+permissions:
+  contents: read
 
 concurrency:
   group: render-${{ inputs.episode }}-${{ github.run_id }}
@@ -49,7 +52,7 @@ jobs:
 
           chs = parse_list(os.environ["CHAPTERS"])
           ts = parse_list(os.environ["TEASERS"])
-          combined = chs + ts
+          combined = [{"comp": c, "kind": "ch"} for c in chs] + [{"comp": t, "kind": "ts"} for t in ts]
           if not combined:
               raise SystemExit("Matrix cannot be empty")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
@@ -60,7 +63,7 @@ jobs:
   bundle:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -85,7 +88,7 @@ jobs:
           if [ ! -f "src/episodes/${{ inputs.episode }}/entry.ts" ]; then
             git sparse-checkout add public/media/ep01 public/media/ep01_v3 public/media/ep02 public/media/ep03 public/audio/ep01 public/audio/ep02 public/audio/ep03
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -100,7 +103,7 @@ jobs:
           fi
           echo "Bundling entry: $ENTRY"
           npx remotion bundle "$ENTRY" --out-dir out/shared_bundle
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shared-bundle-${{ github.run_id }}
           path: out/shared_bundle
@@ -112,9 +115,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        comp: ${{ fromJson(needs.prepare-matrix.outputs.all_comps) }}
+        item: ${{ fromJson(needs.prepare-matrix.outputs.all_comps) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -138,13 +141,13 @@ jobs:
           if [ ! -f "src/episodes/${{ inputs.episode }}/entry.ts" ]; then
             git sparse-checkout add public/media/ep01 public/media/ep01_v3 public/media/ep02 public/media/ep03 public/audio/ep01 public/audio/ep02 public/audio/ep03
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
       - run: npm ci
       - name: Cache Remotion headless Chromium browser binary
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             node_modules/.remotion
@@ -156,26 +159,26 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 || sudo apt-get install -y -qq libasound2
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: shared-bundle-${{ github.run_id }}
           path: out/shared_bundle
-      - name: Render ${{ matrix.comp }} on 4-vCPU cloud runner
+      - name: Render ${{ matrix.item.comp }} on 4-vCPU cloud runner
         run: |
           mkdir -p out/chunks
-          npx remotion render out/shared_bundle "${{ matrix.comp }}" "out/chunks/${{ matrix.comp }}_raw.mp4" \
+          npx remotion render out/shared_bundle "${{ matrix.item.comp }}" "out/chunks/${{ matrix.item.comp }}_raw.mp4" \
             --gl=swangle --concurrency=2 --timeout=120000 --overwrite
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: chunk-${{ matrix.comp }}-${{ github.run_id }}
-          path: out/chunks/${{ matrix.comp }}_raw.mp4
+          name: chunk-${{ matrix.item.kind }}-${{ matrix.item.comp }}-${{ github.run_id }}
+          path: out/chunks/${{ matrix.item.comp }}_raw.mp4
           retention-days: 3
 
   master-16x9:
     needs: [render-matrix]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -184,9 +187,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
-          pattern: chunk-*-${{ github.run_id }}
+          pattern: chunk-ch-*-${{ github.run_id }}
           path: out/chunks
           merge-multiple: true
       - name: Single-pass v6 FFmpeg 16x9 Master (faster preset, BT.709, -14 LUFS) & 4x3 QA sheet
@@ -226,7 +229,7 @@ jobs:
               "-frames:v", "1", str(final_dir / f"{out_mp4.stem}_qa_sheet.png")
           ], check=True)
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: blueprint-${{ inputs.episode }}-final-16x9-${{ github.run_id }}
           path: out/final_16x9/
@@ -237,7 +240,7 @@ jobs:
     if: needs.prepare-matrix.outputs.has_teasers == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -246,9 +249,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
-          pattern: chunk-*-${{ github.run_id }}
+          pattern: chunk-ts-*-${{ github.run_id }}
           path: out/chunks
           merge-multiple: true
       - name: Parallel v6 FFmpeg 9x16 Teasers Master (faster preset, BT.709, -14 LUFS) & QA sheets
@@ -286,7 +289,7 @@ jobs:
                   "-frames:v", "1", str(final_dir / f"{out_mp4.stem}_qa_sheet.png")
               ], check=True)
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: blueprint-${{ inputs.episode }}-final-teasers-${{ github.run_id }}
           path: out/final_teasers/

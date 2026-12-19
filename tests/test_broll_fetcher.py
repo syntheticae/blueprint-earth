@@ -122,7 +122,7 @@ class TestBrollFetcher(unittest.TestCase):
                 dst.write_bytes(b"raw")
                 return dst
 
-            def fake_trim(src, dst, start_sec=0.0, duration_sec=4.5, vertical=False, crf=23):
+            def fake_trim(src, dst, start_sec=0.0, duration_sec=4.5, vertical=False, crf=23, seamless_loop=False):
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes(b"\0" * (2 * 1024 * 1024))
                 return {"file": dst.name, "startSec": start_sec, "durationSec": duration_sec, "vertical": vertical, "sizeBytes": dst.stat().st_size}
@@ -193,6 +193,45 @@ class TestBrollFetcher(unittest.TestCase):
             dur = float(probe["format"]["duration"])
             self.assertGreaterEqual(dur, 2.8)
             self.assertLessEqual(dur, 3.2)
+
+    def test_seamless_loop_and_secret_redaction(self) -> None:
+        import broll_fetcher
+
+        redacted = broll_fetcher._redact_secrets(
+            "HTTP 429 on https://pixabay.com/api/videos/?key=12345-abcdef9999&q=jet",
+            {"PIXABAY_API_KEY": "12345-abcdef9999"},
+        )
+        self.assertNotIn("12345-abcdef9999", redacted)
+        self.assertIn("***REDACTED***", redacted)
+
+        with tempfile.TemporaryDirectory() as td:
+            src = pathlib.Path(td) / "src_loop.mp4"
+            dst = pathlib.Path(td) / "dst_loop.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=5",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+                    str(src),
+                ],
+                check=True,
+            )
+            meta = broll_fetcher.trim_and_grade_clip(
+                src=src,
+                dst=dst,
+                start_sec=0.0,
+                duration_sec=3.0,
+                vertical=False,
+                seamless_loop=True,
+                loop_fade_sec=0.5,
+            )
+            self.assertTrue(meta["seamlessLoop"])
+            self.assertTrue(dst.exists())
+            dur = broll_fetcher._probe_video_duration(dst)
+            self.assertIsNotNone(dur)
+            assert dur is not None
+            self.assertGreaterEqual(dur, 2.85)
+            self.assertLessEqual(dur, 3.15)
 
 
 if __name__ == "__main__":

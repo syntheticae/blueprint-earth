@@ -1,17 +1,8 @@
-"""Blueprint Earth v5 — Antigravity `run_workflow` Multi-Episode Parallel Factory & Adversarial Critic Gate.
+"""Blueprint Earth — Legacy Optional Multi-Episode Parallel Batch Orchestrator.
 
-Invoked via Antigravity's `run_workflow` tool:
-  run_workflow(
-    ScriptPath="D:/Project/Facebook/BlueprintEarth/workflows/produce_batch.py",
-    Args={
-      "episodes": [
-        {"id": "ep02", "title": "...", "new_technique": "Animated archival timeline bar"},
-        {"id": "ep03", "title": "...", "new_technique": "Split-screen archival before/after wipe"}
-      ],
-      "dispatch_cloud": True
-    },
-    Description="Produce 2-3 Blueprint Earth episodes in parallel with Adversarial Critic QA"
-  )
+NOTE: Blueprint Earth v7 defaults to Single-Episode Flagship Craft Mode via
+`workflows/produce_episode.py` (1 episode per cycle, Pre-Flight Lesson Inheritance,
+>= 90/100 Critic Gate). Keep this script only for explicit multi-episode runs.
 """
 
 import json
@@ -63,7 +54,7 @@ async def build_and_critique_episode(ep: dict) -> dict:
             "CRITICAL ENVIRONMENT RULE:\n"
             "- On Windows, ALWAYS invoke Python via `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe` "
             "(NEVER bare `python` or `python3`, which hit the Microsoft Store stub).\n"
-            "- NEVER touch HarusnyaHorror/ or Paijo/, and NEVER edit src/Root.tsx directly during parallel pre-prod "
+            "- Work strictly inside this repository, and NEVER edit src/Root.tsx directly during parallel pre-prod "
             "(instead export a self-contained `<EpXXCompositions />` React fragment from "
             f"`src/episodes/{ep_id}/compositions.tsx` so Phase 2 wires all episodes into src/Root.tsx cleanly).\n"
             "Mandatory v6 Hybrid Cinema standards:\n"
