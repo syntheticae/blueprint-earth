@@ -1,0 +1,23 @@
+{
+  "episodeCode": "EP01",
+  "primaryTitle": "How Undersea Internet Cables Survive 8km Below the Ocean",
+  "abTitles": [
+    "Why 99% of the Internet Runs Through a Garden Hose 8km Underwater",
+    "Inside the 8km Deep Cables Carrying $10 Trillion Every Single Day"
+  ],
+  "durationSec": 474.87,
+  "youtubeDescription": "Less than 1% of global intercontinental internet traffic travels through satellites. The other 99%\u2014and $10 trillion in daily financial transfers\u2014flows through 17mm armored fiber optic cables resting up to 8,000 meters beneath the ocean.\n\nIn this Blueprint Earth engineering deep dive, we open the blueprint on how subsea cables are mapped across ocean trenches, armored against 800 atmospheres of pressure, powered with 10,000+ volts of DC across entire oceans, and spliced back together in floating cleanrooms after earthquakes and ship anchors snap them.\n\nCHAPTERS:\n00:00 The Invisible Artery\n01:15 The 1.4 Million Kilometer Map\n02:32 Anatomy Of A Garden Hose\n03:57 Light And 10,000 Volts In Pitch Black\n05:16 Anchors, Quakes And The 2006 Blackout\n06:38 Hunting A Wire 4 Kilometers Down\n\n#BlueprintEarth #SubmarineCables #EngineeringExplained #HowItWorks #Infrastructure",
+  "youtubeTags": [
+    "undersea internet cables",
+    "submarine cables explained",
+    "how the internet works",
+    "ocean engineering",
+    "fiber optic cable cutaway",
+    "deep sea engineering",
+    "Blueprint Earth",
+    "infrastructure documentary"
+  ],
+  "facebookLongCaption": "99% of the global internet doesn't travel through satellites in space\u2014it runs through 17mm cables sitting 8km deep on the pitch-black ocean floor under 800 atmospheres of crushing pressure! See the full engineering blueprint: the 1.4M km global cable map, the 8-layer cutaway, 10,000V optical repeaters, and how repair ships splice hair-thin glass 4km underwater. #BlueprintEarth #Engineering #HowItWorks #Infrastructure",
+  "facebookReelsCaption1": "Think the global internet runs through satellites? Less than 1% does. 99% of intercontinental data and $10T/day travel through a garden-hose-sized cable 8km under the ocean! How does hair-thin glass survive 800x surface pressure? Full breakdown on Blueprint Earth. #BlueprintEarth #Engineering #HowItWorks #TechExplained",
+  "facebookReelsCaption2": "Sharks aren't the real threat to global internet cables\u201470%+ of faults are ship anchors & fishing trawlers, and one 2006 Taiwan earthquake snapped 9 international cables in minutes! Here's how repair ships fish a wire up from 4km deep. #BlueprintEarth #Engineering #OceanTech #Documentary"
+}

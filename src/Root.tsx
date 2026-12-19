@@ -1,0 +1,153 @@
+import React from "react";
+import { Composition, Folder } from "remotion";
+import timeline from "./data/ep01_timeline.json";
+import { Ep01Chapter01 } from "./episodes/ep01/Ep01Chapter01";
+import { Ep01Chapter02 } from "./episodes/ep01/Ep01Chapter02";
+import { Ep01Chapter03 } from "./episodes/ep01/Ep01Chapter03";
+import { Ep01Chapter04 } from "./episodes/ep01/Ep01Chapter04";
+import { Ep01Chapter05 } from "./episodes/ep01/Ep01Chapter05";
+import { Ep01Chapter06 } from "./episodes/ep01/Ep01Chapter06";
+import { Ep01Master16x9 } from "./episodes/ep01/Ep01Master16x9";
+import { Ep01Teaser1Vertical } from "./episodes/ep01/Ep01Teaser1Vertical";
+import { Ep01Teaser2Vertical } from "./episodes/ep01/Ep01Teaser2Vertical";
+import { Ep01ThumbnailA_Collage } from "./episodes/ep01/Ep01ThumbnailA_Collage";
+import { Ep01ThumbnailB_Depth } from "./episodes/ep01/Ep01ThumbnailB_Depth";
+import {
+  BlueprintBannerFacebook,
+  BlueprintBannerYouTube,
+  BlueprintLogo1x1,
+} from "./brand/BlueprintBrandKit";
+
+const CH_MAP = Object.fromEntries(timeline.chapters.map((c) => [c.id, c])) as Record<
+  string,
+  (typeof timeline.chapters)[number]
+>;
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <Folder name="BlueprintEarth-EP01">
+      <Composition
+        id="Ep01Master16x9"
+        component={Ep01Master16x9}
+        durationInFrames={timeline.totalFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep01Ch01"
+        component={Ep01Chapter01}
+        durationInFrames={CH_MAP.ch01.durationFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep01Ch02"
+        component={Ep01Chapter02}
+        durationInFrames={CH_MAP.ch02.durationFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep01Ch03"
+        component={Ep01Chapter03}
+        durationInFrames={CH_MAP.ch03.durationFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep01Ch04"
+        component={Ep01Chapter04}
+        durationInFrames={CH_MAP.ch04.durationFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep01Ch05"
+        component={Ep01Chapter05}
+        durationInFrames={CH_MAP.ch05.durationFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep01Ch06"
+        component={Ep01Chapter06}
+        durationInFrames={CH_MAP.ch06.durationFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Ep01Teaser1Vertical"
+        component={Ep01Teaser1Vertical}
+        durationInFrames={timeline.teasers.teaser1.durationFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Ep01Teaser2Vertical"
+        component={Ep01Teaser2Vertical}
+        durationInFrames={timeline.teasers.teaser2.durationFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Ep01Thumbnail"
+        component={Ep01ThumbnailA_Collage}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep01ThumbnailA"
+        component={Ep01ThumbnailA_Collage}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep01ThumbnailB"
+        component={Ep01ThumbnailB_Depth}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Folder name="BlueprintEarth-Brand">
+        <Composition
+          id="BlueprintLogo1x1"
+          component={BlueprintLogo1x1}
+          durationInFrames={1}
+          fps={30}
+          width={1024}
+          height={1024}
+        />
+        <Composition
+          id="BlueprintBannerYouTube"
+          component={BlueprintBannerYouTube}
+          durationInFrames={1}
+          fps={30}
+          width={2560}
+          height={1440}
+        />
+        <Composition
+          id="BlueprintBannerFacebook"
+          component={BlueprintBannerFacebook}
+          durationInFrames={1}
+          fps={30}
+          width={1640}
+          height={624}
+        />
+      </Folder>
+    </Folder>
+  );
+};

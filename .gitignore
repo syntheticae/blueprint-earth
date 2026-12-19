@@ -1,0 +1,18 @@
+# Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build/Render Artifacts
+node_modules/
+out/
+dist/
+build/
+.remotion/
+Final/*.mp4
+*.mp4
+__pycache__/
+*.pyc
+*.pyo
+*.wav.tmp
+*.mp4.tmp

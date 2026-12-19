@@ -1,0 +1,6641 @@
+{
+  "episodeCode": "EP01",
+  "title": "How Undersea Internet Cables Survive 8km Below the Ocean",
+  "fps": 30,
+  "totalDurationSec": 474.87,
+  "totalFrames": 14249,
+  "chapters": [
+    {
+      "id": "ch01",
+      "num": "01",
+      "title": "THE INVISIBLE ARTERY",
+      "subtitle": "Why 99% of global data still avoids outer space",
+      "narrationFile": "audio/ep01/ch01_narration.wav",
+      "bgmFile": "audio/ep01/ch01_bgm.wav",
+      "durationSec": 75.07,
+      "durationFrames": 2253,
+      "masterStartSec": 0.0,
+      "masterStartFrame": 0,
+      "segments": [
+        {
+          "id": "ch01_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_1",
+          "startSec": 2.8,
+          "endSec": 36.15,
+          "startFrame": 84,
+          "endFrame": 1084
+        },
+        {
+          "id": "ch01_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_2",
+          "startSec": 36.7,
+          "endSec": 74.22,
+          "startFrame": 1101,
+          "endFrame": 2227
+        }
+      ],
+      "words": [
+        {
+          "word": "Right",
+          "startSec": 2.8,
+          "endSec": 3.151
+        },
+        {
+          "word": "now,",
+          "startSec": 3.151,
+          "endSec": 3.517
+        },
+        {
+          "word": "as",
+          "startSec": 3.517,
+          "endSec": 3.658
+        },
+        {
+          "word": "this",
+          "startSec": 3.658,
+          "endSec": 3.939
+        },
+        {
+          "word": "video",
+          "startSec": 3.939,
+          "endSec": 4.29
+        },
+        {
+          "word": "streams",
+          "startSec": 4.29,
+          "endSec": 4.782
+        },
+        {
+          "word": "to",
+          "startSec": 4.782,
+          "endSec": 4.923
+        },
+        {
+          "word": "your",
+          "startSec": 4.923,
+          "endSec": 5.204
+        },
+        {
+          "word": "screen,",
+          "startSec": 5.204,
+          "endSec": 5.781
+        },
+        {
+          "word": "you",
+          "startSec": 5.781,
+          "endSec": 5.992
+        },
+        {
+          "word": "probably",
+          "startSec": 5.992,
+          "endSec": 6.554
+        },
+        {
+          "word": "picture",
+          "startSec": 6.554,
+          "endSec": 7.046
+        },
+        {
+          "word": "the",
+          "startSec": 7.046,
+          "endSec": 7.257
+        },
+        {
+          "word": "global",
+          "startSec": 7.257,
+          "endSec": 7.679
+        },
+        {
+          "word": "internet",
+          "startSec": 7.679,
+          "endSec": 8.241
+        },
+        {
+          "word": "bouncing",
+          "startSec": 8.241,
+          "endSec": 8.804
+        },
+        {
+          "word": "effortlessly",
+          "startSec": 8.804,
+          "endSec": 9.647
+        },
+        {
+          "word": "off",
+          "startSec": 9.647,
+          "endSec": 9.858
+        },
+        {
+          "word": "satellites",
+          "startSec": 9.858,
+          "endSec": 10.561
+        },
+        {
+          "word": "in",
+          "startSec": 10.561,
+          "endSec": 10.702
+        },
+        {
+          "word": "orbit.",
+          "startSec": 10.702,
+          "endSec": 11.348
+        },
+        {
+          "word": "It",
+          "startSec": 11.348,
+          "endSec": 11.489
+        },
+        {
+          "word": "feels",
+          "startSec": 11.489,
+          "endSec": 11.84
+        },
+        {
+          "word": "wireless.",
+          "startSec": 11.84,
+          "endSec": 12.698
+        },
+        {
+          "word": "It",
+          "startSec": 12.698,
+          "endSec": 12.839
+        },
+        {
+          "word": "feels",
+          "startSec": 12.839,
+          "endSec": 13.19
+        },
+        {
+          "word": "weightless.",
+          "startSec": 13.19,
+          "endSec": 14.188
+        },
+        {
+          "word": "And",
+          "startSec": 14.188,
+          "endSec": 14.399
+        },
+        {
+          "word": "it",
+          "startSec": 14.399,
+          "endSec": 14.54
+        },
+        {
+          "word": "is",
+          "startSec": 14.54,
+          "endSec": 14.681
+        },
+        {
+          "word": "almost",
+          "startSec": 14.681,
+          "endSec": 15.102
+        },
+        {
+          "word": "completely",
+          "startSec": 15.102,
+          "endSec": 15.805
+        },
+        {
+          "word": "wrong.",
+          "startSec": 15.805,
+          "endSec": 16.452
+        },
+        {
+          "word": "Less",
+          "startSec": 16.452,
+          "endSec": 16.733
+        },
+        {
+          "word": "than",
+          "startSec": 16.733,
+          "endSec": 17.015
+        },
+        {
+          "word": "one",
+          "startSec": 17.015,
+          "endSec": 17.225
+        },
+        {
+          "word": "percent",
+          "startSec": 17.225,
+          "endSec": 17.718
+        },
+        {
+          "word": "of",
+          "startSec": 17.718,
+          "endSec": 17.858
+        },
+        {
+          "word": "intercontinental",
+          "startSec": 17.858,
+          "endSec": 18.983
+        },
+        {
+          "word": "internet",
+          "startSec": 18.983,
+          "endSec": 19.545
+        },
+        {
+          "word": "traffic",
+          "startSec": 19.545,
+          "endSec": 20.037
+        },
+        {
+          "word": "travels",
+          "startSec": 20.037,
+          "endSec": 20.529
+        },
+        {
+          "word": "through",
+          "startSec": 20.529,
+          "endSec": 21.022
+        },
+        {
+          "word": "space.",
+          "startSec": 21.022,
+          "endSec": 21.668
+        },
+        {
+          "word": "The",
+          "startSec": 21.668,
+          "endSec": 21.879
+        },
+        {
+          "word": "other",
+          "startSec": 21.879,
+          "endSec": 22.231
+        },
+        {
+          "word": "ninety-nine",
+          "startSec": 22.231,
+          "endSec": 22.934
+        },
+        {
+          "word": "percent,",
+          "startSec": 22.934,
+          "endSec": 23.58
+        },
+        {
+          "word": "including",
+          "startSec": 23.58,
+          "endSec": 24.213
+        },
+        {
+          "word": "ten",
+          "startSec": 24.213,
+          "endSec": 24.424
+        },
+        {
+          "word": "trillion",
+          "startSec": 24.424,
+          "endSec": 24.986
+        },
+        {
+          "word": "dollars",
+          "startSec": 24.986,
+          "endSec": 25.479
+        },
+        {
+          "word": "in",
+          "startSec": 25.479,
+          "endSec": 25.619
+        },
+        {
+          "word": "daily",
+          "startSec": 25.619,
+          "endSec": 25.971
+        },
+        {
+          "word": "financial",
+          "startSec": 25.971,
+          "endSec": 26.603
+        },
+        {
+          "word": "transactions,",
+          "startSec": 26.603,
+          "endSec": 27.602
+        },
+        {
+          "word": "military",
+          "startSec": 27.602,
+          "endSec": 28.164
+        },
+        {
+          "word": "intelligence,",
+          "startSec": 28.164,
+          "endSec": 29.162
+        },
+        {
+          "word": "and",
+          "startSec": 29.162,
+          "endSec": 29.373
+        },
+        {
+          "word": "nearly",
+          "startSec": 29.373,
+          "endSec": 29.795
+        },
+        {
+          "word": "every",
+          "startSec": 29.795,
+          "endSec": 30.146
+        },
+        {
+          "word": "video",
+          "startSec": 30.146,
+          "endSec": 30.498
+        },
+        {
+          "word": "call",
+          "startSec": 30.498,
+          "endSec": 30.779
+        },
+        {
+          "word": "on",
+          "startSec": 30.779,
+          "endSec": 30.92
+        },
+        {
+          "word": "Earth,",
+          "startSec": 30.92,
+          "endSec": 31.426
+        },
+        {
+          "word": "slides",
+          "startSec": 31.426,
+          "endSec": 31.848
+        },
+        {
+          "word": "through",
+          "startSec": 31.848,
+          "endSec": 32.34
+        },
+        {
+          "word": "physical",
+          "startSec": 32.34,
+          "endSec": 32.902
+        },
+        {
+          "word": "tubes",
+          "startSec": 32.902,
+          "endSec": 33.254
+        },
+        {
+          "word": "resting",
+          "startSec": 33.254,
+          "endSec": 33.746
+        },
+        {
+          "word": "in",
+          "startSec": 33.746,
+          "endSec": 33.886
+        },
+        {
+          "word": "pitch-black",
+          "startSec": 33.886,
+          "endSec": 34.589
+        },
+        {
+          "word": "mud",
+          "startSec": 34.589,
+          "endSec": 34.8
+        },
+        {
+          "word": "on",
+          "startSec": 34.8,
+          "endSec": 34.941
+        },
+        {
+          "word": "the",
+          "startSec": 34.941,
+          "endSec": 35.152
+        },
+        {
+          "word": "ocean",
+          "startSec": 35.152,
+          "endSec": 35.503
+        },
+        {
+          "word": "floor.",
+          "startSec": 35.503,
+          "endSec": 36.15
+        },
+        {
+          "word": "And",
+          "startSec": 36.7,
+          "endSec": 36.934
+        },
+        {
+          "word": "here",
+          "startSec": 36.934,
+          "endSec": 37.246
+        },
+        {
+          "word": "is",
+          "startSec": 37.246,
+          "endSec": 37.402
+        },
+        {
+          "word": "the",
+          "startSec": 37.402,
+          "endSec": 37.636
+        },
+        {
+          "word": "engineering",
+          "startSec": 37.636,
+          "endSec": 38.494
+        },
+        {
+          "word": "shock",
+          "startSec": 38.494,
+          "endSec": 38.884
+        },
+        {
+          "word": "most",
+          "startSec": 38.884,
+          "endSec": 39.196
+        },
+        {
+          "word": "people",
+          "startSec": 39.196,
+          "endSec": 39.664
+        },
+        {
+          "word": "never",
+          "startSec": 39.664,
+          "endSec": 40.054
+        },
+        {
+          "word": "see.",
+          "startSec": 40.054,
+          "endSec": 40.616
+        },
+        {
+          "word": "Down",
+          "startSec": 40.616,
+          "endSec": 40.928
+        },
+        {
+          "word": "at",
+          "startSec": 40.928,
+          "endSec": 41.084
+        },
+        {
+          "word": "eight",
+          "startSec": 41.084,
+          "endSec": 41.474
+        },
+        {
+          "word": "thousand",
+          "startSec": 41.474,
+          "endSec": 42.098
+        },
+        {
+          "word": "meters,",
+          "startSec": 42.098,
+          "endSec": 42.738
+        },
+        {
+          "word": "deeper",
+          "startSec": 42.738,
+          "endSec": 43.206
+        },
+        {
+          "word": "than",
+          "startSec": 43.206,
+          "endSec": 43.518
+        },
+        {
+          "word": "Mount",
+          "startSec": 43.518,
+          "endSec": 43.908
+        },
+        {
+          "word": "Everest",
+          "startSec": 43.908,
+          "endSec": 44.454
+        },
+        {
+          "word": "turned",
+          "startSec": 44.454,
+          "endSec": 44.922
+        },
+        {
+          "word": "upside",
+          "startSec": 44.922,
+          "endSec": 45.39
+        },
+        {
+          "word": "down,",
+          "startSec": 45.39,
+          "endSec": 45.873
+        },
+        {
+          "word": "water",
+          "startSec": 45.873,
+          "endSec": 46.263
+        },
+        {
+          "word": "crushes",
+          "startSec": 46.263,
+          "endSec": 46.809
+        },
+        {
+          "word": "every",
+          "startSec": 46.809,
+          "endSec": 47.199
+        },
+        {
+          "word": "square",
+          "startSec": 47.199,
+          "endSec": 47.667
+        },
+        {
+          "word": "inch",
+          "startSec": 47.667,
+          "endSec": 47.979
+        },
+        {
+          "word": "with",
+          "startSec": 47.979,
+          "endSec": 48.291
+        },
+        {
+          "word": "eight",
+          "startSec": 48.291,
+          "endSec": 48.681
+        },
+        {
+          "word": "hundred",
+          "startSec": 48.681,
+          "endSec": 49.227
+        },
+        {
+          "word": "times",
+          "startSec": 49.227,
+          "endSec": 49.617
+        },
+        {
+          "word": "surface",
+          "startSec": 49.617,
+          "endSec": 50.164
+        },
+        {
+          "word": "atmospheric",
+          "startSec": 50.164,
+          "endSec": 51.022
+        },
+        {
+          "word": "pressure.",
+          "startSec": 51.022,
+          "endSec": 51.973
+        },
+        {
+          "word": "That",
+          "startSec": 51.973,
+          "endSec": 52.285
+        },
+        {
+          "word": "is",
+          "startSec": 52.285,
+          "endSec": 52.441
+        },
+        {
+          "word": "enough",
+          "startSec": 52.441,
+          "endSec": 52.909
+        },
+        {
+          "word": "force",
+          "startSec": 52.909,
+          "endSec": 53.299
+        },
+        {
+          "word": "to",
+          "startSec": 53.299,
+          "endSec": 53.455
+        },
+        {
+          "word": "flatten",
+          "startSec": 53.455,
+          "endSec": 54.001
+        },
+        {
+          "word": "a",
+          "startSec": 54.001,
+          "endSec": 54.157
+        },
+        {
+          "word": "steel",
+          "startSec": 54.157,
+          "endSec": 54.547
+        },
+        {
+          "word": "submarine",
+          "startSec": 54.547,
+          "endSec": 55.249
+        },
+        {
+          "word": "hull",
+          "startSec": 55.249,
+          "endSec": 55.561
+        },
+        {
+          "word": "like",
+          "startSec": 55.561,
+          "endSec": 55.873
+        },
+        {
+          "word": "an",
+          "startSec": 55.873,
+          "endSec": 56.029
+        },
+        {
+          "word": "empty",
+          "startSec": 56.029,
+          "endSec": 56.419
+        },
+        {
+          "word": "soda",
+          "startSec": 56.419,
+          "endSec": 56.731
+        },
+        {
+          "word": "can.",
+          "startSec": 56.731,
+          "endSec": 57.293
+        },
+        {
+          "word": "Yet",
+          "startSec": 57.293,
+          "endSec": 57.527
+        },
+        {
+          "word": "the",
+          "startSec": 57.527,
+          "endSec": 57.761
+        },
+        {
+          "word": "cables",
+          "startSec": 57.761,
+          "endSec": 58.229
+        },
+        {
+          "word": "carrying",
+          "startSec": 58.229,
+          "endSec": 58.853
+        },
+        {
+          "word": "civilization",
+          "startSec": 58.853,
+          "endSec": 59.789
+        },
+        {
+          "word": "down",
+          "startSec": 59.789,
+          "endSec": 60.101
+        },
+        {
+          "word": "there",
+          "startSec": 60.101,
+          "endSec": 60.491
+        },
+        {
+          "word": "are",
+          "startSec": 60.491,
+          "endSec": 60.725
+        },
+        {
+          "word": "barely",
+          "startSec": 60.725,
+          "endSec": 61.193
+        },
+        {
+          "word": "wider",
+          "startSec": 61.193,
+          "endSec": 61.583
+        },
+        {
+          "word": "than",
+          "startSec": 61.583,
+          "endSec": 61.895
+        },
+        {
+          "word": "a",
+          "startSec": 61.895,
+          "endSec": 62.051
+        },
+        {
+          "word": "common",
+          "startSec": 62.051,
+          "endSec": 62.519
+        },
+        {
+          "word": "backyard",
+          "startSec": 62.519,
+          "endSec": 63.143
+        },
+        {
+          "word": "garden",
+          "startSec": 63.143,
+          "endSec": 63.611
+        },
+        {
+          "word": "hose.",
+          "startSec": 63.611,
+          "endSec": 64.251
+        },
+        {
+          "word": "How",
+          "startSec": 64.251,
+          "endSec": 64.485
+        },
+        {
+          "word": "do",
+          "startSec": 64.485,
+          "endSec": 64.641
+        },
+        {
+          "word": "engineers",
+          "startSec": 64.641,
+          "endSec": 65.343
+        },
+        {
+          "word": "design,",
+          "startSec": 65.343,
+          "endSec": 65.983
+        },
+        {
+          "word": "power,",
+          "startSec": 65.983,
+          "endSec": 66.544
+        },
+        {
+          "word": "and",
+          "startSec": 66.544,
+          "endSec": 66.778
+        },
+        {
+          "word": "repair",
+          "startSec": 66.778,
+          "endSec": 67.246
+        },
+        {
+          "word": "a",
+          "startSec": 67.246,
+          "endSec": 67.402
+        },
+        {
+          "word": "fragile",
+          "startSec": 67.402,
+          "endSec": 67.948
+        },
+        {
+          "word": "glass",
+          "startSec": 67.948,
+          "endSec": 68.338
+        },
+        {
+          "word": "thread",
+          "startSec": 68.338,
+          "endSec": 68.807
+        },
+        {
+          "word": "across",
+          "startSec": 68.807,
+          "endSec": 69.275
+        },
+        {
+          "word": "the",
+          "startSec": 69.275,
+          "endSec": 69.509
+        },
+        {
+          "word": "most",
+          "startSec": 69.509,
+          "endSec": 69.821
+        },
+        {
+          "word": "hostile",
+          "startSec": 69.821,
+          "endSec": 70.367
+        },
+        {
+          "word": "terrain",
+          "startSec": 70.367,
+          "endSec": 70.913
+        },
+        {
+          "word": "on",
+          "startSec": 70.913,
+          "endSec": 71.069
+        },
+        {
+          "word": "planet",
+          "startSec": 71.069,
+          "endSec": 71.537
+        },
+        {
+          "word": "Earth?",
+          "startSec": 71.537,
+          "endSec": 72.254
+        },
+        {
+          "word": "Let",
+          "startSec": 72.254,
+          "endSec": 72.488
+        },
+        {
+          "word": "us",
+          "startSec": 72.488,
+          "endSec": 72.644
+        },
+        {
+          "word": "open",
+          "startSec": 72.644,
+          "endSec": 72.956
+        },
+        {
+          "word": "the",
+          "startSec": 72.956,
+          "endSec": 73.19
+        },
+        {
+          "word": "blueprint.",
+          "startSec": 73.19,
+          "endSec": 74.22
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "num": "02",
+      "title": "THE 1.4 MILLION KILOMETER MAP",
+      "subtitle": "Chokepoints, abyssal highways, and why satellites lose on physics",
+      "narrationFile": "audio/ep01/ch02_narration.wav",
+      "bgmFile": "audio/ep01/ch02_bgm.wav",
+      "durationSec": 77.33,
+      "durationFrames": 2320,
+      "masterStartSec": 75.07,
+      "masterStartFrame": 2252,
+      "segments": [
+        {
+          "id": "ch02_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_3",
+          "startSec": 2.8,
+          "endSec": 38.44,
+          "startFrame": 84,
+          "endFrame": 1153
+        },
+        {
+          "id": "ch02_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_4",
+          "startSec": 38.99,
+          "endSec": 76.48,
+          "startFrame": 1170,
+          "endFrame": 2294
+        }
+      ],
+      "words": [
+        {
+          "word": "Today,",
+          "startSec": 2.8,
+          "endSec": 3.338
+        },
+        {
+          "word": "roughly",
+          "startSec": 3.338,
+          "endSec": 3.862
+        },
+        {
+          "word": "five",
+          "startSec": 3.862,
+          "endSec": 4.161
+        },
+        {
+          "word": "hundred",
+          "startSec": 4.161,
+          "endSec": 4.684
+        },
+        {
+          "word": "and",
+          "startSec": 4.684,
+          "endSec": 4.909
+        },
+        {
+          "word": "fifty",
+          "startSec": 4.909,
+          "endSec": 5.283
+        },
+        {
+          "word": "active",
+          "startSec": 5.283,
+          "endSec": 5.731
+        },
+        {
+          "word": "submarine",
+          "startSec": 5.731,
+          "endSec": 6.404
+        },
+        {
+          "word": "cable",
+          "startSec": 6.404,
+          "endSec": 6.778
+        },
+        {
+          "word": "systems",
+          "startSec": 6.778,
+          "endSec": 7.302
+        },
+        {
+          "word": "wrap",
+          "startSec": 7.302,
+          "endSec": 7.601
+        },
+        {
+          "word": "the",
+          "startSec": 7.601,
+          "endSec": 7.825
+        },
+        {
+          "word": "planet",
+          "startSec": 7.825,
+          "endSec": 8.274
+        },
+        {
+          "word": "in",
+          "startSec": 8.274,
+          "endSec": 8.423
+        },
+        {
+          "word": "more",
+          "startSec": 8.423,
+          "endSec": 8.723
+        },
+        {
+          "word": "than",
+          "startSec": 8.723,
+          "endSec": 9.022
+        },
+        {
+          "word": "one",
+          "startSec": 9.022,
+          "endSec": 9.246
+        },
+        {
+          "word": "point",
+          "startSec": 9.246,
+          "endSec": 9.62
+        },
+        {
+          "word": "four",
+          "startSec": 9.62,
+          "endSec": 9.919
+        },
+        {
+          "word": "million",
+          "startSec": 9.919,
+          "endSec": 10.442
+        },
+        {
+          "word": "kilometers",
+          "startSec": 10.442,
+          "endSec": 11.19
+        },
+        {
+          "word": "of",
+          "startSec": 11.19,
+          "endSec": 11.34
+        },
+        {
+          "word": "fiber.",
+          "startSec": 11.34,
+          "endSec": 12.028
+        },
+        {
+          "word": "That",
+          "startSec": 12.028,
+          "endSec": 12.327
+        },
+        {
+          "word": "is",
+          "startSec": 12.327,
+          "endSec": 12.476
+        },
+        {
+          "word": "enough",
+          "startSec": 12.476,
+          "endSec": 12.925
+        },
+        {
+          "word": "cable",
+          "startSec": 12.925,
+          "endSec": 13.299
+        },
+        {
+          "word": "to",
+          "startSec": 13.299,
+          "endSec": 13.449
+        },
+        {
+          "word": "loop",
+          "startSec": 13.449,
+          "endSec": 13.748
+        },
+        {
+          "word": "around",
+          "startSec": 13.748,
+          "endSec": 14.196
+        },
+        {
+          "word": "Earth's",
+          "startSec": 14.196,
+          "endSec": 14.645
+        },
+        {
+          "word": "equator",
+          "startSec": 14.645,
+          "endSec": 15.169
+        },
+        {
+          "word": "thirty-five",
+          "startSec": 15.169,
+          "endSec": 15.916
+        },
+        {
+          "word": "times,",
+          "startSec": 15.916,
+          "endSec": 16.455
+        },
+        {
+          "word": "or",
+          "startSec": 16.455,
+          "endSec": 16.604
+        },
+        {
+          "word": "stretch",
+          "startSec": 16.604,
+          "endSec": 17.128
+        },
+        {
+          "word": "all",
+          "startSec": 17.128,
+          "endSec": 17.352
+        },
+        {
+          "word": "the",
+          "startSec": 17.352,
+          "endSec": 17.576
+        },
+        {
+          "word": "way",
+          "startSec": 17.576,
+          "endSec": 17.801
+        },
+        {
+          "word": "to",
+          "startSec": 17.801,
+          "endSec": 17.95
+        },
+        {
+          "word": "the",
+          "startSec": 17.95,
+          "endSec": 18.175
+        },
+        {
+          "word": "Moon",
+          "startSec": 18.175,
+          "endSec": 18.474
+        },
+        {
+          "word": "and",
+          "startSec": 18.474,
+          "endSec": 18.698
+        },
+        {
+          "word": "back",
+          "startSec": 18.698,
+          "endSec": 18.997
+        },
+        {
+          "word": "nearly",
+          "startSec": 18.997,
+          "endSec": 19.446
+        },
+        {
+          "word": "twice.",
+          "startSec": 19.446,
+          "endSec": 20.134
+        },
+        {
+          "word": "Even",
+          "startSec": 20.134,
+          "endSec": 20.433
+        },
+        {
+          "word": "with",
+          "startSec": 20.433,
+          "endSec": 20.732
+        },
+        {
+          "word": "thousands",
+          "startSec": 20.732,
+          "endSec": 21.405
+        },
+        {
+          "word": "of",
+          "startSec": 21.405,
+          "endSec": 21.555
+        },
+        {
+          "word": "modern",
+          "startSec": 21.555,
+          "endSec": 22.003
+        },
+        {
+          "word": "low-Earth-orbit",
+          "startSec": 22.003,
+          "endSec": 22.976
+        },
+        {
+          "word": "satellites",
+          "startSec": 22.976,
+          "endSec": 23.723
+        },
+        {
+          "word": "overhead,",
+          "startSec": 23.723,
+          "endSec": 24.486
+        },
+        {
+          "word": "physics",
+          "startSec": 24.486,
+          "endSec": 25.01
+        },
+        {
+          "word": "keeps",
+          "startSec": 25.01,
+          "endSec": 25.383
+        },
+        {
+          "word": "the",
+          "startSec": 25.383,
+          "endSec": 25.608
+        },
+        {
+          "word": "ocean",
+          "startSec": 25.608,
+          "endSec": 25.982
+        },
+        {
+          "word": "floor",
+          "startSec": 25.982,
+          "endSec": 26.356
+        },
+        {
+          "word": "unbeatable.",
+          "startSec": 26.356,
+          "endSec": 27.417
+        },
+        {
+          "word": "A",
+          "startSec": 27.417,
+          "endSec": 27.567
+        },
+        {
+          "word": "single",
+          "startSec": 27.567,
+          "endSec": 28.016
+        },
+        {
+          "word": "modern",
+          "startSec": 28.016,
+          "endSec": 28.464
+        },
+        {
+          "word": "subsea",
+          "startSec": 28.464,
+          "endSec": 28.913
+        },
+        {
+          "word": "cable",
+          "startSec": 28.913,
+          "endSec": 29.287
+        },
+        {
+          "word": "pair",
+          "startSec": 29.287,
+          "endSec": 29.586
+        },
+        {
+          "word": "can",
+          "startSec": 29.586,
+          "endSec": 29.81
+        },
+        {
+          "word": "move",
+          "startSec": 29.81,
+          "endSec": 30.11
+        },
+        {
+          "word": "tens",
+          "startSec": 30.11,
+          "endSec": 30.409
+        },
+        {
+          "word": "of",
+          "startSec": 30.409,
+          "endSec": 30.558
+        },
+        {
+          "word": "terabits",
+          "startSec": 30.558,
+          "endSec": 31.156
+        },
+        {
+          "word": "per",
+          "startSec": 31.156,
+          "endSec": 31.381
+        },
+        {
+          "word": "second",
+          "startSec": 31.381,
+          "endSec": 31.829
+        },
+        {
+          "word": "at",
+          "startSec": 31.829,
+          "endSec": 31.979
+        },
+        {
+          "word": "a",
+          "startSec": 31.979,
+          "endSec": 32.129
+        },
+        {
+          "word": "fraction",
+          "startSec": 32.129,
+          "endSec": 32.727
+        },
+        {
+          "word": "of",
+          "startSec": 32.727,
+          "endSec": 32.876
+        },
+        {
+          "word": "the",
+          "startSec": 32.876,
+          "endSec": 33.101
+        },
+        {
+          "word": "cost",
+          "startSec": 33.101,
+          "endSec": 33.4
+        },
+        {
+          "word": "per",
+          "startSec": 33.4,
+          "endSec": 33.624
+        },
+        {
+          "word": "gigabit,",
+          "startSec": 33.624,
+          "endSec": 34.312
+        },
+        {
+          "word": "with",
+          "startSec": 34.312,
+          "endSec": 34.611
+        },
+        {
+          "word": "rock-solid",
+          "startSec": 34.611,
+          "endSec": 35.284
+        },
+        {
+          "word": "latency",
+          "startSec": 35.284,
+          "endSec": 35.808
+        },
+        {
+          "word": "unaffected",
+          "startSec": 35.808,
+          "endSec": 36.556
+        },
+        {
+          "word": "by",
+          "startSec": 36.556,
+          "endSec": 36.705
+        },
+        {
+          "word": "storms",
+          "startSec": 36.705,
+          "endSec": 37.154
+        },
+        {
+          "word": "or",
+          "startSec": 37.154,
+          "endSec": 37.303
+        },
+        {
+          "word": "solar",
+          "startSec": 37.303,
+          "endSec": 37.677
+        },
+        {
+          "word": "flares.",
+          "startSec": 37.677,
+          "endSec": 38.44
+        },
+        {
+          "word": "But",
+          "startSec": 38.99,
+          "endSec": 39.215
+        },
+        {
+          "word": "trace",
+          "startSec": 39.215,
+          "endSec": 39.591
+        },
+        {
+          "word": "the",
+          "startSec": 39.591,
+          "endSec": 39.817
+        },
+        {
+          "word": "global",
+          "startSec": 39.817,
+          "endSec": 40.268
+        },
+        {
+          "word": "cable",
+          "startSec": 40.268,
+          "endSec": 40.644
+        },
+        {
+          "word": "map",
+          "startSec": 40.644,
+          "endSec": 40.869
+        },
+        {
+          "word": "closely",
+          "startSec": 40.869,
+          "endSec": 41.395
+        },
+        {
+          "word": "and",
+          "startSec": 41.395,
+          "endSec": 41.621
+        },
+        {
+          "word": "a",
+          "startSec": 41.621,
+          "endSec": 41.771
+        },
+        {
+          "word": "startling",
+          "startSec": 41.771,
+          "endSec": 42.447
+        },
+        {
+          "word": "vulnerability",
+          "startSec": 42.447,
+          "endSec": 43.424
+        },
+        {
+          "word": "jumps",
+          "startSec": 43.424,
+          "endSec": 43.8
+        },
+        {
+          "word": "out.",
+          "startSec": 43.8,
+          "endSec": 44.341
+        },
+        {
+          "word": "Because",
+          "startSec": 44.341,
+          "endSec": 44.868
+        },
+        {
+          "word": "engineers",
+          "startSec": 44.868,
+          "endSec": 45.544
+        },
+        {
+          "word": "avoid",
+          "startSec": 45.544,
+          "endSec": 45.92
+        },
+        {
+          "word": "steep",
+          "startSec": 45.92,
+          "endSec": 46.296
+        },
+        {
+          "word": "underwater",
+          "startSec": 46.296,
+          "endSec": 47.047
+        },
+        {
+          "word": "cliffs,",
+          "startSec": 47.047,
+          "endSec": 47.664
+        },
+        {
+          "word": "volcanic",
+          "startSec": 47.664,
+          "endSec": 48.265
+        },
+        {
+          "word": "ridges,",
+          "startSec": 48.265,
+          "endSec": 48.881
+        },
+        {
+          "word": "and",
+          "startSec": 48.881,
+          "endSec": 49.107
+        },
+        {
+          "word": "sharp",
+          "startSec": 49.107,
+          "endSec": 49.482
+        },
+        {
+          "word": "seamounts,",
+          "startSec": 49.482,
+          "endSec": 50.324
+        },
+        {
+          "word": "cables",
+          "startSec": 50.324,
+          "endSec": 50.775
+        },
+        {
+          "word": "are",
+          "startSec": 50.775,
+          "endSec": 51.001
+        },
+        {
+          "word": "funneled",
+          "startSec": 51.001,
+          "endSec": 51.602
+        },
+        {
+          "word": "into",
+          "startSec": 51.602,
+          "endSec": 51.903
+        },
+        {
+          "word": "remarkably",
+          "startSec": 51.903,
+          "endSec": 52.654
+        },
+        {
+          "word": "narrow",
+          "startSec": 52.654,
+          "endSec": 53.105
+        },
+        {
+          "word": "geographic",
+          "startSec": 53.105,
+          "endSec": 53.857
+        },
+        {
+          "word": "corridors.",
+          "startSec": 53.857,
+          "endSec": 54.849
+        },
+        {
+          "word": "Nearly",
+          "startSec": 54.849,
+          "endSec": 55.3
+        },
+        {
+          "word": "all",
+          "startSec": 55.3,
+          "endSec": 55.525
+        },
+        {
+          "word": "data",
+          "startSec": 55.525,
+          "endSec": 55.826
+        },
+        {
+          "word": "linking",
+          "startSec": 55.826,
+          "endSec": 56.352
+        },
+        {
+          "word": "Europe",
+          "startSec": 56.352,
+          "endSec": 56.803
+        },
+        {
+          "word": "and",
+          "startSec": 56.803,
+          "endSec": 57.028
+        },
+        {
+          "word": "Asia",
+          "startSec": 57.028,
+          "endSec": 57.329
+        },
+        {
+          "word": "squeezes",
+          "startSec": 57.329,
+          "endSec": 57.93
+        },
+        {
+          "word": "through",
+          "startSec": 57.93,
+          "endSec": 58.457
+        },
+        {
+          "word": "the",
+          "startSec": 58.457,
+          "endSec": 58.682
+        },
+        {
+          "word": "Red",
+          "startSec": 58.682,
+          "endSec": 58.908
+        },
+        {
+          "word": "Sea",
+          "startSec": 58.908,
+          "endSec": 59.133
+        },
+        {
+          "word": "and",
+          "startSec": 59.133,
+          "endSec": 59.358
+        },
+        {
+          "word": "the",
+          "startSec": 59.358,
+          "endSec": 59.584
+        },
+        {
+          "word": "Suez",
+          "startSec": 59.584,
+          "endSec": 59.885
+        },
+        {
+          "word": "Canal.",
+          "startSec": 59.885,
+          "endSec": 60.576
+        },
+        {
+          "word": "In",
+          "startSec": 60.576,
+          "endSec": 60.726
+        },
+        {
+          "word": "Southeast",
+          "startSec": 60.726,
+          "endSec": 61.403
+        },
+        {
+          "word": "Asia,",
+          "startSec": 61.403,
+          "endSec": 61.869
+        },
+        {
+          "word": "dozens",
+          "startSec": 61.869,
+          "endSec": 62.32
+        },
+        {
+          "word": "of",
+          "startSec": 62.32,
+          "endSec": 62.47
+        },
+        {
+          "word": "vital",
+          "startSec": 62.47,
+          "endSec": 62.846
+        },
+        {
+          "word": "arteries",
+          "startSec": 62.846,
+          "endSec": 63.447
+        },
+        {
+          "word": "converge",
+          "startSec": 63.447,
+          "endSec": 64.048
+        },
+        {
+          "word": "inside",
+          "startSec": 64.048,
+          "endSec": 64.499
+        },
+        {
+          "word": "the",
+          "startSec": 64.499,
+          "endSec": 64.725
+        },
+        {
+          "word": "shallow",
+          "startSec": 64.725,
+          "endSec": 65.251
+        },
+        {
+          "word": "Strait",
+          "startSec": 65.251,
+          "endSec": 65.702
+        },
+        {
+          "word": "of",
+          "startSec": 65.702,
+          "endSec": 65.852
+        },
+        {
+          "word": "Malacca",
+          "startSec": 65.852,
+          "endSec": 66.378
+        },
+        {
+          "word": "and",
+          "startSec": 66.378,
+          "endSec": 66.604
+        },
+        {
+          "word": "the",
+          "startSec": 66.604,
+          "endSec": 66.829
+        },
+        {
+          "word": "Luzon",
+          "startSec": 66.829,
+          "endSec": 67.205
+        },
+        {
+          "word": "Strait",
+          "startSec": 67.205,
+          "endSec": 67.656
+        },
+        {
+          "word": "south",
+          "startSec": 67.656,
+          "endSec": 68.032
+        },
+        {
+          "word": "of",
+          "startSec": 68.032,
+          "endSec": 68.182
+        },
+        {
+          "word": "Taiwan.",
+          "startSec": 68.182,
+          "endSec": 68.949
+        },
+        {
+          "word": "Mapping",
+          "startSec": 68.949,
+          "endSec": 69.475
+        },
+        {
+          "word": "the",
+          "startSec": 69.475,
+          "endSec": 69.701
+        },
+        {
+          "word": "seabed",
+          "startSec": 69.701,
+          "endSec": 70.151
+        },
+        {
+          "word": "takes",
+          "startSec": 70.151,
+          "endSec": 70.527
+        },
+        {
+          "word": "months",
+          "startSec": 70.527,
+          "endSec": 70.978
+        },
+        {
+          "word": "of",
+          "startSec": 70.978,
+          "endSec": 71.129
+        },
+        {
+          "word": "multi-beam",
+          "startSec": 71.129,
+          "endSec": 71.805
+        },
+        {
+          "word": "sonar",
+          "startSec": 71.805,
+          "endSec": 72.181
+        },
+        {
+          "word": "surveys",
+          "startSec": 72.181,
+          "endSec": 72.707
+        },
+        {
+          "word": "before",
+          "startSec": 72.707,
+          "endSec": 73.158
+        },
+        {
+          "word": "a",
+          "startSec": 73.158,
+          "endSec": 73.308
+        },
+        {
+          "word": "single",
+          "startSec": 73.308,
+          "endSec": 73.759
+        },
+        {
+          "word": "kilometer",
+          "startSec": 73.759,
+          "endSec": 74.436
+        },
+        {
+          "word": "of",
+          "startSec": 74.436,
+          "endSec": 74.586
+        },
+        {
+          "word": "cable",
+          "startSec": 74.586,
+          "endSec": 74.962
+        },
+        {
+          "word": "ever",
+          "startSec": 74.962,
+          "endSec": 75.262
+        },
+        {
+          "word": "touches",
+          "startSec": 75.262,
+          "endSec": 75.789
+        },
+        {
+          "word": "water.",
+          "startSec": 75.789,
+          "endSec": 76.48
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "num": "03",
+      "title": "ANATOMY OF A GARDEN HOSE",
+      "subtitle": "Inside the eight concentric layers protecting hair-thin glass",
+      "narrationFile": "audio/ep01/ch03_narration.wav",
+      "bgmFile": "audio/ep01/ch03_bgm.wav",
+      "durationSec": 84.61,
+      "durationFrames": 2539,
+      "masterStartSec": 152.4,
+      "masterStartFrame": 4572,
+      "segments": [
+        {
+          "id": "ch03_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_5",
+          "startSec": 2.8,
+          "endSec": 38.03,
+          "startFrame": 84,
+          "endFrame": 1141
+        },
+        {
+          "id": "ch03_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_6",
+          "startSec": 38.58,
+          "endSec": 83.76,
+          "startFrame": 1157,
+          "endFrame": 2513
+        }
+      ],
+      "words": [
+        {
+          "word": "Slice",
+          "startSec": 2.8,
+          "endSec": 3.161
+        },
+        {
+          "word": "open",
+          "startSec": 3.161,
+          "endSec": 3.449
+        },
+        {
+          "word": "a",
+          "startSec": 3.449,
+          "endSec": 3.594
+        },
+        {
+          "word": "deep-ocean",
+          "startSec": 3.594,
+          "endSec": 4.243
+        },
+        {
+          "word": "internet",
+          "startSec": 4.243,
+          "endSec": 4.821
+        },
+        {
+          "word": "cable",
+          "startSec": 4.821,
+          "endSec": 5.181
+        },
+        {
+          "word": "and",
+          "startSec": 5.181,
+          "endSec": 5.398
+        },
+        {
+          "word": "you",
+          "startSec": 5.398,
+          "endSec": 5.614
+        },
+        {
+          "word": "will",
+          "startSec": 5.614,
+          "endSec": 5.903
+        },
+        {
+          "word": "find",
+          "startSec": 5.903,
+          "endSec": 6.192
+        },
+        {
+          "word": "one",
+          "startSec": 6.192,
+          "endSec": 6.408
+        },
+        {
+          "word": "of",
+          "startSec": 6.408,
+          "endSec": 6.552
+        },
+        {
+          "word": "the",
+          "startSec": 6.552,
+          "endSec": 6.769
+        },
+        {
+          "word": "most",
+          "startSec": 6.769,
+          "endSec": 7.058
+        },
+        {
+          "word": "tightly",
+          "startSec": 7.058,
+          "endSec": 7.563
+        },
+        {
+          "word": "optimized",
+          "startSec": 7.563,
+          "endSec": 8.212
+        },
+        {
+          "word": "cross-sections",
+          "startSec": 8.212,
+          "endSec": 9.15
+        },
+        {
+          "word": "in",
+          "startSec": 9.15,
+          "endSec": 9.295
+        },
+        {
+          "word": "modern",
+          "startSec": 9.295,
+          "endSec": 9.728
+        },
+        {
+          "word": "engineering.",
+          "startSec": 9.728,
+          "endSec": 10.825
+        },
+        {
+          "word": "At",
+          "startSec": 10.825,
+          "endSec": 10.969
+        },
+        {
+          "word": "the",
+          "startSec": 10.969,
+          "endSec": 11.185
+        },
+        {
+          "word": "dead",
+          "startSec": 11.185,
+          "endSec": 11.474
+        },
+        {
+          "word": "center",
+          "startSec": 11.474,
+          "endSec": 11.907
+        },
+        {
+          "word": "sit",
+          "startSec": 11.907,
+          "endSec": 12.123
+        },
+        {
+          "word": "bundles",
+          "startSec": 12.123,
+          "endSec": 12.629
+        },
+        {
+          "word": "of",
+          "startSec": 12.629,
+          "endSec": 12.773
+        },
+        {
+          "word": "optical",
+          "startSec": 12.773,
+          "endSec": 13.278
+        },
+        {
+          "word": "fibers",
+          "startSec": 13.278,
+          "endSec": 13.711
+        },
+        {
+          "word": "made",
+          "startSec": 13.711,
+          "endSec": 14.0
+        },
+        {
+          "word": "from",
+          "startSec": 14.0,
+          "endSec": 14.288
+        },
+        {
+          "word": "ultra-pure",
+          "startSec": 14.288,
+          "endSec": 14.938
+        },
+        {
+          "word": "silica",
+          "startSec": 14.938,
+          "endSec": 15.371
+        },
+        {
+          "word": "glass,",
+          "startSec": 15.371,
+          "endSec": 15.89
+        },
+        {
+          "word": "each",
+          "startSec": 15.89,
+          "endSec": 16.179
+        },
+        {
+          "word": "strand",
+          "startSec": 16.179,
+          "endSec": 16.612
+        },
+        {
+          "word": "no",
+          "startSec": 16.612,
+          "endSec": 16.756
+        },
+        {
+          "word": "thicker",
+          "startSec": 16.756,
+          "endSec": 17.261
+        },
+        {
+          "word": "than",
+          "startSec": 17.261,
+          "endSec": 17.55
+        },
+        {
+          "word": "a",
+          "startSec": 17.55,
+          "endSec": 17.694
+        },
+        {
+          "word": "human",
+          "startSec": 17.694,
+          "endSec": 18.055
+        },
+        {
+          "word": "hair.",
+          "startSec": 18.055,
+          "endSec": 18.647
+        },
+        {
+          "word": "Look",
+          "startSec": 18.647,
+          "endSec": 18.936
+        },
+        {
+          "word": "through",
+          "startSec": 18.936,
+          "endSec": 19.441
+        },
+        {
+          "word": "a",
+          "startSec": 19.441,
+          "endSec": 19.585
+        },
+        {
+          "word": "window",
+          "startSec": 19.585,
+          "endSec": 20.018
+        },
+        {
+          "word": "pane",
+          "startSec": 20.018,
+          "endSec": 20.307
+        },
+        {
+          "word": "and",
+          "startSec": 20.307,
+          "endSec": 20.523
+        },
+        {
+          "word": "light",
+          "startSec": 20.523,
+          "endSec": 20.884
+        },
+        {
+          "word": "dims",
+          "startSec": 20.884,
+          "endSec": 21.173
+        },
+        {
+          "word": "after",
+          "startSec": 21.173,
+          "endSec": 21.534
+        },
+        {
+          "word": "a",
+          "startSec": 21.534,
+          "endSec": 21.678
+        },
+        {
+          "word": "few",
+          "startSec": 21.678,
+          "endSec": 21.894
+        },
+        {
+          "word": "inches.",
+          "startSec": 21.894,
+          "endSec": 22.63
+        },
+        {
+          "word": "Look",
+          "startSec": 22.63,
+          "endSec": 22.919
+        },
+        {
+          "word": "through",
+          "startSec": 22.919,
+          "endSec": 23.424
+        },
+        {
+          "word": "submarine-grade",
+          "startSec": 23.424,
+          "endSec": 24.434
+        },
+        {
+          "word": "glass",
+          "startSec": 24.434,
+          "endSec": 24.795
+        },
+        {
+          "word": "and",
+          "startSec": 24.795,
+          "endSec": 25.012
+        },
+        {
+          "word": "you",
+          "startSec": 25.012,
+          "endSec": 25.228
+        },
+        {
+          "word": "could",
+          "startSec": 25.228,
+          "endSec": 25.589
+        },
+        {
+          "word": "see",
+          "startSec": 25.589,
+          "endSec": 25.806
+        },
+        {
+          "word": "cleanly",
+          "startSec": 25.806,
+          "endSec": 26.311
+        },
+        {
+          "word": "through",
+          "startSec": 26.311,
+          "endSec": 26.816
+        },
+        {
+          "word": "kilometers",
+          "startSec": 26.816,
+          "endSec": 27.537
+        },
+        {
+          "word": "of",
+          "startSec": 27.537,
+          "endSec": 27.682
+        },
+        {
+          "word": "solid",
+          "startSec": 27.682,
+          "endSec": 28.043
+        },
+        {
+          "word": "ocean-floor",
+          "startSec": 28.043,
+          "endSec": 28.764
+        },
+        {
+          "word": "crystal.",
+          "startSec": 28.764,
+          "endSec": 29.572
+        },
+        {
+          "word": "Those",
+          "startSec": 29.572,
+          "endSec": 29.933
+        },
+        {
+          "word": "fibers",
+          "startSec": 29.933,
+          "endSec": 30.366
+        },
+        {
+          "word": "float",
+          "startSec": 30.366,
+          "endSec": 30.727
+        },
+        {
+          "word": "inside",
+          "startSec": 30.727,
+          "endSec": 31.16
+        },
+        {
+          "word": "a",
+          "startSec": 31.16,
+          "endSec": 31.304
+        },
+        {
+          "word": "pressurized",
+          "startSec": 31.304,
+          "endSec": 32.098
+        },
+        {
+          "word": "petroleum",
+          "startSec": 32.098,
+          "endSec": 32.748
+        },
+        {
+          "word": "jelly",
+          "startSec": 32.748,
+          "endSec": 33.108
+        },
+        {
+          "word": "tube",
+          "startSec": 33.108,
+          "endSec": 33.397
+        },
+        {
+          "word": "designed",
+          "startSec": 33.397,
+          "endSec": 33.974
+        },
+        {
+          "word": "to",
+          "startSec": 33.974,
+          "endSec": 34.119
+        },
+        {
+          "word": "stop",
+          "startSec": 34.119,
+          "endSec": 34.407
+        },
+        {
+          "word": "saltwater",
+          "startSec": 34.407,
+          "endSec": 35.057
+        },
+        {
+          "word": "from",
+          "startSec": 35.057,
+          "endSec": 35.346
+        },
+        {
+          "word": "migrating",
+          "startSec": 35.346,
+          "endSec": 35.995
+        },
+        {
+          "word": "even",
+          "startSec": 35.995,
+          "endSec": 36.284
+        },
+        {
+          "word": "if",
+          "startSec": 36.284,
+          "endSec": 36.428
+        },
+        {
+          "word": "the",
+          "startSec": 36.428,
+          "endSec": 36.644
+        },
+        {
+          "word": "casing",
+          "startSec": 36.644,
+          "endSec": 37.077
+        },
+        {
+          "word": "is",
+          "startSec": 37.077,
+          "endSec": 37.222
+        },
+        {
+          "word": "pierced.",
+          "startSec": 37.222,
+          "endSec": 38.03
+        },
+        {
+          "word": "Wrapped",
+          "startSec": 38.58,
+          "endSec": 39.111
+        },
+        {
+          "word": "tightly",
+          "startSec": 39.111,
+          "endSec": 39.643
+        },
+        {
+          "word": "around",
+          "startSec": 39.643,
+          "endSec": 40.098
+        },
+        {
+          "word": "that",
+          "startSec": 40.098,
+          "endSec": 40.402
+        },
+        {
+          "word": "core",
+          "startSec": 40.402,
+          "endSec": 40.705
+        },
+        {
+          "word": "is",
+          "startSec": 40.705,
+          "endSec": 40.857
+        },
+        {
+          "word": "a",
+          "startSec": 40.857,
+          "endSec": 41.009
+        },
+        {
+          "word": "sealed",
+          "startSec": 41.009,
+          "endSec": 41.464
+        },
+        {
+          "word": "copper",
+          "startSec": 41.464,
+          "endSec": 41.92
+        },
+        {
+          "word": "tube",
+          "startSec": 41.92,
+          "endSec": 42.224
+        },
+        {
+          "word": "that",
+          "startSec": 42.224,
+          "endSec": 42.527
+        },
+        {
+          "word": "serves",
+          "startSec": 42.527,
+          "endSec": 42.983
+        },
+        {
+          "word": "double",
+          "startSec": 42.983,
+          "endSec": 43.438
+        },
+        {
+          "word": "duty",
+          "startSec": 43.438,
+          "endSec": 43.742
+        },
+        {
+          "word": "as",
+          "startSec": 43.742,
+          "endSec": 43.894
+        },
+        {
+          "word": "a",
+          "startSec": 43.894,
+          "endSec": 44.045
+        },
+        {
+          "word": "pressure",
+          "startSec": 44.045,
+          "endSec": 44.653
+        },
+        {
+          "word": "vault",
+          "startSec": 44.653,
+          "endSec": 45.032
+        },
+        {
+          "word": "and",
+          "startSec": 45.032,
+          "endSec": 45.26
+        },
+        {
+          "word": "a",
+          "startSec": 45.26,
+          "endSec": 45.412
+        },
+        {
+          "word": "high-voltage",
+          "startSec": 45.412,
+          "endSec": 46.247
+        },
+        {
+          "word": "power",
+          "startSec": 46.247,
+          "endSec": 46.626
+        },
+        {
+          "word": "line.",
+          "startSec": 46.626,
+          "endSec": 47.249
+        },
+        {
+          "word": "Next",
+          "startSec": 47.249,
+          "endSec": 47.552
+        },
+        {
+          "word": "come",
+          "startSec": 47.552,
+          "endSec": 47.856
+        },
+        {
+          "word": "stranded",
+          "startSec": 47.856,
+          "endSec": 48.463
+        },
+        {
+          "word": "high-tensile",
+          "startSec": 48.463,
+          "endSec": 49.298
+        },
+        {
+          "word": "steel",
+          "startSec": 49.298,
+          "endSec": 49.678
+        },
+        {
+          "word": "wires,",
+          "startSec": 49.678,
+          "endSec": 50.224
+        },
+        {
+          "word": "polycarbonate",
+          "startSec": 50.224,
+          "endSec": 51.211
+        },
+        {
+          "word": "insulation,",
+          "startSec": 51.211,
+          "endSec": 52.137
+        },
+        {
+          "word": "and",
+          "startSec": 52.137,
+          "endSec": 52.365
+        },
+        {
+          "word": "a",
+          "startSec": 52.365,
+          "endSec": 52.517
+        },
+        {
+          "word": "rugged",
+          "startSec": 52.517,
+          "endSec": 52.972
+        },
+        {
+          "word": "polyethylene",
+          "startSec": 52.972,
+          "endSec": 53.883
+        },
+        {
+          "word": "outer",
+          "startSec": 53.883,
+          "endSec": 54.262
+        },
+        {
+          "word": "jacket.",
+          "startSec": 54.262,
+          "endSec": 55.037
+        },
+        {
+          "word": "Counterintuitively,",
+          "startSec": 55.037,
+          "endSec": 56.57
+        },
+        {
+          "word": "the",
+          "startSec": 56.57,
+          "endSec": 56.798
+        },
+        {
+          "word": "thickest",
+          "startSec": 56.798,
+          "endSec": 57.405
+        },
+        {
+          "word": "cables",
+          "startSec": 57.405,
+          "endSec": 57.86
+        },
+        {
+          "word": "are",
+          "startSec": 57.86,
+          "endSec": 58.088
+        },
+        {
+          "word": "not",
+          "startSec": 58.088,
+          "endSec": 58.316
+        },
+        {
+          "word": "in",
+          "startSec": 58.316,
+          "endSec": 58.468
+        },
+        {
+          "word": "the",
+          "startSec": 58.468,
+          "endSec": 58.695
+        },
+        {
+          "word": "deepest",
+          "startSec": 58.695,
+          "endSec": 59.227
+        },
+        {
+          "word": "water.",
+          "startSec": 59.227,
+          "endSec": 59.925
+        },
+        {
+          "word": "Near",
+          "startSec": 59.925,
+          "endSec": 60.229
+        },
+        {
+          "word": "shallow",
+          "startSec": 60.229,
+          "endSec": 60.76
+        },
+        {
+          "word": "coasts,",
+          "startSec": 60.76,
+          "endSec": 61.383
+        },
+        {
+          "word": "cables",
+          "startSec": 61.383,
+          "endSec": 61.838
+        },
+        {
+          "word": "swell",
+          "startSec": 61.838,
+          "endSec": 62.218
+        },
+        {
+          "word": "to",
+          "startSec": 62.218,
+          "endSec": 62.369
+        },
+        {
+          "word": "the",
+          "startSec": 62.369,
+          "endSec": 62.597
+        },
+        {
+          "word": "width",
+          "startSec": 62.597,
+          "endSec": 62.977
+        },
+        {
+          "word": "of",
+          "startSec": 62.977,
+          "endSec": 63.128
+        },
+        {
+          "word": "a",
+          "startSec": 63.128,
+          "endSec": 63.28
+        },
+        {
+          "word": "human",
+          "startSec": 63.28,
+          "endSec": 63.66
+        },
+        {
+          "word": "wrist",
+          "startSec": 63.66,
+          "endSec": 64.039
+        },
+        {
+          "word": "with",
+          "startSec": 64.039,
+          "endSec": 64.343
+        },
+        {
+          "word": "double",
+          "startSec": 64.343,
+          "endSec": 64.798
+        },
+        {
+          "word": "layers",
+          "startSec": 64.798,
+          "endSec": 65.254
+        },
+        {
+          "word": "of",
+          "startSec": 65.254,
+          "endSec": 65.406
+        },
+        {
+          "word": "galvanized",
+          "startSec": 65.406,
+          "endSec": 66.165
+        },
+        {
+          "word": "steel",
+          "startSec": 66.165,
+          "endSec": 66.544
+        },
+        {
+          "word": "armor",
+          "startSec": 66.544,
+          "endSec": 66.924
+        },
+        {
+          "word": "to",
+          "startSec": 66.924,
+          "endSec": 67.076
+        },
+        {
+          "word": "fight",
+          "startSec": 67.076,
+          "endSec": 67.455
+        },
+        {
+          "word": "anchors",
+          "startSec": 67.455,
+          "endSec": 67.986
+        },
+        {
+          "word": "and",
+          "startSec": 67.986,
+          "endSec": 68.214
+        },
+        {
+          "word": "rocky",
+          "startSec": 68.214,
+          "endSec": 68.594
+        },
+        {
+          "word": "surf.",
+          "startSec": 68.594,
+          "endSec": 69.216
+        },
+        {
+          "word": "Once",
+          "startSec": 69.216,
+          "endSec": 69.52
+        },
+        {
+          "word": "the",
+          "startSec": 69.52,
+          "endSec": 69.748
+        },
+        {
+          "word": "cable",
+          "startSec": 69.748,
+          "endSec": 70.127
+        },
+        {
+          "word": "drops",
+          "startSec": 70.127,
+          "endSec": 70.507
+        },
+        {
+          "word": "past",
+          "startSec": 70.507,
+          "endSec": 70.81
+        },
+        {
+          "word": "two",
+          "startSec": 70.81,
+          "endSec": 71.038
+        },
+        {
+          "word": "thousand",
+          "startSec": 71.038,
+          "endSec": 71.645
+        },
+        {
+          "word": "meters",
+          "startSec": 71.645,
+          "endSec": 72.101
+        },
+        {
+          "word": "where",
+          "startSec": 72.101,
+          "endSec": 72.48
+        },
+        {
+          "word": "no",
+          "startSec": 72.48,
+          "endSec": 72.632
+        },
+        {
+          "word": "anchor",
+          "startSec": 72.632,
+          "endSec": 73.087
+        },
+        {
+          "word": "can",
+          "startSec": 73.087,
+          "endSec": 73.315
+        },
+        {
+          "word": "reach,",
+          "startSec": 73.315,
+          "endSec": 73.862
+        },
+        {
+          "word": "engineers",
+          "startSec": 73.862,
+          "endSec": 74.545
+        },
+        {
+          "word": "strip",
+          "startSec": 74.545,
+          "endSec": 74.924
+        },
+        {
+          "word": "the",
+          "startSec": 74.924,
+          "endSec": 75.152
+        },
+        {
+          "word": "heavy",
+          "startSec": 75.152,
+          "endSec": 75.532
+        },
+        {
+          "word": "steel",
+          "startSec": 75.532,
+          "endSec": 75.911
+        },
+        {
+          "word": "away,",
+          "startSec": 75.911,
+          "endSec": 76.382
+        },
+        {
+          "word": "shrinking",
+          "startSec": 76.382,
+          "endSec": 77.065
+        },
+        {
+          "word": "it",
+          "startSec": 77.065,
+          "endSec": 77.217
+        },
+        {
+          "word": "back",
+          "startSec": 77.217,
+          "endSec": 77.52
+        },
+        {
+          "word": "down",
+          "startSec": 77.52,
+          "endSec": 77.824
+        },
+        {
+          "word": "to",
+          "startSec": 77.824,
+          "endSec": 77.976
+        },
+        {
+          "word": "just",
+          "startSec": 77.976,
+          "endSec": 78.279
+        },
+        {
+          "word": "seventeen",
+          "startSec": 78.279,
+          "endSec": 78.963
+        },
+        {
+          "word": "millimeters",
+          "startSec": 78.963,
+          "endSec": 79.798
+        },
+        {
+          "word": "so",
+          "startSec": 79.798,
+          "endSec": 79.949
+        },
+        {
+          "word": "a",
+          "startSec": 79.949,
+          "endSec": 80.101
+        },
+        {
+          "word": "single",
+          "startSec": 80.101,
+          "endSec": 80.557
+        },
+        {
+          "word": "ship",
+          "startSec": 80.557,
+          "endSec": 80.86
+        },
+        {
+          "word": "can",
+          "startSec": 80.86,
+          "endSec": 81.088
+        },
+        {
+          "word": "haul",
+          "startSec": 81.088,
+          "endSec": 81.392
+        },
+        {
+          "word": "thousands",
+          "startSec": 81.392,
+          "endSec": 82.075
+        },
+        {
+          "word": "of",
+          "startSec": 82.075,
+          "endSec": 82.227
+        },
+        {
+          "word": "kilometers",
+          "startSec": 82.227,
+          "endSec": 82.986
+        },
+        {
+          "word": "at",
+          "startSec": 82.986,
+          "endSec": 83.138
+        },
+        {
+          "word": "once.",
+          "startSec": 83.138,
+          "endSec": 83.76
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "num": "04",
+      "title": "LIGHT AND 10,000 VOLTS IN PITCH BLACK",
+      "subtitle": "How optical repeaters amplify laser pulses across entire oceans",
+      "narrationFile": "audio/ep01/ch04_narration.wav",
+      "bgmFile": "audio/ep01/ch04_bgm.wav",
+      "durationSec": 78.62,
+      "durationFrames": 2359,
+      "masterStartSec": 237.01,
+      "masterStartFrame": 7110,
+      "segments": [
+        {
+          "id": "ch04_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_7",
+          "startSec": 2.8,
+          "endSec": 32.25,
+          "startFrame": 84,
+          "endFrame": 968
+        },
+        {
+          "id": "ch04_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_8",
+          "startSec": 32.8,
+          "endSec": 77.77,
+          "startFrame": 984,
+          "endFrame": 2333
+        }
+      ],
+      "words": [
+        {
+          "word": "Even",
+          "startSec": 2.8,
+          "endSec": 3.094
+        },
+        {
+          "word": "the",
+          "startSec": 3.094,
+          "endSec": 3.314
+        },
+        {
+          "word": "purest",
+          "startSec": 3.314,
+          "endSec": 3.754
+        },
+        {
+          "word": "glass",
+          "startSec": 3.754,
+          "endSec": 4.121
+        },
+        {
+          "word": "on",
+          "startSec": 4.121,
+          "endSec": 4.268
+        },
+        {
+          "word": "Earth",
+          "startSec": 4.268,
+          "endSec": 4.635
+        },
+        {
+          "word": "cannot",
+          "startSec": 4.635,
+          "endSec": 5.076
+        },
+        {
+          "word": "carry",
+          "startSec": 5.076,
+          "endSec": 5.443
+        },
+        {
+          "word": "a",
+          "startSec": 5.443,
+          "endSec": 5.589
+        },
+        {
+          "word": "laser",
+          "startSec": 5.589,
+          "endSec": 5.956
+        },
+        {
+          "word": "pulse",
+          "startSec": 5.956,
+          "endSec": 6.323
+        },
+        {
+          "word": "six",
+          "startSec": 6.323,
+          "endSec": 6.544
+        },
+        {
+          "word": "thousand",
+          "startSec": 6.544,
+          "endSec": 7.131
+        },
+        {
+          "word": "kilometers",
+          "startSec": 7.131,
+          "endSec": 7.865
+        },
+        {
+          "word": "across",
+          "startSec": 7.865,
+          "endSec": 8.305
+        },
+        {
+          "word": "the",
+          "startSec": 8.305,
+          "endSec": 8.526
+        },
+        {
+          "word": "Atlantic",
+          "startSec": 8.526,
+          "endSec": 9.113
+        },
+        {
+          "word": "without",
+          "startSec": 9.113,
+          "endSec": 9.627
+        },
+        {
+          "word": "fading",
+          "startSec": 9.627,
+          "endSec": 10.067
+        },
+        {
+          "word": "into",
+          "startSec": 10.067,
+          "endSec": 10.361
+        },
+        {
+          "word": "darkness.",
+          "startSec": 10.361,
+          "endSec": 11.256
+        },
+        {
+          "word": "After",
+          "startSec": 11.256,
+          "endSec": 11.623
+        },
+        {
+          "word": "roughly",
+          "startSec": 11.623,
+          "endSec": 12.137
+        },
+        {
+          "word": "sixty",
+          "startSec": 12.137,
+          "endSec": 12.504
+        },
+        {
+          "word": "to",
+          "startSec": 12.504,
+          "endSec": 12.651
+        },
+        {
+          "word": "one",
+          "startSec": 12.651,
+          "endSec": 12.871
+        },
+        {
+          "word": "hundred",
+          "startSec": 12.871,
+          "endSec": 13.385
+        },
+        {
+          "word": "kilometers,",
+          "startSec": 13.385,
+          "endSec": 14.281
+        },
+        {
+          "word": "the",
+          "startSec": 14.281,
+          "endSec": 14.501
+        },
+        {
+          "word": "signal",
+          "startSec": 14.501,
+          "endSec": 14.941
+        },
+        {
+          "word": "weakens",
+          "startSec": 14.941,
+          "endSec": 15.455
+        },
+        {
+          "word": "dramatically.",
+          "startSec": 15.455,
+          "endSec": 16.644
+        },
+        {
+          "word": "To",
+          "startSec": 16.644,
+          "endSec": 16.791
+        },
+        {
+          "word": "solve",
+          "startSec": 16.791,
+          "endSec": 17.158
+        },
+        {
+          "word": "this",
+          "startSec": 17.158,
+          "endSec": 17.452
+        },
+        {
+          "word": "without",
+          "startSec": 17.452,
+          "endSec": 17.965
+        },
+        {
+          "word": "slowing",
+          "startSec": 17.965,
+          "endSec": 18.479
+        },
+        {
+          "word": "light",
+          "startSec": 18.479,
+          "endSec": 18.846
+        },
+        {
+          "word": "down",
+          "startSec": 18.846,
+          "endSec": 19.14
+        },
+        {
+          "word": "into",
+          "startSec": 19.14,
+          "endSec": 19.434
+        },
+        {
+          "word": "electricity",
+          "startSec": 19.434,
+          "endSec": 20.241
+        },
+        {
+          "word": "and",
+          "startSec": 20.241,
+          "endSec": 20.461
+        },
+        {
+          "word": "back",
+          "startSec": 20.461,
+          "endSec": 20.755
+        },
+        {
+          "word": "again,",
+          "startSec": 20.755,
+          "endSec": 21.283
+        },
+        {
+          "word": "engineers",
+          "startSec": 21.283,
+          "endSec": 21.944
+        },
+        {
+          "word": "splice",
+          "startSec": 21.944,
+          "endSec": 22.384
+        },
+        {
+          "word": "torpedo-shaped",
+          "startSec": 22.384,
+          "endSec": 23.339
+        },
+        {
+          "word": "beryllium-copper",
+          "startSec": 23.339,
+          "endSec": 24.44
+        },
+        {
+          "word": "capsules",
+          "startSec": 24.44,
+          "endSec": 25.027
+        },
+        {
+          "word": "directly",
+          "startSec": 25.027,
+          "endSec": 25.614
+        },
+        {
+          "word": "into",
+          "startSec": 25.614,
+          "endSec": 25.908
+        },
+        {
+          "word": "the",
+          "startSec": 25.908,
+          "endSec": 26.128
+        },
+        {
+          "word": "cable",
+          "startSec": 26.128,
+          "endSec": 26.495
+        },
+        {
+          "word": "every",
+          "startSec": 26.495,
+          "endSec": 26.862
+        },
+        {
+          "word": "seventy",
+          "startSec": 26.862,
+          "endSec": 27.376
+        },
+        {
+          "word": "kilometers.",
+          "startSec": 27.376,
+          "endSec": 28.418
+        },
+        {
+          "word": "Inside",
+          "startSec": 28.418,
+          "endSec": 28.859
+        },
+        {
+          "word": "each",
+          "startSec": 28.859,
+          "endSec": 29.152
+        },
+        {
+          "word": "capsule",
+          "startSec": 29.152,
+          "endSec": 29.666
+        },
+        {
+          "word": "sits",
+          "startSec": 29.666,
+          "endSec": 29.96
+        },
+        {
+          "word": "an",
+          "startSec": 29.96,
+          "endSec": 30.107
+        },
+        {
+          "word": "Erbium-Doped",
+          "startSec": 30.107,
+          "endSec": 30.914
+        },
+        {
+          "word": "Fiber",
+          "startSec": 30.914,
+          "endSec": 31.281
+        },
+        {
+          "word": "Amplifier.",
+          "startSec": 31.281,
+          "endSec": 32.25
+        },
+        {
+          "word": "When",
+          "startSec": 32.8,
+          "endSec": 33.099
+        },
+        {
+          "word": "weak",
+          "startSec": 33.099,
+          "endSec": 33.398
+        },
+        {
+          "word": "data",
+          "startSec": 33.398,
+          "endSec": 33.696
+        },
+        {
+          "word": "light",
+          "startSec": 33.696,
+          "endSec": 34.07
+        },
+        {
+          "word": "enters",
+          "startSec": 34.07,
+          "endSec": 34.518
+        },
+        {
+          "word": "a",
+          "startSec": 34.518,
+          "endSec": 34.668
+        },
+        {
+          "word": "coil",
+          "startSec": 34.668,
+          "endSec": 34.966
+        },
+        {
+          "word": "of",
+          "startSec": 34.966,
+          "endSec": 35.116
+        },
+        {
+          "word": "glass",
+          "startSec": 35.116,
+          "endSec": 35.489
+        },
+        {
+          "word": "infused",
+          "startSec": 35.489,
+          "endSec": 36.012
+        },
+        {
+          "word": "with",
+          "startSec": 36.012,
+          "endSec": 36.311
+        },
+        {
+          "word": "rare-earth",
+          "startSec": 36.311,
+          "endSec": 36.983
+        },
+        {
+          "word": "erbium",
+          "startSec": 36.983,
+          "endSec": 37.431
+        },
+        {
+          "word": "atoms,",
+          "startSec": 37.431,
+          "endSec": 37.969
+        },
+        {
+          "word": "a",
+          "startSec": 37.969,
+          "endSec": 38.119
+        },
+        {
+          "word": "tiny",
+          "startSec": 38.119,
+          "endSec": 38.418
+        },
+        {
+          "word": "pump",
+          "startSec": 38.418,
+          "endSec": 38.716
+        },
+        {
+          "word": "laser",
+          "startSec": 38.716,
+          "endSec": 39.09
+        },
+        {
+          "word": "excites",
+          "startSec": 39.09,
+          "endSec": 39.613
+        },
+        {
+          "word": "those",
+          "startSec": 39.613,
+          "endSec": 39.986
+        },
+        {
+          "word": "atoms,",
+          "startSec": 39.986,
+          "endSec": 40.524
+        },
+        {
+          "word": "forcing",
+          "startSec": 40.524,
+          "endSec": 41.047
+        },
+        {
+          "word": "them",
+          "startSec": 41.047,
+          "endSec": 41.346
+        },
+        {
+          "word": "to",
+          "startSec": 41.346,
+          "endSec": 41.495
+        },
+        {
+          "word": "release",
+          "startSec": 41.495,
+          "endSec": 42.018
+        },
+        {
+          "word": "fresh",
+          "startSec": 42.018,
+          "endSec": 42.392
+        },
+        {
+          "word": "photons",
+          "startSec": 42.392,
+          "endSec": 42.915
+        },
+        {
+          "word": "at",
+          "startSec": 42.915,
+          "endSec": 43.064
+        },
+        {
+          "word": "the",
+          "startSec": 43.064,
+          "endSec": 43.288
+        },
+        {
+          "word": "exact",
+          "startSec": 43.288,
+          "endSec": 43.662
+        },
+        {
+          "word": "wavelength",
+          "startSec": 43.662,
+          "endSec": 44.409
+        },
+        {
+          "word": "and",
+          "startSec": 44.409,
+          "endSec": 44.633
+        },
+        {
+          "word": "timing",
+          "startSec": 44.633,
+          "endSec": 45.081
+        },
+        {
+          "word": "of",
+          "startSec": 45.081,
+          "endSec": 45.23
+        },
+        {
+          "word": "the",
+          "startSec": 45.23,
+          "endSec": 45.454
+        },
+        {
+          "word": "passing",
+          "startSec": 45.454,
+          "endSec": 45.977
+        },
+        {
+          "word": "data.",
+          "startSec": 45.977,
+          "endSec": 46.59
+        },
+        {
+          "word": "Pure",
+          "startSec": 46.59,
+          "endSec": 46.889
+        },
+        {
+          "word": "light",
+          "startSec": 46.889,
+          "endSec": 47.262
+        },
+        {
+          "word": "amplifies",
+          "startSec": 47.262,
+          "endSec": 47.934
+        },
+        {
+          "word": "pure",
+          "startSec": 47.934,
+          "endSec": 48.233
+        },
+        {
+          "word": "light",
+          "startSec": 48.233,
+          "endSec": 48.607
+        },
+        {
+          "word": "in",
+          "startSec": 48.607,
+          "endSec": 48.756
+        },
+        {
+          "word": "nanoseconds.",
+          "startSec": 48.756,
+          "endSec": 49.892
+        },
+        {
+          "word": "Of",
+          "startSec": 49.892,
+          "endSec": 50.041
+        },
+        {
+          "word": "course,",
+          "startSec": 50.041,
+          "endSec": 50.654
+        },
+        {
+          "word": "those",
+          "startSec": 50.654,
+          "endSec": 51.027
+        },
+        {
+          "word": "pump",
+          "startSec": 51.027,
+          "endSec": 51.326
+        },
+        {
+          "word": "lasers",
+          "startSec": 51.326,
+          "endSec": 51.774
+        },
+        {
+          "word": "need",
+          "startSec": 51.774,
+          "endSec": 52.073
+        },
+        {
+          "word": "continuous",
+          "startSec": 52.073,
+          "endSec": 52.82
+        },
+        {
+          "word": "power",
+          "startSec": 52.82,
+          "endSec": 53.193
+        },
+        {
+          "word": "at",
+          "startSec": 53.193,
+          "endSec": 53.343
+        },
+        {
+          "word": "the",
+          "startSec": 53.343,
+          "endSec": 53.567
+        },
+        {
+          "word": "bottom",
+          "startSec": 53.567,
+          "endSec": 54.015
+        },
+        {
+          "word": "of",
+          "startSec": 54.015,
+          "endSec": 54.164
+        },
+        {
+          "word": "the",
+          "startSec": 54.164,
+          "endSec": 54.389
+        },
+        {
+          "word": "sea.",
+          "startSec": 54.389,
+          "endSec": 54.926
+        },
+        {
+          "word": "So",
+          "startSec": 54.926,
+          "endSec": 55.076
+        },
+        {
+          "word": "coastal",
+          "startSec": 55.076,
+          "endSec": 55.599
+        },
+        {
+          "word": "Power",
+          "startSec": 55.599,
+          "endSec": 55.972
+        },
+        {
+          "word": "Feed",
+          "startSec": 55.972,
+          "endSec": 56.271
+        },
+        {
+          "word": "Equipment",
+          "startSec": 56.271,
+          "endSec": 56.943
+        },
+        {
+          "word": "pumps",
+          "startSec": 56.943,
+          "endSec": 57.317
+        },
+        {
+          "word": "up",
+          "startSec": 57.317,
+          "endSec": 57.466
+        },
+        {
+          "word": "to",
+          "startSec": 57.466,
+          "endSec": 57.616
+        },
+        {
+          "word": "fifteen",
+          "startSec": 57.616,
+          "endSec": 58.139
+        },
+        {
+          "word": "thousand",
+          "startSec": 58.139,
+          "endSec": 58.736
+        },
+        {
+          "word": "volts",
+          "startSec": 58.736,
+          "endSec": 59.11
+        },
+        {
+          "word": "of",
+          "startSec": 59.11,
+          "endSec": 59.259
+        },
+        {
+          "word": "direct",
+          "startSec": 59.259,
+          "endSec": 59.707
+        },
+        {
+          "word": "current",
+          "startSec": 59.707,
+          "endSec": 60.23
+        },
+        {
+          "word": "down",
+          "startSec": 60.23,
+          "endSec": 60.529
+        },
+        {
+          "word": "the",
+          "startSec": 60.529,
+          "endSec": 60.753
+        },
+        {
+          "word": "cable's",
+          "startSec": 60.753,
+          "endSec": 61.201
+        },
+        {
+          "word": "copper",
+          "startSec": 61.201,
+          "endSec": 61.65
+        },
+        {
+          "word": "conductor",
+          "startSec": 61.65,
+          "endSec": 62.322
+        },
+        {
+          "word": "from",
+          "startSec": 62.322,
+          "endSec": 62.621
+        },
+        {
+          "word": "one",
+          "startSec": 62.621,
+          "endSec": 62.845
+        },
+        {
+          "word": "continent,",
+          "startSec": 62.845,
+          "endSec": 63.681
+        },
+        {
+          "word": "while",
+          "startSec": 63.681,
+          "endSec": 64.055
+        },
+        {
+          "word": "the",
+          "startSec": 64.055,
+          "endSec": 64.279
+        },
+        {
+          "word": "opposite",
+          "startSec": 64.279,
+          "endSec": 64.877
+        },
+        {
+          "word": "shore",
+          "startSec": 64.877,
+          "endSec": 65.25
+        },
+        {
+          "word": "pulls",
+          "startSec": 65.25,
+          "endSec": 65.624
+        },
+        {
+          "word": "at",
+          "startSec": 65.624,
+          "endSec": 65.773
+        },
+        {
+          "word": "negative",
+          "startSec": 65.773,
+          "endSec": 66.371
+        },
+        {
+          "word": "voltage,",
+          "startSec": 66.371,
+          "endSec": 67.058
+        },
+        {
+          "word": "using",
+          "startSec": 67.058,
+          "endSec": 67.431
+        },
+        {
+          "word": "the",
+          "startSec": 67.431,
+          "endSec": 67.655
+        },
+        {
+          "word": "salty",
+          "startSec": 67.655,
+          "endSec": 68.029
+        },
+        {
+          "word": "ocean",
+          "startSec": 68.029,
+          "endSec": 68.402
+        },
+        {
+          "word": "itself",
+          "startSec": 68.402,
+          "endSec": 68.851
+        },
+        {
+          "word": "as",
+          "startSec": 68.851,
+          "endSec": 69.0
+        },
+        {
+          "word": "the",
+          "startSec": 69.0,
+          "endSec": 69.224
+        },
+        {
+          "word": "return",
+          "startSec": 69.224,
+          "endSec": 69.672
+        },
+        {
+          "word": "ground.",
+          "startSec": 69.672,
+          "endSec": 70.434
+        },
+        {
+          "word": "Every",
+          "startSec": 70.434,
+          "endSec": 70.808
+        },
+        {
+          "word": "single",
+          "startSec": 70.808,
+          "endSec": 71.256
+        },
+        {
+          "word": "repeater",
+          "startSec": 71.256,
+          "endSec": 71.854
+        },
+        {
+          "word": "is",
+          "startSec": 71.854,
+          "endSec": 72.003
+        },
+        {
+          "word": "engineered",
+          "startSec": 72.003,
+          "endSec": 72.75
+        },
+        {
+          "word": "to",
+          "startSec": 72.75,
+          "endSec": 72.899
+        },
+        {
+          "word": "run",
+          "startSec": 72.899,
+          "endSec": 73.124
+        },
+        {
+          "word": "untouched",
+          "startSec": 73.124,
+          "endSec": 73.796
+        },
+        {
+          "word": "in",
+          "startSec": 73.796,
+          "endSec": 73.945
+        },
+        {
+          "word": "freezing",
+          "startSec": 73.945,
+          "endSec": 74.543
+        },
+        {
+          "word": "near-zero",
+          "startSec": 74.543,
+          "endSec": 75.141
+        },
+        {
+          "word": "water",
+          "startSec": 75.141,
+          "endSec": 75.514
+        },
+        {
+          "word": "for",
+          "startSec": 75.514,
+          "endSec": 75.738
+        },
+        {
+          "word": "twenty-five",
+          "startSec": 75.738,
+          "endSec": 76.485
+        },
+        {
+          "word": "years",
+          "startSec": 76.485,
+          "endSec": 76.859
+        },
+        {
+          "word": "straight.",
+          "startSec": 76.859,
+          "endSec": 77.77
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "num": "05",
+      "title": "ANCHORS, QUAKES AND THE 2006 BLACKOUT",
+      "subtitle": "Why fishing trawlers\u2014not sharks\u2014pose the greatest real threat",
+      "narrationFile": "audio/ep01/ch05_narration.wav",
+      "bgmFile": "audio/ep01/ch05_bgm.wav",
+      "durationSec": 82.74,
+      "durationFrames": 2483,
+      "masterStartSec": 315.63,
+      "masterStartFrame": 9469,
+      "segments": [
+        {
+          "id": "ch05_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_1",
+          "startSec": 2.8,
+          "endSec": 42.58,
+          "startFrame": 84,
+          "endFrame": 1277
+        },
+        {
+          "id": "ch05_s2",
+          "speaker": "archival",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_2",
+          "startSec": 43.03,
+          "endSec": 60.19,
+          "startFrame": 1291,
+          "endFrame": 1806
+        },
+        {
+          "id": "ch05_s3",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_3",
+          "startSec": 60.64,
+          "endSec": 81.89,
+          "startFrame": 1819,
+          "endFrame": 2457
+        }
+      ],
+      "words": [
+        {
+          "word": "You",
+          "startSec": 2.8,
+          "endSec": 3.013
+        },
+        {
+          "word": "have",
+          "startSec": 3.013,
+          "endSec": 3.297
+        },
+        {
+          "word": "probably",
+          "startSec": 3.297,
+          "endSec": 3.864
+        },
+        {
+          "word": "seen",
+          "startSec": 3.864,
+          "endSec": 4.148
+        },
+        {
+          "word": "viral",
+          "startSec": 4.148,
+          "endSec": 4.502
+        },
+        {
+          "word": "clips",
+          "startSec": 4.502,
+          "endSec": 4.857
+        },
+        {
+          "word": "of",
+          "startSec": 4.857,
+          "endSec": 4.999
+        },
+        {
+          "word": "sharks",
+          "startSec": 4.999,
+          "endSec": 5.425
+        },
+        {
+          "word": "biting",
+          "startSec": 5.425,
+          "endSec": 5.85
+        },
+        {
+          "word": "undersea",
+          "startSec": 5.85,
+          "endSec": 6.418
+        },
+        {
+          "word": "cables.",
+          "startSec": 6.418,
+          "endSec": 7.141
+        },
+        {
+          "word": "While",
+          "startSec": 7.141,
+          "endSec": 7.496
+        },
+        {
+          "word": "early",
+          "startSec": 7.496,
+          "endSec": 7.851
+        },
+        {
+          "word": "unshielded",
+          "startSec": 7.851,
+          "endSec": 8.56
+        },
+        {
+          "word": "lines",
+          "startSec": 8.56,
+          "endSec": 8.915
+        },
+        {
+          "word": "in",
+          "startSec": 8.915,
+          "endSec": 9.056
+        },
+        {
+          "word": "the",
+          "startSec": 9.056,
+          "endSec": 9.269
+        },
+        {
+          "word": "nineteen-eighties",
+          "startSec": 9.269,
+          "endSec": 10.404
+        },
+        {
+          "word": "did",
+          "startSec": 10.404,
+          "endSec": 10.617
+        },
+        {
+          "word": "suffer",
+          "startSec": 10.617,
+          "endSec": 11.043
+        },
+        {
+          "word": "shark",
+          "startSec": 11.043,
+          "endSec": 11.397
+        },
+        {
+          "word": "bites,",
+          "startSec": 11.397,
+          "endSec": 11.908
+        },
+        {
+          "word": "modern",
+          "startSec": 11.908,
+          "endSec": 12.334
+        },
+        {
+          "word": "telemetry",
+          "startSec": 12.334,
+          "endSec": 12.972
+        },
+        {
+          "word": "tells",
+          "startSec": 12.972,
+          "endSec": 13.327
+        },
+        {
+          "word": "a",
+          "startSec": 13.327,
+          "endSec": 13.469
+        },
+        {
+          "word": "completely",
+          "startSec": 13.469,
+          "endSec": 14.178
+        },
+        {
+          "word": "different",
+          "startSec": 14.178,
+          "endSec": 14.816
+        },
+        {
+          "word": "story.",
+          "startSec": 14.816,
+          "endSec": 15.469
+        },
+        {
+          "word": "More",
+          "startSec": 15.469,
+          "endSec": 15.753
+        },
+        {
+          "word": "than",
+          "startSec": 15.753,
+          "endSec": 16.036
+        },
+        {
+          "word": "seventy",
+          "startSec": 16.036,
+          "endSec": 16.533
+        },
+        {
+          "word": "percent",
+          "startSec": 16.533,
+          "endSec": 17.029
+        },
+        {
+          "word": "of",
+          "startSec": 17.029,
+          "endSec": 17.171
+        },
+        {
+          "word": "all",
+          "startSec": 17.171,
+          "endSec": 17.384
+        },
+        {
+          "word": "submarine",
+          "startSec": 17.384,
+          "endSec": 18.023
+        },
+        {
+          "word": "cable",
+          "startSec": 18.023,
+          "endSec": 18.377
+        },
+        {
+          "word": "faults",
+          "startSec": 18.377,
+          "endSec": 18.803
+        },
+        {
+          "word": "are",
+          "startSec": 18.803,
+          "endSec": 19.016
+        },
+        {
+          "word": "caused",
+          "startSec": 19.016,
+          "endSec": 19.441
+        },
+        {
+          "word": "by",
+          "startSec": 19.441,
+          "endSec": 19.583
+        },
+        {
+          "word": "human",
+          "startSec": 19.583,
+          "endSec": 19.938
+        },
+        {
+          "word": "activity",
+          "startSec": 19.938,
+          "endSec": 20.505
+        },
+        {
+          "word": "in",
+          "startSec": 20.505,
+          "endSec": 20.647
+        },
+        {
+          "word": "shallow",
+          "startSec": 20.647,
+          "endSec": 21.144
+        },
+        {
+          "word": "water:",
+          "startSec": 21.144,
+          "endSec": 21.654
+        },
+        {
+          "word": "heavy",
+          "startSec": 21.654,
+          "endSec": 22.009
+        },
+        {
+          "word": "fishing",
+          "startSec": 22.009,
+          "endSec": 22.506
+        },
+        {
+          "word": "trawler",
+          "startSec": 22.506,
+          "endSec": 23.002
+        },
+        {
+          "word": "nets",
+          "startSec": 23.002,
+          "endSec": 23.286
+        },
+        {
+          "word": "scraping",
+          "startSec": 23.286,
+          "endSec": 23.853
+        },
+        {
+          "word": "the",
+          "startSec": 23.853,
+          "endSec": 24.066
+        },
+        {
+          "word": "seabed",
+          "startSec": 24.066,
+          "endSec": 24.492
+        },
+        {
+          "word": "and",
+          "startSec": 24.492,
+          "endSec": 24.705
+        },
+        {
+          "word": "cargo",
+          "startSec": 24.705,
+          "endSec": 25.059
+        },
+        {
+          "word": "ships",
+          "startSec": 25.059,
+          "endSec": 25.414
+        },
+        {
+          "word": "dragging",
+          "startSec": 25.414,
+          "endSec": 25.981
+        },
+        {
+          "word": "multi-ton",
+          "startSec": 25.981,
+          "endSec": 26.549
+        },
+        {
+          "word": "anchors",
+          "startSec": 26.549,
+          "endSec": 27.045
+        },
+        {
+          "word": "across",
+          "startSec": 27.045,
+          "endSec": 27.471
+        },
+        {
+          "word": "restricted",
+          "startSec": 27.471,
+          "endSec": 28.18
+        },
+        {
+          "word": "zones.",
+          "startSec": 28.18,
+          "endSec": 28.833
+        },
+        {
+          "word": "Yet",
+          "startSec": 28.833,
+          "endSec": 29.046
+        },
+        {
+          "word": "the",
+          "startSec": 29.046,
+          "endSec": 29.259
+        },
+        {
+          "word": "single",
+          "startSec": 29.259,
+          "endSec": 29.684
+        },
+        {
+          "word": "most",
+          "startSec": 29.684,
+          "endSec": 29.968
+        },
+        {
+          "word": "terrifying",
+          "startSec": 29.968,
+          "endSec": 30.677
+        },
+        {
+          "word": "failure",
+          "startSec": 30.677,
+          "endSec": 31.174
+        },
+        {
+          "word": "mode",
+          "startSec": 31.174,
+          "endSec": 31.457
+        },
+        {
+          "word": "comes",
+          "startSec": 31.457,
+          "endSec": 31.812
+        },
+        {
+          "word": "from",
+          "startSec": 31.812,
+          "endSec": 32.096
+        },
+        {
+          "word": "geology",
+          "startSec": 32.096,
+          "endSec": 32.592
+        },
+        {
+          "word": "itself.",
+          "startSec": 32.592,
+          "endSec": 33.316
+        },
+        {
+          "word": "On",
+          "startSec": 33.316,
+          "endSec": 33.458
+        },
+        {
+          "word": "December",
+          "startSec": 33.458,
+          "endSec": 34.025
+        },
+        {
+          "word": "twenty-sixth,",
+          "startSec": 34.025,
+          "endSec": 34.962
+        },
+        {
+          "word": "two",
+          "startSec": 34.962,
+          "endSec": 35.174
+        },
+        {
+          "word": "thousand",
+          "startSec": 35.174,
+          "endSec": 35.742
+        },
+        {
+          "word": "and",
+          "startSec": 35.742,
+          "endSec": 35.955
+        },
+        {
+          "word": "six,",
+          "startSec": 35.955,
+          "endSec": 36.324
+        },
+        {
+          "word": "a",
+          "startSec": 36.324,
+          "endSec": 36.465
+        },
+        {
+          "word": "magnitude",
+          "startSec": 36.465,
+          "endSec": 37.104
+        },
+        {
+          "word": "seven",
+          "startSec": 37.104,
+          "endSec": 37.459
+        },
+        {
+          "word": "point",
+          "startSec": 37.459,
+          "endSec": 37.813
+        },
+        {
+          "word": "zero",
+          "startSec": 37.813,
+          "endSec": 38.097
+        },
+        {
+          "word": "earthquake",
+          "startSec": 38.097,
+          "endSec": 38.806
+        },
+        {
+          "word": "struck",
+          "startSec": 38.806,
+          "endSec": 39.232
+        },
+        {
+          "word": "off",
+          "startSec": 39.232,
+          "endSec": 39.445
+        },
+        {
+          "word": "the",
+          "startSec": 39.445,
+          "endSec": 39.658
+        },
+        {
+          "word": "southern",
+          "startSec": 39.658,
+          "endSec": 40.225
+        },
+        {
+          "word": "coast",
+          "startSec": 40.225,
+          "endSec": 40.58
+        },
+        {
+          "word": "of",
+          "startSec": 40.58,
+          "endSec": 40.722
+        },
+        {
+          "word": "Taiwan",
+          "startSec": 40.722,
+          "endSec": 41.147
+        },
+        {
+          "word": "in",
+          "startSec": 41.147,
+          "endSec": 41.289
+        },
+        {
+          "word": "the",
+          "startSec": 41.289,
+          "endSec": 41.502
+        },
+        {
+          "word": "Luzon",
+          "startSec": 41.502,
+          "endSec": 41.856
+        },
+        {
+          "word": "Strait.",
+          "startSec": 41.856,
+          "endSec": 42.58
+        },
+        {
+          "word": "Within",
+          "startSec": 43.03,
+          "endSec": 43.455
+        },
+        {
+          "word": "minutes",
+          "startSec": 43.455,
+          "endSec": 43.95
+        },
+        {
+          "word": "of",
+          "startSec": 43.95,
+          "endSec": 44.092
+        },
+        {
+          "word": "the",
+          "startSec": 44.092,
+          "endSec": 44.304
+        },
+        {
+          "word": "Hengchun",
+          "startSec": 44.304,
+          "endSec": 44.871
+        },
+        {
+          "word": "tremor,",
+          "startSec": 44.871,
+          "endSec": 45.451
+        },
+        {
+          "word": "underwater",
+          "startSec": 45.451,
+          "endSec": 46.159
+        },
+        {
+          "word": "turbidity",
+          "startSec": 46.159,
+          "endSec": 46.796
+        },
+        {
+          "word": "currents",
+          "startSec": 46.796,
+          "endSec": 47.362
+        },
+        {
+          "word": "roared",
+          "startSec": 47.362,
+          "endSec": 47.787
+        },
+        {
+          "word": "down",
+          "startSec": 47.787,
+          "endSec": 48.07
+        },
+        {
+          "word": "the",
+          "startSec": 48.07,
+          "endSec": 48.283
+        },
+        {
+          "word": "canyon",
+          "startSec": 48.283,
+          "endSec": 48.708
+        },
+        {
+          "word": "floor",
+          "startSec": 48.708,
+          "endSec": 49.061
+        },
+        {
+          "word": "faster",
+          "startSec": 49.061,
+          "endSec": 49.486
+        },
+        {
+          "word": "than",
+          "startSec": 49.486,
+          "endSec": 49.769
+        },
+        {
+          "word": "a",
+          "startSec": 49.769,
+          "endSec": 49.911
+        },
+        {
+          "word": "highway",
+          "startSec": 49.911,
+          "endSec": 50.407
+        },
+        {
+          "word": "truck.",
+          "startSec": 50.407,
+          "endSec": 51.058
+        },
+        {
+          "word": "One",
+          "startSec": 51.058,
+          "endSec": 51.27
+        },
+        {
+          "word": "by",
+          "startSec": 51.27,
+          "endSec": 51.412
+        },
+        {
+          "word": "one,",
+          "startSec": 51.412,
+          "endSec": 51.78
+        },
+        {
+          "word": "our",
+          "startSec": 51.78,
+          "endSec": 51.992
+        },
+        {
+          "word": "network",
+          "startSec": 51.992,
+          "endSec": 52.488
+        },
+        {
+          "word": "monitors",
+          "startSec": 52.488,
+          "endSec": 53.054
+        },
+        {
+          "word": "across",
+          "startSec": 53.054,
+          "endSec": 53.479
+        },
+        {
+          "word": "Hong",
+          "startSec": 53.479,
+          "endSec": 53.762
+        },
+        {
+          "word": "Kong,",
+          "startSec": 53.762,
+          "endSec": 54.201
+        },
+        {
+          "word": "Singapore,",
+          "startSec": 54.201,
+          "endSec": 54.994
+        },
+        {
+          "word": "Japan,",
+          "startSec": 54.994,
+          "endSec": 55.504
+        },
+        {
+          "word": "and",
+          "startSec": 55.504,
+          "endSec": 55.716
+        },
+        {
+          "word": "South",
+          "startSec": 55.716,
+          "endSec": 56.07
+        },
+        {
+          "word": "Korea",
+          "startSec": 56.07,
+          "endSec": 56.424
+        },
+        {
+          "word": "went",
+          "startSec": 56.424,
+          "endSec": 56.707
+        },
+        {
+          "word": "red",
+          "startSec": 56.707,
+          "endSec": 56.919
+        },
+        {
+          "word": "as",
+          "startSec": 56.919,
+          "endSec": 57.061
+        },
+        {
+          "word": "nine",
+          "startSec": 57.061,
+          "endSec": 57.344
+        },
+        {
+          "word": "international",
+          "startSec": 57.344,
+          "endSec": 58.264
+        },
+        {
+          "word": "cables",
+          "startSec": 58.264,
+          "endSec": 58.689
+        },
+        {
+          "word": "snapped",
+          "startSec": 58.689,
+          "endSec": 59.185
+        },
+        {
+          "word": "in",
+          "startSec": 59.185,
+          "endSec": 59.326
+        },
+        {
+          "word": "sequence.",
+          "startSec": 59.326,
+          "endSec": 60.19
+        },
+        {
+          "word": "Submarine",
+          "startSec": 60.64,
+          "endSec": 61.311
+        },
+        {
+          "word": "landslides",
+          "startSec": 61.311,
+          "endSec": 62.057
+        },
+        {
+          "word": "traveling",
+          "startSec": 62.057,
+          "endSec": 62.728
+        },
+        {
+          "word": "over",
+          "startSec": 62.728,
+          "endSec": 63.026
+        },
+        {
+          "word": "forty",
+          "startSec": 63.026,
+          "endSec": 63.399
+        },
+        {
+          "word": "kilometers",
+          "startSec": 63.399,
+          "endSec": 64.144
+        },
+        {
+          "word": "per",
+          "startSec": 64.144,
+          "endSec": 64.368
+        },
+        {
+          "word": "hour",
+          "startSec": 64.368,
+          "endSec": 64.666
+        },
+        {
+          "word": "sheared",
+          "startSec": 64.666,
+          "endSec": 65.188
+        },
+        {
+          "word": "through",
+          "startSec": 65.188,
+          "endSec": 65.71
+        },
+        {
+          "word": "armored",
+          "startSec": 65.71,
+          "endSec": 66.232
+        },
+        {
+          "word": "steel",
+          "startSec": 66.232,
+          "endSec": 66.605
+        },
+        {
+          "word": "like",
+          "startSec": 66.605,
+          "endSec": 66.903
+        },
+        {
+          "word": "wet",
+          "startSec": 66.903,
+          "endSec": 67.127
+        },
+        {
+          "word": "paper,",
+          "startSec": 67.127,
+          "endSec": 67.664
+        },
+        {
+          "word": "knocking",
+          "startSec": 67.664,
+          "endSec": 68.26
+        },
+        {
+          "word": "out",
+          "startSec": 68.26,
+          "endSec": 68.484
+        },
+        {
+          "word": "banking",
+          "startSec": 68.484,
+          "endSec": 69.006
+        },
+        {
+          "word": "exchanges,",
+          "startSec": 69.006,
+          "endSec": 69.841
+        },
+        {
+          "word": "airline",
+          "startSec": 69.841,
+          "endSec": 70.363
+        },
+        {
+          "word": "bookings,",
+          "startSec": 70.363,
+          "endSec": 71.123
+        },
+        {
+          "word": "and",
+          "startSec": 71.123,
+          "endSec": 71.347
+        },
+        {
+          "word": "phone",
+          "startSec": 71.347,
+          "endSec": 71.72
+        },
+        {
+          "word": "lines",
+          "startSec": 71.72,
+          "endSec": 72.093
+        },
+        {
+          "word": "across",
+          "startSec": 72.093,
+          "endSec": 72.54
+        },
+        {
+          "word": "East",
+          "startSec": 72.54,
+          "endSec": 72.838
+        },
+        {
+          "word": "Asia",
+          "startSec": 72.838,
+          "endSec": 73.136
+        },
+        {
+          "word": "for",
+          "startSec": 73.136,
+          "endSec": 73.36
+        },
+        {
+          "word": "weeks.",
+          "startSec": 73.36,
+          "endSec": 74.046
+        },
+        {
+          "word": "It",
+          "startSec": 74.046,
+          "endSec": 74.195
+        },
+        {
+          "word": "took",
+          "startSec": 74.195,
+          "endSec": 74.494
+        },
+        {
+          "word": "a",
+          "startSec": 74.494,
+          "endSec": 74.643
+        },
+        {
+          "word": "fleet",
+          "startSec": 74.643,
+          "endSec": 75.015
+        },
+        {
+          "word": "of",
+          "startSec": 75.015,
+          "endSec": 75.165
+        },
+        {
+          "word": "eleven",
+          "startSec": 75.165,
+          "endSec": 75.612
+        },
+        {
+          "word": "specialized",
+          "startSec": 75.612,
+          "endSec": 76.432
+        },
+        {
+          "word": "repair",
+          "startSec": 76.432,
+          "endSec": 76.879
+        },
+        {
+          "word": "ships",
+          "startSec": 76.879,
+          "endSec": 77.252
+        },
+        {
+          "word": "working",
+          "startSec": 77.252,
+          "endSec": 77.774
+        },
+        {
+          "word": "around",
+          "startSec": 77.774,
+          "endSec": 78.222
+        },
+        {
+          "word": "the",
+          "startSec": 78.222,
+          "endSec": 78.445
+        },
+        {
+          "word": "clock",
+          "startSec": 78.445,
+          "endSec": 78.818
+        },
+        {
+          "word": "for",
+          "startSec": 78.818,
+          "endSec": 79.042
+        },
+        {
+          "word": "forty-nine",
+          "startSec": 79.042,
+          "endSec": 79.713
+        },
+        {
+          "word": "days",
+          "startSec": 79.713,
+          "endSec": 80.011
+        },
+        {
+          "word": "to",
+          "startSec": 80.011,
+          "endSec": 80.16
+        },
+        {
+          "word": "restore",
+          "startSec": 80.16,
+          "endSec": 80.682
+        },
+        {
+          "word": "full",
+          "startSec": 80.682,
+          "endSec": 80.98
+        },
+        {
+          "word": "capacity.",
+          "startSec": 80.98,
+          "endSec": 81.89
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "num": "06",
+      "title": "HUNTING A WIRE 4 KILOMETERS DOWN",
+      "subtitle": "Grapnel hooks, floating cleanrooms, and the future of seabed tech",
+      "narrationFile": "audio/ep01/ch06_narration.wav",
+      "bgmFile": "audio/ep01/ch06_bgm.wav",
+      "durationSec": 76.5,
+      "durationFrames": 2295,
+      "masterStartSec": 398.37,
+      "masterStartFrame": 11951,
+      "segments": [
+        {
+          "id": "ch06_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_4",
+          "startSec": 2.8,
+          "endSec": 30.65,
+          "startFrame": 84,
+          "endFrame": 920
+        },
+        {
+          "id": "ch06_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_5",
+          "startSec": 31.2,
+          "endSec": 75.6,
+          "startFrame": 936,
+          "endFrame": 2268
+        }
+      ],
+      "words": [
+        {
+          "word": "When",
+          "startSec": 2.8,
+          "endSec": 3.083
+        },
+        {
+          "word": "a",
+          "startSec": 3.083,
+          "endSec": 3.225
+        },
+        {
+          "word": "cable",
+          "startSec": 3.225,
+          "endSec": 3.579
+        },
+        {
+          "word": "breaks",
+          "startSec": 3.579,
+          "endSec": 4.003
+        },
+        {
+          "word": "four",
+          "startSec": 4.003,
+          "endSec": 4.287
+        },
+        {
+          "word": "kilometers",
+          "startSec": 4.287,
+          "endSec": 4.995
+        },
+        {
+          "word": "underwater,",
+          "startSec": 4.995,
+          "endSec": 5.858
+        },
+        {
+          "word": "coastal",
+          "startSec": 5.858,
+          "endSec": 6.354
+        },
+        {
+          "word": "stations",
+          "startSec": 6.354,
+          "endSec": 6.92
+        },
+        {
+          "word": "fire",
+          "startSec": 6.92,
+          "endSec": 7.203
+        },
+        {
+          "word": "a",
+          "startSec": 7.203,
+          "endSec": 7.345
+        },
+        {
+          "word": "diagnostic",
+          "startSec": 7.345,
+          "endSec": 8.053
+        },
+        {
+          "word": "pulse",
+          "startSec": 8.053,
+          "endSec": 8.407
+        },
+        {
+          "word": "of",
+          "startSec": 8.407,
+          "endSec": 8.548
+        },
+        {
+          "word": "light",
+          "startSec": 8.548,
+          "endSec": 8.902
+        },
+        {
+          "word": "down",
+          "startSec": 8.902,
+          "endSec": 9.186
+        },
+        {
+          "word": "the",
+          "startSec": 9.186,
+          "endSec": 9.398
+        },
+        {
+          "word": "glass",
+          "startSec": 9.398,
+          "endSec": 9.752
+        },
+        {
+          "word": "and",
+          "startSec": 9.752,
+          "endSec": 9.964
+        },
+        {
+          "word": "measure",
+          "startSec": 9.964,
+          "endSec": 10.46
+        },
+        {
+          "word": "the",
+          "startSec": 10.46,
+          "endSec": 10.672
+        },
+        {
+          "word": "exact",
+          "startSec": 10.672,
+          "endSec": 11.026
+        },
+        {
+          "word": "microsecond",
+          "startSec": 11.026,
+          "endSec": 11.805
+        },
+        {
+          "word": "the",
+          "startSec": 11.805,
+          "endSec": 12.017
+        },
+        {
+          "word": "reflection",
+          "startSec": 12.017,
+          "endSec": 12.725
+        },
+        {
+          "word": "bounces",
+          "startSec": 12.725,
+          "endSec": 13.221
+        },
+        {
+          "word": "back.",
+          "startSec": 13.221,
+          "endSec": 13.801
+        },
+        {
+          "word": "Within",
+          "startSec": 13.801,
+          "endSec": 14.226
+        },
+        {
+          "word": "minutes,",
+          "startSec": 14.226,
+          "endSec": 14.877
+        },
+        {
+          "word": "engineers",
+          "startSec": 14.877,
+          "endSec": 15.514
+        },
+        {
+          "word": "pinpoint",
+          "startSec": 15.514,
+          "endSec": 16.081
+        },
+        {
+          "word": "the",
+          "startSec": 16.081,
+          "endSec": 16.293
+        },
+        {
+          "word": "break",
+          "startSec": 16.293,
+          "endSec": 16.647
+        },
+        {
+          "word": "to",
+          "startSec": 16.647,
+          "endSec": 16.789
+        },
+        {
+          "word": "within",
+          "startSec": 16.789,
+          "endSec": 17.213
+        },
+        {
+          "word": "a",
+          "startSec": 17.213,
+          "endSec": 17.355
+        },
+        {
+          "word": "single",
+          "startSec": 17.355,
+          "endSec": 17.78
+        },
+        {
+          "word": "kilometer.",
+          "startSec": 17.78,
+          "endSec": 18.714
+        },
+        {
+          "word": "A",
+          "startSec": 18.714,
+          "endSec": 18.856
+        },
+        {
+          "word": "dedicated",
+          "startSec": 18.856,
+          "endSec": 19.493
+        },
+        {
+          "word": "cable",
+          "startSec": 19.493,
+          "endSec": 19.847
+        },
+        {
+          "word": "ship",
+          "startSec": 19.847,
+          "endSec": 20.13
+        },
+        {
+          "word": "steams",
+          "startSec": 20.13,
+          "endSec": 20.555
+        },
+        {
+          "word": "into",
+          "startSec": 20.555,
+          "endSec": 20.838
+        },
+        {
+          "word": "open",
+          "startSec": 20.838,
+          "endSec": 21.121
+        },
+        {
+          "word": "ocean,",
+          "startSec": 21.121,
+          "endSec": 21.631
+        },
+        {
+          "word": "sometimes",
+          "startSec": 21.631,
+          "endSec": 22.268
+        },
+        {
+          "word": "into",
+          "startSec": 22.268,
+          "endSec": 22.551
+        },
+        {
+          "word": "howling",
+          "startSec": 22.551,
+          "endSec": 23.047
+        },
+        {
+          "word": "four-meter",
+          "startSec": 23.047,
+          "endSec": 23.684
+        },
+        {
+          "word": "swells,",
+          "startSec": 23.684,
+          "endSec": 24.264
+        },
+        {
+          "word": "and",
+          "startSec": 24.264,
+          "endSec": 24.477
+        },
+        {
+          "word": "lowers",
+          "startSec": 24.477,
+          "endSec": 24.902
+        },
+        {
+          "word": "either",
+          "startSec": 24.902,
+          "endSec": 25.326
+        },
+        {
+          "word": "a",
+          "startSec": 25.326,
+          "endSec": 25.468
+        },
+        {
+          "word": "robotic",
+          "startSec": 25.468,
+          "endSec": 25.963
+        },
+        {
+          "word": "submersible",
+          "startSec": 25.963,
+          "endSec": 26.742
+        },
+        {
+          "word": "or",
+          "startSec": 26.742,
+          "endSec": 26.884
+        },
+        {
+          "word": "a",
+          "startSec": 26.884,
+          "endSec": 27.025
+        },
+        {
+          "word": "steel",
+          "startSec": 27.025,
+          "endSec": 27.379
+        },
+        {
+          "word": "grapnel",
+          "startSec": 27.379,
+          "endSec": 27.875
+        },
+        {
+          "word": "hook",
+          "startSec": 27.875,
+          "endSec": 28.158
+        },
+        {
+          "word": "attached",
+          "startSec": 28.158,
+          "endSec": 28.724
+        },
+        {
+          "word": "to",
+          "startSec": 28.724,
+          "endSec": 28.866
+        },
+        {
+          "word": "kilometers",
+          "startSec": 28.866,
+          "endSec": 29.574
+        },
+        {
+          "word": "of",
+          "startSec": 29.574,
+          "endSec": 29.716
+        },
+        {
+          "word": "winch",
+          "startSec": 29.716,
+          "endSec": 30.069
+        },
+        {
+          "word": "line.",
+          "startSec": 30.069,
+          "endSec": 30.65
+        },
+        {
+          "word": "Once",
+          "startSec": 31.2,
+          "endSec": 31.505
+        },
+        {
+          "word": "hooked,",
+          "startSec": 31.505,
+          "endSec": 32.13
+        },
+        {
+          "word": "both",
+          "startSec": 32.13,
+          "endSec": 32.435
+        },
+        {
+          "word": "severed",
+          "startSec": 32.435,
+          "endSec": 32.969
+        },
+        {
+          "word": "ends",
+          "startSec": 32.969,
+          "endSec": 33.274
+        },
+        {
+          "word": "are",
+          "startSec": 33.274,
+          "endSec": 33.503
+        },
+        {
+          "word": "winched",
+          "startSec": 33.503,
+          "endSec": 34.037
+        },
+        {
+          "word": "aboard",
+          "startSec": 34.037,
+          "endSec": 34.495
+        },
+        {
+          "word": "onto",
+          "startSec": 34.495,
+          "endSec": 34.8
+        },
+        {
+          "word": "a",
+          "startSec": 34.8,
+          "endSec": 34.952
+        },
+        {
+          "word": "sterile",
+          "startSec": 34.952,
+          "endSec": 35.486
+        },
+        {
+          "word": "floating",
+          "startSec": 35.486,
+          "endSec": 36.096
+        },
+        {
+          "word": "cleanroom.",
+          "startSec": 36.096,
+          "endSec": 37.103
+        },
+        {
+          "word": "Inside,",
+          "startSec": 37.103,
+          "endSec": 37.728
+        },
+        {
+          "word": "technicians",
+          "startSec": 37.728,
+          "endSec": 38.567
+        },
+        {
+          "word": "strip",
+          "startSec": 38.567,
+          "endSec": 38.948
+        },
+        {
+          "word": "the",
+          "startSec": 38.948,
+          "endSec": 39.177
+        },
+        {
+          "word": "armor,",
+          "startSec": 39.177,
+          "endSec": 39.726
+        },
+        {
+          "word": "align",
+          "startSec": 39.726,
+          "endSec": 40.107
+        },
+        {
+          "word": "microscopic",
+          "startSec": 40.107,
+          "endSec": 40.946
+        },
+        {
+          "word": "glass",
+          "startSec": 40.946,
+          "endSec": 41.328
+        },
+        {
+          "word": "cores",
+          "startSec": 41.328,
+          "endSec": 41.709
+        },
+        {
+          "word": "under",
+          "startSec": 41.709,
+          "endSec": 42.09
+        },
+        {
+          "word": "high-magnification",
+          "startSec": 42.09,
+          "endSec": 43.387
+        },
+        {
+          "word": "cameras,",
+          "startSec": 43.387,
+          "endSec": 44.088
+        },
+        {
+          "word": "and",
+          "startSec": 44.088,
+          "endSec": 44.317
+        },
+        {
+          "word": "fuse",
+          "startSec": 44.317,
+          "endSec": 44.622
+        },
+        {
+          "word": "them",
+          "startSec": 44.622,
+          "endSec": 44.927
+        },
+        {
+          "word": "together",
+          "startSec": 44.927,
+          "endSec": 45.537
+        },
+        {
+          "word": "with",
+          "startSec": 45.537,
+          "endSec": 45.842
+        },
+        {
+          "word": "a",
+          "startSec": 45.842,
+          "endSec": 45.995
+        },
+        {
+          "word": "precision",
+          "startSec": 45.995,
+          "endSec": 46.681
+        },
+        {
+          "word": "electric",
+          "startSec": 46.681,
+          "endSec": 47.291
+        },
+        {
+          "word": "arc.",
+          "startSec": 47.291,
+          "endSec": 47.84
+        },
+        {
+          "word": "Then",
+          "startSec": 47.84,
+          "endSec": 48.146
+        },
+        {
+          "word": "the",
+          "startSec": 48.146,
+          "endSec": 48.374
+        },
+        {
+          "word": "spliced",
+          "startSec": 48.374,
+          "endSec": 48.908
+        },
+        {
+          "word": "loop",
+          "startSec": 48.908,
+          "endSec": 49.213
+        },
+        {
+          "word": "is",
+          "startSec": 49.213,
+          "endSec": 49.366
+        },
+        {
+          "word": "resealed",
+          "startSec": 49.366,
+          "endSec": 49.976
+        },
+        {
+          "word": "in",
+          "startSec": 49.976,
+          "endSec": 50.128
+        },
+        {
+          "word": "molten",
+          "startSec": 50.128,
+          "endSec": 50.586
+        },
+        {
+          "word": "polyethylene",
+          "startSec": 50.586,
+          "endSec": 51.501
+        },
+        {
+          "word": "and",
+          "startSec": 51.501,
+          "endSec": 51.73
+        },
+        {
+          "word": "lowered",
+          "startSec": 51.73,
+          "endSec": 52.264
+        },
+        {
+          "word": "gently",
+          "startSec": 52.264,
+          "endSec": 52.721
+        },
+        {
+          "word": "back",
+          "startSec": 52.721,
+          "endSec": 53.026
+        },
+        {
+          "word": "into",
+          "startSec": 53.026,
+          "endSec": 53.331
+        },
+        {
+          "word": "the",
+          "startSec": 53.331,
+          "endSec": 53.56
+        },
+        {
+          "word": "abyss.",
+          "startSec": 53.56,
+          "endSec": 54.262
+        },
+        {
+          "word": "Today,",
+          "startSec": 54.262,
+          "endSec": 54.811
+        },
+        {
+          "word": "hyperscale",
+          "startSec": 54.811,
+          "endSec": 55.573
+        },
+        {
+          "word": "cloud",
+          "startSec": 55.573,
+          "endSec": 55.955
+        },
+        {
+          "word": "builders",
+          "startSec": 55.955,
+          "endSec": 56.565
+        },
+        {
+          "word": "are",
+          "startSec": 56.565,
+          "endSec": 56.794
+        },
+        {
+          "word": "laying",
+          "startSec": 56.794,
+          "endSec": 57.251
+        },
+        {
+          "word": "next-generation",
+          "startSec": 57.251,
+          "endSec": 58.319
+        },
+        {
+          "word": "sixteen-",
+          "startSec": 58.319,
+          "endSec": 58.853
+        },
+        {
+          "word": "and",
+          "startSec": 58.853,
+          "endSec": 59.082
+        },
+        {
+          "word": "twenty-four-fiber-pair",
+          "startSec": 59.082,
+          "endSec": 60.531
+        },
+        {
+          "word": "systems",
+          "startSec": 60.531,
+          "endSec": 61.064
+        },
+        {
+          "word": "capable",
+          "startSec": 61.064,
+          "endSec": 61.598
+        },
+        {
+          "word": "of",
+          "startSec": 61.598,
+          "endSec": 61.751
+        },
+        {
+          "word": "half",
+          "startSec": 61.751,
+          "endSec": 62.056
+        },
+        {
+          "word": "a",
+          "startSec": 62.056,
+          "endSec": 62.208
+        },
+        {
+          "word": "petabit",
+          "startSec": 62.208,
+          "endSec": 62.742
+        },
+        {
+          "word": "per",
+          "startSec": 62.742,
+          "endSec": 62.971
+        },
+        {
+          "word": "second,",
+          "startSec": 62.971,
+          "endSec": 63.596
+        },
+        {
+          "word": "quietly",
+          "startSec": 63.596,
+          "endSec": 64.13
+        },
+        {
+          "word": "turning",
+          "startSec": 64.13,
+          "endSec": 64.664
+        },
+        {
+          "word": "the",
+          "startSec": 64.664,
+          "endSec": 64.893
+        },
+        {
+          "word": "darkest",
+          "startSec": 64.893,
+          "endSec": 65.427
+        },
+        {
+          "word": "expanse",
+          "startSec": 65.427,
+          "endSec": 65.96
+        },
+        {
+          "word": "on",
+          "startSec": 65.96,
+          "endSec": 66.113
+        },
+        {
+          "word": "Earth",
+          "startSec": 66.113,
+          "endSec": 66.494
+        },
+        {
+          "word": "into",
+          "startSec": 66.494,
+          "endSec": 66.799
+        },
+        {
+          "word": "humanity's",
+          "startSec": 66.799,
+          "endSec": 67.486
+        },
+        {
+          "word": "most",
+          "startSec": 67.486,
+          "endSec": 67.791
+        },
+        {
+          "word": "resilient",
+          "startSec": 67.791,
+          "endSec": 68.477
+        },
+        {
+          "word": "machine.",
+          "startSec": 68.477,
+          "endSec": 69.331
+        },
+        {
+          "word": "Subscribe",
+          "startSec": 69.331,
+          "endSec": 70.018
+        },
+        {
+          "word": "to",
+          "startSec": 70.018,
+          "endSec": 70.17
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 70.17,
+          "endSec": 70.856
+        },
+        {
+          "word": "Earth",
+          "startSec": 70.856,
+          "endSec": 71.238
+        },
+        {
+          "word": "for",
+          "startSec": 71.238,
+          "endSec": 71.467
+        },
+        {
+          "word": "the",
+          "startSec": 71.467,
+          "endSec": 71.695
+        },
+        {
+          "word": "next",
+          "startSec": 71.695,
+          "endSec": 72.0
+        },
+        {
+          "word": "deep",
+          "startSec": 72.0,
+          "endSec": 72.305
+        },
+        {
+          "word": "dive",
+          "startSec": 72.305,
+          "endSec": 72.611
+        },
+        {
+          "word": "into",
+          "startSec": 72.611,
+          "endSec": 72.916
+        },
+        {
+          "word": "the",
+          "startSec": 72.916,
+          "endSec": 73.144
+        },
+        {
+          "word": "hidden",
+          "startSec": 73.144,
+          "endSec": 73.602
+        },
+        {
+          "word": "systems",
+          "startSec": 73.602,
+          "endSec": 74.136
+        },
+        {
+          "word": "running",
+          "startSec": 74.136,
+          "endSec": 74.67
+        },
+        {
+          "word": "our",
+          "startSec": 74.67,
+          "endSec": 74.898
+        },
+        {
+          "word": "world.",
+          "startSec": 74.898,
+          "endSec": 75.6
+        }
+      ]
+    }
+  ],
+  "teasers": {
+    "teaser1": {
+      "id": "teaser1",
+      "title": "99% of the Internet Isn't in Space",
+      "narrationFile": "audio/ep01/teaser1_narration.wav",
+      "bgmFile": "audio/ep01/teaser1_bgm.wav",
+      "durationSec": 47.28,
+      "durationFrames": 1419,
+      "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+      "account": "acct_6",
+      "words": [
+        {
+          "word": "Almost",
+          "startSec": 0.0,
+          "endSec": 0.43
+        },
+        {
+          "word": "everyone",
+          "startSec": 0.43,
+          "endSec": 1.003
+        },
+        {
+          "word": "thinks",
+          "startSec": 1.003,
+          "endSec": 1.432
+        },
+        {
+          "word": "the",
+          "startSec": 1.432,
+          "endSec": 1.647
+        },
+        {
+          "word": "global",
+          "startSec": 1.647,
+          "endSec": 2.077
+        },
+        {
+          "word": "internet",
+          "startSec": 2.077,
+          "endSec": 2.65
+        },
+        {
+          "word": "runs",
+          "startSec": 2.65,
+          "endSec": 2.936
+        },
+        {
+          "word": "through",
+          "startSec": 2.936,
+          "endSec": 3.438
+        },
+        {
+          "word": "satellites",
+          "startSec": 3.438,
+          "endSec": 4.154
+        },
+        {
+          "word": "in",
+          "startSec": 4.154,
+          "endSec": 4.297
+        },
+        {
+          "word": "space.",
+          "startSec": 4.297,
+          "endSec": 4.956
+        },
+        {
+          "word": "In",
+          "startSec": 4.956,
+          "endSec": 5.099
+        },
+        {
+          "word": "reality,",
+          "startSec": 5.099,
+          "endSec": 5.758
+        },
+        {
+          "word": "less",
+          "startSec": 5.758,
+          "endSec": 6.045
+        },
+        {
+          "word": "than",
+          "startSec": 6.045,
+          "endSec": 6.331
+        },
+        {
+          "word": "one",
+          "startSec": 6.331,
+          "endSec": 6.546
+        },
+        {
+          "word": "percent",
+          "startSec": 6.546,
+          "endSec": 7.047
+        },
+        {
+          "word": "uses",
+          "startSec": 7.047,
+          "endSec": 7.334
+        },
+        {
+          "word": "satellites.",
+          "startSec": 7.334,
+          "endSec": 8.351
+        },
+        {
+          "word": "Ninety-nine",
+          "startSec": 8.351,
+          "endSec": 9.067
+        },
+        {
+          "word": "percent",
+          "startSec": 9.067,
+          "endSec": 9.568
+        },
+        {
+          "word": "of",
+          "startSec": 9.568,
+          "endSec": 9.711
+        },
+        {
+          "word": "intercontinental",
+          "startSec": 9.711,
+          "endSec": 10.857
+        },
+        {
+          "word": "data",
+          "startSec": 10.857,
+          "endSec": 11.144
+        },
+        {
+          "word": "and",
+          "startSec": 11.144,
+          "endSec": 11.359
+        },
+        {
+          "word": "ten",
+          "startSec": 11.359,
+          "endSec": 11.574
+        },
+        {
+          "word": "trillion",
+          "startSec": 11.574,
+          "endSec": 12.146
+        },
+        {
+          "word": "dollars",
+          "startSec": 12.146,
+          "endSec": 12.648
+        },
+        {
+          "word": "in",
+          "startSec": 12.648,
+          "endSec": 12.791
+        },
+        {
+          "word": "daily",
+          "startSec": 12.791,
+          "endSec": 13.149
+        },
+        {
+          "word": "bank",
+          "startSec": 13.149,
+          "endSec": 13.436
+        },
+        {
+          "word": "transfers",
+          "startSec": 13.436,
+          "endSec": 14.08
+        },
+        {
+          "word": "travel",
+          "startSec": 14.08,
+          "endSec": 14.51
+        },
+        {
+          "word": "through",
+          "startSec": 14.51,
+          "endSec": 15.011
+        },
+        {
+          "word": "cables",
+          "startSec": 15.011,
+          "endSec": 15.441
+        },
+        {
+          "word": "barely",
+          "startSec": 15.441,
+          "endSec": 15.871
+        },
+        {
+          "word": "wider",
+          "startSec": 15.871,
+          "endSec": 16.229
+        },
+        {
+          "word": "than",
+          "startSec": 16.229,
+          "endSec": 16.515
+        },
+        {
+          "word": "a",
+          "startSec": 16.515,
+          "endSec": 16.658
+        },
+        {
+          "word": "garden",
+          "startSec": 16.658,
+          "endSec": 17.088
+        },
+        {
+          "word": "hose,",
+          "startSec": 17.088,
+          "endSec": 17.532
+        },
+        {
+          "word": "sitting",
+          "startSec": 17.532,
+          "endSec": 18.033
+        },
+        {
+          "word": "eight",
+          "startSec": 18.033,
+          "endSec": 18.392
+        },
+        {
+          "word": "kilometers",
+          "startSec": 18.392,
+          "endSec": 19.108
+        },
+        {
+          "word": "down",
+          "startSec": 19.108,
+          "endSec": 19.394
+        },
+        {
+          "word": "on",
+          "startSec": 19.394,
+          "endSec": 19.537
+        },
+        {
+          "word": "the",
+          "startSec": 19.537,
+          "endSec": 19.752
+        },
+        {
+          "word": "pitch-black",
+          "startSec": 19.752,
+          "endSec": 20.469
+        },
+        {
+          "word": "ocean",
+          "startSec": 20.469,
+          "endSec": 20.827
+        },
+        {
+          "word": "floor.",
+          "startSec": 20.827,
+          "endSec": 21.485
+        },
+        {
+          "word": "At",
+          "startSec": 21.485,
+          "endSec": 21.629
+        },
+        {
+          "word": "that",
+          "startSec": 21.629,
+          "endSec": 21.915
+        },
+        {
+          "word": "depth,",
+          "startSec": 21.915,
+          "endSec": 22.431
+        },
+        {
+          "word": "water",
+          "startSec": 22.431,
+          "endSec": 22.789
+        },
+        {
+          "word": "crushes",
+          "startSec": 22.789,
+          "endSec": 23.29
+        },
+        {
+          "word": "with",
+          "startSec": 23.29,
+          "endSec": 23.577
+        },
+        {
+          "word": "eight",
+          "startSec": 23.577,
+          "endSec": 23.935
+        },
+        {
+          "word": "hundred",
+          "startSec": 23.935,
+          "endSec": 24.436
+        },
+        {
+          "word": "atmospheres",
+          "startSec": 24.436,
+          "endSec": 25.224
+        },
+        {
+          "word": "of",
+          "startSec": 25.224,
+          "endSec": 25.367
+        },
+        {
+          "word": "pressure,",
+          "startSec": 25.367,
+          "endSec": 26.098
+        },
+        {
+          "word": "enough",
+          "startSec": 26.098,
+          "endSec": 26.527
+        },
+        {
+          "word": "to",
+          "startSec": 26.527,
+          "endSec": 26.671
+        },
+        {
+          "word": "flatten",
+          "startSec": 26.671,
+          "endSec": 27.172
+        },
+        {
+          "word": "a",
+          "startSec": 27.172,
+          "endSec": 27.315
+        },
+        {
+          "word": "steel",
+          "startSec": 27.315,
+          "endSec": 27.673
+        },
+        {
+          "word": "submarine.",
+          "startSec": 27.673,
+          "endSec": 28.619
+        },
+        {
+          "word": "So",
+          "startSec": 28.619,
+          "endSec": 28.762
+        },
+        {
+          "word": "engineers",
+          "startSec": 28.762,
+          "endSec": 29.406
+        },
+        {
+          "word": "pack",
+          "startSec": 29.406,
+          "endSec": 29.693
+        },
+        {
+          "word": "hair-thin",
+          "startSec": 29.693,
+          "endSec": 30.266
+        },
+        {
+          "word": "silica",
+          "startSec": 30.266,
+          "endSec": 30.696
+        },
+        {
+          "word": "glass",
+          "startSec": 30.696,
+          "endSec": 31.054
+        },
+        {
+          "word": "inside",
+          "startSec": 31.054,
+          "endSec": 31.483
+        },
+        {
+          "word": "waterproof",
+          "startSec": 31.483,
+          "endSec": 32.2
+        },
+        {
+          "word": "jelly,",
+          "startSec": 32.2,
+          "endSec": 32.715
+        },
+        {
+          "word": "a",
+          "startSec": 32.715,
+          "endSec": 32.858
+        },
+        {
+          "word": "fifteen-thousand-volt",
+          "startSec": 32.858,
+          "endSec": 34.219
+        },
+        {
+          "word": "copper",
+          "startSec": 34.219,
+          "endSec": 34.649
+        },
+        {
+          "word": "power",
+          "startSec": 34.649,
+          "endSec": 35.007
+        },
+        {
+          "word": "tube,",
+          "startSec": 35.007,
+          "endSec": 35.451
+        },
+        {
+          "word": "and",
+          "startSec": 35.451,
+          "endSec": 35.666
+        },
+        {
+          "word": "high-tensile",
+          "startSec": 35.666,
+          "endSec": 36.454
+        },
+        {
+          "word": "steel",
+          "startSec": 36.454,
+          "endSec": 36.812
+        },
+        {
+          "word": "strands,",
+          "startSec": 36.812,
+          "endSec": 37.471
+        },
+        {
+          "word": "boosting",
+          "startSec": 37.471,
+          "endSec": 38.044
+        },
+        {
+          "word": "the",
+          "startSec": 38.044,
+          "endSec": 38.258
+        },
+        {
+          "word": "laser",
+          "startSec": 38.258,
+          "endSec": 38.617
+        },
+        {
+          "word": "signal",
+          "startSec": 38.617,
+          "endSec": 39.046
+        },
+        {
+          "word": "every",
+          "startSec": 39.046,
+          "endSec": 39.404
+        },
+        {
+          "word": "seventy",
+          "startSec": 39.404,
+          "endSec": 39.906
+        },
+        {
+          "word": "kilometers",
+          "startSec": 39.906,
+          "endSec": 40.622
+        },
+        {
+          "word": "for",
+          "startSec": 40.622,
+          "endSec": 40.837
+        },
+        {
+          "word": "twenty-five",
+          "startSec": 40.837,
+          "endSec": 41.553
+        },
+        {
+          "word": "years",
+          "startSec": 41.553,
+          "endSec": 41.911
+        },
+        {
+          "word": "straight.",
+          "startSec": 41.911,
+          "endSec": 42.785
+        },
+        {
+          "word": "Watch",
+          "startSec": 42.785,
+          "endSec": 43.143
+        },
+        {
+          "word": "the",
+          "startSec": 43.143,
+          "endSec": 43.358
+        },
+        {
+          "word": "full",
+          "startSec": 43.358,
+          "endSec": 43.644
+        },
+        {
+          "word": "blueprint",
+          "startSec": 43.644,
+          "endSec": 44.289
+        },
+        {
+          "word": "breakdown",
+          "startSec": 44.289,
+          "endSec": 44.933
+        },
+        {
+          "word": "on",
+          "startSec": 44.933,
+          "endSec": 45.077
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 45.077,
+          "endSec": 45.721
+        },
+        {
+          "word": "Earth.",
+          "startSec": 45.721,
+          "endSec": 46.38
+        }
+      ]
+    },
+    "teaser2": {
+      "id": "teaser2",
+      "title": "Why One Anchor Can Cut Off a Country",
+      "narrationFile": "audio/ep01/teaser2_narration.wav",
+      "bgmFile": "audio/ep01/teaser2_bgm.wav",
+      "durationSec": 41.57,
+      "durationFrames": 1248,
+      "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+      "account": "acct_7",
+      "words": [
+        {
+          "word": "Sharks",
+          "startSec": 0.0,
+          "endSec": 0.43
+        },
+        {
+          "word": "are",
+          "startSec": 0.43,
+          "endSec": 0.645
+        },
+        {
+          "word": "not",
+          "startSec": 0.645,
+          "endSec": 0.86
+        },
+        {
+          "word": "the",
+          "startSec": 0.86,
+          "endSec": 1.075
+        },
+        {
+          "word": "biggest",
+          "startSec": 1.075,
+          "endSec": 1.576
+        },
+        {
+          "word": "threat",
+          "startSec": 1.576,
+          "endSec": 2.006
+        },
+        {
+          "word": "to",
+          "startSec": 2.006,
+          "endSec": 2.15
+        },
+        {
+          "word": "the",
+          "startSec": 2.15,
+          "endSec": 2.365
+        },
+        {
+          "word": "world's",
+          "startSec": 2.365,
+          "endSec": 2.794
+        },
+        {
+          "word": "undersea",
+          "startSec": 2.794,
+          "endSec": 3.368
+        },
+        {
+          "word": "internet",
+          "startSec": 3.368,
+          "endSec": 3.941
+        },
+        {
+          "word": "cables.",
+          "startSec": 3.941,
+          "endSec": 4.672
+        },
+        {
+          "word": "More",
+          "startSec": 4.672,
+          "endSec": 4.958
+        },
+        {
+          "word": "than",
+          "startSec": 4.958,
+          "endSec": 5.245
+        },
+        {
+          "word": "seventy",
+          "startSec": 5.245,
+          "endSec": 5.747
+        },
+        {
+          "word": "percent",
+          "startSec": 5.747,
+          "endSec": 6.248
+        },
+        {
+          "word": "of",
+          "startSec": 6.248,
+          "endSec": 6.391
+        },
+        {
+          "word": "outages",
+          "startSec": 6.391,
+          "endSec": 6.893
+        },
+        {
+          "word": "happen",
+          "startSec": 6.893,
+          "endSec": 7.323
+        },
+        {
+          "word": "when",
+          "startSec": 7.323,
+          "endSec": 7.61
+        },
+        {
+          "word": "fishing",
+          "startSec": 7.61,
+          "endSec": 8.111
+        },
+        {
+          "word": "trawlers",
+          "startSec": 8.111,
+          "endSec": 8.684
+        },
+        {
+          "word": "or",
+          "startSec": 8.684,
+          "endSec": 8.828
+        },
+        {
+          "word": "cargo",
+          "startSec": 8.828,
+          "endSec": 9.186
+        },
+        {
+          "word": "ship",
+          "startSec": 9.186,
+          "endSec": 9.472
+        },
+        {
+          "word": "anchors",
+          "startSec": 9.472,
+          "endSec": 9.974
+        },
+        {
+          "word": "drag",
+          "startSec": 9.974,
+          "endSec": 10.261
+        },
+        {
+          "word": "across",
+          "startSec": 10.261,
+          "endSec": 10.691
+        },
+        {
+          "word": "shallow",
+          "startSec": 10.691,
+          "endSec": 11.192
+        },
+        {
+          "word": "coastal",
+          "startSec": 11.192,
+          "endSec": 11.694
+        },
+        {
+          "word": "routes.",
+          "startSec": 11.694,
+          "endSec": 12.425
+        },
+        {
+          "word": "Worse",
+          "startSec": 12.425,
+          "endSec": 12.783
+        },
+        {
+          "word": "still,",
+          "startSec": 12.783,
+          "endSec": 13.299
+        },
+        {
+          "word": "in",
+          "startSec": 13.299,
+          "endSec": 13.442
+        },
+        {
+          "word": "December",
+          "startSec": 13.442,
+          "endSec": 14.015
+        },
+        {
+          "word": "two",
+          "startSec": 14.015,
+          "endSec": 14.23
+        },
+        {
+          "word": "thousand",
+          "startSec": 14.23,
+          "endSec": 14.803
+        },
+        {
+          "word": "and",
+          "startSec": 14.803,
+          "endSec": 15.018
+        },
+        {
+          "word": "six,",
+          "startSec": 15.018,
+          "endSec": 15.391
+        },
+        {
+          "word": "a",
+          "startSec": 15.391,
+          "endSec": 15.534
+        },
+        {
+          "word": "single",
+          "startSec": 15.534,
+          "endSec": 15.964
+        },
+        {
+          "word": "underwater",
+          "startSec": 15.964,
+          "endSec": 16.681
+        },
+        {
+          "word": "earthquake",
+          "startSec": 16.681,
+          "endSec": 17.397
+        },
+        {
+          "word": "off",
+          "startSec": 17.397,
+          "endSec": 17.612
+        },
+        {
+          "word": "Taiwan",
+          "startSec": 17.612,
+          "endSec": 18.042
+        },
+        {
+          "word": "triggered",
+          "startSec": 18.042,
+          "endSec": 18.687
+        },
+        {
+          "word": "a",
+          "startSec": 18.687,
+          "endSec": 18.83
+        },
+        {
+          "word": "canyon",
+          "startSec": 18.83,
+          "endSec": 19.26
+        },
+        {
+          "word": "landslide",
+          "startSec": 19.26,
+          "endSec": 19.905
+        },
+        {
+          "word": "faster",
+          "startSec": 19.905,
+          "endSec": 20.335
+        },
+        {
+          "word": "than",
+          "startSec": 20.335,
+          "endSec": 20.622
+        },
+        {
+          "word": "a",
+          "startSec": 20.622,
+          "endSec": 20.765
+        },
+        {
+          "word": "highway",
+          "startSec": 20.765,
+          "endSec": 21.266
+        },
+        {
+          "word": "truck,",
+          "startSec": 21.266,
+          "endSec": 21.782
+        },
+        {
+          "word": "snapping",
+          "startSec": 21.782,
+          "endSec": 22.356
+        },
+        {
+          "word": "nine",
+          "startSec": 22.356,
+          "endSec": 22.642
+        },
+        {
+          "word": "international",
+          "startSec": 22.642,
+          "endSec": 23.574
+        },
+        {
+          "word": "cables",
+          "startSec": 23.574,
+          "endSec": 24.004
+        },
+        {
+          "word": "in",
+          "startSec": 24.004,
+          "endSec": 24.147
+        },
+        {
+          "word": "minutes",
+          "startSec": 24.147,
+          "endSec": 24.648
+        },
+        {
+          "word": "and",
+          "startSec": 24.648,
+          "endSec": 24.863
+        },
+        {
+          "word": "crippling",
+          "startSec": 24.863,
+          "endSec": 25.508
+        },
+        {
+          "word": "banking",
+          "startSec": 25.508,
+          "endSec": 26.01
+        },
+        {
+          "word": "across",
+          "startSec": 26.01,
+          "endSec": 26.44
+        },
+        {
+          "word": "Asia",
+          "startSec": 26.44,
+          "endSec": 26.726
+        },
+        {
+          "word": "for",
+          "startSec": 26.726,
+          "endSec": 26.941
+        },
+        {
+          "word": "weeks.",
+          "startSec": 26.941,
+          "endSec": 27.601
+        },
+        {
+          "word": "It",
+          "startSec": 27.601,
+          "endSec": 27.744
+        },
+        {
+          "word": "took",
+          "startSec": 27.744,
+          "endSec": 28.03
+        },
+        {
+          "word": "eleven",
+          "startSec": 28.03,
+          "endSec": 28.46
+        },
+        {
+          "word": "repair",
+          "startSec": 28.46,
+          "endSec": 28.89
+        },
+        {
+          "word": "ships",
+          "startSec": 28.89,
+          "endSec": 29.249
+        },
+        {
+          "word": "forty-nine",
+          "startSec": 29.249,
+          "endSec": 29.893
+        },
+        {
+          "word": "days",
+          "startSec": 29.893,
+          "endSec": 30.18
+        },
+        {
+          "word": "to",
+          "startSec": 30.18,
+          "endSec": 30.323
+        },
+        {
+          "word": "hook",
+          "startSec": 30.323,
+          "endSec": 30.61
+        },
+        {
+          "word": "those",
+          "startSec": 30.61,
+          "endSec": 30.968
+        },
+        {
+          "word": "wires",
+          "startSec": 30.968,
+          "endSec": 31.327
+        },
+        {
+          "word": "four",
+          "startSec": 31.327,
+          "endSec": 31.613
+        },
+        {
+          "word": "kilometers",
+          "startSec": 31.613,
+          "endSec": 32.33
+        },
+        {
+          "word": "down",
+          "startSec": 32.33,
+          "endSec": 32.616
+        },
+        {
+          "word": "and",
+          "startSec": 32.616,
+          "endSec": 32.831
+        },
+        {
+          "word": "weld",
+          "startSec": 32.831,
+          "endSec": 33.118
+        },
+        {
+          "word": "microscopic",
+          "startSec": 33.118,
+          "endSec": 33.906
+        },
+        {
+          "word": "glass",
+          "startSec": 33.906,
+          "endSec": 34.264
+        },
+        {
+          "word": "fibers",
+          "startSec": 34.264,
+          "endSec": 34.694
+        },
+        {
+          "word": "back",
+          "startSec": 34.694,
+          "endSec": 34.981
+        },
+        {
+          "word": "together",
+          "startSec": 34.981,
+          "endSec": 35.554
+        },
+        {
+          "word": "in",
+          "startSec": 35.554,
+          "endSec": 35.697
+        },
+        {
+          "word": "a",
+          "startSec": 35.697,
+          "endSec": 35.841
+        },
+        {
+          "word": "floating",
+          "startSec": 35.841,
+          "endSec": 36.414
+        },
+        {
+          "word": "cleanroom.",
+          "startSec": 36.414,
+          "endSec": 37.36
+        },
+        {
+          "word": "See",
+          "startSec": 37.36,
+          "endSec": 37.575
+        },
+        {
+          "word": "the",
+          "startSec": 37.575,
+          "endSec": 37.79
+        },
+        {
+          "word": "full",
+          "startSec": 37.79,
+          "endSec": 38.076
+        },
+        {
+          "word": "engineering",
+          "startSec": 38.076,
+          "endSec": 38.864
+        },
+        {
+          "word": "story",
+          "startSec": 38.864,
+          "endSec": 39.223
+        },
+        {
+          "word": "on",
+          "startSec": 39.223,
+          "endSec": 39.366
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 39.366,
+          "endSec": 40.011
+        },
+        {
+          "word": "Earth.",
+          "startSec": 40.011,
+          "endSec": 40.67
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,168 @@
+name: Blueprint Earth — Parallel Cloud Render Farm (v5)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode ID (e.g. ep01, ep02)"
+        required: true
+        default: "ep01"
+      master_chapters:
+        description: 'JSON array of 16:9 chapter composition IDs in order (e.g. ["Ep01Ch01"])'
+        required: true
+        default: '["Ep01Ch01"]'
+      teasers:
+        description: 'JSON array of 9:16 teaser composition IDs (e.g. [] or ["Ep01Teaser1Vertical"])'
+        required: false
+        default: "[]"
+
+concurrency:
+  group: render-${{ inputs.episode }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      all_comps: ${{ steps.calc.outputs.all_comps }}
+    steps:
+      - name: Compute combined parallel render matrix
+        id: calc
+        env:
+          CHAPTERS: ${{ inputs.master_chapters }}
+          TEASERS: ${{ inputs.teasers }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          chs = json.loads(os.environ["CHAPTERS"])
+          ts = json.loads(os.environ["TEASERS"])
+          combined = chs + ts
+          if not combined:
+              raise SystemExit("Matrix cannot be empty")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"all_comps={json.dumps(combined)}\n")
+          PY
+
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx remotion bundle src/index.ts --out-dir out/shared_bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-bundle-${{ github.run_id }}
+          path: out/shared_bundle
+          retention-days: 1
+
+  render-matrix:
+    needs: [prepare-matrix, bundle]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        comp: ${{ fromJson(needs.prepare-matrix.outputs.all_comps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Install headless Chromium shared libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 || sudo apt-get install -y -qq libasound2
+      - uses: actions/download-artifact@v4
+        with:
+          name: shared-bundle-${{ github.run_id }}
+          path: out/shared_bundle
+      - name: Render ${{ matrix.comp }} on 4-vCPU cloud runner
+        run: |
+          mkdir -p out/chunks
+          npx remotion render out/shared_bundle "${{ matrix.comp }}" "out/chunks/${{ matrix.comp }}_raw.mp4" \
+            --gl=swiftshader --concurrency=2 --timeout=120000 --overwrite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.comp }}-${{ github.run_id }}
+          path: out/chunks/${{ matrix.comp }}_raw.mp4
+          retention-days: 3
+
+  master-and-qa:
+    needs: [render-matrix]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*-${{ github.run_id }}
+          path: out/chunks
+          merge-multiple: true
+      - name: Single-pass v5 FFmpeg concat, BT.709 legalize, -14 LUFS loudnorm & 4x3 QA sheets
+        env:
+          EPISODE: ${{ inputs.episode }}
+          CHAPTERS: ${{ inputs.master_chapters }}
+          TEASERS: ${{ inputs.teasers }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+
+          ep = os.environ["EPISODE"]
+          chs = json.loads(os.environ["CHAPTERS"])
+          ts = json.loads(os.environ["TEASERS"])
+          chunks = Path("out/chunks")
+          final_dir = Path("out/final_cloud")
+          final_dir.mkdir(parents=True, exist_ok=True)
+
+          def make_sheet(mp4: Path, png: Path):
+              probe = subprocess.check_output([
+                  "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                  "-of", "default=noprint_wrappers=1:nokey=1", str(mp4)
+              ], text=True).strip()
+              dur = max(1.0, float(probe))
+              fps_val = 12.0 / dur
+              subprocess.run([
+                  "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                  "-i", str(mp4),
+                  "-vf", f"fps={fps_val:.5f},scale=480:-1,tile=4x3",
+                  "-frames:v", "1", str(png)
+              ], check=True)
+
+          if chs:
+              ch_files = [str(chunks / f"{c}_raw.mp4") for c in chs]
+              out_name = f"{ep.capitalize()}_Master_16x9.mp4" if len(chs) > 1 else f"{chs[0]}_CloudSmoke_16x9.mp4"
+              out_mp4 = final_dir / out_name
+              subprocess.run([
+                  sys.executable, "scripts/master_v5_singlepass.py",
+                  "--inputs", *ch_files,
+                  "--output", str(out_mp4),
+                  "--preset", "youtube",
+              ], check=True)
+              make_sheet(out_mp4, final_dir / f"{out_mp4.stem}_qa_sheet.png")
+
+          for t in ts:
+              t_file = chunks / f"{t}_raw.mp4"
+              out_mp4 = final_dir / f"{t}_9x16.mp4"
+              subprocess.run([
+                  sys.executable, "scripts/master_v5_singlepass.py",
+                  "--inputs", str(t_file),
+                  "--output", str(out_mp4),
+                  "--preset", "reels",
+              ], check=True)
+              make_sheet(out_mp4, final_dir / f"{out_mp4.stem}_qa_sheet.png")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blueprint-${{ inputs.episode }}-final-${{ github.run_id }}
+          path: out/final_cloud/
+          retention-days: 14
