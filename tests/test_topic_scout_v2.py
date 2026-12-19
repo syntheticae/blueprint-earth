@@ -80,10 +80,29 @@ class TestTopicScoutV2(unittest.TestCase):
             raise RuntimeError(f"Unexpected URL: {url}")
 
         with tempfile.TemporaryDirectory() as td:
+            reg_path = pathlib.Path(td) / "fixture_registry.json"
+            reg_path.write_text(
+                json.dumps({
+                    "schemaVersion": 1,
+                    "openingArchetypes": [
+                        "LiveFootageKineticSlam",
+                        "MacroPortalZoom",
+                        "TelemetryCountdownHook",
+                        "SplitCompareReveal",
+                        "BlueprintUnfoldStage",
+                    ],
+                    "episodes": [
+                        {"id": "ep01", "title": "How Undersea Internet Cables Survive 8km Below the Ocean", "status": "completed", "openingArchetype": "LegacyColdOpen"},
+                        {"id": "ep02", "title": "How the Panama Canal Lifts 100,000-Ton Ships Over Mountains Without Pumps", "status": "completed", "openingArchetype": "LegacyColdOpen"},
+                        {"id": "ep03", "title": "Why the World's Most Important Machine Is Made by Only One Company (ASML EUV)", "status": "completed", "openingArchetype": "LegacyColdOpen"},
+                    ],
+                }),
+                encoding="utf-8",
+            )
             out_path = pathlib.Path(td) / "topic_queue.json"
             with mock.patch.object(topic_scout_v2, "_fetch_text", side_effect=fake_fetch_text):
                 payload = topic_scout_v2.run_scout(
-                    registry_path=ROOT / "data" / "episode_registry.json",
+                    registry_path=reg_path,
                     out_path=out_path,
                     channels=[{"name": "Real Engineering", "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg"}],
                 )
@@ -103,6 +122,18 @@ class TestTopicScoutV2(unittest.TestCase):
             self.assertTrue(any("nuclear data centers" in t for t in titles))
             # Higher-velocity Nuclear AI cluster should outrank slower older video
             self.assertIn("nuclear data centers", titles[0])
+
+            # Verify live registry (which now includes Ep08 Nuclear AI Data Centers) excludes vid002 too
+            live_out = pathlib.Path(td) / "live_topic_queue.json"
+            with mock.patch.object(topic_scout_v2, "_fetch_text", side_effect=fake_fetch_text):
+                topic_scout_v2.run_scout(
+                    registry_path=ROOT / "data" / "episode_registry.json",
+                    out_path=live_out,
+                    channels=[{"name": "Real Engineering", "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg"}],
+                )
+            live_titles = [c["title"].lower() for c in json.loads(live_out.read_text(encoding="utf-8"))["rankedCandidates"]]
+            self.assertFalse(any("nuclear data centers" in t for t in live_titles))
+            self.assertTrue(any("deep-sea mining robots" in t for t in live_titles))
 
     def test_opening_archetype_never_repeats_latest_completed(self) -> None:
         import topic_scout_v2

@@ -105,6 +105,25 @@
         "MapLibre Red Sea Jeddah Coastline"
       ],
       "completedUtc": "2026-12-19T16:07:00Z"
+    },
+    {
+      "id": "ep08",
+      "title": "Why Gigawatt AI Data Centers Boil Air — The Extreme Liquid Cooling & Nuclear Grid Physics",
+      "status": "completed",
+      "pipelineVersion": "v7.2",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "signatureTechniques": [
+        "v7.2 BlueprintUnfoldStage Frame-0 Live 4K Cyanotype CAD Unfold (Completing Full 5-Archetype Rotation)",
+        "10x Native 4K Pixabay B-Roll at Native CRF 18 (40.11 MB <= 45 MB, Zero CRF Bump, 100% seamlessLoop, 0 Flashes)",
+        "14x Native 1920x1080 Photographic Plates + 8x Zero-Halo Grounded Cutouts",
+        "v7.2 ThermalGradientTube (userSpaceOnUse) Direct-to-Chip 350-Micron Copper Cold Plate & Closed-Loop Dry Cooler Simulators",
+        "Two-Phase 50C Dielectric Fluorocarbon Boiling Immersion Bath Simulator",
+        "v7.2 LiveTelemetryWaveform 20ms All-Reduce +500 MW Grid-Hammer SCADA Oscilloscope & Spinning Steel Flywheel Buffer",
+        "48V Copper Busbar to 1V/1,000A Ohmic I^2R Simulator & 500kV Step-Down Transformer Cascade",
+        "Behind-the-Meter Dedicated Nuclear / SMR 94% Baseload Simulator & 60C Municipal District Heat Reuse",
+        "MapLibre Northern Virginia Data Center Alley to North Anna Nuclear Corridor (Mount-Once)"
+      ],
+      "completedUtc": "2026-12-19T23:38:00Z"
     }
   ]
 }

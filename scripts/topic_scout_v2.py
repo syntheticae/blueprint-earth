@@ -92,6 +92,7 @@ DISTINCTIVE_ENTITIES = {
     "asml", "euv", "panama", "cern", "lhc", "starship", "g-cans",
     "tokamak", "iter", "stealth", "b-2", "fusion", "z-machine",
     "submarine", "undersea", "rogue", "draupner", "jeddah", "tallest",
+    "gigawatt", "datacenter", "ashburn", "all-reduce",
 }
 
 
