@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("v6Transitions exports 6 zero-blur GPU transitions with zero CSS blur()", () => {
+  const filePath = path.join(ROOT, "src", "components", "v6", "v6Transitions.tsx");
+  assert.ok(fs.existsSync(filePath), "src/components/v6/v6Transitions.tsx must exist");
+  const src = fs.readFileSync(filePath, "utf-8");
+  for (const name of [
+    "matchCutZoom",
+    "shutterIrisWipe",
+    "architecturalSplitPush",
+    "hardBeatFlashCut",
+    "blueprintFoldReveal",
+    "directionalMaskSweep",
+  ]) {
+    assert.ok(src.includes(`export function ${name}`), `Missing transition export: ${name}`);
+  }
+  assert.equal(/filter:\s*.*blur\(/i.test(src), false, "v6Transitions MUST NOT use CSS blur()");
+});
+
+test("OpeningArchetypes matches episode_registry.json and bans cream default bg", () => {
+  const reg = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "episode_registry.json"), "utf-8"));
+  const filePath = path.join(ROOT, "src", "components", "v6", "OpeningArchetypes.tsx");
+  assert.ok(fs.existsSync(filePath), "src/components/v6/OpeningArchetypes.tsx must exist");
+  const src = fs.readFileSync(filePath, "utf-8");
+  for (const arch of reg.openingArchetypes) {
+    assert.ok(src.includes(`export const ${arch}`), `Missing opening component: ${arch}`);
+  }
+  assert.equal(/backgroundColor:\s*["']#F2EDE4["']/i.test(src), false, "OpeningArchetypes must never default to cream background");
+});
+
+test("ContinuousCameraStage keyframe interpolation helper clamps and holds accurately", async () => {
+  const { interpolateCameraKeyframes } = await import("../src/components/v6/cameraMath.ts");
+  const keyframes = [
+    { frame: 0, fx: 400, fy: 300, zoom: 1.0 },
+    { frame: 30, fx: 1000, fy: 500, zoom: 1.5 },
+    { frame: 60, fx: 1000, fy: 500, zoom: 1.5 },
+    { frame: 90, fx: 1600, fy: 700, zoom: 1.2 },
+  ];
+  assert.deepEqual(interpolateCameraKeyframes(0, keyframes), { fx: 400, fy: 300, zoom: 1.0 });
+  assert.deepEqual(interpolateCameraKeyframes(45, keyframes), { fx: 1000, fy: 500, zoom: 1.5 });
+  assert.deepEqual(interpolateCameraKeyframes(120, keyframes), { fx: 1600, fy: 700, zoom: 1.2 });
+});
+
+test("CinemaMediaPlate defaults gradeFilter to undefined for zero-cost pre-graded plates", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src", "components", "CinemaCameraRig.tsx"), "utf-8");
+  assert.equal(src.includes('gradeFilter = "contrast(1.06) saturate(1.08)"'), false, "Remove default CSS gradeFilter overhead");
+});
+
+test("OpeningArchetypes respects SAFE_9X16 right-rail margin on vertical layouts", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "OpeningArchetypes.tsx"), "utf-8");
+  assert.ok(src.includes("SAFE_9X16"), "OpeningArchetypes must import and apply SAFE_9X16 right margin");
+  assert.equal(src.includes("right: vertical ? 110"), false, "Must not encroach on 175px Reels/Shorts right rail");
+});

@@ -38,8 +38,10 @@ export type CinemaMediaPlateProps = {
   particles?: boolean;
   /** Subtle analog cinema film grain */
   filmGrain?: boolean;
-  /** Color grading filter override */
+  /** Optional color grading filter override (omit for pre-graded v6 plates & B-roll to save CPU) */
   gradeFilter?: string;
+  /** Optional fallback still image when videoSrc is absent or when rendering static diagnostic grids */
+  stillFallback?: boolean;
   /** Seed for deterministic particles */
   seed?: string;
   /** Vertical focal point for 9:16 framing (CSS object-position) */
@@ -112,7 +114,8 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
   lightBeam = "cyan",
   particles = true,
   filmGrain = true,
-  gradeFilter = "contrast(1.06) saturate(1.08)",
+  gradeFilter,
+  stillFallback = false,
   seed = "plate",
   objectPosition = "center center",
 }) => {
@@ -192,10 +195,10 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
           inset: -24,
           transform: `translate(${tx + driftX}px, ${ty + driftY}px) scale(${scale}) rotate(${driftRot}deg)`,
           transformOrigin: "50% 50%",
-          filter: gradeFilter,
+          ...(gradeFilter ? { filter: gradeFilter } : {}),
         }}
       >
-        {videoSrc ? (
+        {videoSrc && !stillFallback ? (
           <Video
             src={staticFile(videoSrc)}
             muted

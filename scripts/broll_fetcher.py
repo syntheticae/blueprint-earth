@@ -1,0 +1,527 @@
+"""Blueprint Earth v6 — 100% Free Commercial-Safe Autonomous Moving B-Roll Fetcher.
+
+Approved $0 video sources ONLY (Unsplash is intentionally excluded — photos-only):
+  Tier 1 (Free API keys in untracked .env):
+    - Pixabay Videos API (`PIXABAY_API_KEY`, active)
+    - Pexels Videos API (`PEXELS_API_KEY`, optional when available)
+  Tier 2 (Zero-key Public Domain / CC0):
+    - NASA Image & Video Library (`images-api.nasa.gov`)
+    - Wikimedia Commons (`commons.wikimedia.org`, strictly Public Domain / CC0)
+    - Internet Archive (`archive.org`, Public Domain industrial/archival reels)
+
+Usage (100% non-interactive for autonomous agents):
+  1) Search & build candidate contact sheet:
+     py scripts/broll_fetcher.py --mode search --episode ep04 --queries "hydroelectric dam" "tokyo flood tunnel"
+  2) Trim, pre-grade & enforce <= 18 MB episode budget:
+     py scripts/broll_fetcher.py --mode trim --episode ep04 --selections out/broll_candidates/ep04/selections.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+USER_AGENT = "BlueprintEarthBrollFetcher/6.0 (+https://youtube.com/@itsBlueprintEarth)"
+MAX_EPISODE_MB = 18.0
+DEFAULT_MAX_RAW_DOWNLOAD_BYTES = 180 * 1024 * 1024  # 180 MB safety cap per raw upstream clip
+
+
+def load_env_file(env_path: Path | None = None) -> dict[str, str]:
+    merged = dict(os.environ)
+    path = env_path or (ROOT_DIR / ".env")
+    if path.exists():
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and k not in merged:
+                merged[k] = v
+    return merged
+
+
+def _fetch_json(url: str, headers: dict[str, str] | None = None, timeout: int = 20) -> Any:
+    hdrs = {"User-Agent": USER_AGENT}
+    if headers:
+        hdrs.update(headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _download_file(
+    url: str,
+    dst: Path,
+    timeout: int = 90,
+    max_bytes: int | None = DEFAULT_MAX_RAW_DOWNLOAD_BYTES,
+) -> Path:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    tmp = dst.with_suffix(dst.suffix + ".part")
+    written = 0
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            cl = resp.headers.get("Content-Length") if resp.headers else None
+            if max_bytes is not None and cl and str(cl).isdigit() and int(cl) > max_bytes:
+                raise ValueError(f"Upstream clip Content-Length {int(cl)} exceeds safety cap {max_bytes} bytes")
+            with open(tmp, "wb") as fh:
+                while True:
+                    chunk = resp.read(262144)
+                    if not chunk:
+                        break
+                    written += len(chunk)
+                    if max_bytes is not None and written > max_bytes:
+                        raise ValueError(f"Upstream clip stream exceeded safety cap {max_bytes} bytes")
+                    fh.write(chunk)
+        os.replace(tmp, dst)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
+    return dst
+
+
+def build_raw_cache_path(raw_dir: Path, idx: int, out_name: str, video_url: str) -> Path:
+    """Key raw cache filename by SHA-256 of video_url and preserve authentic container extension."""
+    url_hash = hashlib.sha256(video_url.encode("utf-8")).hexdigest()[:12]
+    parsed_ext = Path(urllib.parse.urlparse(video_url).path).suffix.lower()
+    ext = parsed_ext if parsed_ext in {".mp4", ".webm", ".ogv", ".mov", ".mkv"} else ".mp4"
+    return raw_dir / f"raw_{idx:02d}_{Path(out_name).stem}_{url_hash}{ext}"
+
+
+def is_wikimedia_license_allowed(license_name: str) -> bool:
+    low = (license_name or "").strip().lower()
+    if not low:
+        return False
+    if "not public domain" in low or "non-public" in low or "non public" in low:
+        return False
+    return ("public domain" in low) or ("cc0" in low) or (low == "pd")
+
+
+def _search_pixabay(query: str, limit: int, api_key: str) -> list[dict[str, Any]]:
+    q = urllib.parse.quote_plus(query)
+    url = f"https://pixabay.com/api/videos/?key={api_key}&q={q}&per_page={max(3, min(limit * 2, 20))}&safesearch=true"
+    data = _fetch_json(url)
+    out: list[dict[str, Any]] = []
+    for hit in (data.get("hits") or [])[:limit]:
+        vids = hit.get("videos") or {}
+        chosen = vids.get("medium") or vids.get("large") or vids.get("small") or {}
+        v_url = chosen.get("url")
+        if not v_url:
+            continue
+        out.append({
+            "id": f"pixabay_{hit.get('id')}",
+            "source": "pixabay",
+            "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+            "title": hit.get("tags") or query,
+            "query": query,
+            "durationSec": float(hit.get("duration") or 0),
+            "width": int(chosen.get("width") or 0),
+            "height": int(chosen.get("height") or 0),
+            "videoUrl": v_url,
+            "thumbUrl": chosen.get("thumbnail") or "",
+            "sourceUrl": hit.get("pageURL") or "https://pixabay.com/videos/",
+        })
+    return out
+
+
+def _search_pexels(query: str, limit: int, api_key: str) -> list[dict[str, Any]]:
+    q = urllib.parse.quote_plus(query)
+    url = f"https://api.pexels.com/videos/search?query={q}&per_page={max(3, min(limit * 2, 15))}"
+    data = _fetch_json(url, headers={"Authorization": api_key})
+    out: list[dict[str, Any]] = []
+    for vid in (data.get("videos") or [])[:limit]:
+        files = [f for f in (vid.get("video_files") or []) if f.get("file_type") == "video/mp4" and f.get("link")]
+        if not files:
+            continue
+        files.sort(key=lambda f: abs(int(f.get("width") or 0) - 1280))
+        best = files[0]
+        out.append({
+            "id": f"pexels_{vid.get('id')}",
+            "source": "pexels",
+            "license": "Pexels License (Free Commercial / No Attribution Required)",
+            "title": query,
+            "query": query,
+            "durationSec": float(vid.get("duration") or 0),
+            "width": int(best.get("width") or 0),
+            "height": int(best.get("height") or 0),
+            "videoUrl": best["link"],
+            "thumbUrl": vid.get("image") or "",
+            "sourceUrl": vid.get("url") or "https://www.pexels.com/videos/",
+        })
+    return out
+
+
+def _search_nasa(query: str, limit: int) -> list[dict[str, Any]]:
+    q = urllib.parse.quote_plus(query)
+    url = f"https://images-api.nasa.gov/search?media_type=video&q={q}&page_size={max(3, min(limit * 2, 10))}"
+    data = _fetch_json(url)
+    out: list[dict[str, Any]] = []
+    for item in (data.get("collection", {}).get("items") or []):
+        if len(out) >= limit:
+            break
+        meta = (item.get("data") or [{}])[0]
+        href = item.get("href")
+        if not href:
+            continue
+        try:
+            assets = _fetch_json(href, timeout=15)
+        except Exception:
+            continue
+        mp4s = [a for a in (assets if isinstance(assets, list) else []) if isinstance(a, str) and a.lower().endswith(".mp4")]
+        if not mp4s:
+            continue
+        preferred = next((m for m in mp4s if "~medium" in m or "~mobile" in m or "~preview" in m), mp4s[0])
+        thumb = next((l.get("href", "") for l in (item.get("links") or []) if l.get("rel") == "preview"), "")
+        nasa_id = meta.get("nasa_id") or "nasa"
+        out.append({
+            "id": f"nasa_{re.sub(r'[^A-Za-z0-9_-]+', '_', str(nasa_id))}",
+            "source": "nasa",
+            "license": "Public Domain (NASA)",
+            "title": meta.get("title") or query,
+            "query": query,
+            "durationSec": 0.0,
+            "width": 1280,
+            "height": 720,
+            "videoUrl": preferred,
+            "thumbUrl": thumb,
+            "sourceUrl": f"https://images.nasa.gov/details/{nasa_id}",
+        })
+    return out
+
+
+def _search_wikimedia(query: str, limit: int) -> list[dict[str, Any]]:
+    params = urllib.parse.urlencode({
+        "action": "query",
+        "format": "json",
+        "generator": "search",
+        "gsrnamespace": "6",
+        "gsrsearch": f"{query} filetype:video",
+        "gsrlimit": str(max(4, limit * 2)),
+        "prop": "imageinfo",
+        "iiprop": "url|size|mime|extmetadata",
+    })
+    data = _fetch_json(f"https://commons.wikimedia.org/w/api.php?{params}")
+    pages = (data.get("query") or {}).get("pages") or {}
+    out: list[dict[str, Any]] = []
+    for pid, page in pages.items():
+        if len(out) >= limit:
+            break
+        ii = (page.get("imageinfo") or [{}])[0]
+        v_url = ii.get("url") or ""
+        mime = (ii.get("mime") or "").lower()
+        if not v_url or not (mime.startswith("video/") or v_url.lower().endswith((".webm", ".mp4", ".ogv"))):
+            continue
+        ext = ii.get("extmetadata") or {}
+        lic = (ext.get("LicenseShortName") or {}).get("value") or (ext.get("UsageTerms") or {}).get("value") or ""
+        if not is_wikimedia_license_allowed(lic):
+            continue
+        out.append({
+            "id": f"wikimedia_{pid}",
+            "source": "wikimedia",
+            "license": f"Wikimedia Commons ({lic})",
+            "title": page.get("title") or query,
+            "query": query,
+            "durationSec": float(ii.get("duration") or 0),
+            "width": int(ii.get("width") or 0),
+            "height": int(ii.get("height") or 0),
+            "videoUrl": v_url,
+            "thumbUrl": ii.get("thumburl") or "",
+            "sourceUrl": ii.get("descriptionurl") or v_url,
+        })
+    return out
+
+
+def _search_internet_archive(query: str, limit: int) -> list[dict[str, Any]]:
+    params = urllib.parse.urlencode({
+        "q": f"({query}) AND mediatype:(movies) AND licenseurl:(*publicdomain* OR *zero*)",
+        "fl[]": ["identifier", "title"],
+        "rows": str(max(3, limit * 2)),
+        "output": "json",
+    }, doseq=True)
+    data = _fetch_json(f"https://archive.org/advancedsearch.php?{params}")
+    docs = (data.get("response") or {}).get("docs") or []
+    out: list[dict[str, Any]] = []
+    for doc in docs:
+        if len(out) >= limit:
+            break
+        ident = doc.get("identifier")
+        if not ident:
+            continue
+        try:
+            meta = _fetch_json(f"https://archive.org/metadata/{ident}/files", timeout=15)
+        except Exception:
+            continue
+        files = meta.get("result") if isinstance(meta, dict) else []
+        mp4 = next((f for f in (files or []) if str(f.get("name", "")).lower().endswith(".mp4")), None)
+        if not mp4:
+            continue
+        fname = urllib.parse.quote(mp4["name"])
+        out.append({
+            "id": f"ia_{re.sub(r'[^A-Za-z0-9_-]+', '_', ident)}",
+            "source": "internet_archive",
+            "license": "Public Domain (Internet Archive)",
+            "title": doc.get("title") or ident,
+            "query": query,
+            "durationSec": float(mp4.get("length") or 0) if str(mp4.get("length") or "").replace(".", "", 1).isdigit() else 0.0,
+            "width": int(mp4.get("width") or 1280),
+            "height": int(mp4.get("height") or 720),
+            "videoUrl": f"https://archive.org/download/{ident}/{fname}",
+            "thumbUrl": f"https://archive.org/services/img/{ident}",
+            "sourceUrl": f"https://archive.org/details/{ident}",
+        })
+    return out
+
+
+def search_all_sources(
+    query: str,
+    limit: int = 4,
+    env: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:
+    """Query approved free video tiers with resilient fallback (never Unsplash)."""
+    cfg = env if env is not None else load_env_file()
+    candidates: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    tiers: list[tuple[str, Any]] = []
+    if cfg.get("PIXABAY_API_KEY"):
+        tiers.append(("pixabay", lambda: _search_pixabay(query, limit, cfg["PIXABAY_API_KEY"])))
+    if cfg.get("PEXELS_API_KEY"):
+        tiers.append(("pexels", lambda: _search_pexels(query, limit, cfg["PEXELS_API_KEY"])))
+    tiers.append(("nasa", lambda: _search_nasa(query, max(2, limit // 2))))
+    tiers.append(("wikimedia", lambda: _search_wikimedia(query, max(2, limit // 2))))
+    tiers.append(("internet_archive", lambda: _search_internet_archive(query, max(2, limit // 2))))
+
+    for name, fn in tiers:
+        try:
+            rows = fn()
+            candidates.extend(rows)
+        except Exception as exc:
+            errors.append(f"{name}: {exc}")
+        if len(candidates) >= limit * 2:
+            break
+
+    if errors:
+        print(f"[broll_fetcher] partial source warnings for '{query}': {errors}", file=sys.stderr)
+    return candidates
+
+
+def enforce_episode_budget(clips: list[Path], max_mb: float = MAX_EPISODE_MB) -> None:
+    total_bytes = sum(p.stat().st_size for p in clips if p.exists())
+    total_mb = total_bytes / (1024 * 1024)
+    if total_mb > max_mb:
+        raise ValueError(
+            f"Episode B-roll budget exceeded: {total_mb:.2f} MB > {max_mb:.1f} MB cap "
+            f"across {len(clips)} clip(s). Trim shorter or raise CRF."
+        )
+
+
+def trim_and_grade_clip(
+    src: Path,
+    dst: Path,
+    start_sec: float = 0.0,
+    duration_sec: float = 4.5,
+    vertical: bool = False,
+    crf: int = 23,
+) -> dict[str, Any]:
+    """Trim clip to 3-6s muted 30fps CFR H.264 with pre-baked editorial contrast/desat LUT."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    clamped_dur = max(2.5, min(6.0, float(duration_sec)))
+    if vertical:
+        scale_crop = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+    else:
+        scale_crop = "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720"
+    vf = (
+        f"{scale_crop},fps=30,eq=contrast=1.10:saturation=0.72,"
+        "format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
+    )
+    cmd = [
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-ss", f"{max(0.0, float(start_sec)):.2f}",
+        "-i", str(src),
+        "-t", f"{clamped_dur:.2f}",
+        "-an",
+        "-vf", vf,
+        "-c:v", "libx264", "-preset", "fast", "-crf", str(crf),
+        "-profile:v", "high", "-pix_fmt", "yuv420p",
+        "-r", "30", "-fps_mode", "cfr",
+        "-movflags", "+faststart",
+        str(dst),
+    ]
+    subprocess.run(cmd, check=True)
+    return {
+        "file": str(dst.relative_to(ROOT_DIR)).replace("\\", "/") if dst.is_relative_to(ROOT_DIR) else str(dst),
+        "startSec": round(max(0.0, float(start_sec)), 2),
+        "durationSec": round(clamped_dur, 2),
+        "vertical": vertical,
+        "sizeBytes": dst.stat().st_size,
+    }
+
+
+def _build_contact_sheet(candidates: list[dict[str, Any]], out_dir: Path) -> Path | None:
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    thumbs_dir = out_dir / "thumbs"
+    thumbs_dir.mkdir(parents=True, exist_ok=True)
+    tiles: list[tuple[str, Image.Image]] = []
+    for idx, c in enumerate(candidates[:12]):
+        t_url = c.get("thumbUrl")
+        if not t_url:
+            continue
+        t_path = thumbs_dir / f"{idx:02d}_{c['id']}.jpg"
+        try:
+            _download_file(t_url, t_path, timeout=20)
+            im = Image.open(t_path).convert("RGB").resize((360, 202))
+            tiles.append((f"{c['id']} ({c['source']})", im))
+        except Exception:
+            continue
+    if not tiles:
+        return None
+    cols = 3
+    rows = (len(tiles) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * 360, rows * 230), (14, 22, 36))
+    draw = ImageDraw.Draw(sheet)
+    for idx, (label, im) in enumerate(tiles):
+        r, col = divmod(idx, cols)
+        x, y = col * 360, r * 230
+        sheet.paste(im, (x, y))
+        draw.rectangle([x, y + 202, x + 360, y + 230], fill=(14, 42, 77))
+        draw.text((x + 8, y + 208), label[:46], fill=(242, 237, 228))
+    sheet_path = out_dir / "sheet.png"
+    sheet.save(sheet_path)
+    return sheet_path
+
+
+def run_search_mode(episode: str, queries: list[str], per_query: int) -> Path:
+    out_dir = ROOT_DIR / "out" / "broll_candidates" / episode
+    out_dir.mkdir(parents=True, exist_ok=True)
+    env = load_env_file()
+    all_rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for q in queries:
+        for row in search_all_sources(q, limit=per_query, env=env):
+            if row["id"] not in seen:
+                seen.add(row["id"])
+                all_rows.append(row)
+    cand_path = out_dir / "candidates.json"
+    cand_path.write_text(json.dumps({"episode": episode, "queries": queries, "candidates": all_rows}, indent=2), encoding="utf-8")
+    sheet = _build_contact_sheet(all_rows, out_dir)
+    print(json.dumps({"candidatesFile": str(cand_path), "count": len(all_rows), "contactSheet": str(sheet) if sheet else None}, indent=2))
+    return cand_path
+
+
+def run_trim_mode(episode: str, selections_path: Path, max_mb: float = MAX_EPISODE_MB) -> Path:
+    selections = json.loads(selections_path.read_text(encoding="utf-8"))
+    if isinstance(selections, dict):
+        selections = selections.get("selections", [])
+    raw_dir = ROOT_DIR / "out" / "broll_raw" / episode
+    media_dir = ROOT_DIR / "public" / "media" / episode
+
+    # Download all raw files keyed by URL hash first (zero stale-cache collisions)
+    prepared: list[tuple[dict[str, Any], str, Path]] = []
+    for idx, sel in enumerate(selections, start=1):
+        out_name = sel.get("outName") or f"broll_{idx:02d}.mp4"
+        if not out_name.endswith(".mp4"):
+            out_name += ".mp4"
+        raw_path = build_raw_cache_path(raw_dir, idx, out_name, sel["videoUrl"])
+        if not raw_path.exists():
+            _download_file(sel["videoUrl"], raw_path)
+        prepared.append((sel, out_name, raw_path))
+
+    existing_other = [
+        p for p in (media_dir.glob("broll_*.mp4") if media_dir.exists() else [])
+        if p.name not in {out_name for _, out_name, _ in prepared}
+    ]
+
+    # Stage trims atomically inside temp dir; retry once at higher CRF if total exceeds budget
+    with tempfile.TemporaryDirectory(prefix=f"broll_stage_{episode}_") as stage_tmp:
+        stage_dir = Path(stage_tmp)
+        staged_paths: list[Path] = []
+        manifest_clips: list[dict[str, Any]] = []
+
+        for attempt_crf_bump in (0, 4):
+            staged_paths = []
+            manifest_clips = []
+            for idx, (sel, out_name, raw_path) in enumerate(prepared, start=1):
+                dst_stage = stage_dir / out_name
+                crf = int(sel.get("crf", 23)) + attempt_crf_bump
+                meta = trim_and_grade_clip(
+                    src=raw_path,
+                    dst=dst_stage,
+                    start_sec=float(sel.get("startSec", 0.0)),
+                    duration_sec=float(sel.get("durationSec", 4.5)),
+                    vertical=bool(sel.get("vertical", False)),
+                    crf=crf,
+                )
+                staged_paths.append(dst_stage)
+                final_rel = f"public/media/{episode}/{out_name}"
+                manifest_clips.append({
+                    **meta,
+                    "file": final_rel,
+                    "id": sel.get("id", f"clip_{idx:02d}"),
+                    "source": sel.get("source", "unknown"),
+                    "license": sel.get("license", "Free Commercial / Public Domain"),
+                    "sourceUrl": sel.get("sourceUrl", ""),
+                    "query": sel.get("query", ""),
+                })
+            try:
+                enforce_episode_budget(existing_other + staged_paths, max_mb=max_mb)
+                break
+            except ValueError:
+                if attempt_crf_bump > 0:
+                    raise
+
+        # Only promote staged clips + manifest once entire combined episode budget passes
+        media_dir.mkdir(parents=True, exist_ok=True)
+        final_paths: list[Path] = []
+        for sp in staged_paths:
+            target = media_dir / sp.name
+            shutil.move(str(sp), str(target))
+            final_paths.append(target)
+
+        total_mb = round(sum(p.stat().st_size for p in (existing_other + final_paths)) / (1024 * 1024), 2)
+        manifest_path = media_dir / "broll_manifest.json"
+        manifest_path.write_text(
+            json.dumps({"episode": episode, "totalMB": total_mb, "maxMB": max_mb, "clips": manifest_clips}, indent=2),
+            encoding="utf-8",
+        )
+        print(json.dumps({"manifest": str(manifest_path), "clipCount": len(manifest_clips), "totalMB": total_mb}, indent=2))
+        return manifest_path
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Blueprint Earth v6 Free Autonomous B-Roll Fetcher")
+    ap.add_argument("--mode", choices=["search", "trim"], required=True)
+    ap.add_argument("--episode", required=True)
+    ap.add_argument("--queries", nargs="+", default=[])
+    ap.add_argument("--per-query", type=int, default=3)
+    ap.add_argument("--selections", default="")
+    ap.add_argument("--max-mb", type=float, default=MAX_EPISODE_MB)
+    args = ap.parse_args()
+    if args.mode == "search":
+        if not args.queries:
+            raise SystemExit("--queries required for --mode search")
+        run_search_mode(args.episode, args.queries, args.per_query)
+    else:
+        if not args.selections:
+            raise SystemExit("--selections required for --mode trim")
+        run_trim_mode(args.episode, Path(args.selections), max_mb=args.max_mb)
+
+
+if __name__ == "__main__":
+    main()

@@ -265,6 +265,129 @@ async def _synthesize_edge_tts(
     return word_events
 
 
+BEAT_MARKER_RE = re.compile(r"\[\[\s*BEAT\s*:\s*([A-Za-z0-9_-]+)\s*\]\]", re.IGNORECASE)
+RESIDUAL_BEAT_RE = re.compile(r"\[\[\s*beat", re.IGNORECASE)
+
+
+def parse_beat_markers(raw_text: str) -> tuple[str, list[dict[str, Any]]]:
+    """Strip [[BEAT:role]] markers before TTS synthesis and record exact wordIndex anchors."""
+    markers: list[dict[str, Any]] = []
+    clean_tokens: list[str] = []
+    pos = 0
+    for match in BEAT_MARKER_RE.finditer(raw_text):
+        before = raw_text[pos : match.start()].strip()
+        if before:
+            clean_tokens.extend(t for t in re.split(r"\s+", before) if t)
+        markers.append({
+            "id": f"b{len(markers) + 1:02d}_{match.group(1).lower()}",
+            "role": match.group(1).lower(),
+            "wordIndex": len(clean_tokens),
+        })
+        pos = match.end()
+    tail = raw_text[pos:].strip()
+    if tail:
+        clean_tokens.extend(t for t in re.split(r"\s+", tail) if t)
+    clean_text = " ".join(clean_tokens)
+    if RESIDUAL_BEAT_RE.search(clean_text):
+        raise ValueError(f"Malformed [[BEAT:...]] marker left in clean TTS text: {clean_text[:160]}")
+    return clean_text, markers
+
+
+def build_beats_from_words(
+    words: list[dict[str, Any]],
+    markers: list[dict[str, Any]],
+    total_frames: int,
+    fps: int = FPS,
+    min_beat_frames: int = 45,
+) -> list[dict[str, Any]]:
+    """Map word-anchored beat markers into contiguous, minimum-length frame spans."""
+    if total_frames <= 0:
+        return []
+    if not markers:
+        return [
+            {
+                "id": "b01_main",
+                "role": "main",
+                "startFrame": 0,
+                "endFrame": total_frames,
+                "durationFrames": total_frames,
+            }
+        ]
+
+    n = len(markers)
+    effective_min = min(min_beat_frames, max(1, total_frames // n))
+    starts: list[int] = [0]
+    for m in markers[1:]:
+        idx = min(max(0, int(m["wordIndex"])), max(0, len(words) - 1))
+        sec = float(words[idx]["startSec"]) if words else 0.0
+        starts.append(int(round(sec * fps)))
+
+    # Enforce monotonic starts with guaranteed >= effective_min frames per beat
+    for i in range(1, n):
+        starts[i] = max(starts[i], starts[i - 1] + effective_min)
+    for i in range(n - 1, 0, -1):
+        max_start = total_frames - (n - i) * effective_min
+        if starts[i] > max_start:
+            starts[i] = max_start
+    for i in range(1, n):
+        starts[i] = max(starts[i], starts[i - 1] + effective_min)
+
+    beats: list[dict[str, Any]] = []
+    for i, m in enumerate(markers):
+        s = starts[i]
+        e = starts[i + 1] if i + 1 < n else total_frames
+        beats.append({
+            "id": m["id"],
+            "role": m["role"],
+            "startFrame": s,
+            "endFrame": e,
+            "durationFrames": e - s,
+        })
+    return beats
+
+
+def align_words_with_transcribe(
+    wav_path: Path,
+    clean_text: str,
+    total_dur_sec: float,
+) -> list[dict[str, Any]]:
+    """Align words via GEMINI_TRANSCRIBE_MODEL when explicitly enabled, with deterministic fallback."""
+    if os.getenv("ENABLE_GEMINI_ALIGN", "0") == "1":
+        keys = _load_keys()
+        model = os.getenv("GEMINI_TRANSCRIBE_MODEL", "gemini-transcribe-1")
+        if keys and wav_path.exists():
+            try:
+                from google.genai import types
+
+                client = _build_client(keys[0], vertex_mode=False)
+                resp = client.models.generate_content(
+                    model=model,
+                    contents=[
+                        types.Part.from_bytes(data=wav_path.read_bytes(), mime_type="audio/wav"),
+                        "Return strict JSON list of {word, startSec, endSec} aligned to this transcript: " + clean_text,
+                    ],
+                )
+                raw = (getattr(resp, "text", "") or "").strip()
+                match = re.search(r"\[.*\]", raw, re.S)
+                if match:
+                    parsed = json.loads(match.group(0))
+                    if isinstance(parsed, list) and parsed:
+                        validated: list[dict[str, Any]] = []
+                        for row in parsed:
+                            if not isinstance(row, dict):
+                                raise ValueError("non-dict word entry")
+                            s_val = float(row["startSec"])
+                            e_val = float(row.get("endSec", s_val))
+                            w_str = str(row.get("word", "")).strip()
+                            if w_str and s_val >= 0.0 and e_val >= s_val:
+                                validated.append({"word": w_str, "startSec": round(s_val, 3), "endSec": round(e_val, 3)})
+                        if validated:
+                            return validated
+            except Exception:
+                pass
+    return _weighted_word_timestamps(clean_text, total_dur_sec)
+
+
 def _weighted_word_timestamps(text: str, total_dur_sec: float) -> list[dict[str, Any]]:
     """Deterministic punctuation-weighted word timestamps when ASR timestamps are unavailable."""
     tokens = [w for w in re.split(r"\s+", text.strip()) if w]
@@ -299,6 +422,7 @@ def synthesize_segment(
     prefer_gemini: bool = True,
 ) -> dict[str, Any]:
     """Synthesize a paragraph/segment using 8-account Gemini TTS rotation, falling back to edge-tts."""
+    clean_text, beat_markers = parse_beat_markers(text)
     dst_wav.parent.mkdir(parents=True, exist_ok=True)
     keys = _load_keys()
     primary_model = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
@@ -320,7 +444,7 @@ def synthesize_segment(
                     try:
                         audio_bytes, mime = _synthesize_gemini_tts_once(
                             api_key=api_key,
-                            text=text,
+                            text=clean_text,
                             voice=voice,
                             style=style,
                             model=model,
@@ -335,12 +459,20 @@ def synthesize_segment(
                         state["rr_index"] = (idx + 1) % len(keys)
                         state["calls"][key_id] = int(state["calls"].get(key_id, 0)) + 1
                         _save_quota_state(state)
-                        return {
+                        words = align_words_with_transcribe(dst_wav, clean_text, dur)
+                        out_meta: dict[str, Any] = {
                             "engine": f"gemini:{model}:{'vertex' if vmode else 'aistudio'}",
                             "account": key_id,
                             "durationSec": round(dur, 3),
-                            "words": _weighted_word_timestamps(text, dur),
+                            "words": words,
                         }
+                        if beat_markers:
+                            out_meta["beats"] = build_beats_from_words(
+                                words=words,
+                                markers=beat_markers,
+                                total_frames=int(round(dur * FPS)),
+                            )
+                        return out_meta
                     except Exception as exc:
                         err_str = str(exc)
                         last_errors.append(f"{key_id}/{model}/v={vmode}: {err_str[:160]}")
@@ -364,7 +496,7 @@ def synthesize_segment(
     edge_pitch = "-2Hz" if archival_filter else "-1Hz"
     words = asyncio.run(
         _synthesize_edge_tts(
-            text=text,
+            text=clean_text,
             dst_wav=dst_wav,
             voice=edge_voice,
             rate=edge_rate,
@@ -374,14 +506,21 @@ def synthesize_segment(
     )
     dur = _probe_wav_duration(dst_wav)
     if not words:
-        words = _weighted_word_timestamps(text, dur)
-    return {
+        words = _weighted_word_timestamps(clean_text, dur)
+    fallback_meta: dict[str, Any] = {
         "engine": f"edge-tts:{edge_voice}",
         "account": "fallback",
         "durationSec": round(dur, 3),
         "words": words,
         "geminiErrors": last_errors[:6],
     }
+    if beat_markers:
+        fallback_meta["beats"] = build_beats_from_words(
+            words=words,
+            markers=beat_markers,
+            total_frames=int(round(dur * FPS)),
+        )
+    return fallback_meta
 
 
 def concat_wavs_with_gaps(

@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Blueprint Earth v6 — Live Market-Driven Topic Scout (Zero-Key YouTube Outliers + Google Trends + Reddit).
+
+Runs identically on local Windows (`scripts/topic_scout_v2.py`) and 24/7 Singapore VPS
+(`/srv/blueprint-earth-worker/topic_scout.py`), reading canonical `episode_registry.json`
+to exclude completed episodes and enforce non-repeating opening archetypes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import re
+import statistics
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+USER_AGENT = "BlueprintEarthTopicScout/6.0 (+https://youtube.com/@itsBlueprintEarth)"
+
+DEFAULT_YT_CHANNELS: list[dict[str, str]] = [
+    {"name": "Real Engineering", "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg"},
+    {"name": "The B1M", "channelId": "UC6n8I1UDTKP1IWjQMg6_TwA"},
+    {"name": "Practical Engineering", "channelId": "UCMOqf8ab-42UUQIdVoKwjlQ"},
+    {"name": "Veritasium", "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA"},
+    {"name": "Neo", "channelId": "UCtYKe7-XbaDjpUwcU5x0bLg"},
+    {"name": "Kurzgesagt", "channelId": "UCsXVk37bltHxD1rDPwtNM8Q"},
+    {"name": "Johnny Harris", "channelId": "UCmGSJVG3mCRXVOP4yZrU1Dw"},
+    {"name": "Mustard", "channelId": "UC1ZBQ-F-yktYD4m5AzM6pww"},
+    {"name": "Cleo Abram", "channelId": "UC415bOPUcGSktuz4MgBhNZA"},
+    {"name": "Wendover Productions", "channelId": "UC9RM-iSvTu1uPJb8X5yp3EQ"},
+]
+
+SUBREDDITS = ["engineering", "megaprojects", "energy", "InfrastructurePorn"]
+
+HIGH_RPM_KEYWORDS = {
+    "nuclear", "reactor", "semiconductor", "chip", "ai", "data center", "datacenter",
+    "grid", "battery", "fusion", "rocket", "starship", "submarine", "carrier",
+    "canal", "dam", "tunnel", "bridge", "pipeline", "cable", "satellite", "quantum",
+    "turbine", "aircraft", "jet", "stealth", "hypersonic", "mining", "oil", "power",
+    "geothermal", "hydro", "solar", "laser", "robotics", "lithography", "silicon",
+}
+
+VISUAL_PHYSICS_KEYWORDS = {
+    "deep", "underwater", "underground", "pressure", "vacuum", "plasma", "lift",
+    "tunnel", "dam", "flood", "cathedral", "reactor", "turbine", "stealth",
+    "catch", "launch", "orbit", "hyper", "cryo", "coldest", "hottest", "giant",
+    "mega", "bridge", "elevator", "gravity", "magnetic", "laser", "mirror",
+    "submarine", "trench", "fault", "earthquake", "vault", "ship", "tower",
+}
+
+STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "how", "why", "what",
+    "into", "over", "under", "most", "world", "worlds", "only", "one", "made",
+    "company", "ships", "built", "build", "insane", "engineering", "actually",
+}
+
+
+def _fetch_text(url: str, timeout: int = 15) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def score_candidate(market_velocity: float, rpm_tier: float, visual_physics: float) -> float:
+    """Weighted Blueprint Earth v6 score: 40% Market Velocity + 30% RPM + 30% Visual Physics."""
+    raw = 0.40 * float(market_velocity) + 0.30 * float(rpm_tier) + 0.30 * float(visual_physics)
+    return round(max(0.0, min(100.0, raw)), 2)
+
+
+def _has_keyword(text_lower: str, keywords: set[str]) -> list[str]:
+    return [kw for kw in keywords if re.search(rf"\b{re.escape(kw)}\b", text_lower)]
+
+
+def _stem_token(tok: str) -> str:
+    if len(tok) > 4 and tok.endswith("s") and not tok.endswith("ss"):
+        return tok[:-1]
+    return tok
+
+
+def _tokenize_title(title: str) -> set[str]:
+    words = re.findall(r"[a-z]+", title.lower())
+    return {_stem_token(w) for w in words if len(w) >= 3 and w not in STOPWORDS}
+
+
+DISTINCTIVE_ENTITIES = {"asml", "euv", "panama", "cern", "lhc", "starship", "g-cans", "tokamak", "iter"}
+
+
+def _is_already_covered(title: str, completed_titles: list[str]) -> bool:
+    cand_toks = _tokenize_title(title)
+    if not cand_toks:
+        return False
+    cand_low = title.lower()
+    for done in completed_titles:
+        done_toks = _tokenize_title(done)
+        if not done_toks:
+            continue
+        done_low = done.lower()
+        # Match distinctive named entities directly (e.g. ASML, Panama Canal)
+        for ent in DISTINCTIVE_ENTITIES:
+            if re.search(rf"\b{re.escape(ent)}\b", cand_low) and re.search(rf"\b{re.escape(ent)}\b", done_low):
+                return True
+        overlap = cand_toks & done_toks
+        if len(overlap) >= 2 and (len(overlap) / min(len(cand_toks), len(done_toks))) >= 0.35:
+            return True
+    return False
+
+
+def _estimate_rpm_and_visual(title: str) -> tuple[float, float]:
+    low = title.lower()
+    rpm_hits = len(_has_keyword(low, HIGH_RPM_KEYWORDS))
+    vis_hits = len(_has_keyword(low, VISUAL_PHYSICS_KEYWORDS))
+    rpm = min(98.0, 58.0 + rpm_hits * 14.0)
+    vis = min(98.0, 55.0 + vis_hits * 15.0)
+    return rpm, vis
+
+
+def _extract_broll_queries(title: str) -> list[str]:
+    toks = [w for w in re.findall(r"[A-Za-z]+", title) if w.lower() not in STOPWORDS and len(w) >= 4]
+    if len(toks) >= 4:
+        return [" ".join(toks[:2]).lower(), " ".join(toks[2:4]).lower()]
+    if toks:
+        return [" ".join(toks[:2]).lower(), "industrial engineering"]
+    return ["megastructure engineering", "industrial machinery"]
+
+
+def _parse_iso_dt(raw: str) -> datetime:
+    try:
+        return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except Exception:
+        return datetime.now(timezone.utc)
+
+
+def fetch_youtube_channel_outliers(
+    channels: list[dict[str, str]] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch official YouTube Atom XML feeds and compute views/day outlier velocity."""
+    targets = channels if channels is not None else DEFAULT_YT_CHANNELS
+    now = datetime.now(timezone.utc)
+    ns = {
+        "atom": "http://www.w3.org/2005/Atom",
+        "yt": "http://www.youtube.com/xml/schemas/2015",
+        "media": "http://search.yahoo.com/mrss/",
+    }
+    all_candidates: list[dict[str, Any]] = []
+    feed_status: dict[str, Any] = {}
+
+    for ch in targets:
+        cname = ch["name"]
+        cid = ch["channelId"]
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+        try:
+            xml_text = _fetch_text(url, timeout=15)
+            root = ET.fromstring(xml_text)
+        except Exception as exc:
+            feed_status[cname] = {"error": str(exc)}
+            continue
+
+        entries_raw: list[dict[str, Any]] = []
+        for entry in root.findall("atom:entry", ns)[:12]:
+            title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
+            link_el = entry.find("atom:link", ns)
+            link = link_el.attrib.get("href", "") if link_el is not None else ""
+            pub_raw = entry.findtext("atom:published", default="", namespaces=ns) or ""
+            pub_dt = _parse_iso_dt(pub_raw)
+            age_days = max(0.5, (now - pub_dt).total_seconds() / 86400.0)
+            stat_el = entry.find(".//media:statistics", ns)
+            views = int(stat_el.attrib.get("views", "0")) if stat_el is not None else 0
+            vpd = views / age_days
+            if title and "#shorts" not in title.lower():
+                entries_raw.append({
+                    "title": title,
+                    "source": f"youtube:{cname}",
+                    "sourceUrl": link,
+                    "publishedUtc": pub_dt.isoformat(),
+                    "views": views,
+                    "viewsPerDay": round(vpd, 1),
+                })
+
+        if not entries_raw:
+            feed_status[cname] = {"count": 0}
+            continue
+
+        median_vpd = max(1.0, statistics.median([e["viewsPerDay"] for e in entries_raw]))
+        for e in entries_raw:
+            outlier_ratio = e["viewsPerDay"] / median_vpd
+            # Combine absolute views/day log scale + outlier ratio relative to channel baseline
+            vel = min(100.0, 35.0 + min(35.0, math.log10(max(10.0, e["viewsPerDay"])) * 7.0) + min(30.0, outlier_ratio * 14.0))
+            rpm, vis = _estimate_rpm_and_visual(e["title"])
+            all_candidates.append({
+                **e,
+                "outlierRatio": round(outlier_ratio, 2),
+                "marketVelocity": round(vel, 2),
+                "rpmTier": round(rpm, 2),
+                "visualPhysicsPotential": round(vis, 2),
+                "totalScore": score_candidate(vel, rpm, vis),
+            })
+        feed_status[cname] = {"count": len(entries_raw), "medianViewsPerDay": round(median_vpd, 1)}
+
+    return all_candidates, feed_status
+
+
+def fetch_google_trends_rising() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    url = "https://trends.google.com/trending/rss?geo=US"
+    try:
+        xml_text = _fetch_text(url, timeout=12)
+        root = ET.fromstring(xml_text)
+    except Exception as exc:
+        return [], {"error": str(exc)}
+
+    out: list[dict[str, Any]] = []
+    for item in root.findall(".//item")[:25]:
+        title = (item.findtext("title") or "").strip()
+        if not title:
+            continue
+        low = title.lower()
+        if not _has_keyword(low, HIGH_RPM_KEYWORDS | VISUAL_PHYSICS_KEYWORDS):
+            continue
+        rpm, vis = _estimate_rpm_and_visual(title)
+        vel = 84.0
+        out.append({
+            "title": title,
+            "source": "google_trends",
+            "sourceUrl": (item.findtext("link") or url).strip(),
+            "views": 0,
+            "viewsPerDay": 0.0,
+            "outlierRatio": 1.5,
+            "marketVelocity": vel,
+            "rpmTier": round(rpm, 2),
+            "visualPhysicsPotential": round(vis, 2),
+            "totalScore": score_candidate(vel, rpm, vis),
+        })
+    return out, {"matchedCount": len(out)}
+
+
+def fetch_reddit_engineering() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    status: dict[str, Any] = {}
+    for sub in SUBREDDITS:
+        url = f"https://www.reddit.com/r/{sub}/top.json?t=week&limit=8"
+        try:
+            data = json.loads(_fetch_text(url, timeout=12))
+            posts = ((data.get("data") or {}).get("children") or [])
+        except Exception as exc:
+            status[f"r/{sub}"] = {"error": str(exc)}
+            continue
+        matched = 0
+        for p in posts:
+            d = p.get("data") or {}
+            title = (d.get("title") or "").strip()
+            ups = int(d.get("ups") or 0)
+            if not title or ups < 150:
+                continue
+            rpm, vis = _estimate_rpm_and_visual(title)
+            vel = min(92.0, 48.0 + math.log10(max(100, ups)) * 12.0)
+            out.append({
+                "title": title,
+                "source": f"reddit:r/{sub}",
+                "sourceUrl": f"https://www.reddit.com{d.get('permalink', '')}",
+                "views": ups,
+                "viewsPerDay": round(ups / 7.0, 1),
+                "outlierRatio": round(ups / 1000.0, 2),
+                "marketVelocity": round(vel, 2),
+                "rpmTier": round(rpm, 2),
+                "visualPhysicsPotential": round(vis, 2),
+                "totalScore": score_candidate(vel, rpm, vis),
+            })
+            matched += 1
+        status[f"r/{sub}"] = {"count": matched}
+    return out, status
+
+
+def run_scout(
+    registry_path: Path,
+    out_path: Path,
+    channels: list[dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    reg = json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists() else {}
+    archetypes: list[str] = reg.get("openingArchetypes") or [
+        "LiveFootageKineticSlam",
+        "MacroPortalZoom",
+        "TelemetryCountdownHook",
+        "SplitCompareReveal",
+        "BlueprintUnfoldStage",
+    ]
+    episodes: list[dict[str, Any]] = reg.get("episodes") or []
+    completed_eps = [ep for ep in episodes if ep.get("status") == "completed"]
+    completed_ids = [ep["id"] for ep in completed_eps]
+    completed_titles = [ep["title"] for ep in completed_eps if ep.get("title")]
+    last_archetype = completed_eps[-1].get("openingArchetype", "") if completed_eps else ""
+    eligible_archetypes = [a for a in archetypes if a != last_archetype] or archetypes
+
+    yt_rows, yt_status = fetch_youtube_channel_outliers(channels=channels)
+    gt_rows, gt_status = fetch_google_trends_rising()
+    rd_rows, rd_status = fetch_reddit_engineering()
+
+    raw_all = yt_rows + gt_rows + rd_rows
+    filtered: list[dict[str, Any]] = []
+    seen_norm: set[str] = set()
+    for row in sorted(raw_all, key=lambda r: r["totalScore"], reverse=True):
+        if _is_already_covered(row["title"], completed_titles):
+            continue
+        norm = re.sub(r"[^a-z0-9]+", "", row["title"].lower())[:48]
+        if norm in seen_norm:
+            continue
+        seen_norm.add(norm)
+        idx = len(filtered)
+        filtered.append({
+            **row,
+            "suggestedOpeningArchetype": eligible_archetypes[idx % len(eligible_archetypes)],
+            "brollQueries": _extract_broll_queries(row["title"]),
+        })
+        if len(filtered) >= 15:
+            break
+
+    # On total transient network outage, preserve prior non-empty rankedCandidates instead of wiping queue
+    preserved_prior = False
+    if not filtered and out_path.exists():
+        try:
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            if prev.get("rankedCandidates"):
+                filtered = prev["rankedCandidates"]
+                preserved_prior = True
+        except Exception:
+            pass
+
+    curated_backlog = [
+        {
+            "id": f"ep{len(completed_ids) + idx + 1:02d}",
+            "title": c["title"],
+            "rpmTier": f"Score {c.get('totalScore', 0)} ({c.get('source', 'cached')})",
+            "suggestedOpeningArchetype": c.get("suggestedOpeningArchetype", eligible_archetypes[idx % len(eligible_archetypes)]),
+        }
+        for idx, c in enumerate(filtered[:5])
+    ]
+
+    payload = {
+        "updatedUtc": datetime.now(timezone.utc).isoformat(),
+        "completedEpisodes": completed_ids,
+        "lastOpeningArchetype": last_archetype,
+        "preservedPriorCandidates": preserved_prior,
+        "curatedBacklog": curated_backlog,
+        "rankedCandidates": filtered,
+        "liveFeeds": {
+            "youtubeBenchmarks": yt_status,
+            "googleTrends": gt_status,
+            "reddit": rd_status,
+        },
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = out_path.with_suffix(".tmp")
+    tmp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    os.replace(tmp_path, out_path)
+    return payload
+
+
+def main() -> None:
+    default_root = Path(__file__).resolve().parent.parent
+    vps_reg = Path("/srv/blueprint-earth-worker/episode_registry.json")
+    default_reg = vps_reg if vps_reg.exists() else (default_root / "data" / "episode_registry.json")
+    default_out = (
+        Path("/srv/blueprint-earth-worker/topic_queue.json")
+        if Path("/srv/blueprint-earth-worker").exists()
+        else (default_root / "out" / "topic_queue.json")
+    )
+    ap = argparse.ArgumentParser(description="Blueprint Earth v6 Live Market Topic Scout")
+    ap.add_argument("--registry", type=Path, default=default_reg)
+    ap.add_argument("--out", type=Path, default=default_out)
+    args = ap.parse_args()
+
+    payload = run_scout(registry_path=args.registry, out_path=args.out)
+    top5 = [
+        {
+            "score": c["totalScore"],
+            "source": c["source"],
+            "views": c["views"],
+            "outlier": c["outlierRatio"],
+            "archetype": c["suggestedOpeningArchetype"],
+            "title": c["title"],
+        }
+        for c in payload["rankedCandidates"][:5]
+    ]
+    print(json.dumps({"out": str(args.out), "rankedCount": len(payload["rankedCandidates"]), "top5": top5}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
