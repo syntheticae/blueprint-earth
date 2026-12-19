@@ -8,7 +8,7 @@
 
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { EDITORIAL, FONTS } from "../../design/tokens";
+import { EDITORIAL, FONTS, SAFE_9X16 } from "../../design/tokens";
 import { CinemaMediaPlate } from "../CinemaCameraRig";
 
 const CLAMP = {
@@ -44,8 +44,8 @@ export const LiveFootageKineticSlam: React.FC<{
       <div
         style={{
           position: "absolute",
-          left: vertical ? 56 : 96,
-          right: vertical ? 110 : 120,
+          left: vertical ? SAFE_9X16.left : 96,
+          right: vertical ? SAFE_9X16.right : 120,
           top: vertical ? 210 : 190,
         }}
       >
@@ -96,7 +96,7 @@ export const MacroPortalZoom: React.FC<{
       <AbsoluteFill style={{ clipPath: `circle(${radius}% at 50% 50%)`, transform: `scale(${zoom})` }}>
         <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-out" darken={0.34} lightBeam="bone" particles={false} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: vertical ? 56 : 96, bottom: vertical ? 290 : 152 }}>
+      <div style={{ position: "absolute", left: vertical ? SAFE_9X16.left : 96, right: vertical ? SAFE_9X16.right : 96, bottom: vertical ? 290 : 152 }}>
         <div
           style={{
             display: "inline-block",

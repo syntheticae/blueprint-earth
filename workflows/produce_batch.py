@@ -14,11 +14,37 @@ Invoked via Antigravity's `run_workflow` tool:
   )
 """
 
+import json
+from pathlib import Path
+
 episodes = args.get("episodes", [])
 dispatch_cloud = bool(args.get("dispatch_cloud", True))
 
 if not episodes:
     raise ValueError("Provide args['episodes'] as a list of {id, title, new_technique} dicts.")
+
+# Pre-assign distinct non-repeating openingArchetype per episode BEFORE parallel fan-out
+_reg_path = Path("D:/Project/Facebook/BlueprintEarth/data/episode_registry.json")
+_reg = json.loads(_reg_path.read_text(encoding="utf-8")) if _reg_path.exists() else {}
+_pool = _reg.get("openingArchetypes") or [
+    "LiveFootageKineticSlam",
+    "MacroPortalZoom",
+    "TelemetryCountdownHook",
+    "SplitCompareReveal",
+    "BlueprintUnfoldStage",
+]
+_completed_eps = [e for e in (_reg.get("episodes") or []) if e.get("status") == "completed"]
+_prev_archetype = _completed_eps[-1].get("openingArchetype", "") if _completed_eps else ""
+_used_in_batch: list[str] = []
+for _ep in episodes:
+    requested = _ep.get("opening_archetype") or _ep.get("openingArchetype")
+    if requested and requested in _pool and requested != _prev_archetype and requested not in _used_in_batch:
+        chosen = requested
+    else:
+        chosen = next((a for a in _pool if a != _prev_archetype and a not in _used_in_batch), _pool[0])
+    _ep["assigned_archetype"] = chosen
+    _prev_archetype = chosen
+    _used_in_batch.append(chosen)
 
 phase("1. Parallel Pre-Production (Scripts + 8-Acct TTS + Cutouts + TSX + Still QA Grids)")
 
@@ -27,6 +53,7 @@ async def build_and_critique_episode(ep: dict) -> dict:
     ep_id = ep["id"]
     title = ep["title"]
     new_tech = ep.get("new_technique", "One brand-new elevated tactile motion mechanic")
+    assigned_archetype = ep["assigned_archetype"]
 
     builder = agent(
         prompt=(
@@ -40,9 +67,9 @@ async def build_and_critique_episode(ep: dict) -> dict:
             "(instead export a self-contained `<EpXXCompositions />` React fragment from "
             f"`src/episodes/{ep_id}/compositions.tsx` so Phase 2 wires all episodes into src/Root.tsx cleanly).\n"
             "Mandatory v6 Hybrid Cinema standards:\n"
-            "- Canonical Registry & Opening Rotation: Read `data/episode_registry.json` FIRST. Choose an `openingArchetype` from "
-            "`[LiveFootageKineticSlam, MacroPortalZoom, TelemetryCountdownHook, SplitCompareReveal, BlueprintUnfoldStage]` that NEVER repeats "
-            "the previous episode's archetype. ZERO cream/beige newspaper (`TiltShiftNewspaperSpread`) on Frame 0 of teasers or the first 25s of Ch01 "
+            "- Canonical Registry & Opening Rotation: Your batch-assigned `openingArchetype` is `" + assigned_archetype + "` "
+            "(pre-validated against `data/episode_registry.json` so parallel sibling episodes never collide). Use `" + assigned_archetype + "` from "
+            "`src/components/v6/OpeningArchetypes.tsx`. ZERO cream/beige newspaper (`TiltShiftNewspaperSpread`) on Frame 0 of teasers or the first 25s of Ch01 "
             "(ban cream broadsheets 0x on modern tech/cleanroom/aerospace/energy topics; max 1x mid-episode ONLY for authentic historical print).\n"
             "- 100% Free Moving B-Roll (`scripts/broll_fetcher.py`): Run non-interactive `--mode search` then visually inspect candidates via `read_file` "
             "and run `--mode trim` to produce >= 4 pre-graded muted 30fps H.264 clips (`<= 18 MB/ep` total) in `public/media/" + ep_id + "/broll_*.mp4` "
@@ -103,7 +130,7 @@ async def build_and_critique_episode(ep: dict) -> dict:
         prompt=(
             "You are a ruthless Netflix/Vox/Johnny Harris/Real Engineering Art Director reviewing Blueprint Earth v6 pre-render stills & manifests. "
             "Inspect EVERY image via read_file plus `public/media/<ep>/broll_manifest.json` and `data/episode_registry.json`, scoring 0-100 across 5 axes (20 pts each): "
-            "(1) Anti-Monotony Opening & Moving B-Roll (AUTO-FAIL if ANY cream newspaper appears on Frame 0 teasers or first 25s of Ch01, if `openingArchetype` repeats prior episode, or if < 4 verified free B-roll clips exist in `broll_manifest.json`), "
+            "(1) Anti-Monotony Opening & Moving B-Roll (AUTO-FAIL if ANY cream newspaper appears on Frame 0 teasers or first 25s of Ch01, if opening does not match assigned `openingArchetype` `" + assigned_archetype + "`, or if < 4 verified free B-roll clips exist in `public/media/" + ep_id + "/broll_manifest.json`), "
             "(2) Show-How-It-Works Physics Simulators & Grounded Cutouts (>= 2 custom animated MechanismSimKit simulations, grounded shadows/light-wrap, max 1-2 uses/cutout, zero double-subject ghosting or green halo), "
             "(3) Theme-First Bespoke Thumbnail & Unified Lockup (visual medium matches topic with ZERO forced templates/grunge/pasted CG cutouts; "
             "strictly Navy #0E2A4D + Pitch Black #111318 + Warm Cream #F2EDE4; unified tight 2-tier bold typography lockup using brushed Navy ribbon with ZERO disconnected top/bottom text split "
@@ -179,7 +206,7 @@ if approved_items and dispatch_cloud:
         prompt=(
             "You are the Blueprint Earth Release Integrator & Cloud Render Dispatcher.\n"
             "Working in D:/Project/Facebook/BlueprintEarth:\n"
-            "1. Wire every approved episode's `compositions.tsx` cleanly into `src/Root.tsx`.\n"
+            "1. Wire every approved episode's `compositions.tsx` cleanly into `src/Root.tsx` and append each episode's `{id, title, status: 'in_progress', pipelineVersion: 'v6', openingArchetype, signatureTechniques}` record to `data/episode_registry.json` (marked `completed` after final QA).\n"
             "2. Run `npx tsc --noEmit` and verify zero TypeScript errors.\n"
             "3. Verify audio files for the new episodes are compact 256kbps `.mp3` (no large `.wav` tracked in public/audio/ep02+).\n"
             "4. Stage and commit ONLY the new episode source/media/audio/scripts/Final thumbnails & metadata "

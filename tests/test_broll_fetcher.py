@@ -74,8 +74,67 @@ class TestBrollFetcher(unittest.TestCase):
 
         self.assertTrue(broll_fetcher.is_wikimedia_license_allowed("Public domain"))
         self.assertTrue(broll_fetcher.is_wikimedia_license_allowed("CC0 1.0 Universal"))
+        self.assertFalse(broll_fetcher.is_wikimedia_license_allowed("Not public domain"))
+        self.assertFalse(broll_fetcher.is_wikimedia_license_allowed("Non-public domain archival"))
         self.assertFalse(broll_fetcher.is_wikimedia_license_allowed("CC BY-SA 4.0"))
         self.assertFalse(broll_fetcher.is_wikimedia_license_allowed("CC BY-NC-ND 3.0"))
+
+    def test_raw_cache_path_changes_when_url_changes_and_preserves_ext(self) -> None:
+        import broll_fetcher
+
+        p1 = broll_fetcher.build_raw_cache_path(
+            pathlib.Path("/tmp/raw"), 1, "broll_01.mp4", "https://example.com/a.mp4"
+        )
+        p2 = broll_fetcher.build_raw_cache_path(
+            pathlib.Path("/tmp/raw"), 1, "broll_01.mp4", "https://example.com/b.webm"
+        )
+        self.assertNotEqual(p1, p2)
+        self.assertEqual(p2.suffix, ".webm")
+
+    def test_download_file_aborts_on_oversized_content_length(self) -> None:
+        import broll_fetcher
+
+        class FakeResp:
+            headers = {"Content-Length": str(500 * 1024 * 1024)}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n): return b""
+
+        with tempfile.TemporaryDirectory() as td:
+            dst = pathlib.Path(td) / "big.mp4"
+            with mock.patch("urllib.request.urlopen", return_value=FakeResp()):
+                with self.assertRaises(ValueError):
+                    broll_fetcher._download_file("https://example.com/huge.mp4", dst, max_bytes=50 * 1024 * 1024)
+            self.assertFalse(dst.exists())
+
+    def test_run_trim_mode_atomic_on_budget_failure_leaves_no_orphans(self) -> None:
+        import broll_fetcher
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = pathlib.Path(td)
+            sel_path = td_path / "sel.json"
+            sel_path.write_text(json.dumps([
+                {"id": "c1", "outName": "broll_01.mp4", "videoUrl": "https://example.com/v1.mp4", "source": "pixabay"}
+            ]), encoding="utf-8")
+
+            def fake_dl(url, dst, timeout=90, max_bytes=None):
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(b"raw")
+                return dst
+
+            def fake_trim(src, dst, start_sec=0.0, duration_sec=4.5, vertical=False, crf=23):
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(b"\0" * (2 * 1024 * 1024))
+                return {"file": dst.name, "startSec": start_sec, "durationSec": duration_sec, "vertical": vertical, "sizeBytes": dst.stat().st_size}
+
+            with mock.patch.object(broll_fetcher, "ROOT_DIR", td_path), \
+                 mock.patch.object(broll_fetcher, "_download_file", side_effect=fake_dl), \
+                 mock.patch.object(broll_fetcher, "trim_and_grade_clip", side_effect=fake_trim):
+                with self.assertRaises(ValueError):
+                    broll_fetcher.run_trim_mode("ep99", sel_path, max_mb=0.5)
+                media_dir = td_path / "public" / "media" / "ep99"
+                leftover = list(media_dir.glob("broll_*.mp4")) if media_dir.exists() else []
+                self.assertEqual(leftover, [], "Failed budget trim must NOT leave orphan broll_*.mp4 files in media_dir")
 
     def test_enforce_episode_budget_rejects_oversize(self) -> None:
         import broll_fetcher

@@ -84,6 +84,7 @@ class TestV6Governance(unittest.TestCase):
             "entry.ts",
             "MechanismSimKit",
             "cream",
+            "assigned_archetype",
         ):
             self.assertIn(token, src, f"produce_batch.py missing required v6 requirement: {token}")
 

@@ -265,35 +265,32 @@ async def _synthesize_edge_tts(
     return word_events
 
 
-BEAT_MARKER_RE = re.compile(r"\[\[BEAT:([A-Za-z0-9_-]+)\]\]")
+BEAT_MARKER_RE = re.compile(r"\[\[\s*BEAT\s*:\s*([A-Za-z0-9_-]+)\s*\]\]", re.IGNORECASE)
+RESIDUAL_BEAT_RE = re.compile(r"\[\[\s*beat", re.IGNORECASE)
 
 
 def parse_beat_markers(raw_text: str) -> tuple[str, list[dict[str, Any]]]:
     """Strip [[BEAT:role]] markers before TTS synthesis and record exact wordIndex anchors."""
     markers: list[dict[str, Any]] = []
     clean_tokens: list[str] = []
-    for raw_tok in re.split(r"\s+", raw_text.strip()):
-        if not raw_tok:
-            continue
-        pos = 0
-        remainder_parts: list[str] = []
-        for match in BEAT_MARKER_RE.finditer(raw_tok):
-            before = raw_tok[pos : match.start()]
-            if before:
-                remainder_parts.append(before)
-            markers.append({
-                "id": f"b{len(markers) + 1:02d}_{match.group(1)}",
-                "role": match.group(1),
-                "wordIndex": len(clean_tokens) + (1 if remainder_parts else 0),
-            })
-            pos = match.end()
-        tail = raw_tok[pos:]
-        if tail:
-            remainder_parts.append(tail)
-        joined = "".join(remainder_parts).strip()
-        if joined:
-            clean_tokens.append(joined)
-    return " ".join(clean_tokens), markers
+    pos = 0
+    for match in BEAT_MARKER_RE.finditer(raw_text):
+        before = raw_text[pos : match.start()].strip()
+        if before:
+            clean_tokens.extend(t for t in re.split(r"\s+", before) if t)
+        markers.append({
+            "id": f"b{len(markers) + 1:02d}_{match.group(1).lower()}",
+            "role": match.group(1).lower(),
+            "wordIndex": len(clean_tokens),
+        })
+        pos = match.end()
+    tail = raw_text[pos:].strip()
+    if tail:
+        clean_tokens.extend(t for t in re.split(r"\s+", tail) if t)
+    clean_text = " ".join(clean_tokens)
+    if RESIDUAL_BEAT_RE.search(clean_text):
+        raise ValueError(f"Malformed [[BEAT:...]] marker left in clean TTS text: {clean_text[:160]}")
+    return clean_text, markers
 
 
 def build_beats_from_words(
@@ -374,8 +371,18 @@ def align_words_with_transcribe(
                 match = re.search(r"\[.*\]", raw, re.S)
                 if match:
                     parsed = json.loads(match.group(0))
-                    if isinstance(parsed, list) and parsed and "startSec" in parsed[0]:
-                        return parsed
+                    if isinstance(parsed, list) and parsed:
+                        validated: list[dict[str, Any]] = []
+                        for row in parsed:
+                            if not isinstance(row, dict):
+                                raise ValueError("non-dict word entry")
+                            s_val = float(row["startSec"])
+                            e_val = float(row.get("endSec", s_val))
+                            w_str = str(row.get("word", "")).strip()
+                            if w_str and s_val >= 0.0 and e_val >= s_val:
+                                validated.append({"word": w_str, "startSec": round(s_val, 3), "endSec": round(e_val, 3)})
+                        if validated:
+                            return validated
             except Exception:
                 pass
     return _weighted_word_timestamps(clean_text, total_dur_sec)

@@ -140,6 +140,44 @@ class TestTopicScoutV2(unittest.TestCase):
             top = payload["rankedCandidates"][0]
             self.assertNotEqual(top["suggestedOpeningArchetype"], "LiveFootageKineticSlam")
 
+    def test_word_boundary_keywords_and_entity_dedup(self) -> None:
+        import topic_scout_v2
+
+        # "Main", "Daily", "Claim" must NOT match "ai"; "Damage" must NOT match "dam"
+        rpm_noise, vis_noise = topic_scout_v2._estimate_rpm_and_visual("Main Street Daily Claim After Storm Damage")
+        self.assertEqual(rpm_noise, 58.0)
+        self.assertEqual(vis_noise, 55.0)
+
+        # Must detect completed ASML & Panama Canal topics even with varied phrasing
+        completed = [
+            "How the Panama Canal Lifts 100,000-Ton Ships Over Mountains Without Pumps",
+            "Why the World's Most Important Machine Is Made by Only One Company (ASML EUV)",
+        ]
+        self.assertTrue(topic_scout_v2._is_already_covered("How ASML Makes the Most Advanced Chip Machines", completed))
+        self.assertTrue(topic_scout_v2._is_already_covered("Inside the 5 Billion Expansion of the Panama Canal Locks", completed))
+
+    def test_total_feed_outage_preserves_prior_queue_and_ignores_draft_last_archetype(self) -> None:
+        import topic_scout_v2
+
+        with tempfile.TemporaryDirectory() as td:
+            reg_path = pathlib.Path(td) / "reg.json"
+            reg_path.write_text(json.dumps({
+                "schemaVersion": 1,
+                "openingArchetypes": ["LiveFootageKineticSlam", "MacroPortalZoom"],
+                "episodes": [
+                    {"id": "ep04", "title": "Done", "status": "completed", "openingArchetype": "LiveFootageKineticSlam"},
+                    {"id": "ep05", "title": "Draft", "status": "draft", "openingArchetype": "MacroPortalZoom"},
+                ],
+            }), encoding="utf-8")
+            out_path = pathlib.Path(td) / "topic_queue.json"
+            prior = {"rankedCandidates": [{"title": "Preserved Prior Topic", "totalScore": 85.0}]}
+            out_path.write_text(json.dumps(prior), encoding="utf-8")
+
+            with mock.patch.object(topic_scout_v2, "_fetch_text", side_effect=TimeoutError("all offline")):
+                payload = topic_scout_v2.run_scout(registry_path=reg_path, out_path=out_path, channels=[{"name": "X", "channelId": "UC1"}])
+            self.assertEqual(payload["lastOpeningArchetype"], "LiveFootageKineticSlam")
+            self.assertEqual(payload["rankedCandidates"][0]["title"], "Preserved Prior Topic")
+
 
 if __name__ == "__main__":
     unittest.main()

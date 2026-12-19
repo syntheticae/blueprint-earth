@@ -51,3 +51,9 @@ test("CinemaMediaPlate defaults gradeFilter to undefined for zero-cost pre-grade
   const src = fs.readFileSync(path.join(ROOT, "src", "components", "CinemaCameraRig.tsx"), "utf-8");
   assert.equal(src.includes('gradeFilter = "contrast(1.06) saturate(1.08)"'), false, "Remove default CSS gradeFilter overhead");
 });
+
+test("OpeningArchetypes respects SAFE_9X16 right-rail margin on vertical layouts", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "OpeningArchetypes.tsx"), "utf-8");
+  assert.ok(src.includes("SAFE_9X16"), "OpeningArchetypes must import and apply SAFE_9X16 right margin");
+  assert.equal(src.includes("right: vertical ? 110"), false, "Must not encroach on 175px Reels/Shorts right rail");
+});

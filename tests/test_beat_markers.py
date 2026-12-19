@@ -30,6 +30,21 @@ class TestBeatMarkers(unittest.TestCase):
         self.assertEqual(markers[1]["wordIndex"], 6)
         self.assertEqual(markers[2]["wordIndex"], 11)
 
+    def test_parse_beat_markers_handles_case_and_whitespace_variants(self) -> None:
+        import gemini_tts_pool
+
+        raw = "Hello [[BEAT: naive_fail]] world [[beat:test_two]] end."
+        clean, markers = gemini_tts_pool.parse_beat_markers(raw)
+        self.assertEqual(clean, "Hello world end.")
+        self.assertEqual([m["role"] for m in markers], ["naive_fail", "test_two"])
+        self.assertEqual([m["wordIndex"] for m in markers], [1, 2])
+
+    def test_parse_beat_markers_rejects_malformed_residual_token(self) -> None:
+        import gemini_tts_pool
+
+        with self.assertRaises(ValueError):
+            gemini_tts_pool.parse_beat_markers("Broken [[BEAT: bad role name!]] text.")
+
     def test_build_beats_from_words_exact_bounds_and_min_length(self) -> None:
         import gemini_tts_pool
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import statistics
 import sys
@@ -72,29 +73,48 @@ def score_candidate(market_velocity: float, rpm_tier: float, visual_physics: flo
     return round(max(0.0, min(100.0, raw)), 2)
 
 
+def _has_keyword(text_lower: str, keywords: set[str]) -> list[str]:
+    return [kw for kw in keywords if re.search(rf"\b{re.escape(kw)}\b", text_lower)]
+
+
+def _stem_token(tok: str) -> str:
+    if len(tok) > 4 and tok.endswith("s") and not tok.endswith("ss"):
+        return tok[:-1]
+    return tok
+
+
 def _tokenize_title(title: str) -> set[str]:
-    words = re.findall(r"[a-z0-9]+", title.lower())
-    return {w for w in words if len(w) >= 3 and w not in STOPWORDS}
+    words = re.findall(r"[a-z]+", title.lower())
+    return {_stem_token(w) for w in words if len(w) >= 3 and w not in STOPWORDS}
+
+
+DISTINCTIVE_ENTITIES = {"asml", "euv", "panama", "cern", "lhc", "starship", "g-cans", "tokamak", "iter"}
 
 
 def _is_already_covered(title: str, completed_titles: list[str]) -> bool:
     cand_toks = _tokenize_title(title)
     if not cand_toks:
         return False
+    cand_low = title.lower()
     for done in completed_titles:
         done_toks = _tokenize_title(done)
         if not done_toks:
             continue
+        done_low = done.lower()
+        # Match distinctive named entities directly (e.g. ASML, Panama Canal)
+        for ent in DISTINCTIVE_ENTITIES:
+            if re.search(rf"\b{re.escape(ent)}\b", cand_low) and re.search(rf"\b{re.escape(ent)}\b", done_low):
+                return True
         overlap = cand_toks & done_toks
-        if len(overlap) >= 2 and (len(overlap) / min(len(cand_toks), len(done_toks))) >= 0.45:
+        if len(overlap) >= 2 and (len(overlap) / min(len(cand_toks), len(done_toks))) >= 0.35:
             return True
     return False
 
 
 def _estimate_rpm_and_visual(title: str) -> tuple[float, float]:
     low = title.lower()
-    rpm_hits = sum(1 for kw in HIGH_RPM_KEYWORDS if kw in low)
-    vis_hits = sum(1 for kw in VISUAL_PHYSICS_KEYWORDS if kw in low)
+    rpm_hits = len(_has_keyword(low, HIGH_RPM_KEYWORDS))
+    vis_hits = len(_has_keyword(low, VISUAL_PHYSICS_KEYWORDS))
     rpm = min(98.0, 58.0 + rpm_hits * 14.0)
     vis = min(98.0, 55.0 + vis_hits * 15.0)
     return rpm, vis
@@ -199,7 +219,7 @@ def fetch_google_trends_rising() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         if not title:
             continue
         low = title.lower()
-        if not any(kw in low for kw in (HIGH_RPM_KEYWORDS | VISUAL_PHYSICS_KEYWORDS)):
+        if not _has_keyword(low, HIGH_RPM_KEYWORDS | VISUAL_PHYSICS_KEYWORDS):
             continue
         rpm, vis = _estimate_rpm_and_visual(title)
         vel = 84.0
@@ -269,9 +289,10 @@ def run_scout(
         "BlueprintUnfoldStage",
     ]
     episodes: list[dict[str, Any]] = reg.get("episodes") or []
-    completed_ids = [ep["id"] for ep in episodes if ep.get("status") == "completed"]
-    completed_titles = [ep["title"] for ep in episodes if ep.get("title")]
-    last_archetype = episodes[-1].get("openingArchetype", "") if episodes else ""
+    completed_eps = [ep for ep in episodes if ep.get("status") == "completed"]
+    completed_ids = [ep["id"] for ep in completed_eps]
+    completed_titles = [ep["title"] for ep in completed_eps if ep.get("title")]
+    last_archetype = completed_eps[-1].get("openingArchetype", "") if completed_eps else ""
     eligible_archetypes = [a for a in archetypes if a != last_archetype] or archetypes
 
     yt_rows, yt_status = fetch_youtube_channel_outliers(channels=channels)
@@ -297,12 +318,23 @@ def run_scout(
         if len(filtered) >= 15:
             break
 
+    # On total transient network outage, preserve prior non-empty rankedCandidates instead of wiping queue
+    preserved_prior = False
+    if not filtered and out_path.exists():
+        try:
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            if prev.get("rankedCandidates"):
+                filtered = prev["rankedCandidates"]
+                preserved_prior = True
+        except Exception:
+            pass
+
     curated_backlog = [
         {
             "id": f"ep{len(completed_ids) + idx + 1:02d}",
             "title": c["title"],
-            "rpmTier": f"Score {c['totalScore']} ({c['source']})",
-            "suggestedOpeningArchetype": c["suggestedOpeningArchetype"],
+            "rpmTier": f"Score {c.get('totalScore', 0)} ({c.get('source', 'cached')})",
+            "suggestedOpeningArchetype": c.get("suggestedOpeningArchetype", eligible_archetypes[idx % len(eligible_archetypes)]),
         }
         for idx, c in enumerate(filtered[:5])
     ]
@@ -311,6 +343,7 @@ def run_scout(
         "updatedUtc": datetime.now(timezone.utc).isoformat(),
         "completedEpisodes": completed_ids,
         "lastOpeningArchetype": last_archetype,
+        "preservedPriorCandidates": preserved_prior,
         "curatedBacklog": curated_backlog,
         "rankedCandidates": filtered,
         "liveFeeds": {
@@ -320,7 +353,9 @@ def run_scout(
         },
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    tmp_path = out_path.with_suffix(".tmp")
+    tmp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    os.replace(tmp_path, out_path)
     return payload
 
 

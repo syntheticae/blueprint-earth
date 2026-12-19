@@ -53,7 +53,7 @@ export function computeTransitionDurations(
     return Math.max(minDur, Math.round(share * targetSum));
   });
 
-  // Absorb integer rounding drift into the longest beat so total matches to the exact frame
+  // Absorb integer rounding drift across passes so sum(scaled) === targetSum whenever feasible
   let drift = targetSum - scaled.reduce((a, b) => a + b, 0);
   if (drift !== 0) {
     let bestIdx = 0;
@@ -64,12 +64,20 @@ export function computeTransitionDurations(
     }
     if (scaled[bestIdx] + drift >= minDur) {
       scaled[bestIdx] += drift;
+      drift = 0;
     } else {
-      for (let i = 0; i < n && drift !== 0; i++) {
+      while (drift !== 0) {
+        let progressed = false;
         const step = drift > 0 ? 1 : -1;
-        if (scaled[i] + step >= minDur) {
-          scaled[i] += step;
-          drift -= step;
+        for (let i = 0; i < n && drift !== 0; i++) {
+          if (scaled[i] + step >= minDur) {
+            scaled[i] += step;
+            drift -= step;
+            progressed = true;
+          }
+        }
+        if (!progressed) {
+          break;
         }
       }
     }

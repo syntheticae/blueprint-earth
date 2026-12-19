@@ -39,3 +39,26 @@ test("computeTransitionDurations handles zero transitionFrames and 6 uneven beat
   const durs = computeTransitionDurations(beats, 0, 700);
   assert.equal(durs.reduce((a, b) => a + b, 0), 700);
 });
+
+test("computeTransitionDurations converges multi-pass drift cleanly across many short beats", () => {
+  const beats = [
+    ...Array.from({ length: 8 }, (_, i) => ({
+      id: `s${i}`,
+      role: "short",
+      startFrame: i * 10,
+      endFrame: (i + 1) * 10,
+      durationFrames: 1,
+    })),
+    { id: "l1", role: "long", startFrame: 80, endFrame: 120, durationFrames: 2 },
+    { id: "l2", role: "long", startFrame: 120, endFrame: 160, durationFrames: 2 },
+  ];
+  const t = 40;
+  const total = 30; // targetSum = 30 + 9*40 = 390; minDur = 41 -> 10*41 = 410 (impossible), try feasible total=60 -> targetSum=420 >= 410!
+  const feasibleTotal = 60;
+  const durs = computeTransitionDurations(beats, t, feasibleTotal);
+  const effectiveTotal = durs.reduce((a, b) => a + b, 0) - (durs.length - 1) * t;
+  assert.equal(effectiveTotal, feasibleTotal);
+  for (const d of durs) {
+    assert.ok(d > t, `Expected ${d} > ${t}`);
+  }
+});

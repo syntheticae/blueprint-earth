@@ -19,11 +19,14 @@ Usage (100% non-interactive for autonomous agents):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -32,6 +35,7 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 USER_AGENT = "BlueprintEarthBrollFetcher/6.0 (+https://youtube.com/@itsBlueprintEarth)"
 MAX_EPISODE_MB = 18.0
+DEFAULT_MAX_RAW_DOWNLOAD_BYTES = 180 * 1024 * 1024  # 180 MB safety cap per raw upstream clip
 
 
 def load_env_file(env_path: Path | None = None) -> dict[str, str]:
@@ -59,21 +63,50 @@ def _fetch_json(url: str, headers: dict[str, str] | None = None, timeout: int = 
         return json.loads(resp.read().decode("utf-8"))
 
 
-def _download_file(url: str, dst: Path, timeout: int = 90) -> Path:
+def _download_file(
+    url: str,
+    dst: Path,
+    timeout: int = 90,
+    max_bytes: int | None = DEFAULT_MAX_RAW_DOWNLOAD_BYTES,
+) -> Path:
     dst.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp, open(dst, "wb") as fh:
-        while True:
-            chunk = resp.read(262144)
-            if not chunk:
-                break
-            fh.write(chunk)
+    tmp = dst.with_suffix(dst.suffix + ".part")
+    written = 0
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            cl = resp.headers.get("Content-Length") if resp.headers else None
+            if max_bytes is not None and cl and str(cl).isdigit() and int(cl) > max_bytes:
+                raise ValueError(f"Upstream clip Content-Length {int(cl)} exceeds safety cap {max_bytes} bytes")
+            with open(tmp, "wb") as fh:
+                while True:
+                    chunk = resp.read(262144)
+                    if not chunk:
+                        break
+                    written += len(chunk)
+                    if max_bytes is not None and written > max_bytes:
+                        raise ValueError(f"Upstream clip stream exceeded safety cap {max_bytes} bytes")
+                    fh.write(chunk)
+        os.replace(tmp, dst)
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
     return dst
+
+
+def build_raw_cache_path(raw_dir: Path, idx: int, out_name: str, video_url: str) -> Path:
+    """Key raw cache filename by SHA-256 of video_url and preserve authentic container extension."""
+    url_hash = hashlib.sha256(video_url.encode("utf-8")).hexdigest()[:12]
+    parsed_ext = Path(urllib.parse.urlparse(video_url).path).suffix.lower()
+    ext = parsed_ext if parsed_ext in {".mp4", ".webm", ".ogv", ".mov", ".mkv"} else ".mp4"
+    return raw_dir / f"raw_{idx:02d}_{Path(out_name).stem}_{url_hash}{ext}"
 
 
 def is_wikimedia_license_allowed(license_name: str) -> bool:
     low = (license_name or "").strip().lower()
     if not low:
+        return False
+    if "not public domain" in low or "non-public" in low or "non public" in low:
         return False
     return ("public domain" in low) or ("cc0" in low) or (low == "pd")
 
@@ -398,45 +431,77 @@ def run_trim_mode(episode: str, selections_path: Path, max_mb: float = MAX_EPISO
         selections = selections.get("selections", [])
     raw_dir = ROOT_DIR / "out" / "broll_raw" / episode
     media_dir = ROOT_DIR / "public" / "media" / episode
-    media_dir.mkdir(parents=True, exist_ok=True)
 
-    manifest_clips: list[dict[str, Any]] = []
-    out_paths: list[Path] = []
+    # Download all raw files keyed by URL hash first (zero stale-cache collisions)
+    prepared: list[tuple[dict[str, Any], str, Path]] = []
     for idx, sel in enumerate(selections, start=1):
         out_name = sel.get("outName") or f"broll_{idx:02d}.mp4"
         if not out_name.endswith(".mp4"):
             out_name += ".mp4"
-        raw_path = raw_dir / f"raw_{idx:02d}_{Path(out_name).stem}.mp4"
+        raw_path = build_raw_cache_path(raw_dir, idx, out_name, sel["videoUrl"])
         if not raw_path.exists():
             _download_file(sel["videoUrl"], raw_path)
-        dst_path = media_dir / out_name
-        meta = trim_and_grade_clip(
-            src=raw_path,
-            dst=dst_path,
-            start_sec=float(sel.get("startSec", 0.0)),
-            duration_sec=float(sel.get("durationSec", 4.5)),
-            vertical=bool(sel.get("vertical", False)),
-            crf=int(sel.get("crf", 23)),
-        )
-        out_paths.append(dst_path)
-        manifest_clips.append({
-            **meta,
-            "id": sel.get("id", f"clip_{idx:02d}"),
-            "source": sel.get("source", "unknown"),
-            "license": sel.get("license", "Free Commercial / Public Domain"),
-            "sourceUrl": sel.get("sourceUrl", ""),
-            "query": sel.get("query", ""),
-        })
+        prepared.append((sel, out_name, raw_path))
 
-    enforce_episode_budget(out_paths, max_mb=max_mb)
-    total_mb = round(sum(p.stat().st_size for p in out_paths) / (1024 * 1024), 2)
-    manifest_path = media_dir / "broll_manifest.json"
-    manifest_path.write_text(
-        json.dumps({"episode": episode, "totalMB": total_mb, "maxMB": max_mb, "clips": manifest_clips}, indent=2),
-        encoding="utf-8",
-    )
-    print(json.dumps({"manifest": str(manifest_path), "clipCount": len(manifest_clips), "totalMB": total_mb}, indent=2))
-    return manifest_path
+    existing_other = [
+        p for p in (media_dir.glob("broll_*.mp4") if media_dir.exists() else [])
+        if p.name not in {out_name for _, out_name, _ in prepared}
+    ]
+
+    # Stage trims atomically inside temp dir; retry once at higher CRF if total exceeds budget
+    with tempfile.TemporaryDirectory(prefix=f"broll_stage_{episode}_") as stage_tmp:
+        stage_dir = Path(stage_tmp)
+        staged_paths: list[Path] = []
+        manifest_clips: list[dict[str, Any]] = []
+
+        for attempt_crf_bump in (0, 4):
+            staged_paths = []
+            manifest_clips = []
+            for idx, (sel, out_name, raw_path) in enumerate(prepared, start=1):
+                dst_stage = stage_dir / out_name
+                crf = int(sel.get("crf", 23)) + attempt_crf_bump
+                meta = trim_and_grade_clip(
+                    src=raw_path,
+                    dst=dst_stage,
+                    start_sec=float(sel.get("startSec", 0.0)),
+                    duration_sec=float(sel.get("durationSec", 4.5)),
+                    vertical=bool(sel.get("vertical", False)),
+                    crf=crf,
+                )
+                staged_paths.append(dst_stage)
+                final_rel = f"public/media/{episode}/{out_name}"
+                manifest_clips.append({
+                    **meta,
+                    "file": final_rel,
+                    "id": sel.get("id", f"clip_{idx:02d}"),
+                    "source": sel.get("source", "unknown"),
+                    "license": sel.get("license", "Free Commercial / Public Domain"),
+                    "sourceUrl": sel.get("sourceUrl", ""),
+                    "query": sel.get("query", ""),
+                })
+            try:
+                enforce_episode_budget(existing_other + staged_paths, max_mb=max_mb)
+                break
+            except ValueError:
+                if attempt_crf_bump > 0:
+                    raise
+
+        # Only promote staged clips + manifest once entire combined episode budget passes
+        media_dir.mkdir(parents=True, exist_ok=True)
+        final_paths: list[Path] = []
+        for sp in staged_paths:
+            target = media_dir / sp.name
+            shutil.move(str(sp), str(target))
+            final_paths.append(target)
+
+        total_mb = round(sum(p.stat().st_size for p in (existing_other + final_paths)) / (1024 * 1024), 2)
+        manifest_path = media_dir / "broll_manifest.json"
+        manifest_path.write_text(
+            json.dumps({"episode": episode, "totalMB": total_mb, "maxMB": max_mb, "clips": manifest_clips}, indent=2),
+            encoding="utf-8",
+        )
+        print(json.dumps({"manifest": str(manifest_path), "clipCount": len(manifest_clips), "totalMB": total_mb}, indent=2))
+        return manifest_path
 
 
 def main() -> None:

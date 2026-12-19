@@ -22,10 +22,15 @@ class TestCloudPipelineContracts(unittest.TestCase):
             "public/audio/sfx",
             "public/media/film_grain_256.png",
             "public/media/ep01_thumbs/navy_brush_ribbon.png",
+            "public/media/ep01_v3/paper_texture_warm.jpg",
+            "public/media/brand",
             "public/media/${{ inputs.episode }}",
             "public/audio/${{ inputs.episode }}",
         ):
             self.assertIn(required_path, wf, f"sparse-checkout missing shared/episode path: {required_path}")
+
+        # Legacy ep01-ep03 fallback (when src/episodes/<ep>/entry.ts is absent) must expand sparse-checkout
+        self.assertIn("git sparse-checkout add", wf)
 
         # Episode entry point support + Chromium cache
         self.assertIn("src/episodes/${{ inputs.episode }}/entry.ts", wf)
