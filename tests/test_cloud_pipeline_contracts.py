@@ -1,0 +1,75 @@
+"""TDD contract tests for Task 6: sparse-checkout CI, Chromium cache, parallel mastering & multi-artifact puller."""
+
+from __future__ import annotations
+
+import pathlib
+import subprocess
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+class TestCloudPipelineContracts(unittest.TestCase):
+    def test_render_workflow_uses_sparse_checkout_chromium_cache_and_parallel_mastering(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "render-episode.yml").read_text(encoding="utf-8")
+        # Sparse-checkout must scope media/audio to the target episode plus shared assets
+        self.assertIn("sparse-checkout:", wf)
+        for required_path in (
+            "src",
+            "scripts",
+            "public/audio/sfx",
+            "public/media/film_grain_256.png",
+            "public/media/ep01_thumbs/navy_brush_ribbon.png",
+            "public/media/${{ inputs.episode }}",
+            "public/audio/${{ inputs.episode }}",
+        ):
+            self.assertIn(required_path, wf, f"sparse-checkout missing shared/episode path: {required_path}")
+
+        # Episode entry point support + Chromium cache
+        self.assertIn("src/episodes/${{ inputs.episode }}/entry.ts", wf)
+        self.assertIn("actions/cache@v4", wf)
+
+        # Parallel mastering split into master-16x9 + master-teasers with --x264-preset faster
+        self.assertIn("master-16x9:", wf)
+        self.assertIn("master-teasers:", wf)
+        self.assertIn("--x264-preset", wf)
+        self.assertIn("faster", wf)
+        self.assertIn("blueprint-${{ inputs.episode }}-final-16x9-${{ github.run_id }}", wf)
+        self.assertIn("blueprint-${{ inputs.episode }}-final-teasers-${{ github.run_id }}", wf)
+
+    def test_master_v5_singlepass_accepts_x264_preset_flag(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "master_v5_singlepass.py"), "--help"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("--x264-preset", proc.stdout)
+
+    def test_pull_cloud_artifacts_matches_split_and_legacy_artifacts(self) -> None:
+        import pull_cloud_artifacts
+
+        split_arts = [
+            {"id": 101, "name": "shared-bundle-999"},
+            {"id": 102, "name": "chunk-Ep04Ch01-999"},
+            {"id": 103, "name": "blueprint-ep04-final-16x9-999"},
+            {"id": 104, "name": "blueprint-ep04-final-teasers-999"},
+        ]
+        matched_split = pull_cloud_artifacts.select_matching_artifacts(split_arts, "blueprint-ep04-final-")
+        self.assertEqual(
+            [a["name"] for a in matched_split],
+            ["blueprint-ep04-final-16x9-999", "blueprint-ep04-final-teasers-999"],
+        )
+
+        legacy_arts = [
+            {"id": 201, "name": "blueprint-ep02-final-50449130901"},
+            {"id": 202, "name": "chunk-Ep02Ch01-50449130901"},
+        ]
+        matched_legacy = pull_cloud_artifacts.select_matching_artifacts(legacy_arts, "blueprint-ep02-final-50449130901")
+        self.assertEqual([a["name"] for a in matched_legacy], ["blueprint-ep02-final-50449130901"])
+
+
+if __name__ == "__main__":
+    unittest.main()

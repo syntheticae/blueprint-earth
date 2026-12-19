@@ -59,6 +59,7 @@ def single_pass_encode(
     target_i: float = -14.0,
     target_tp: float = -2.0,
     target_lra: float = 11.0,
+    x264_preset: str = "medium",
 ) -> float:
     output.parent.mkdir(parents=True, exist_ok=True)
     n = len(inputs)
@@ -104,7 +105,7 @@ def single_pass_encode(
         "-map", "[vout]",
         "-map", "[aout]",
         "-c:v", "libx264",
-        "-preset", "medium",
+        "-preset", x264_preset,
         "-crf", crf,
         "-maxrate", maxrate,
         "-bufsize", bufsize,
@@ -186,6 +187,11 @@ def main() -> None:
     parser.add_argument("--inputs", nargs="+", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--preset", choices=["youtube", "reels"], default="youtube")
+    parser.add_argument(
+        "--x264-preset",
+        choices=["ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow"],
+        default="medium",
+    )
     parser.add_argument("--qa-sheet", default="")
     args = parser.parse_args()
 
@@ -195,7 +201,13 @@ def main() -> None:
 
     t_start = time.perf_counter()
     measured_ln = measure_loudnorm(inputs)
-    encode_sec = single_pass_encode(inputs, output, measured_ln, preset=args.preset)
+    encode_sec = single_pass_encode(
+        inputs,
+        output,
+        measured_ln,
+        preset=args.preset,
+        x264_preset=args.x264_preset,
+    )
     qa = run_qa_if_available(output, args.preset, qa_sheet)
     total_sec = round(time.perf_counter() - t_start, 2)
 

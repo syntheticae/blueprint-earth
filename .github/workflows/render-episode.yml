@@ -1,18 +1,18 @@
-name: Blueprint Earth — Parallel Cloud Render Farm (v5)
+name: Blueprint Earth — Parallel Cloud Render Farm (v6)
 
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Episode ID (e.g. ep01, ep02)"
+        description: "Episode ID (e.g. ep04, ep05)"
         required: true
-        default: "ep01"
+        default: "ep04"
       master_chapters:
-        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep01Ch01 or Ep01Ch01,Ep01Ch02)"
+        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep04Ch01,Ep04Ch02)"
         required: true
-        default: "Ep01Ch01"
+        default: "Ep04Ch01"
       teasers:
-        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep01Teaser1Vertical,Ep01Teaser2Vertical)"
+        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep04Teaser1Vertical,Ep04Teaser2Vertical)"
         required: false
         default: ""
 
@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       all_comps: ${{ steps.calc.outputs.all_comps }}
+      has_teasers: ${{ steps.calc.outputs.has_teasers }}
     steps:
       - name: Compute combined parallel render matrix
         id: calc
@@ -53,19 +54,43 @@ jobs:
               raise SystemExit("Matrix cannot be empty")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"all_comps={json.dumps(combined)}\n")
+              fh.write(f"has_teasers={'true' if ts else 'false'}\n")
           PY
 
   bundle:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            package-lock.json
+            tsconfig.json
+            remotion.config.*
+            src
+            scripts
+            data/episode_registry.json
+            public/audio/sfx
+            public/media/film_grain_256.png
+            public/media/ep01_thumbs/navy_brush_ribbon.png
+            public/media/${{ inputs.episode }}
+            public/audio/${{ inputs.episode }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: npx remotion bundle src/index.ts --out-dir out/shared_bundle
+      - name: Bundle target episode entry (or legacy src/index.ts)
+        run: |
+          if [ -f "src/episodes/${{ inputs.episode }}/entry.ts" ]; then
+            ENTRY="src/episodes/${{ inputs.episode }}/entry.ts"
+          else
+            ENTRY="src/index.ts"
+          fi
+          echo "Bundling entry: $ENTRY"
+          npx remotion bundle "$ENTRY" --out-dir out/shared_bundle
       - uses: actions/upload-artifact@v4
         with:
           name: shared-bundle-${{ github.run_id }}
@@ -81,11 +106,34 @@ jobs:
         comp: ${{ fromJson(needs.prepare-matrix.outputs.all_comps) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            package-lock.json
+            tsconfig.json
+            remotion.config.*
+            src
+            scripts
+            public/audio/sfx
+            public/media/film_grain_256.png
+            public/media/ep01_thumbs/navy_brush_ribbon.png
+            public/media/${{ inputs.episode }}
+            public/audio/${{ inputs.episode }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
       - run: npm ci
+      - name: Cache Remotion headless Chromium browser binary
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules/.remotion
+            ~/.cache/remotion
+          key: remotion-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-chromium-${{ runner.os }}-
       - name: Install headless Chromium shared libs
         run: |
           sudo apt-get update -qq
@@ -105,11 +153,15 @@ jobs:
           path: out/chunks/${{ matrix.comp }}_raw.mp4
           retention-days: 3
 
-  master-and-qa:
+  master-16x9:
     needs: [render-matrix]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/master_v5_singlepass.py
       - name: Install FFmpeg
         run: |
           sudo apt-get update -qq
@@ -119,59 +171,81 @@ jobs:
           pattern: chunk-*-${{ github.run_id }}
           path: out/chunks
           merge-multiple: true
-      - name: Single-pass v5 FFmpeg concat, BT.709 legalize, -14 LUFS loudnorm & 4x3 QA sheets
+      - name: Single-pass v6 FFmpeg 16x9 Master (faster preset, BT.709, -14 LUFS) & 4x3 QA sheet
         env:
           EPISODE: ${{ inputs.episode }}
           CHAPTERS: ${{ inputs.master_chapters }}
-          TEASERS: ${{ inputs.teasers }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys
           from pathlib import Path
 
-          def parse_list(raw: str) -> list[str]:
-              raw = (raw or "").strip()
-              if not raw or raw == "[]":
-                  return []
-              if raw.startswith("[") and raw.endswith("]"):
-                  try:
-                      return [str(x).strip() for x in json.loads(raw) if str(x).strip()]
-                  except Exception:
-                      raw = raw[1:-1]
-              return [s.strip().strip('"').strip("'") for s in raw.split(",") if s.strip().strip('"').strip("'")]
-
+          raw = (os.environ["CHAPTERS"] or "").strip()
+          chs = [s.strip().strip('"').strip("'") for s in raw.strip("[]").split(",") if s.strip().strip('"').strip("'")]
           ep = os.environ["EPISODE"]
-          chs = parse_list(os.environ["CHAPTERS"])
-          ts = parse_list(os.environ["TEASERS"])
           chunks = Path("out/chunks")
-          final_dir = Path("out/final_cloud")
+          final_dir = Path("out/final_16x9")
           final_dir.mkdir(parents=True, exist_ok=True)
 
-          def make_sheet(mp4: Path, png: Path):
-              probe = subprocess.check_output([
-                  "ffprobe", "-v", "error", "-show_entries", "format=duration",
-                  "-of", "default=noprint_wrappers=1:nokey=1", str(mp4)
-              ], text=True).strip()
-              dur = max(1.0, float(probe))
-              fps_val = 12.0 / dur
-              subprocess.run([
-                  "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                  "-i", str(mp4),
-                  "-vf", f"fps={fps_val:.5f},scale=480:-1,tile=4x3",
-                  "-frames:v", "1", str(png)
-              ], check=True)
+          ch_files = [str(chunks / f"{c}_raw.mp4") for c in chs]
+          out_name = f"{ep.capitalize()}_Master_16x9.mp4" if len(chs) > 1 else f"{chs[0]}_CloudSmoke_16x9.mp4"
+          out_mp4 = final_dir / out_name
+          subprocess.run([
+              sys.executable, "scripts/master_v5_singlepass.py",
+              "--inputs", *ch_files,
+              "--output", str(out_mp4),
+              "--preset", "youtube",
+              "--x264-preset", "faster",
+          ], check=True)
+          dur = max(1.0, float(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries", "format=duration",
+              "-of", "default=noprint_wrappers=1:nokey=1", str(out_mp4)
+          ], text=True).strip()))
+          subprocess.run([
+              "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+              "-i", str(out_mp4),
+              "-vf", f"fps={12.0 / dur:.5f},scale=480:-1,tile=4x3",
+              "-frames:v", "1", str(final_dir / f"{out_mp4.stem}_qa_sheet.png")
+          ], check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blueprint-${{ inputs.episode }}-final-16x9-${{ github.run_id }}
+          path: out/final_16x9/
+          retention-days: 14
 
-          if chs:
-              ch_files = [str(chunks / f"{c}_raw.mp4") for c in chs]
-              out_name = f"{ep.capitalize()}_Master_16x9.mp4" if len(chs) > 1 else f"{chs[0]}_CloudSmoke_16x9.mp4"
-              out_mp4 = final_dir / out_name
-              subprocess.run([
-                  sys.executable, "scripts/master_v5_singlepass.py",
-                  "--inputs", *ch_files,
-                  "--output", str(out_mp4),
-                  "--preset", "youtube",
-              ], check=True)
-              make_sheet(out_mp4, final_dir / f"{out_mp4.stem}_qa_sheet.png")
+  master-teasers:
+    needs: [prepare-matrix, render-matrix]
+    if: needs.prepare-matrix.outputs.has_teasers == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/master_v5_singlepass.py
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*-${{ github.run_id }}
+          path: out/chunks
+          merge-multiple: true
+      - name: Parallel v6 FFmpeg 9x16 Teasers Master (faster preset, BT.709, -14 LUFS) & QA sheets
+        env:
+          TEASERS: ${{ inputs.teasers }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+
+          raw = (os.environ["TEASERS"] or "").strip()
+          ts = [s.strip().strip('"').strip("'") for s in raw.strip("[]").split(",") if s.strip().strip('"').strip("'")]
+          chunks = Path("out/chunks")
+          final_dir = Path("out/final_teasers")
+          final_dir.mkdir(parents=True, exist_ok=True)
 
           for t in ts:
               t_file = chunks / f"{t}_raw.mp4"
@@ -181,11 +255,21 @@ jobs:
                   "--inputs", str(t_file),
                   "--output", str(out_mp4),
                   "--preset", "reels",
+                  "--x264-preset", "faster",
               ], check=True)
-              make_sheet(out_mp4, final_dir / f"{out_mp4.stem}_qa_sheet.png")
+              dur = max(1.0, float(subprocess.check_output([
+                  "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                  "-of", "default=noprint_wrappers=1:nokey=1", str(out_mp4)
+              ], text=True).strip()))
+              subprocess.run([
+                  "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                  "-i", str(out_mp4),
+                  "-vf", f"fps={12.0 / dur:.5f},scale=480:-1,tile=4x3",
+                  "-frames:v", "1", str(final_dir / f"{out_mp4.stem}_qa_sheet.png")
+              ], check=True)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: blueprint-${{ inputs.episode }}-final-${{ github.run_id }}
-          path: out/final_cloud/
+          name: blueprint-${{ inputs.episode }}-final-teasers-${{ github.run_id }}
+          path: out/final_teasers/
           retention-days: 14
