@@ -3,9 +3,11 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { EDITORIAL, FONTS } from "../../design/tokens";
 
 /**
- * Thumbnail Concept A — Warm Editorial Print Collage (1280x720).
- * Elevates the Starlink Red & Cream Editorial Collage reference.
- * Strict Palette Discipline: Warm Archival Cream (#F2EDE4) + Pitch Black (#111318) + ONE Editorial Crimson (#D91E36).
+ * Thumbnail Concept A — Warm Editorial Blueprint Collage (1280x720).
+ * Harmonized 100% with Blueprint Earth's official Channel Banner & Logo Brand DNA:
+ * Warm Archival Cream (#F2EDE4) drafting paper + Blueprint Navy (#0E2A4D) Strip 1
+ * + Pitch Black (#111318) Strip 2 (both Warm Cream text, >13:1 contrast)
+ * + Signal Crimson (#D91E36) reserved strictly for focal route/alert accents.
  */
 export const Ep01ThumbnailA_Collage: React.FC = () => {
   return (
@@ -32,9 +34,15 @@ export const Ep01ThumbnailA_Collage: React.FC = () => {
       >
         <defs>
           <pattern id="halftoneDots" width="12" height="12" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="4" r="1.4" fill="rgba(17,19,24,0.12)" />
+            <circle cx="4" cy="4" r="1.4" fill="rgba(14,42,77,0.12)" />
+          </pattern>
+          <pattern id="bpThumbGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(14,42,77,0.065)" strokeWidth="1" />
           </pattern>
         </defs>
+
+        {/* Subtle architectural drafting grid matching channel banner paper */}
+        <rect x="22" y="22" width="1236" height="676" fill="url(#bpThumbGrid)" />
 
         {/* Subtle editorial frame border & registration ticks */}
         <rect
@@ -43,16 +51,16 @@ export const Ep01ThumbnailA_Collage: React.FC = () => {
           width="1236"
           height="676"
           fill="none"
-          stroke="rgba(17,19,24,0.22)"
+          stroke="rgba(14,42,77,0.28)"
           strokeWidth="1.5"
         />
 
         {/* Monochrome Halftone Globe */}
-        <circle cx="915" cy="365" r="295" fill="url(#halftoneDots)" stroke="rgba(17,19,24,0.28)" strokeWidth="2" />
-        <ellipse cx="915" cy="365" rx="165" ry="295" fill="none" stroke="rgba(17,19,24,0.22)" strokeWidth="1.5" />
-        <ellipse cx="915" cy="365" rx="295" ry="120" fill="none" stroke="rgba(17,19,24,0.20)" strokeWidth="1.5" />
-        <line x1="620" y1="365" x2="1210" y2="365" stroke="rgba(17,19,24,0.24)" strokeWidth="1.5" />
-        <line x1="915" y1="70" x2="915" y2="660" stroke="rgba(17,19,24,0.24)" strokeWidth="1.5" />
+        <circle cx="915" cy="365" r="295" fill="url(#halftoneDots)" stroke="rgba(14,42,77,0.30)" strokeWidth="2" />
+        <ellipse cx="915" cy="365" rx="165" ry="295" fill="none" stroke="rgba(14,42,77,0.22)" strokeWidth="1.5" />
+        <ellipse cx="915" cy="365" rx="295" ry="120" fill="none" stroke="rgba(14,42,77,0.20)" strokeWidth="1.5" />
+        <line x1="620" y1="365" x2="1210" y2="365" stroke="rgba(14,42,77,0.24)" strokeWidth="1.5" />
+        <line x1="915" y1="70" x2="915" y2="660" stroke="rgba(14,42,77,0.24)" strokeWidth="1.5" />
 
         {/* Crisp Crimson Subsea Fiber Route Arcs */}
         <path
@@ -152,7 +160,7 @@ export const Ep01ThumbnailA_Collage: React.FC = () => {
         />
       </div>
 
-      {/* Left Focal Editorial Headline Stack — STRICT Cream + Black + 1 Crimson ONLY */}
+      {/* Left Focal Editorial Headline Stack — Harmonized with Banner: Blueprint Navy + Pitch Black */}
       <div
         style={{
           position: "absolute",
@@ -164,28 +172,28 @@ export const Ep01ThumbnailA_Collage: React.FC = () => {
           gap: 14,
         }}
       >
-        {/* Minimal dossier kicker */}
+        {/* Minimal dossier kicker in Blueprint Navy matching banner eyebrow */}
         <div
           style={{
             fontFamily: FONTS.mono,
             fontSize: 18,
             fontWeight: 700,
             letterSpacing: 3.2,
-            color: EDITORIAL.paperInk,
-            borderBottom: `2.5px solid ${EDITORIAL.paperInk}`,
+            color: EDITORIAL.blueprintNavy,
+            borderBottom: `2.5px solid ${EDITORIAL.blueprintNavy}`,
             paddingBottom: 6,
           }}
         >
           BLUEPRINT EARTH // 99% UNDERWATER
         </div>
 
-        {/* Crimson Tape Cutout Strip 1 */}
+        {/* Blueprint Navy Strip 1 (Harmonized with Banner BLUEPRINT strip, >13:1 contrast) */}
         <div
           style={{
-            backgroundColor: EDITORIAL.collageRed,
+            backgroundColor: EDITORIAL.blueprintNavy,
             padding: "8px 26px 12px 24px",
             transform: "rotate(-1.6deg)",
-            boxShadow: "0 14px 28px rgba(17,19,24,0.22)",
+            boxShadow: "0 14px 28px rgba(14,42,77,0.28)",
           }}
         >
           <span
@@ -195,7 +203,7 @@ export const Ep01ThumbnailA_Collage: React.FC = () => {
               fontWeight: 700,
               lineHeight: 0.94,
               letterSpacing: -1,
-              color: EDITORIAL.paperInk,
+              color: EDITORIAL.paperWarm,
               textTransform: "uppercase",
               display: "block",
             }}
@@ -204,7 +212,7 @@ export const Ep01ThumbnailA_Collage: React.FC = () => {
           </span>
         </div>
 
-        {/* Pitch-Black Ink Strip 2 (High-contrast Editorial Counter-Weight) */}
+        {/* Pitch-Black Ink Strip 2 (Harmonized with Banner EARTH strip) */}
         <div
           style={{
             backgroundColor: EDITORIAL.paperInk,

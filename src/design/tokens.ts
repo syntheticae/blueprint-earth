@@ -35,8 +35,9 @@ export const FONTS = {
 
 /** Strict v3 Editorial Palette — Max 1 base ink + 1 restrained accent per scene/thumbnail */
 export const EDITORIAL = {
-  // World A — Tactile Archival Print & Engineer's Desk
+  // World A — Tactile Archival Print & Engineer's Desk (Official Channel Brand DNA)
   paperWarm: "#F2EDE4",
+  blueprintNavy: "#0E2A4D",
   paperInk: "#111318",
   paperMuted: "#545049",
   paperRule: "rgba(17, 19, 24, 0.22)",
