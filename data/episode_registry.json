@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "openingArchetypes": [
+    "LiveFootageKineticSlam",
+    "MacroPortalZoom",
+    "TelemetryCountdownHook",
+    "SplitCompareReveal",
+    "BlueprintUnfoldStage"
+  ],
+  "episodes": [
+    {
+      "id": "ep01",
+      "title": "How Undersea Internet Cables Survive 8km Below the Ocean",
+      "status": "completed",
+      "pipelineVersion": "v4",
+      "openingArchetype": "LegacyColdOpen",
+      "signatureTechniques": [
+        "DepthLayeredHero",
+        "ZeroFlashMapLibreFlyover",
+        "TactilePrintEngine"
+      ],
+      "completedUtc": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "ep02",
+      "title": "How the Panama Canal Lifts 100,000-Ton Ships Over Mountains Without Pumps",
+      "status": "completed",
+      "pipelineVersion": "v5.1",
+      "openingArchetype": "LegacyColdOpen",
+      "signatureTechniques": [
+        "PanamaElevationLockStepper",
+        "Blueprint1914vs2016SplitWipe"
+      ],
+      "completedUtc": "2026-12-19T04:15:00Z"
+    },
+    {
+      "id": "ep03",
+      "title": "Why the World's Most Important Machine Is Made by Only One Company (ASML EUV)",
+      "status": "completed",
+      "pipelineVersion": "v5.1",
+      "openingArchetype": "LegacyColdOpen",
+      "signatureTechniques": [
+        "BrassXRayLoupe",
+        "StraightedgeSplitWipe"
+      ],
+      "completedUtc": "2026-12-19T05:30:00Z"
+    }
+  ]
+}
