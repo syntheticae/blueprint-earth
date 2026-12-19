@@ -5,9 +5,10 @@ import { EDITORIAL, FONTS } from "../design/tokens";
 const BRAND_NAVY = "#0E2A4D";
 
 /**
- * 1:1 Channel Avatar Logo Option A (1024x1024) — Blueprint Earth (Full-Bleed Architectural Blueprint Tile)
- * Deep Blueprint Navy drafting grid + giant Warm Cream BLUEPRINT + Pitch Black EARTH strip.
- * Zero globe clutter, maximum contrast in circular crops on BOTH Light Mode and Dark Mode UI.
+ * 1:1 Channel Avatar Logo Option A (1024x1024) — Blueprint Earth (Architectural Blueprint Schematic Tile)
+ * Nano Banana cyanotype blueprint schematics (bridge, launch tower, hydro turbine, TBM, skyscraper truss)
+ * over deep Blueprint Navy (#0E2A4D) framing razor-sharp Warm Cream BLUEPRINT + Pitch Black EARTH typography.
+ * Crisp & legible from 1024px down to 40px circular crops on BOTH Light Mode and Dark Mode UI.
  */
 export const BlueprintLogo1x1: React.FC = () => {
   return (
@@ -21,42 +22,34 @@ export const BlueprintLogo1x1: React.FC = () => {
         justifyContent: "center",
       }}
     >
-      {/* Subtle architectural blueprint grid & drafting crosshairs */}
-      <svg
-        width={1024}
-        height={1024}
-        viewBox="0 0 1024 1024"
-        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-      >
-        <defs>
-          <pattern id="bp-grid-navy" width="64" height="64" patternUnits="userSpaceOnUse">
-            <path
-              d="M 64 0 L 0 0 0 64"
-              fill="none"
-              stroke="rgba(242,237,228,0.085)"
-              strokeWidth="1.5"
-            />
-          </pattern>
-        </defs>
-        <rect width="1024" height="1024" fill="url(#bp-grid-navy)" />
-        {/* Subtle circular drafting ring inside YouTube/FB circular mask */}
-        <circle
-          cx="512"
-          cy="512"
-          r="456"
-          fill="none"
-          stroke="rgba(242,237,228,0.20)"
-          strokeWidth="2.5"
-          strokeDasharray="12 10"
-        />
-        {/* Cardinal registration ticks */}
-        <line x1="512" y1="36" x2="512" y2="86" stroke="rgba(242,237,228,0.40)" strokeWidth="3" />
-        <line x1="512" y1="938" x2="512" y2="988" stroke="rgba(242,237,228,0.40)" strokeWidth="3" />
-        <line x1="36" y1="512" x2="86" y2="512" stroke="rgba(242,237,228,0.40)" strokeWidth="3" />
-        <line x1="938" y1="512" x2="988" y2="512" stroke="rgba(242,237,228,0.40)" strokeWidth="3" />
-      </svg>
+      {/* Nano Banana 1:1 Cyanotype Architectural Blueprint Schematic Background */}
+      <Img
+        src={staticFile("media/brand/brand_logo_bg_blueprint_nano.jpg")}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: 0.96,
+        }}
+      />
 
-      {/* Pure Typography Lockup — tightly centered inside circular safe diameter */}
+      {/* Subtle center-band navy depth halo so typography keeps 13:1+ contrast at 40px without hiding schematics */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 300,
+          bottom: 300,
+          background:
+            "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(14,42,77,0.72) 35%, rgba(14,42,77,0) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Pure Typography Lockup — nested cleanly inside the calm middle blueprint band */}
       <div
         style={{
           position: "relative",
@@ -64,31 +57,31 @@ export const BlueprintLogo1x1: React.FC = () => {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 14,
+          gap: 11,
           zIndex: 2,
-          marginTop: -6,
+          marginTop: -12,
         }}
       >
         {/* Minimal crimson drafting precision bar */}
         <div
           style={{
-            width: 84,
+            width: 78,
             height: 7,
             backgroundColor: EDITORIAL.collageRed,
-            marginBottom: 8,
+            marginBottom: 4,
           }}
         />
 
         <span
           style={{
             fontFamily: FONTS.condensed,
-            fontSize: 166,
+            fontSize: 158,
             fontWeight: 700,
             lineHeight: 0.88,
             letterSpacing: 3.5,
             color: EDITORIAL.paperWarm,
             display: "block",
-            textShadow: "0 10px 26px rgba(6, 16, 30, 0.45)",
+            textShadow: "0 10px 28px rgba(5, 14, 28, 0.72)",
           }}
         >
           BLUEPRINT
@@ -97,16 +90,16 @@ export const BlueprintLogo1x1: React.FC = () => {
         <div
           style={{
             backgroundColor: EDITORIAL.paperInk,
-            padding: "9px 52px 14px 52px",
+            padding: "8px 48px 13px 48px",
             transform: "rotate(-1.1deg)",
-            boxShadow: "0 18px 36px rgba(5, 12, 24, 0.48)",
-            border: "2px solid rgba(242, 237, 228, 0.14)",
+            boxShadow: "0 18px 36px rgba(5, 12, 24, 0.62)",
+            border: "2px solid rgba(242, 237, 228, 0.16)",
           }}
         >
           <span
             style={{
               fontFamily: FONTS.condensed,
-              fontSize: 162,
+              fontSize: 150,
               fontWeight: 700,
               lineHeight: 0.88,
               letterSpacing: 7,
