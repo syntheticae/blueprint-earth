@@ -243,3 +243,226 @@ export const StepMechanismStage: React.FC<{
     </div>
   );
 };
+
+/** Parse numeric coordinate bounds from an SVG path string so userSpaceOnUse gradients never vanish on straight horizontal/vertical segments. */
+function parseSvgPathEndpoints(d: string): { x1: number; y1: number; x2: number; y2: number } {
+  const nums = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  if (nums.length < 4) {
+    return { x1: 0, y1: 0, x2: 100, y2: 0 };
+  }
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    xs.push(nums[i]);
+    ys.push(nums[i + 1]);
+  }
+  const firstX = xs[0];
+  const firstY = ys[0];
+  const lastX = xs[xs.length - 1];
+  const lastY = ys[ys.length - 1];
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+  return {
+    x1: Math.abs(lastX - firstX) >= 4 ? firstX : minX,
+    y1: Math.abs(lastY - firstY) >= 4 ? firstY : minY,
+    x2: Math.abs(lastX - firstX) >= 4 ? lastX : maxX === minX ? minX + 1 : maxX,
+    y2: Math.abs(lastY - firstY) >= 4 ? lastY : maxY === minY ? minY + 1 : maxY,
+  };
+}
+
+/**
+ * v7.2 ThermalGradientTube: GPU-fast SVG closed-loop thermal conduit that visually shifts
+ * fluid temperature from cold supply (Blueprint Cobalt) to hot return (Signal Crimson/Amber)
+ * with animated pulse flow inside a metallic pipe casing.
+ * Uses gradientUnits="userSpaceOnUse" so purely horizontal or vertical straight pipes always render!
+ */
+export const ThermalGradientTube: React.FC<{
+  id: string;
+  d: string;
+  coldColor?: string;
+  hotColor?: string;
+  pipeWidth?: number;
+  speedPxPerFrame?: number;
+  gradientDir?: "horizontal" | "vertical";
+  opacity?: number;
+}> = ({
+  id,
+  d,
+  coldColor = "#3B82F6",
+  hotColor = EDITORIAL.signalCrimson,
+  pipeWidth = 10,
+  speedPxPerFrame = 3.8,
+  gradientDir = "horizontal",
+  opacity = 0.95,
+}) => {
+  const frame = useCurrentFrame();
+  const bounds = parseSvgPathEndpoints(d);
+  const gx1 = gradientDir === "horizontal" ? bounds.x1 : bounds.x1;
+  const gy1 = gradientDir === "horizontal" ? bounds.y1 : bounds.y1;
+  const gx2 = gradientDir === "horizontal" ? (bounds.x2 === bounds.x1 ? bounds.x1 + 1 : bounds.x2) : bounds.x1;
+  const gy2 = gradientDir === "vertical" ? (bounds.y2 === bounds.y1 ? bounds.y1 + 1 : bounds.y2) : bounds.y1;
+
+  return (
+    <g opacity={opacity}>
+      <defs>
+        <linearGradient
+          id={`thermal-${id}`}
+          gradientUnits="userSpaceOnUse"
+          x1={gx1}
+          y1={gy1}
+          x2={gx2}
+          y2={gy2}
+        >
+          <stop offset="0%" stopColor={coldColor} />
+          <stop offset="52%" stopColor="#94A3B8" />
+          <stop offset="100%" stopColor={hotColor} />
+        </linearGradient>
+      </defs>
+      {/* Pipe wall outer casing */}
+      <path d={d} fill="none" stroke="rgba(244, 241, 234, 0.28)" strokeWidth={pipeWidth + 6} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="rgba(9, 13, 20, 0.92)" strokeWidth={pipeWidth + 2} strokeLinecap="round" strokeLinejoin="round" />
+      {/* Continuous thermal fluid core */}
+      <path d={d} fill="none" stroke={`url(#thermal-${id})`} strokeWidth={pipeWidth - 2} strokeOpacity={0.38} strokeLinecap="round" strokeLinejoin="round" />
+      {/* Animated directional heat-transfer packets */}
+      <path
+        d={d}
+        fill="none"
+        stroke={`url(#thermal-${id})`}
+        strokeWidth={Math.max(3, pipeWidth - 3)}
+        strokeDasharray="22 18"
+        strokeDashoffset={-frame * speedPxPerFrame}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+};
+
+/**
+ * v7.2 LiveTelemetryWaveform: Real-time SCADA / oscilloscope telemetry strip chart for
+ * millisecond power surges, grid frequency sags, or thermal ramp spikes. Zero CSS blur.
+ */
+export const LiveTelemetryWaveform: React.FC<{
+  title: string;
+  unit: string;
+  samples: number[];
+  threshold?: number;
+  thresholdLabel?: string;
+  accentColor?: string;
+  width?: number;
+  height?: number;
+  enterFrame?: number;
+}> = ({
+  title,
+  unit,
+  samples,
+  threshold,
+  thresholdLabel,
+  accentColor = EDITORIAL.oxidizedBrass,
+  width = 520,
+  height = 176,
+  enterFrame = 8,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const n = Math.max(2, samples.length);
+  const progress = interpolate(frame, [enterFrame, Math.max(enterFrame + 36, durationInFrames - 18)], [0.08, 1], CLAMP);
+  const visibleCount = Math.max(2, Math.round(progress * n));
+  const padL = 16;
+  const padR = 16;
+  const padT = 44;
+  const padB = 22;
+  const plotW = width - padL - padR;
+  const plotH = height - padT - padB;
+  const maxVal = Math.max(...samples, threshold ?? 0, 1) * 1.12;
+  const minVal = Math.min(...samples, 0);
+  const span = Math.max(0.001, maxVal - minVal);
+
+  const pts = samples.slice(0, visibleCount).map((val, idx) => {
+    const x = padL + (idx / (n - 1)) * plotW;
+    const y = padT + plotH - ((val - minVal) / span) * plotH;
+    return [x, y] as const;
+  });
+  const polyline = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const lastVal = samples[Math.min(n - 1, visibleCount - 1)];
+  const lastPt = pts[pts.length - 1];
+  const overThreshold = threshold !== undefined && lastVal >= threshold;
+  const traceColor = overThreshold ? EDITORIAL.signalCrimson : accentColor;
+  const threshY = threshold !== undefined ? padT + plotH - ((threshold - minVal) / span) * plotH : null;
+
+  return (
+    <div
+      style={{
+        width,
+        height,
+        backgroundColor: "rgba(9, 13, 20, 0.88)",
+        border: `1px solid ${overThreshold ? EDITORIAL.signalCrimson : "rgba(244, 241, 234, 0.18)"}`,
+        position: "relative",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: 10,
+          left: 16,
+          right: 16,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          fontFamily: FONTS.mono,
+        }}
+      >
+        <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 2.2, color: "rgba(244, 241, 234, 0.78)" }}>
+          {title}
+        </span>
+        <span style={{ fontSize: 20, fontWeight: 700, color: traceColor, fontVariantNumeric: "tabular-nums" }}>
+          {Number.isInteger(lastVal) ? lastVal.toLocaleString("en-US") : lastVal.toFixed(2)} {unit}
+        </span>
+      </div>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block" }}>
+        {[0.25, 0.5, 0.75].map((r) => (
+          <line
+            key={r}
+            x1={padL}
+            y1={padT + plotH * r}
+            x2={width - padR}
+            y2={padT + plotH * r}
+            stroke="rgba(244, 241, 234, 0.10)"
+            strokeWidth={1}
+          />
+        ))}
+        {threshY !== null && (
+          <>
+            <line
+              x1={padL}
+              y1={threshY}
+              x2={width - padR}
+              y2={threshY}
+              stroke={EDITORIAL.signalCrimson}
+              strokeWidth={1.5}
+              strokeDasharray="6 6"
+              strokeOpacity={0.85}
+            />
+            {thresholdLabel && (
+              <text
+                x={width - padR - 4}
+                y={Math.max(padT + 12, threshY - 5)}
+                textAnchor="end"
+                fill={EDITORIAL.signalCrimson}
+                fontFamily={FONTS.mono}
+                fontSize={11}
+                fontWeight={700}
+              >
+                {thresholdLabel}
+              </text>
+            )}
+          </>
+        )}
+        <polyline fill="none" stroke={traceColor} strokeWidth={3} strokeLinejoin="round" points={polyline} />
+        <circle cx={lastPt[0]} cy={lastPt[1]} r={5} fill={traceColor} />
+      </svg>
+    </div>
+  );
+};

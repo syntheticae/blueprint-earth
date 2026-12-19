@@ -18,6 +18,7 @@ import { BP_COLORS, FONTS } from "../design/tokens";
 export type CameraMotionPreset =
   | "dolly-in"
   | "dolly-out"
+  | "slow-dolly"
   | "pan-right"
   | "pan-left"
   | "dive-down"
@@ -143,6 +144,10 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
     case "dolly-out":
       scale = interpolate(p, [0, 1], [1.2, 1.05], CLAMP);
       ty = interpolate(p, [0, 1], [-12, 10], CLAMP);
+      break;
+    case "slow-dolly":
+      scale = interpolate(p, [0, 1], [1.01, 1.07], CLAMP);
+      ty = interpolate(p, [0, 1], [4, -4], CLAMP);
       break;
     case "pan-right":
       scale = 1.16;

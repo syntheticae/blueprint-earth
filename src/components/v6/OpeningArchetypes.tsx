@@ -281,41 +281,159 @@ export const SplitCompareReveal: React.FC<{
   );
 };
 
-/** Archetype 5: Blueprint Navy schematic drawing itself via vector stroke then fading cleanly into moving footage. */
+/** Archetype 5 (v7.2 Elevated): Live 4K footage visible from Frame 0 inside a Blueprint Cyanotype CAD drafting unfold with animated brass scanline, vector stroke schematic, and full 9:16 SAFE_9X16 support. */
 export const BlueprintUnfoldStage: React.FC<{
   videoSrc?: string;
   imageSrc: string;
   schematicPath: string;
+  schematicPaths?: string[];
   code: string;
   headline: string;
-}> = ({ videoSrc, imageSrc, schematicPath, code, headline }) => {
+  subline?: string;
+  accent?: string;
+  vertical?: boolean;
+}> = ({
+  videoSrc,
+  imageSrc,
+  schematicPath,
+  schematicPaths,
+  code,
+  headline,
+  subline,
+  accent = EDITORIAL.oxidizedBrass,
+  vertical = false,
+}) => {
   const frame = useCurrentFrame();
-  const strokeOff = interpolate(frame, [0, 36], [1400, 0], { ...CLAMP, easing: Easing.out(Easing.cubic) });
-  const footageReveal = interpolate(frame, [30, 56], [0, 0.88], CLAMP);
+  const { fps } = useVideoConfig();
+  const vw = vertical ? 1080 : 1920;
+  const vh = vertical ? 1920 : 1080;
+  const paths = schematicPaths && schematicPaths.length > 0 ? schematicPaths : [schematicPath];
+
+  // Frame 0 ALREADY shows living 4K B-roll under blueprint tint (0.48 -> 0.94) for instant scroll-stop retention
+  const unfold = interpolate(frame, [0, 44], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
+  const footageOpacity = interpolate(unfold, [0, 1], [0.52, 0.94], CLAMP);
+  const blueprintTintOpacity = interpolate(unfold, [0, 0.65, 1], [0.56, 0.28, 0.10], CLAMP);
+  const scanX = interpolate(frame, [4, 42], [-6, 106], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
+  const strokeOff = interpolate(frame, [0, 34], [1400, 0], { ...CLAMP, easing: Easing.out(Easing.cubic) });
+  const titlePop = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 18, stiffness: 190 } });
 
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.blueprintNavy, overflow: "hidden" }}>
-      <AbsoluteFill style={{ opacity: footageReveal }}>
-        <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-in" darken={0.42} lightBeam="none" particles={false} />
+      <AbsoluteFill style={{ opacity: footageOpacity }}>
+        <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-in" darken={0.34} lightBeam="none" particles={false} />
       </AbsoluteFill>
-      <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-        <path
-          d={schematicPath}
-          fill="none"
-          stroke={EDITORIAL.boneWhite}
-          strokeWidth={3.5}
-          strokeDasharray={1400}
-          strokeDashoffset={strokeOff}
-          strokeOpacity={1 - footageReveal * 0.45}
+      {/* Blueprint cyanotype drafting veil that pulls back smoothly as the schematic unfolds */}
+      <AbsoluteFill
+        style={{
+          backgroundColor: EDITORIAL.blueprintNavy,
+          opacity: blueprintTintOpacity,
+          clipPath: `polygon(${Math.max(0, Math.min(100, scanX))}% 0%, 100% 0%, 100% 100%, ${Math.max(0, Math.min(100, scanX - 8))}% 100%)`,
+          pointerEvents: "none",
+        }}
+      />
+      {/* Crisp CAD architectural grid, registration calipers, laser scanline, and animated vector schematic */}
+      <svg width="100%" height="100%" viewBox={`0 0 ${vw} ${vh}`} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <pattern id={`bp-grid-${vertical ? "v" : "h"}`} width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke={EDITORIAL.boneWhite} strokeWidth="0.7" strokeOpacity="0.16" />
+          </pattern>
+        </defs>
+        <rect
+          width={vw}
+          height={vh}
+          fill={`url(#bp-grid-${vertical ? "v" : "h"})`}
+          opacity={interpolate(unfold, [0, 1], [0.95, 0.32], CLAMP)}
         />
+        {/* Corner precision vernier registration brackets (strictly respecting 16:9 HUD clearance & 9:16 SAFE_9X16 right rail) */}
+        <g stroke={accent} strokeWidth={2.5} strokeOpacity={0.78} fill="none">
+          <path d={`M ${vertical ? SAFE_9X16.left : 64} ${vertical ? 148 : 132} L ${vertical ? SAFE_9X16.left : 64} ${vertical ? 112 : 96} L ${vertical ? SAFE_9X16.left + 36 : 100} ${vertical ? 112 : 96}`} />
+          <path d={`M ${vw - (vertical ? SAFE_9X16.right + 36 : 100)} ${vertical ? 112 : 96} L ${vw - (vertical ? SAFE_9X16.right : 64)} ${vertical ? 112 : 96} L ${vw - (vertical ? SAFE_9X16.right : 64)} ${vertical ? 148 : 132}`} />
+          <path d={`M ${vertical ? SAFE_9X16.left : 64} ${vh - (vertical ? 340 : 124)} L ${vertical ? SAFE_9X16.left : 64} ${vh - (vertical ? 304 : 88)} L ${vertical ? SAFE_9X16.left + 36 : 100} ${vh - (vertical ? 304 : 88)}`} />
+        </g>
+        {/* Animated drafting scanline */}
+        {scanX > 0 && scanX < 102 && (
+          <line
+            x1={(vw * scanX) / 100}
+            y1={0}
+            x2={(vw * (scanX - 8)) / 100}
+            y2={vh}
+            stroke={accent}
+            strokeWidth={3}
+            strokeOpacity={0.85}
+          />
+        )}
+        {/* Animated CAD vector schematic paths */}
+        {paths.map((d, idx) => (
+          <path
+            key={idx}
+            d={d}
+            fill="none"
+            stroke={idx === 0 ? EDITORIAL.boneWhite : accent}
+            strokeWidth={idx === 0 ? 3.5 : 2.2}
+            strokeDasharray={1400}
+            strokeDashoffset={Math.max(0, strokeOff + idx * 140)}
+            strokeOpacity={interpolate(unfold, [0, 1], [0.96, 0.52], CLAMP)}
+          />
+        ))}
       </svg>
-      <div style={{ position: "absolute", left: 96, top: 160 }}>
-        <div style={{ fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: 4, color: EDITORIAL.oxidizedBrass, marginBottom: 10 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: vertical ? SAFE_9X16.left : 96,
+          right: vertical ? SAFE_9X16.right : 120,
+          top: vertical ? 186 : 154,
+          opacity: titlePop,
+          transform: `translate3d(0, ${(1 - titlePop) * 24}px, 0)`,
+        }}
+      >
+        <div
+          style={{
+            display: "inline-block",
+            backgroundColor: EDITORIAL.blueprintNavy,
+            borderLeft: `4px solid ${accent}`,
+            padding: "6px 14px",
+            fontFamily: FONTS.mono,
+            fontSize: vertical ? 16 : 15,
+            fontWeight: 700,
+            letterSpacing: 3.5,
+            color: EDITORIAL.boneWhite,
+            marginBottom: 14,
+          }}
+        >
           {code}
         </div>
-        <div style={{ fontFamily: FONTS.condensed, fontSize: 94, fontWeight: 700, lineHeight: 0.94, color: EDITORIAL.boneWhite, textTransform: "uppercase", textShadow: "0 10px 34px rgba(0,0,0,0.88)" }}>
+        <div
+          style={{
+            fontFamily: FONTS.condensed,
+            fontSize: vertical ? 80 : 98,
+            fontWeight: 700,
+            lineHeight: 0.92,
+            color: EDITORIAL.boneWhite,
+            textTransform: "uppercase",
+            textShadow: "0 12px 38px rgba(0,0,0,0.94)",
+          }}
+        >
           {headline}
         </div>
+        {subline && (
+          <div
+            style={{
+              display: "inline-block",
+              marginTop: 14,
+              padding: "5px 12px",
+              backgroundColor: "rgba(9, 13, 20, 0.72)",
+              borderLeft: `3px solid ${accent}`,
+              fontFamily: FONTS.mono,
+              fontSize: vertical ? 18 : 19,
+              fontWeight: 700,
+              letterSpacing: 1.6,
+              color: accent,
+              textShadow: "0 2px 12px rgba(0,0,0,0.95)",
+            }}
+          >
+            {subline}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );

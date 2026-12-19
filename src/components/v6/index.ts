@@ -9,6 +9,8 @@ export {
   ForceVectorOverlay,
   ScaleComparator,
   StepMechanismStage,
+  ThermalGradientTube,
+  LiveTelemetryWaveform,
 } from "./MechanismSimKit";
 
 export {
