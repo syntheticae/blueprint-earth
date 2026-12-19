@@ -11,6 +11,7 @@ import { Ep02Master16x9 } from "./Ep02Master16x9";
 import { Ep02Teaser1Vertical } from "./Ep02Teaser1Vertical";
 import { Ep02Teaser2Vertical } from "./Ep02Teaser2Vertical";
 import { Ep02ThumbnailA_Collage } from "./Ep02ThumbnailA_Collage";
+import { Ep02ThumbnailV2_FoldedDepth } from "./Ep02ThumbnailV2_FoldedDepth";
 
 const CH_MAP = Object.fromEntries(timeline.chapters.map((c) => [c.id, c])) as Record<
   string,
@@ -94,7 +95,7 @@ export const Ep02Compositions: React.FC = () => {
       />
       <Composition
         id="Ep02Thumbnail"
-        component={Ep02ThumbnailA_Collage}
+        component={Ep02ThumbnailV2_FoldedDepth}
         durationInFrames={1}
         fps={30}
         width={1280}
@@ -102,6 +103,14 @@ export const Ep02Compositions: React.FC = () => {
       />
       <Composition
         id="Ep02ThumbnailA"
+        component={Ep02ThumbnailV2_FoldedDepth}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep02ThumbnailLegacyCollage"
         component={Ep02ThumbnailA_Collage}
         durationInFrames={1}
         fps={30}

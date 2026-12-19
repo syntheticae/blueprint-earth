@@ -11,6 +11,7 @@ import { Ep03Master16x9 } from "./Ep03Master16x9";
 import { Ep03Teaser1Vertical } from "./Ep03Teaser1Vertical";
 import { Ep03Teaser2Vertical } from "./Ep03Teaser2Vertical";
 import { Ep03ThumbnailA_Collage } from "./Ep03ThumbnailA_Collage";
+import { Ep03ThumbnailV3_TornBlueprint } from "./Ep03ThumbnailV3_TornBlueprint";
 
 const CH_MAP = Object.fromEntries(timeline.chapters.map((c) => [c.id, c])) as Record<
   string,
@@ -94,7 +95,7 @@ export const Ep03Compositions: React.FC = () => {
       />
       <Composition
         id="Ep03Thumbnail"
-        component={Ep03ThumbnailA_Collage}
+        component={Ep03ThumbnailV3_TornBlueprint}
         durationInFrames={1}
         fps={30}
         width={1280}
@@ -102,6 +103,14 @@ export const Ep03Compositions: React.FC = () => {
       />
       <Composition
         id="Ep03ThumbnailA"
+        component={Ep03ThumbnailV3_TornBlueprint}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep03ThumbnailLegacyCollage"
         component={Ep03ThumbnailA_Collage}
         durationInFrames={1}
         fps={30}

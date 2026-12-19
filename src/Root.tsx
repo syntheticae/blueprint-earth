@@ -12,6 +12,9 @@ import { Ep01Teaser1Vertical } from "./episodes/ep01/Ep01Teaser1Vertical";
 import { Ep01Teaser2Vertical } from "./episodes/ep01/Ep01Teaser2Vertical";
 import { Ep01ThumbnailA_Collage } from "./episodes/ep01/Ep01ThumbnailA_Collage";
 import { Ep01ThumbnailB_Depth } from "./episodes/ep01/Ep01ThumbnailB_Depth";
+import { Ep01ThumbV1_ZineCollage } from "./episodes/ep01/Ep01ThumbV1_ZineCollage";
+import { Ep01ThumbV2_FoldedDepth } from "./episodes/ep01/Ep01ThumbV2_FoldedDepth";
+import { Ep01ThumbV3_TornBlueprint } from "./episodes/ep01/Ep01ThumbV3_TornBlueprint";
 import { Ep02Compositions } from "./episodes/ep02/compositions";
 import { Ep03Compositions } from "./episodes/ep03/compositions";
 import {
@@ -104,7 +107,7 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="Ep01Thumbnail"
-        component={Ep01ThumbnailA_Collage}
+        component={Ep01ThumbV3_TornBlueprint}
         durationInFrames={1}
         fps={30}
         width={1280}
@@ -112,6 +115,14 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="Ep01ThumbnailA"
+        component={Ep01ThumbV3_TornBlueprint}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep01ThumbnailLegacyCollage"
         component={Ep01ThumbnailA_Collage}
         durationInFrames={1}
         fps={30}
@@ -121,6 +132,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Ep01ThumbnailB"
         component={Ep01ThumbnailB_Depth}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep01ThumbV1"
+        component={Ep01ThumbV1_ZineCollage}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep01ThumbV2"
+        component={Ep01ThumbV2_FoldedDepth}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Ep01ThumbV3"
+        component={Ep01ThumbV3_TornBlueprint}
         durationInFrames={1}
         fps={30}
         width={1280}
