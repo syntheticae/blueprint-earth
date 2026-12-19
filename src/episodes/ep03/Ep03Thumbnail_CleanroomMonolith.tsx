@@ -3,228 +3,150 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import { EDITORIAL, FONTS } from "../../design/tokens";
 
 /**
- * Ep03 Official Thumbnail — Precision Cleanroom Architectural Monolith (1280x720).
- * Bespoke art direction matched organically to ASML EUV semiconductor engineering
- * (zero torn paper, zero grunge — clinical Class-1 cleanroom photography + Swiss editorial precision),
- * unified strictly with Blueprint Earth's Blueprint Navy (#0E2A4D), Pitch Black (#111318),
- * and Warm Archival Cream (#F2EDE4) palette.
+ * Ep03 Official Thumbnail — Full-Bleed Symmetrical Cleanroom Monolith (1280x720).
+ * Visual sibling to Ep02's full-bleed monumental engineering photography, adopting the exact
+ * bottom-center tight two-tier typography lockup structure from user's cinema references
+ * (organic brushed Blueprint Navy ribbon glued tightly above monumental bold weathered Warm Cream
+ * display lettering — ZERO logos, ZERO red/yellow neon, 100% Blueprint Navy / Black / Warm Cream).
  */
 export const Ep03Thumbnail_CleanroomMonolith: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: "#080D16", overflow: "hidden" }}>
-      {/* 1. Full-Bleed Class-1 Cleanroom Architectural Photograph of ASML EUV Open Vacuum Core */}
+    <AbsoluteFill style={{ backgroundColor: "#070B12", overflow: "hidden" }}>
+      {/* 1. Full-Bleed Symmetrical Class-1 Cleanroom Photograph of ASML EUV Open Vacuum Core */}
       <Img
-        src={staticFile("media/ep03/ep03_cleanroom_monolith.jpg")}
+        src={staticFile("media/ep03/ep03_fullbleed_euv_hero.jpg")}
         style={{
           position: "absolute",
           inset: 0,
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          filter: "contrast(1.06)",
+          filter: "contrast(1.12) brightness(0.98)",
         }}
       />
 
-      {/* Deepen Left Cleanroom Wall Gently Toward Blueprint Navy / Obsidian for Crisp Swiss Contrast */}
+      {/* Subtle Architectural Blueprint Navy Atmospheric Shadow Grade */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage:
-            "linear-gradient(90deg, rgba(8,18,34,0.86) 0%, rgba(11,24,46,0.72) 34%, rgba(8,14,24,0.16) 46%, transparent 58%)",
+          backgroundImage: [
+            "linear-gradient(180deg, rgba(14,42,77,0.18) 0%, transparent 38%, rgba(8,14,26,0.58) 72%, rgba(6,10,18,0.94) 100%)",
+            "radial-gradient(ellipse at 50% 48%, transparent 48%, rgba(6,10,18,0.52) 100%)",
+          ].join(", "),
           pointerEvents: "none",
         }}
       />
 
-      {/* 2. Subtle Precision Optical Metrology Reticle Locked onto the 500,000°C Tin Plasma Spark (x=946, y=384) */}
+      {/* 2. Restrained Hairline Precision Optical Reticle Centered on 500,000°C Tin Plasma Spark (640, 366) */}
       <svg
         width="1280"
         height="720"
         viewBox="0 0 1280 720"
         style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
       >
-        <defs>
-          <pattern id="ep03LeftMicroGrid" width="36" height="36" patternUnits="userSpaceOnUse">
-            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(242,237,228,0.045)" strokeWidth="1" />
-          </pattern>
-        </defs>
-
-        {/* Subtle drafting grid confined strictly to left architectural wall */}
-        <rect x="0" y="0" width="490" height="720" fill="url(#ep03LeftMicroGrid)" />
-
-        {/* Crisp left vertical structural hairline rule */}
-        <line x1="36" y1="48" x2="36" y2="672" stroke="rgba(242,237,228,0.22)" strokeWidth="1.5" />
-        <rect x="33" y="48" width="7" height="38" fill={EDITORIAL.blueprintNavy} stroke={EDITORIAL.paperWarm} strokeWidth="1" />
-
-        {/* Precision optical crosshair framing the live tin plasma star inside the vacuum bay */}
-        <g opacity="0.82">
+        <g opacity="0.62">
           <circle
-            cx="946"
-            cy="384"
-            r="34"
+            cx="640"
+            cy="366"
+            r="46"
             fill="none"
             stroke={EDITORIAL.paperWarm}
             strokeWidth="1.4"
-            strokeDasharray="6 5"
+            strokeDasharray="7 6"
           />
-          <line x1="946" y1="336" x2="946" y2="352" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
-          <line x1="946" y1="416" x2="946" y2="432" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
-          <line x1="898" y1="384" x2="914" y2="384" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
-          <line x1="978" y1="384" x2="994" y2="384" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
+          <line x1="640" y1="306" x2="640" y2="322" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
+          <line x1="640" y1="410" x2="640" y2="426" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
+          <line x1="580" y1="366" x2="596" y2="366" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
+          <line x1="684" y1="366" x2="700" y2="366" stroke={EDITORIAL.paperWarm} strokeWidth="1.5" />
         </g>
-
-        {/* Subtle technical telemetry leader pointing cleanly to the plasma reticle (100% inside vacuum bay!) */}
-        <polyline
-          points="972,358 1002,324 1098,324"
-          fill="none"
-          stroke={EDITORIAL.paperWarm}
-          strokeWidth="1.4"
-          opacity="0.72"
-        />
-        <circle cx="972" cy="358" r="3" fill={EDITORIAL.paperWarm} />
       </svg>
 
-      {/* Subtle Crisp Telemetry Micro-Tag Cleanly Inside Dark Vacuum Bay */}
+      {/* 3. Tight Bottom-Center Two-Tier Movie-Poster Typography Lockup
+             (Sized & lifted cleanly so ONLY ONE COMPANY stays 100% clear of YouTube's bottom-right 8:09 pill!) */}
       <div
         style={{
           position: "absolute",
-          left: 992,
-          top: 294,
-          fontFamily: FONTS.mono,
-          fontSize: 12.5,
-          fontWeight: 700,
-          letterSpacing: 1.5,
-          color: EDITORIAL.paperWarm,
-          backgroundColor: "rgba(11,16,26,0.84)",
-          padding: "3px 8px",
-          borderLeft: `2.5px solid ${EDITORIAL.paperWarm}`,
+          left: 0,
+          right: 0,
+          bottom: 42,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
           pointerEvents: "none",
         }}
       >
-        500,000°C PLASMA
-      </div>
-
-      {/* 3. Swiss Industrial Editorial Typography Block on Left Dark Cleanroom Wall (x=62..474 — 0% overlap!) */}
-      <div
-        style={{
-          position: "absolute",
-          left: 62,
-          top: 86,
-          width: 416,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-        }}
-      >
-        {/* Solid Blueprint Navy Eyebrow Specification Tag */}
+        {/* Tier 1: Organic Hand-Brushed Blueprint Navy Ribbon Glued Tightly Above Main Title */}
         <div
           style={{
-            backgroundColor: EDITORIAL.blueprintNavy,
-            borderLeft: `4px solid ${EDITORIAL.paperWarm}`,
-            padding: "7px 16px 8px 14px",
-            marginBottom: 22,
+            position: "relative",
+            width: 530,
+            height: 56,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginBottom: -2,
+            zIndex: 3,
           }}
         >
+          <Img
+            src={staticFile("media/ep01_thumbs/navy_brush_ribbon.png")}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "fill",
+              filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.72))",
+            }}
+          />
           <span
             style={{
-              fontFamily: FONTS.mono,
-              fontSize: 18,
+              position: "relative",
+              fontFamily: FONTS.display,
+              fontSize: 27,
               fontWeight: 700,
-              letterSpacing: 2.6,
+              letterSpacing: 3.2,
               color: EDITORIAL.paperWarm,
-              display: "block",
+              textTransform: "uppercase",
+              textShadow: "0 2px 8px rgba(0,0,0,0.55)",
             }}
           >
-            $380M MACHINE
+            $380 MILLION MACHINE
           </span>
         </div>
 
-        {/* Monumental Flush-Left Condensed Warm Cream Display Title */}
+        {/* Tier 2: Monumental Weathered Warm Cream Condensed Display Title Spanning Lower-Center */}
         <div
           style={{
             fontFamily: FONTS.condensed,
-            fontSize: 112,
+            fontSize: 114,
             fontWeight: 700,
             lineHeight: 0.9,
-            letterSpacing: -1.5,
-            color: EDITORIAL.paperWarm,
+            letterSpacing: -2,
             textTransform: "uppercase",
+            color: EDITORIAL.paperWarm,
+            textShadow: "0 12px 34px rgba(0,0,0,0.92), 0 2px 6px rgba(0,0,0,0.85)",
+            whiteSpace: "nowrap",
+            zIndex: 2,
           }}
         >
-          ONLY ONE
-        </div>
-        <div
-          style={{
-            fontFamily: FONTS.condensed,
-            fontSize: 112,
-            fontWeight: 700,
-            lineHeight: 0.92,
-            letterSpacing: -1.5,
-            color: EDITORIAL.paperWarm,
-            textTransform: "uppercase",
-          }}
-        >
-          COMPANY
-        </div>
-
-        {/* Clean Precision Hairline Accent */}
-        <div
-          style={{
-            width: 88,
-            height: 4,
-            backgroundColor: EDITORIAL.paperWarm,
-            marginTop: 22,
-            marginBottom: 18,
-          }}
-        />
-
-        {/* Crisp Bold Subline (Zero serif, high-impact mobile readability) */}
-        <div
-          style={{
-            fontFamily: FONTS.display,
-            fontSize: 27,
-            fontWeight: 700,
-            lineHeight: 1.24,
-            letterSpacing: 0.6,
-            color: EDITORIAL.paperWarm,
-            opacity: 0.94,
-            textTransform: "uppercase",
-          }}
-        >
-          POWERS EVERY AI CHIP
-          <br />
-          ON EARTH.
+          ONLY ONE COMPANY
         </div>
       </div>
 
-      {/* 4. Minimal Bottom-Left Channel Signature (100% clear of YouTube bottom-right 8:09 pill!) */}
+      {/* Subtle Unified Print Film Grain Across Entire Frame (bonds letters organically to photography!) */}
       <div
         style={{
           position: "absolute",
-          left: 62,
-          bottom: 42,
-          display: "flex",
-          alignItems: "center",
-          gap: 14,
-          fontFamily: FONTS.mono,
-          fontSize: 14,
-          fontWeight: 700,
-          letterSpacing: 2.2,
-          color: EDITORIAL.paperWarm,
+          inset: 0,
+          backgroundImage: `url(${staticFile("media/film_grain_256.png")})`,
+          backgroundRepeat: "repeat",
+          opacity: 0.085,
+          mixBlendMode: "overlay",
+          pointerEvents: "none",
         }}
-      >
-        <span
-          style={{
-            backgroundColor: EDITORIAL.blueprintNavy,
-            color: EDITORIAL.paperWarm,
-            padding: "4px 11px",
-            border: "1px solid rgba(242,237,228,0.28)",
-          }}
-        >
-          BLUEPRINT EARTH
-        </span>
-        <span style={{ opacity: 0.72 }}>13.5 NM · EUV</span>
-      </div>
+      />
     </AbsoluteFill>
   );
 };

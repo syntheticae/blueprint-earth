@@ -4,15 +4,16 @@ import { EDITORIAL, FONTS } from "../../design/tokens";
 
 /**
  * Ep02 Official Thumbnail — Full-Bleed Architectural 35mm Canal Poster (1280x720).
- * Zero paper grunge, zero torn paper band, zero folded creases, zero serif clutter.
- * 100% full-bleed gritty 35mm Tri-X Panama Canal lock & towering Neopanamax container ship,
- * colossal Deep Blueprint Navy (#0E2A4D) "ZERO PUMPS" sky-masked behind the ship & lock walls,
- * and bold clean uppercase subline anchored cleanly below over the dark lower lock gates/water.
+ * Zero paper grunge, zero torn bottom band, zero disconnected bottom bar.
+ * Unified tight typography lockup at top-left/center: colossal sky-masked Blueprint Navy "ZERO PUMPS"
+ * behind the towering Neopanamax container ship, with an organic brushed Blueprint Navy ribbon
+ * "LIFTING 100,000 TONS" glued directly underneath "ZERO", plus a crisp vertical "+26M" elevation
+ * arrow on the dark lock wall demonstrating the massive gravity lift above the lower canal basin.
  */
 export const Ep02ThumbnailV2_FoldedDepth: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0B0E14", overflow: "hidden" }}>
-      {/* 1. Full-Bleed 100% Untouched 35mm Tri-X Panama Canal Lock & Container Ship Photograph */}
+    <AbsoluteFill style={{ backgroundColor: "#080D16", overflow: "hidden" }}>
+      {/* 1. Full-Bleed 35mm Tri-X Panama Canal Lock & Towering Container Ship Photograph */}
       <Img
         src={staticFile("media/ep02/ep02_v2_panama_full.jpg")}
         style={{
@@ -21,17 +22,17 @@ export const Ep02ThumbnailV2_FoldedDepth: React.FC = () => {
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          filter: "contrast(1.08)",
+          filter: "contrast(1.16) brightness(0.96)",
         }}
       />
 
-      {/* Subtle Warm Cream Architectural Tint Only on Pale Overcast Sky */}
+      {/* Subtle Warm Cream Tint on Upper Overcast Sky */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "linear-gradient(180deg, rgba(242,237,228,0.18) 0%, rgba(242,237,228,0.04) 48%, transparent 65%)",
+            "linear-gradient(180deg, rgba(242,237,228,0.20) 0%, rgba(242,237,228,0.04) 44%, transparent 62%)",
           mixBlendMode: "multiply",
           pointerEvents: "none",
         }}
@@ -41,7 +42,7 @@ export const Ep02ThumbnailV2_FoldedDepth: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 12,
+          top: 8,
           left: 34,
           width: 1020,
           display: "flex",
@@ -52,9 +53,9 @@ export const Ep02ThumbnailV2_FoldedDepth: React.FC = () => {
         <div
           style={{
             fontFamily: FONTS.condensed,
-            fontSize: 218,
+            fontSize: 214,
             fontWeight: 700,
-            lineHeight: 0.86,
+            lineHeight: 0.85,
             letterSpacing: -5,
             textTransform: "uppercase",
             color: EDITORIAL.blueprintNavy,
@@ -77,72 +78,138 @@ export const Ep02ThumbnailV2_FoldedDepth: React.FC = () => {
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          filter: "contrast(1.08)",
+          filter: "contrast(1.16) brightness(0.96)",
           pointerEvents: "none",
         }}
       />
 
-      {/* Subtle Bottom Dark Depth Scrim So Bold Subline Below Reads Effortlessly on Mobile */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: 210,
-          backgroundImage:
-            "linear-gradient(180deg, rgba(8,12,20,0) 0%, rgba(8,12,20,0.68) 62%, rgba(6,10,16,0.92) 100%)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* 4. Bold Clean Subline Placed Below "ZERO PUMPS" Over Dark Lower Canal Basin (100% clear of 8:32 badge!) */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 34,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 10,
-          pointerEvents: "none",
-        }}
-      >
-        {/* Solid Blueprint Navy High-Contrast Anchor Strip with Ultra-Bold Warm Cream Type */}
-        <div
-          style={{
-            backgroundColor: EDITORIAL.blueprintNavy,
-            borderTop: `2.5px solid ${EDITORIAL.paperWarm}`,
-            padding: "10px 30px 11px 30px",
-            boxShadow: "0 14px 34px rgba(0,0,0,0.72)",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: FONTS.display,
-              fontSize: 34,
-              fontWeight: 700,
-              letterSpacing: 3.2,
-              lineHeight: 1.0,
-              color: EDITORIAL.paperWarm,
-              textTransform: "uppercase",
-              display: "block",
-            }}
-          >
-            LIFTING 100,000 TONS 26M UPHILL
-          </span>
-        </div>
-      </div>
-
-      {/* Subtle Cinema Edge Framing Vignette (Zero paper grunge / zero fold creases) */}
+      {/* Cinematic Deep Blueprint Navy Shadow Toning on Lower Lock Chamber (adds rich depth vs flat greyscale!) */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(ellipse at 50% 48%, transparent 64%, rgba(6,10,16,0.32) 100%)",
+            "linear-gradient(180deg, transparent 34%, rgba(14,42,77,0.34) 72%, rgba(8,18,36,0.62) 100%)",
+          mixBlendMode: "multiply",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* 4. Tightly Glued Organic Brushed Blueprint Navy Ribbon DIRECTLY Beneath "ZERO" (Unified Lockup!) */}
+      <div
+        style={{
+          position: "absolute",
+          left: 28,
+          top: 194,
+          width: 486,
+          height: 62,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          pointerEvents: "none",
+        }}
+      >
+        <Img
+          src={staticFile("media/ep01_thumbs/navy_brush_ribbon.png")}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "fill",
+            filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.42))",
+          }}
+        />
+        <span
+          style={{
+            position: "relative",
+            fontFamily: FONTS.display,
+            fontSize: 28,
+            fontWeight: 700,
+            letterSpacing: 2.2,
+            color: EDITORIAL.paperWarm,
+            textTransform: "uppercase",
+            textShadow: "0 2px 6px rgba(0,0,0,0.45)",
+          }}
+        >
+          LIFTING 100,000 TONS
+        </span>
+      </div>
+
+      {/* 5. Crisp Vertical Architectural Elevation Measurement ("+26M ↑") Bridging Lower Basin Up to Ship Hull! */}
+      <svg
+        width="1280"
+        height="720"
+        viewBox="0 0 1280 720"
+        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+      >
+        <defs>
+          <filter id="ep02ArrowShadow" x="-20%" y="-10%" width="140%" height="120%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#000000" floodOpacity="0.85" />
+          </filter>
+        </defs>
+        <g filter="url(#ep02ArrowShadow)">
+          {/* Upper horizontal waterline datum aligned cleanly to elevated ship hull */}
+          <line x1="518" y1="306" x2="578" y2="306" stroke={EDITORIAL.paperWarm} strokeWidth="3.5" />
+          {/* Lower horizontal waterline datum aligned cleanly to dark lower lock basin */}
+          <line x1="518" y1="600" x2="578" y2="600" stroke={EDITORIAL.paperWarm} strokeWidth="3.5" />
+          {/* Vertical dashed architectural elevation shaft */}
+          <line
+            x1="548"
+            y1="316"
+            x2="548"
+            y2="594"
+            stroke={EDITORIAL.paperWarm}
+            strokeWidth="3.2"
+            strokeDasharray="10 7"
+          />
+          {/* Crisp bold upward arrowhead */}
+          <polyline
+            points="533,332 548,310 563,332"
+            fill="none"
+            stroke={EDITORIAL.paperWarm}
+            strokeWidth="4.5"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+          />
+        </g>
+      </svg>
+
+      {/* Bold "+26M" Elevation Badge Anchored Cleanly Along the Vertical Elevation Shaft */}
+      <div
+        style={{
+          position: "absolute",
+          left: 562,
+          top: 428,
+          backgroundColor: EDITORIAL.blueprintNavy,
+          border: `2px solid ${EDITORIAL.paperWarm}`,
+          padding: "5px 15px 6px 15px",
+          boxShadow: "0 10px 24px rgba(0,0,0,0.75)",
+          pointerEvents: "none",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.condensed,
+            fontSize: 46,
+            fontWeight: 700,
+            lineHeight: 0.92,
+            letterSpacing: 1,
+            color: EDITORIAL.paperWarm,
+            display: "block",
+          }}
+        >
+          +26M
+        </span>
+      </div>
+
+      {/* Subtle Cinema Vignette Framing (Zero paper grunge) */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage:
+            "radial-gradient(ellipse at 54% 48%, transparent 58%, rgba(6,10,18,0.44) 100%)",
           pointerEvents: "none",
         }}
       />
