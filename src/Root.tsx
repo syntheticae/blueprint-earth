@@ -12,6 +12,8 @@ import { Ep01Teaser1Vertical } from "./episodes/ep01/Ep01Teaser1Vertical";
 import { Ep01Teaser2Vertical } from "./episodes/ep01/Ep01Teaser2Vertical";
 import { Ep01ThumbnailA_Collage } from "./episodes/ep01/Ep01ThumbnailA_Collage";
 import { Ep01ThumbnailB_Depth } from "./episodes/ep01/Ep01ThumbnailB_Depth";
+import { Ep02Compositions } from "./episodes/ep02/compositions";
+import { Ep03Compositions } from "./episodes/ep03/compositions";
 import {
   BlueprintBannerFacebook,
   BlueprintBannerYouTube,
@@ -26,7 +28,8 @@ const CH_MAP = Object.fromEntries(timeline.chapters.map((c) => [c.id, c])) as Re
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Folder name="BlueprintEarth-EP01">
+    <>
+      <Folder name="BlueprintEarth-EP01">
       <Composition
         id="Ep01Master16x9"
         component={Ep01Master16x9}
@@ -123,6 +126,9 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
       />
+      </Folder>
+      <Ep02Compositions />
+      <Ep03Compositions />
       <Folder name="BlueprintEarth-Brand">
         <Composition
           id="BlueprintLogo1x1"
@@ -157,6 +163,6 @@ export const RemotionRoot: React.FC = () => {
           height={624}
         />
       </Folder>
-    </Folder>
+    </>
   );
 };

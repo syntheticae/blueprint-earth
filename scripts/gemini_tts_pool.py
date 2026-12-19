@@ -68,7 +68,35 @@ def _load_quota_state() -> dict[str, Any]:
 
 def _save_quota_state(state: dict[str, Any]) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    QUOTA_STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    tmp = QUOTA_STATE_PATH.with_suffix(f".tmp.{os.getpid()}")
+    tmp.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    os.replace(tmp, QUOTA_STATE_PATH)
+
+
+def encode_wav_to_mp3(src_wav: Path, dst_mp3: Path, bitrate: str = "256k") -> None:
+    """Encode 48kHz stereo WAV to compact 256kbps MP3 for fast (<5s) cloud git pushes."""
+    dst_mp3.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        str(src_wav),
+        "-ar",
+        str(SAMPLE_RATE),
+        "-ac",
+        "2",
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        bitrate,
+        str(dst_mp3),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        raise RuntimeError(f"FFmpeg MP3 encode failed: {res.stderr}")
 
 
 def _probe_wav_duration(wav_path: Path) -> float:

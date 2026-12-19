@@ -291,6 +291,11 @@ export const CinemaLightLeakOverlay: React.FC<{ hueShift?: number }> = ({
   );
 };
 
+const isDarkCrimsonAccent = (color?: string): boolean => {
+  const c = (color ?? "").toUpperCase();
+  return c === "#C81E1E" || c === "#D91E36";
+};
+
 /** Ultra-clean Neo/Johnny-Harris editorial typographic punch-in (NO chunky SaaS cards!) */
 export const EditorialHeroStat: React.FC<{
   eyebrow: string;
@@ -325,6 +330,7 @@ export const EditorialHeroStat: React.FC<{
   const textAlign = align;
   const alignItems =
     align === "center" ? "center" : align === "right" ? "flex-end" : "flex-start";
+  const crimsonPill = isDarkCrimsonAccent(accent);
 
   return (
     <div
@@ -344,10 +350,12 @@ export const EditorialHeroStat: React.FC<{
           fontSize: 18,
           fontWeight: 700,
           letterSpacing: 3.2,
-          color: accent,
+          color: crimsonPill ? "#F2EDE4" : accent,
+          backgroundColor: crimsonPill ? "#D91E36" : "transparent",
+          padding: crimsonPill ? "4px 12px" : 0,
           textTransform: "uppercase",
-          textShadow: "0 2px 14px rgba(0,0,0,0.92)",
-          marginBottom: 8,
+          textShadow: crimsonPill ? "none" : "0 2px 14px rgba(0,0,0,0.92)",
+          marginBottom: crimsonPill ? 12 : 8,
         }}
       >
         {eyebrow}
@@ -538,13 +546,13 @@ export const CinemaMinimalHud: React.FC<{
       style={{
         padding: "7px 14px",
         borderRadius: 6,
-        backgroundColor: "rgba(5, 10, 20, 0.62)",
-        border: `1px solid ${accent}44`,
+        backgroundColor: isDarkCrimsonAccent(accent) ? "#D91E36" : "rgba(5, 10, 20, 0.62)",
+        border: isDarkCrimsonAccent(accent) ? "1px solid rgba(242, 237, 228, 0.35)" : `1px solid ${accent}44`,
         fontFamily: FONTS.mono,
         fontSize: 13,
         fontWeight: 700,
         letterSpacing: 1.8,
-        color: accent,
+        color: isDarkCrimsonAccent(accent) ? "#F2EDE4" : accent,
         fontVariantNumeric: "tabular-nums",
       }}
     >

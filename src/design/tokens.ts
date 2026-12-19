@@ -51,6 +51,8 @@ export const EDITORIAL = {
 
   // Single Restrained Editorial Accents (pick ONE per scene/thumbnail — NEVER neon circus!)
   signalCrimson: "#C81E1E",
+  /** High-contrast crimson strictly for small mono/eyebrow text on #090D14 dark obsidian (~5.4:1 contrast) */
+  crimsonText: "#EB4A4A",
   collageRed: "#D91E36",
   oxidizedBrass: "#C89B54",
   steelBlue: "#64829E",

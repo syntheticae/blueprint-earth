@@ -13,10 +13,19 @@ import {
 } from "remotion";
 import { BP_COLORS } from "../design/tokens";
 
+export type MapFlyoverMarker = {
+  name: string;
+  coords: [number, number];
+  role?: "hub" | "choke";
+  labelAnchor?: "top" | "bottom";
+  anchor?: "bottom" | "top" | "left" | "right" | "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  offset?: [number, number];
+};
+
 export type MapFlyoverProps = {
   /** Waypoints [lon, lat] along the submarine fiber trunk */
   waypoints?: [number, number][];
-  markers?: { name: string; coords: [number, number]; role?: "hub" | "choke" }[];
+  markers?: MapFlyoverMarker[];
   lineColor?: string;
   coreColor?: string;
   ghostColor?: string;
@@ -36,7 +45,7 @@ const DEFAULT_WAYPOINTS: [number, number][] = [
   [32.55, 29.97], // Suez Corridor
 ];
 
-const DEFAULT_MARKERS: { name: string; coords: [number, number]; role?: "hub" | "choke" }[] = [
+const DEFAULT_MARKERS: MapFlyoverMarker[] = [
   { name: "NEW YORK", coords: [-74.006, 40.7128], role: "hub" },
   { name: "CORNWALL UK", coords: [-5.69, 50.07], role: "hub" },
   { name: "MARSEILLE", coords: [5.37, 43.3], role: "hub" },
@@ -148,9 +157,17 @@ export const MapLibreCableFlyover: React.FC<MapFlyoverProps> = ({
     });
 
     const markerFc = turf.featureCollection(
-      initRef.current.markers.map((mk) =>
-        turf.point(mk.coords, { name: mk.name, role: mk.role ?? "hub" }),
-      ),
+      initRef.current.markers.map((mk) => {
+        const resolvedAnchor = mk.anchor ?? mk.labelAnchor ?? "bottom";
+        const resolvedOffset: [number, number] =
+          mk.offset ?? (resolvedAnchor === "top" ? [0, 1.15] : [0, -1.1]);
+        return turf.point(mk.coords, {
+          name: mk.name,
+          role: mk.role ?? "hub",
+          labelAnchor: resolvedAnchor,
+          labelOffset: resolvedOffset,
+        });
+      }),
     );
 
     mapInstance.on("load", () => {
@@ -241,9 +258,9 @@ export const MapLibreCableFlyover: React.FC<MapFlyoverProps> = ({
         source: "landing-markers",
         layout: {
           "text-allow-overlap": true,
-          "text-anchor": "bottom",
+          "text-anchor": ["coalesce", ["get", "labelAnchor"], "bottom"],
           "text-field": ["get", "name"],
-          "text-offset": [0, -1.1],
+          "text-offset": ["coalesce", ["get", "labelOffset"], ["literal", [0, -1.1]]],
           "text-size": isPortrait ? 18 : 16,
         },
         paint: {

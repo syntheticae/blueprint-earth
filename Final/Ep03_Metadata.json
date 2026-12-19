@@ -1,0 +1,23 @@
+{
+  "episodeCode": "EP03",
+  "primaryTitle": "Why the World's Most Important Machine Is Made by Only One Company (ASML EUV)",
+  "abTitles": [
+    "Inside the $380 Million Machine Only One Company on Earth Can Build",
+    "How 50,000 Tin Explosions Per Second Power Every AI Chip (ASML EUV)"
+  ],
+  "durationSec": 488.61,
+  "youtubeDescription": "Every cutting-edge AI processor and smartphone chip on Earth relies on one bus-sized machine costing up to $380 million\u2014manufactured by exactly one company in Veldhoven, Netherlands: ASML.\n\nIn this Blueprint Earth engineering deep dive, we open the blueprint on how Extreme Ultraviolet (EUV) lithography works: why 13.5nm light breaks glass optics, how a 30kW CO2 laser blasts 50,000 falling tin droplets per second into 500,000\u00b0C plasma, why Carl Zeiss atomic Bragg mirrors are the flattest objects ever manufactured, and why shipping a single 150-ton High-NA machine requires 40 containers, 20 trucks, and three chartered Boeing 747s.\n\nCHAPTERS:\n00:00 The $380 Million Monopoly\n01:23 The 13.5 Nanometer Wall\n02:40 50,000 Explosions Per Second\n04:02 The Flattest Mirrors On Earth\n05:25 4,000 Suppliers & Three 747S\n06:51 High-Na & The Atomic Limit\n\n#BlueprintEarth #ASML #EUV #Semiconductors #EngineeringExplained #HowItWorks",
+  "youtubeTags": [
+    "ASML EUV explained",
+    "extreme ultraviolet lithography",
+    "how microchips are made",
+    "Carl Zeiss EUV mirrors",
+    "semiconductor monopoly",
+    "High-NA EUV machine",
+    "Blueprint Earth",
+    "engineering documentary"
+  ],
+  "facebookLongCaption": "Every AI chip and flagship smartphone on Earth depends on a $380 million machine built by ONLY ONE company in the Netherlands: ASML. Inside its vacuum chamber, a laser explodes 50,000 droplets of molten tin every second at 500,000\u00b0C\u201440\u00d7 hotter than the Sun's surface\u2014to bounce 13.5nm light off the flattest mirrors ever built. Open the full blueprint on Blueprint Earth. #BlueprintEarth #ASML #Engineering #Semiconductors",
+  "facebookReelsCaption1": "Why can only ONE company on Earth build the $380M machine behind every AI chip? 50,000 tin explosions per second at 500,000\u00b0C + Carl Zeiss mirrors smoother than a human hair across Germany! Full breakdown on Blueprint Earth. #BlueprintEarth #ASML #Engineering #TechExplained",
+  "facebookReelsCaption2": "Why can't any superpower just copy ASML's chipmaking machine? It fuses 100,000+ parts from 4,000 elite suppliers\u2014and shipping just ONE 150-ton unit takes 40 containers, 20 trucks, and THREE Boeing 747 cargo jets! Full engineering story on Blueprint Earth. #BlueprintEarth #ASML #Semiconductors #Engineering"
+}

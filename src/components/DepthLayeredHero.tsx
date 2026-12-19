@@ -223,7 +223,10 @@ export const DepthLayeredHero: React.FC<{
                 fontWeight: 700,
                 letterSpacing: 3,
                 lineHeight: 0.96,
-                color: topAccentColor,
+                color:
+                  topAccentColor.toUpperCase() === "#C81E1E" || topAccentColor.toUpperCase() === "#D91E36"
+                    ? "#F05252"
+                    : topAccentColor,
                 textTransform: "uppercase",
                 textShadow: "0 6px 26px rgba(0,0,0,0.88)",
               }}

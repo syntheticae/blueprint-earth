@@ -33,17 +33,39 @@ async def build_and_critique_episode(ep: dict) -> dict:
             f"You are the Blueprint Earth v5 Producer for {ep_id} ('{title}').\n"
             "Strictly follow D:/Project/Facebook/BlueprintEarth/AGENTS.md and "
             "D:/Project/Facebook/BlueprintEarth/.agents/skills/blueprint-earth-pipeline/SKILL.md.\n"
+            "CRITICAL ENVIRONMENT RULE:\n"
+            "- On Windows, ALWAYS invoke Python via `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe` "
+            "(NEVER bare `python` or `python3`, which hit the Microsoft Store stub).\n"
+            "- NEVER touch HarusnyaHorror/ or Paijo/, and NEVER edit src/Root.tsx directly during parallel pre-prod "
+            "(instead export a self-contained `<EpXXCompositions />` React fragment from "
+            f"`src/episodes/{ep_id}/compositions.tsx` so Phase 2 wires all episodes into src/Root.tsx cleanly).\n"
             "Mandatory v5 standards:\n"
-            "- Strict 2-color editorial palette (World A warm newsprint #F2EDE4 + #111318 + #D91E36; "
-            "World B obsidian #090D14 + #F4F1EA + #C89B54 / #C81E1E). ZERO neon yellow+red+cyan.\n"
-            "- Official Concept A Editorial Collage thumbnail (1280x720).\n"
-            "- ZERO Three.js toy cylinders; use CssPaperJitter (NEVER SVG PaperWobble) and pre-baked blurred BGs.\n"
-            "- Cap every foreground cutout to max 1-2 appearances across the entire episode.\n"
+            "- Strict 2-color editorial palette (World A warm archival newsprint #F2EDE4 + #111318 + #D91E36; "
+            "World B desaturated obsidian #090D14 + #F4F1EA + #C89B54 / #C81E1E). ZERO neon yellow+red+cyan.\n"
+            "- Official Banner-Harmonized Thumbnail Standard (1280x720, matching Ep01ThumbnailA_Collage.tsx): "
+            "Warm Archival Cream drafting paper (#F2EDE4) + Blueprint Navy (#0E2A4D) for Strip 1, eyebrow & drafting grid/globe "
+            "+ Pitch Black (#111318) for Strip 2 (Warm Cream lettering on BOTH strips, >13:1 contrast) "
+            "+ Signal Crimson (#D91E36) reserved strictly for focal route/alert/slash accents, paired with 1 monochrome hero cutout "
+            "+ 1 photoreal macro specimen cutout and 1 typewriter micro-note.\n"
+            "- Compact Git Audio Rule: store final narration & BGM in `public/audio/" + ep_id + "/` as 256kbps `.mp3` "
+            "(via `encode_wav_to_mp3` from `scripts/gemini_tts_pool.py`; keep raw `.wav` only inside ignored `out/`).\n"
+            "- ZERO Three.js toy cylinders; use CssPaperJitter (NEVER SVG PaperWobble) and pre-baked `*_blur.jpg` BGs.\n"
+            "- Cap every foreground cutout to max 1-2 appearances across the entire episode (generate fresh chapter-specific cutouts).\n"
             "- Pair DepthLayeredHero cutouts ONLY with empty environmental plates (zero double-subject ghosting).\n"
+            "- MapLibre GL flyovers MUST mount once (`useEffect(..., [])`), use `failIfMajorPerformanceCaveat: false`, "
+            "and drive camera movement via CSS 2.5D transform (zero per-frame `jumpTo`).\n"
             f"- Introduce this episode's elevated craft upgrade: {new_tech}.\n"
-            "- Generate scripts, 8-account Gemini TTS + cello BGM, photoreal plates & spill-suppressed chroma cutouts, "
-            "all chapter + 2 teaser TSX compositions, register in src/Root.tsx, pass `npx tsc --noEmit`, "
-            "and render the full pre-render still grid + Concept A thumbnail."
+            "- Deliver 6 full chapters (~8–11 min total runtime) + 2 native 9:16 teasers (~40–50s each) + 1280x720 thumbnail:\n"
+            f"  1) `scripts/{ep_id}_script_and_audio.py` -> `public/audio/{ep_id}/*.mp3`, `src/data/{ep_id}_timeline.json`, `Final/{ep_id.capitalize()}_Metadata.json`\n"
+            f"  2) Generate photoreal plates & solid #00FF00 chroma-green studio subjects via image-generator, extract spill-suppressed RGBA cutouts "
+            f"and pre-baked `*_blur.jpg` plates into `public/media/{ep_id}/`, visually verify cutouts.\n"
+            f"  3) Build `src/episodes/{ep_id}/` (6 chapters, Master16x9, Teaser1Vertical, Teaser2Vertical, ThumbnailA_Collage, data module, `compositions.tsx`).\n"
+            f"  4) Write & run a still renderer (`scripts/render_{ep_id}_stills.py`) using a temporary entry or after checking types, "
+            f"wait: to render diagnostic stills cleanly without editing src/Root.tsx, temporarily create `src/episodes/{ep_id}/_preview_entry.ts` "
+            f"calling `registerRoot` with `EpXXCompositions`, bundle to `out/{ep_id}_preview_bundle`, render full thumbnail "
+            f"(`Final/{ep_id.capitalize()}_Thumbnail_A_EditorialCollage.png`) + beat-by-beat chapter & teaser contact sheets "
+            f"(`out/stills_{ep_id}/chapters_grid.png`, `out/stills_{ep_id}/teasers_grid.png`), verify `npx tsc --noEmit` passes, "
+            f"and inspect all stills via `read_file` before returning."
         ),
         role=f"Producer {ep_id.upper()}",
         type_name="self",
@@ -71,9 +93,12 @@ async def build_and_critique_episode(ep: dict) -> dict:
         prompt=(
             "You are a ruthless Netflix/Vox/Johnny Harris Art Director reviewing Blueprint Earth pre-render stills. "
             "Inspect EVERY image via read_file and score 0-100 across 5 axes (20 pts each): "
-            "(1) Anti-Toy Photorealism & Clean Matte, (2) Cutout Novelty (max 1-2 uses/ep) & No Ghosting, "
-            "(3) Strict 2-Color Editorial Restraint & Concept A Thumbnail CTR, "
-            "(4) Framing, Safe Zones & Arrow/Label Precision, (5) Elevated Technique Over Previous Episode. "
+            "(1) Anti-Toy Photorealism & Clean Chroma Matte (zero green halo, zero AI garbled text), "
+            "(2) Cutout Novelty (max 1-2 uses/ep) & No Double-Subject Ghosting, "
+            "(3) Banner-Harmonized Thumbnail & Color Restraint (Warm Cream #F2EDE4 + Blueprint Navy #0E2A4D Strip 1 + "
+            "Pitch Black #111318 Strip 2 + Warm Cream text + Signal Crimson #D91E36 focal accents only; ZERO neon circus), "
+            "(4) Framing, Safe Zones (especially 9:16 Reels right-rail margin & karaoke spacing) & Arrow/Label Precision, "
+            "(5) Elevated New Visual/Motion Technique Over Ep01. "
             "Approve ONLY if score >= 85 and zero critical visual defects exist."
         ),
         role=f"Art Director Critic {ep_id.upper()}",
@@ -127,34 +152,56 @@ async def build_and_critique_episode(ep: dict) -> dict:
 
 results = await parallel(episodes, build_and_critique_episode)
 
-phase("2. Dispatch Cloud Render Matrix (GitHub Actions) & Summarize")
+phase("2. Wire Root.tsx, Verify Bundle & Dispatch Cloud Render Matrix (GitHub Actions)")
+approved_items = [item for item in results if item["review"]["approved"]]
 summary = []
+
+if approved_items and dispatch_cloud:
+    ep_specs = [
+        {
+            "episode_id": item["build"]["episode_id"],
+            "compositions": item["build"]["compositions"],
+        }
+        for item in approved_items
+    ]
+    integrator = agent(
+        prompt=(
+            "You are the Blueprint Earth Release Integrator & Cloud Render Dispatcher.\n"
+            "Working in D:/Project/Facebook/BlueprintEarth:\n"
+            "1. Wire every approved episode's `compositions.tsx` cleanly into `src/Root.tsx`.\n"
+            "2. Run `npx tsc --noEmit` and verify zero TypeScript errors.\n"
+            "3. Verify audio files for the new episodes are compact 256kbps `.mp3` (no large `.wav` tracked in public/audio/ep02+).\n"
+            "4. Stage and commit ONLY the new episode source/media/audio/scripts/Final thumbnails & metadata "
+            "(NEVER commit `.env`, `out/`, or `Final/*.mp4`), and `git push origin main`.\n"
+            "5. For EACH approved episode, dispatch GitHub Actions parallel cloud render:\n"
+            "   `gh workflow run render-episode.yml -R syntheticae/blueprint-earth -f episode=<ep_id> "
+            "-f master_chapters=<comma-separated-ch-ids> -f teasers=<comma-separated-teaser-ids>`\n"
+            "6. Wait 5s and list the newly triggered run IDs/URLs via `gh run list -R syntheticae/blueprint-earth --limit 5`."
+        ),
+        role="Integrator & Cloud Dispatcher",
+        type_name="self",
+        workspace="inherit",
+        model="flash",
+    )
+    dispatch_report = await integrator(
+        f"Integrate into src/Root.tsx, push, and dispatch cloud renders for these approved episodes:\n{ep_specs}",
+        schema={"type": "string"},
+    )
+    del integrator
+    log(f"Cloud dispatch report: {dispatch_report}")
+
 for item in results:
     ep_id = item["build"]["episode_id"]
     ok = item["review"]["approved"]
-    comps = item["build"]["compositions"]
-    dispatched = False
-    if ok and dispatch_cloud:
-        dispatcher = agent(
-            prompt=(
-                f"Commit new {ep_id} source & media files in D:/Project/Facebook/BlueprintEarth "
-                "(NEVER commit .env or Final/*.mp4), push to origin, and dispatch GitHub Actions render:\n"
-                f"gh workflow run render-episode.yml -R syntheticae/blueprint-earth -f episode={ep_id} "
-                f"-f master_chapters={','.join(c for c in comps if 'Teaser' not in c)} "
-                f"-f teasers={','.join(c for c in comps if 'Teaser' in c)}"
-            ),
-            role=f"Cloud Dispatcher {ep_id.upper()}",
-            type_name="self",
-            workspace="inherit",
-            model="flash",
-        )
-        await dispatcher(f"Push {ep_id} and trigger render-episode.yml. Return the run URL or status.", {"type": "string"})
-        del dispatcher
-        dispatched = True
+    dispatched = bool(ok and dispatch_cloud)
     summary.append({
         "episode": ep_id,
         "critic_score": item["review"]["score"],
         "approved": ok,
+        "thumbnail_path": item["build"]["thumbnail_path"],
+        "chapter_grid_path": item["build"]["chapter_grid_path"],
+        "teaser_grid_path": item["build"]["teaser_grid_path"],
+        "compositions": item["build"]["compositions"],
         "dispatched_to_github_actions": dispatched,
     })
     log(f"Done {ep_id}: score={item['review']['score']} dispatched={dispatched}")

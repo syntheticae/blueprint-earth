@@ -278,17 +278,19 @@ export const TiltShiftNewspaperSpread: React.FC<{
                       filter: "grayscale(100%) contrast(1.28) brightness(0.95)",
                     }}
                   />
-                  <div
-                    style={{
-                      marginTop: 8,
-                      fontFamily: FONTS.mono,
-                      fontSize: 13,
-                      color: EDITORIAL.paperMuted,
-                      letterSpacing: 1.2,
-                    }}
-                  >
-                    {figureCaption}
-                  </div>
+                  {(!vertical || !stampText) && (
+                    <div
+                      style={{
+                        marginTop: 8,
+                        fontFamily: FONTS.mono,
+                        fontSize: 13,
+                        color: EDITORIAL.paperMuted,
+                        letterSpacing: 1.2,
+                      }}
+                    >
+                      {figureCaption}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -296,9 +298,9 @@ export const TiltShiftNewspaperSpread: React.FC<{
                 <div
                   style={{
                     position: "absolute",
-                    right: vertical ? -30 : -45,
-                    top: vertical ? -35 : -55,
-                    width: vertical ? 440 : 480,
+                    right: vertical ? 18 : -45,
+                    top: vertical ? -28 : -55,
+                    width: vertical ? 360 : 480,
                     pointerEvents: "none",
                   }}
                 >
@@ -321,8 +323,8 @@ export const TiltShiftNewspaperSpread: React.FC<{
                 <div
                   style={{
                     position: "absolute",
-                    left: vertical ? 24 : -24,
-                    bottom: vertical ? -20 : -34,
+                    left: vertical ? 0 : -24,
+                    bottom: vertical ? -24 : -34,
                     transform: `rotate(-5deg) scale(${interpolate(stampPop, [0, 1], [1.45, 1], CLAMP)})`,
                     opacity: stampPop,
                     backgroundColor: EDITORIAL.signalCrimson,

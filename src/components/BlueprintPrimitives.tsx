@@ -522,6 +522,7 @@ export const DocumentarySubtitles: React.FC<{
           justifyContent: "center",
           flexWrap: "wrap",
           gap: "10px 24px",
+          textAlign: "center",
           pointerEvents: "none",
         }}
       >
@@ -536,6 +537,7 @@ export const DocumentarySubtitles: React.FC<{
                 fontWeight: 700,
                 letterSpacing: 0.8,
                 textTransform: "uppercase",
+                textAlign: "center",
                 color: isCurrent ? "#E6C17A" : EDITORIAL.boneWhite,
                 textShadow: "0 4px 18px rgba(0,0,0,0.96), 0 0 12px rgba(0,0,0,0.92)",
                 transform: isCurrent ? "scale(1.04)" : "scale(1)",
