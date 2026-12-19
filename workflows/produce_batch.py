@@ -139,7 +139,9 @@ for item in results:
             prompt=(
                 f"Commit new {ep_id} source & media files in D:/Project/Facebook/BlueprintEarth "
                 "(NEVER commit .env or Final/*.mp4), push to origin, and dispatch GitHub Actions render:\n"
-                f"gh workflow run render-episode.yml -f episode={ep_id} -f compositions='{comps}'"
+                f"gh workflow run render-episode.yml -R syntheticae/blueprint-earth -f episode={ep_id} "
+                f"-f master_chapters={','.join(c for c in comps if 'Teaser' not in c)} "
+                f"-f teasers={','.join(c for c in comps if 'Teaser' in c)}"
             ),
             role=f"Cloud Dispatcher {ep_id.upper()}",
             type_name="self",

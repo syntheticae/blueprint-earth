@@ -8,13 +8,13 @@ on:
         required: true
         default: "ep01"
       master_chapters:
-        description: 'JSON array of 16:9 chapter composition IDs in order (e.g. ["Ep01Ch01"])'
+        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep01Ch01 or Ep01Ch01,Ep01Ch02)"
         required: true
-        default: '["Ep01Ch01"]'
+        default: "Ep01Ch01"
       teasers:
-        description: 'JSON array of 9:16 teaser composition IDs (e.g. [] or ["Ep01Teaser1Vertical"])'
+        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep01Teaser1Vertical,Ep01Teaser2Vertical)"
         required: false
-        default: "[]"
+        default: ""
 
 concurrency:
   group: render-${{ inputs.episode }}-${{ github.run_id }}
@@ -34,8 +34,20 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os
-          chs = json.loads(os.environ["CHAPTERS"])
-          ts = json.loads(os.environ["TEASERS"])
+
+          def parse_list(raw: str) -> list[str]:
+              raw = (raw or "").strip()
+              if not raw or raw == "[]":
+                  return []
+              if raw.startswith("[") and raw.endswith("]"):
+                  try:
+                      return [str(x).strip() for x in json.loads(raw) if str(x).strip()]
+                  except Exception:
+                      raw = raw[1:-1]
+              return [s.strip().strip('"').strip("'") for s in raw.split(",") if s.strip().strip('"').strip("'")]
+
+          chs = parse_list(os.environ["CHAPTERS"])
+          ts = parse_list(os.environ["TEASERS"])
           combined = chs + ts
           if not combined:
               raise SystemExit("Matrix cannot be empty")
@@ -117,9 +129,20 @@ jobs:
           import json, os, subprocess, sys
           from pathlib import Path
 
+          def parse_list(raw: str) -> list[str]:
+              raw = (raw or "").strip()
+              if not raw or raw == "[]":
+                  return []
+              if raw.startswith("[") and raw.endswith("]"):
+                  try:
+                      return [str(x).strip() for x in json.loads(raw) if str(x).strip()]
+                  except Exception:
+                      raw = raw[1:-1]
+              return [s.strip().strip('"').strip("'") for s in raw.split(",") if s.strip().strip('"').strip("'")]
+
           ep = os.environ["EPISODE"]
-          chs = json.loads(os.environ["CHAPTERS"])
-          ts = json.loads(os.environ["TEASERS"])
+          chs = parse_list(os.environ["CHAPTERS"])
+          ts = parse_list(os.environ["TEASERS"])
           chunks = Path("out/chunks")
           final_dir = Path("out/final_cloud")
           final_dir.mkdir(parents=True, exist_ok=True)
