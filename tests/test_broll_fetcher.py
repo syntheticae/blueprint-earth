@@ -190,6 +190,8 @@ class TestBrollFetcher(unittest.TestCase):
             self.assertEqual(len(video_streams), 1)
             self.assertEqual(video_streams[0]["r_frame_rate"], "30/1")
             self.assertEqual(video_streams[0]["pix_fmt"], "yuv420p")
+            self.assertEqual(video_streams[0]["width"], 1920, "16:9 B-roll must output crisp Full HD 1920x1080")
+            self.assertEqual(video_streams[0]["height"], 1080, "16:9 B-roll must output crisp Full HD 1920x1080")
             dur = float(probe["format"]["duration"])
             self.assertGreaterEqual(dur, 2.8)
             self.assertLessEqual(dur, 3.2)
@@ -232,6 +234,56 @@ class TestBrollFetcher(unittest.TestCase):
             assert dur is not None
             self.assertGreaterEqual(dur, 2.85)
             self.assertLessEqual(dur, 3.15)
+
+    def test_hd_source_selection_and_rejects_sd_clips(self) -> None:
+        import broll_fetcher
+
+        def fake_pixabay_json(url: str, headers: dict | None = None, timeout: int = 20) -> dict:
+            return {
+                "hits": [
+                    {
+                        "id": 101,
+                        "tags": "blurry sd clip",
+                        "duration": 10,
+                        "pageURL": "https://pixabay.com/videos/id-101/",
+                        "videos": {
+                            "large": {"url": "https://cdn.example/sd.mp4", "width": 640, "height": 360, "thumbnail": ""},
+                        },
+                    },
+                    {
+                        "id": 202,
+                        "tags": "crisp 4k skyscraper",
+                        "duration": 12,
+                        "pageURL": "https://pixabay.com/videos/id-202/",
+                        "videos": {
+                            "medium": {"url": "https://cdn.example/med_720.mp4", "width": 1280, "height": 720, "thumbnail": ""},
+                            "large": {"url": "https://cdn.example/full_hd.mp4", "width": 1920, "height": 1080, "thumbnail": ""},
+                        },
+                    },
+                ]
+            }
+
+        with mock.patch.object(broll_fetcher, "_fetch_json", side_effect=fake_pixabay_json):
+            hits = broll_fetcher._search_pixabay("skyscraper", limit=4, api_key="test-key")
+        self.assertEqual(len(hits), 1, "SD 640x360 clip must be rejected")
+        self.assertEqual(hits[0]["videoUrl"], "https://cdn.example/full_hd.mp4", "Pixabay must pick large 1080p+ over medium 720p")
+        self.assertEqual(hits[0]["width"], 1920)
+        self.assertEqual(hits[0]["height"], 1080)
+
+        with tempfile.TemporaryDirectory() as td:
+            sd_src = pathlib.Path(td) / "sd_input.mp4"
+            dst = pathlib.Path(td) / "out.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30:duration=3",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+                    str(sd_src),
+                ],
+                check=True,
+            )
+            with self.assertRaises(ValueError):
+                broll_fetcher.trim_and_grade_clip(src=sd_src, dst=dst, vertical=False, strict_hd=True)
 
 
 if __name__ == "__main__":

@@ -34,8 +34,11 @@ from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 USER_AGENT = "BlueprintEarthBrollFetcher/6.0 (+https://youtube.com/@itsBlueprintEarth)"
-MAX_EPISODE_MB = 18.0
-DEFAULT_MAX_RAW_DOWNLOAD_BYTES = 180 * 1024 * 1024  # 180 MB safety cap per raw upstream clip
+MAX_EPISODE_MB = 45.0
+MIN_SOURCE_WIDTH_LANDSCAPE = 1280
+MIN_SOURCE_HEIGHT_LANDSCAPE = 720
+MIN_SOURCE_HEIGHT_VERTICAL = 1080
+DEFAULT_MAX_RAW_DOWNLOAD_BYTES = 260 * 1024 * 1024  # 260 MB safety cap per raw 4K/1080p upstream clip
 
 
 def load_env_file(env_path: Path | None = None) -> dict[str, str]:
@@ -113,14 +116,17 @@ def is_wikimedia_license_allowed(license_name: str) -> bool:
 
 def _search_pixabay(query: str, limit: int, api_key: str) -> list[dict[str, Any]]:
     q = urllib.parse.quote_plus(query)
-    url = f"https://pixabay.com/api/videos/?key={api_key}&q={q}&per_page={max(3, min(limit * 2, 20))}&safesearch=true"
+    url = f"https://pixabay.com/api/videos/?key={api_key}&q={q}&per_page={max(6, min(limit * 3, 25))}&safesearch=true"
     data = _fetch_json(url)
     out: list[dict[str, Any]] = []
-    for hit in (data.get("hits") or [])[:limit]:
+    for hit in (data.get("hits") or []):
         vids = hit.get("videos") or {}
-        chosen = vids.get("medium") or vids.get("large") or vids.get("small") or {}
+        # Prefer Full HD / 4K (`large`) first; never settle for SD (`small`/`tiny`)
+        chosen = vids.get("large") or vids.get("medium") or {}
         v_url = chosen.get("url")
-        if not v_url:
+        w = int(chosen.get("width") or 0)
+        h = int(chosen.get("height") or 0)
+        if not v_url or w < MIN_SOURCE_WIDTH_LANDSCAPE or h < MIN_SOURCE_HEIGHT_LANDSCAPE:
             continue
         out.append({
             "id": f"pixabay_{hit.get('id')}",
@@ -129,25 +135,34 @@ def _search_pixabay(query: str, limit: int, api_key: str) -> list[dict[str, Any]
             "title": hit.get("tags") or query,
             "query": query,
             "durationSec": float(hit.get("duration") or 0),
-            "width": int(chosen.get("width") or 0),
-            "height": int(chosen.get("height") or 0),
+            "width": w,
+            "height": h,
             "videoUrl": v_url,
             "thumbUrl": chosen.get("thumbnail") or "",
             "sourceUrl": hit.get("pageURL") or "https://pixabay.com/videos/",
         })
-    return out
+    # Rank true Full HD (1920x1080) & 4K clips strictly ahead of 720p fallbacks
+    out.sort(key=lambda c: (c["height"] >= 1080, c["width"] * c["height"]), reverse=True)
+    return out[:limit]
 
 
 def _search_pexels(query: str, limit: int, api_key: str) -> list[dict[str, Any]]:
     q = urllib.parse.quote_plus(query)
-    url = f"https://api.pexels.com/videos/search?query={q}&per_page={max(3, min(limit * 2, 15))}"
+    url = f"https://api.pexels.com/videos/search?query={q}&per_page={max(6, min(limit * 3, 20))}"
     data = _fetch_json(url, headers={"Authorization": api_key})
     out: list[dict[str, Any]] = []
-    for vid in (data.get("videos") or [])[:limit]:
-        files = [f for f in (vid.get("video_files") or []) if f.get("file_type") == "video/mp4" and f.get("link")]
+    for vid in (data.get("videos") or []):
+        files = [
+            f for f in (vid.get("video_files") or [])
+            if f.get("file_type") == "video/mp4"
+            and f.get("link")
+            and int(f.get("width") or 0) >= MIN_SOURCE_WIDTH_LANDSCAPE
+            and int(f.get("height") or 0) >= MIN_SOURCE_HEIGHT_LANDSCAPE
+        ]
         if not files:
             continue
-        files.sort(key=lambda f: abs(int(f.get("width") or 0) - 1280))
+        # Prefer native 1080p/4K (width >= 1920) closest to 1920-3840
+        files.sort(key=lambda f: (int(f.get("height") or 0) < 1080, abs(int(f.get("width") or 0) - 1920)))
         best = files[0]
         out.append({
             "id": f"pexels_{vid.get('id')}",
@@ -162,7 +177,8 @@ def _search_pexels(query: str, limit: int, api_key: str) -> list[dict[str, Any]]
             "thumbUrl": vid.get("image") or "",
             "sourceUrl": vid.get("url") or "https://www.pexels.com/videos/",
         })
-    return out
+    out.sort(key=lambda c: (c["height"] >= 1080, c["width"] * c["height"]), reverse=True)
+    return out[:limit]
 
 
 def _search_nasa(query: str, limit: int) -> list[dict[str, Any]]:
@@ -184,7 +200,13 @@ def _search_nasa(query: str, limit: int) -> list[dict[str, Any]]:
         mp4s = [a for a in (assets if isinstance(assets, list) else []) if isinstance(a, str) and a.lower().endswith(".mp4")]
         if not mp4s:
             continue
-        preferred = next((m for m in mp4s if "~medium" in m or "~mobile" in m or "~preview" in m), mp4s[0])
+        # Always pick Full HD / original master (`~orig` or `~large`), never blurry `~mobile`/`~preview`
+        preferred = (
+            next((m for m in mp4s if "~orig" in m.lower()), None)
+            or next((m for m in mp4s if "~large" in m.lower()), None)
+            or next((m for m in mp4s if "~medium" in m.lower()), None)
+            or mp4s[0]
+        )
         thumb = next((l.get("href", "") for l in (item.get("links") or []) if l.get("rel") == "preview"), "")
         nasa_id = meta.get("nasa_id") or "nasa"
         out.append({
@@ -194,8 +216,8 @@ def _search_nasa(query: str, limit: int) -> list[dict[str, Any]]:
             "title": meta.get("title") or query,
             "query": query,
             "durationSec": 0.0,
-            "width": 1280,
-            "height": 720,
+            "width": 1920,
+            "height": 1080,
             "videoUrl": preferred,
             "thumbUrl": thumb,
             "sourceUrl": f"https://images.nasa.gov/details/{nasa_id}",
@@ -229,6 +251,10 @@ def _search_wikimedia(query: str, limit: int) -> list[dict[str, Any]]:
         lic = (ext.get("LicenseShortName") or {}).get("value") or (ext.get("UsageTerms") or {}).get("value") or ""
         if not is_wikimedia_license_allowed(lic):
             continue
+        w = int(ii.get("width") or 0)
+        h = int(ii.get("height") or 0)
+        if (w and w < MIN_SOURCE_WIDTH_LANDSCAPE) or (h and h < MIN_SOURCE_HEIGHT_LANDSCAPE):
+            continue
         out.append({
             "id": f"wikimedia_{pid}",
             "source": "wikimedia",
@@ -236,8 +262,8 @@ def _search_wikimedia(query: str, limit: int) -> list[dict[str, Any]]:
             "title": page.get("title") or query,
             "query": query,
             "durationSec": float(ii.get("duration") or 0),
-            "width": int(ii.get("width") or 0),
-            "height": int(ii.get("height") or 0),
+            "width": w,
+            "height": h,
             "videoUrl": v_url,
             "thumbUrl": ii.get("thumburl") or "",
             "sourceUrl": ii.get("descriptionurl") or v_url,
@@ -266,7 +292,14 @@ def _search_internet_archive(query: str, limit: int) -> list[dict[str, Any]]:
         except Exception:
             continue
         files = meta.get("result") if isinstance(meta, dict) else []
-        mp4 = next((f for f in (files or []) if str(f.get("name", "")).lower().endswith(".mp4")), None)
+        mp4s = [f for f in (files or []) if str(f.get("name", "")).lower().endswith(".mp4")]
+        mp4s = [
+            f for f in mp4s
+            if (int(f.get("width") or 0) == 0 or int(f.get("width") or 0) >= MIN_SOURCE_WIDTH_LANDSCAPE)
+            and (int(f.get("height") or 0) == 0 or int(f.get("height") or 0) >= MIN_SOURCE_HEIGHT_LANDSCAPE)
+        ]
+        mp4s.sort(key=lambda f: int(f.get("width") or 0) * int(f.get("height") or 0), reverse=True)
+        mp4 = mp4s[0] if mp4s else None
         if not mp4:
             continue
         fname = urllib.parse.quote(mp4["name"])
@@ -355,26 +388,68 @@ def enforce_episode_budget(clips: list[Path], max_mb: float = MAX_EPISODE_MB) ->
         )
 
 
+def _probe_video_stream(src: Path) -> dict[str, int]:
+    try:
+        raw = subprocess.check_output(
+            [
+                "ffprobe", "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=width,height,bit_rate",
+                "-of", "json", str(src),
+            ],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+        streams = (json.loads(raw).get("streams") or [{}])
+        st = streams[0] if streams else {}
+        return {
+            "width": int(st.get("width") or 0),
+            "height": int(st.get("height") or 0),
+            "bitrateKbps": int(round(int(st.get("bit_rate") or 0) / 1000)),
+        }
+    except Exception:
+        return {"width": 0, "height": 0, "bitrateKbps": 0}
+
+
 def trim_and_grade_clip(
     src: Path,
     dst: Path,
     start_sec: float = 0.0,
     duration_sec: float = 4.5,
     vertical: bool = False,
-    crf: int = 23,
+    crf: int = 18,
     seamless_loop: bool = False,
     loop_fade_sec: float = 0.5,
+    strict_hd: bool = True,
 ) -> dict[str, Any]:
-    """Trim clip to 3-6s muted 30fps CFR H.264 with pre-baked editorial LUT & optional seamless loop wrap."""
+    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked editorial LUT & optional seamless loop."""
     dst.parent.mkdir(parents=True, exist_ok=True)
+    src_info = _probe_video_stream(src)
+    src_w, src_h = src_info["width"], src_info["height"]
+    if strict_hd and src_w > 0 and src_h > 0:
+        if vertical:
+            if src_h < MIN_SOURCE_HEIGHT_VERTICAL and src_w < MIN_SOURCE_HEIGHT_VERTICAL:
+                raise ValueError(
+                    f"Source clip {src.name} is too low-res for sharp 9:16 HD ({src_w}x{src_h}; "
+                    f"need height >= {MIN_SOURCE_HEIGHT_VERTICAL}p or 4K/portrait HD source)."
+                )
+        else:
+            if src_w < MIN_SOURCE_WIDTH_LANDSCAPE or src_h < MIN_SOURCE_HEIGHT_LANDSCAPE:
+                raise ValueError(
+                    f"Source clip {src.name} is below HD floor ({src_w}x{src_h}; "
+                    f"need >= {MIN_SOURCE_WIDTH_LANDSCAPE}x{MIN_SOURCE_HEIGHT_LANDSCAPE}, prefer 1920x1080+)."
+                )
+
     clamped_dur = max(2.5, min(6.0, float(duration_sec)))
     safe_start = max(0.0, float(start_sec))
     fade = max(0.25, min(1.0, float(loop_fade_sec)))
     if vertical:
-        scale_crop = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
+        scale_crop = "scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,crop=1080:1920"
     else:
-        scale_crop = "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720"
-    base_grade = f"{scale_crop},fps=30,eq=contrast=1.10:saturation=0.72,format=yuv420p"
+        scale_crop = "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080"
+    base_grade = (
+        f"{scale_crop},unsharp=5:5:0.35:3:3:0.0,fps=30,"
+        "eq=contrast=1.10:saturation=0.72,format=yuv420p"
+    )
     color_tags = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
 
     use_seamless = False
@@ -403,7 +478,7 @@ def trim_and_grade_clip(
             "-filter_complex", fc,
             "-map", "[outv]",
             "-t", f"{clamped_dur:.2f}",
-            "-c:v", "libx264", "-preset", "fast", "-crf", str(crf),
+            "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
             "-profile:v", "high", "-pix_fmt", "yuv420p",
             "-r", "30", "-fps_mode", "cfr",
             "-movflags", "+faststart",
@@ -418,18 +493,25 @@ def trim_and_grade_clip(
             "-t", f"{clamped_dur:.2f}",
             "-an",
             "-vf", vf,
-            "-c:v", "libx264", "-preset", "fast", "-crf", str(crf),
+            "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
             "-profile:v", "high", "-pix_fmt", "yuv420p",
             "-r", "30", "-fps_mode", "cfr",
             "-movflags", "+faststart",
             str(dst),
         ]
     subprocess.run(cmd, check=True)
+    out_info = _probe_video_stream(dst)
     return {
         "file": str(dst.relative_to(ROOT_DIR)).replace("\\", "/") if dst.is_relative_to(ROOT_DIR) else str(dst),
         "startSec": round(safe_start, 2),
         "durationSec": round(clamped_dur, 2),
         "vertical": vertical,
+        "width": out_info["width"] or (1080 if vertical else 1920),
+        "height": out_info["height"] or (1920 if vertical else 1080),
+        "sourceWidth": src_w,
+        "sourceHeight": src_h,
+        "bitrateKbps": out_info["bitrateKbps"],
+        "crf": crf,
         "seamlessLoop": use_seamless,
         "sizeBytes": dst.stat().st_size,
     }
@@ -523,12 +605,12 @@ def run_trim_mode(
         staged_paths: list[Path] = []
         manifest_clips: list[dict[str, Any]] = []
 
-        for attempt_crf_bump in (0, 4):
+        for attempt_crf_bump in (0, 2):
             staged_paths = []
             manifest_clips = []
             for idx, (sel, out_name, raw_path) in enumerate(prepared, start=1):
                 dst_stage = stage_dir / out_name
-                crf = int(sel.get("crf", 23)) + attempt_crf_bump
+                crf = min(21, int(sel.get("crf", 18)) + attempt_crf_bump)
                 meta = trim_and_grade_clip(
                     src=raw_path,
                     dst=dst_stage,
