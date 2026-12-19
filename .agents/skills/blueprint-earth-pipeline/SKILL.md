@@ -13,6 +13,7 @@ description: Production playbook for Blueprint Earth v6 Hybrid Cinema — global
 - **Windows Python Path:** Always invoke `C:\Users\afa\AppData\Local\Python\bin\python.exe` (never bare `python`/`python3`, which hit the Microsoft Store stub).
 - **Secrets Hygiene:** All API keys (`GEMINI_API_KEYS`, `PIXABAY_API_KEY`, optional `PEXELS_API_KEY`) live ONLY in untracked `.env`. Never log, echo, or commit keys, `out/`, or `Final/*.mp4`.
 - **Official Brand Kit (`Final/Brand/`):** `BlueprintEarth_Logo_1x1.png` (`#0E2A4D`), `BlueprintEarth_Banner_YouTube_2560x1440.png`, `BlueprintEarth_Banner_Facebook_1640x624.png`, `BlueprintEarth_Watermark_150x150.png`.
+- **Official Production Hub Spreadsheet (Dedicated):** `https://docs.google.com/spreadsheets/d/1KjYLpFgZC2-Gu3WH6NDDvBqgRzG2281wWWJtjrCSq-M/edit` (`Blueprint Earth — Production Hub`; tabs: `Dashboard`, `Content Library`, `Topic Pipeline`). Always append new episode Masters & Teasers into `'Content Library'` (`A:M`, preserving 3-row episode cluster styling) and keep `'Topic Pipeline'` synced.
 
 ## 2. v6 Hybrid Cinema End-to-End Pipeline
 
