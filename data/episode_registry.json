@@ -87,6 +87,16 @@
         "10x --seamless-loop Pixabay Ocean B-Roll (0 Flashes)"
       ],
       "completedUtc": "2026-12-19T14:15:00Z"
+    },
+    {
+      "id": "ep07",
+      "title": "Why Building a 1-Kilometer Skyscraper Almost Breaks Wind & Elevator Physics",
+      "status": "in_progress",
+      "pipelineVersion": "v7",
+      "openingArchetype": "SplitCompareReveal",
+      "signatureTechniques": [
+        "True Full-HD 1080p+/4K Anti-Buriq B-Roll Pipeline (1920x1080 CRF 18 lanczos+unsharp, <=45MB) + Animated Kármán Vortex-Shedding Wind-Tunnel Taper Simulator + Steel vs Carbon-Fiber Elevator Rope Self-Weight Snap Simulator (500m Yield Wall vs 1km UltraRope) + 600m High-Pressure Concrete Pumping & 105m Piled-Raft Foundation Simulator + MapLibre Jeddah Red Sea Coastline"
+      ]
     }
   ]
 }

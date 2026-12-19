@@ -1,0 +1,8596 @@
+{
+  "episodeCode": "EP07",
+  "pipelineVersion": "v7.1",
+  "openingArchetype": "SplitCompareReveal",
+  "title": "Why Building a 1-Kilometer Skyscraper Almost Breaks Wind & Elevator Physics",
+  "fps": 30,
+  "totalDurationSec": 634.79,
+  "totalFrames": 19046,
+  "chapters": [
+    {
+      "id": "ch01",
+      "num": "01",
+      "title": "THE 1,000-METER WALL",
+      "displayTitle": "The 1,000-Meter Wall",
+      "subtitle": "Why climbing 172 meters past Burj Khalifa triggers an exponential physics cliff",
+      "narrationFile": "audio/ep07/ch01_narration.mp3",
+      "bgmFile": "audio/ep07/ch01_bgm.mp3",
+      "durationSec": 92.85,
+      "durationFrames": 2786,
+      "masterStartSec": 0.0,
+      "masterStartFrame": 0,
+      "segments": [
+        {
+          "id": "ch01_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_1",
+          "startSec": 0.35,
+          "endSec": 49.06,
+          "startFrame": 10,
+          "endFrame": 1472
+        },
+        {
+          "id": "ch01_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_2",
+          "startSec": 49.51,
+          "endSec": 92.05,
+          "startFrame": 1485,
+          "endFrame": 2762
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 487,
+          "durationFrames": 487
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 487,
+          "endFrame": 1070,
+          "durationFrames": 583
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1070,
+          "endFrame": 1485,
+          "durationFrames": 415
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1485,
+          "endFrame": 1999,
+          "durationFrames": 514
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1999,
+          "endFrame": 2401,
+          "durationFrames": 402
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2401,
+          "endFrame": 2786,
+          "durationFrames": 385
+        }
+      ],
+      "words": [
+        {
+          "word": "When",
+          "startSec": 0.35,
+          "endSec": 0.657
+        },
+        {
+          "word": "the",
+          "startSec": 0.657,
+          "endSec": 0.888
+        },
+        {
+          "word": "Burj",
+          "startSec": 0.888,
+          "endSec": 1.195
+        },
+        {
+          "word": "Khalifa",
+          "startSec": 1.195,
+          "endSec": 1.733
+        },
+        {
+          "word": "opened",
+          "startSec": 1.733,
+          "endSec": 2.194
+        },
+        {
+          "word": "in",
+          "startSec": 2.194,
+          "endSec": 2.348
+        },
+        {
+          "word": "2010",
+          "startSec": 2.348,
+          "endSec": 2.656
+        },
+        {
+          "word": "at",
+          "startSec": 2.656,
+          "endSec": 2.809
+        },
+        {
+          "word": "828",
+          "startSec": 2.809,
+          "endSec": 3.04
+        },
+        {
+          "word": "meters,",
+          "startSec": 3.04,
+          "endSec": 3.67
+        },
+        {
+          "word": "humanity",
+          "startSec": 3.67,
+          "endSec": 4.285
+        },
+        {
+          "word": "shattered",
+          "startSec": 4.285,
+          "endSec": 4.977
+        },
+        {
+          "word": "the",
+          "startSec": 4.977,
+          "endSec": 5.207
+        },
+        {
+          "word": "vertical",
+          "startSec": 5.207,
+          "endSec": 5.822
+        },
+        {
+          "word": "ceiling",
+          "startSec": 5.822,
+          "endSec": 6.36
+        },
+        {
+          "word": "of",
+          "startSec": 6.36,
+          "endSec": 6.514
+        },
+        {
+          "word": "architecture.",
+          "startSec": 6.514,
+          "endSec": 7.759
+        },
+        {
+          "word": "On",
+          "startSec": 7.759,
+          "endSec": 7.912
+        },
+        {
+          "word": "paper,",
+          "startSec": 7.912,
+          "endSec": 8.466
+        },
+        {
+          "word": "pushing",
+          "startSec": 8.466,
+          "endSec": 9.004
+        },
+        {
+          "word": "just",
+          "startSec": 9.004,
+          "endSec": 9.311
+        },
+        {
+          "word": "172",
+          "startSec": 9.311,
+          "endSec": 9.542
+        },
+        {
+          "word": "meters",
+          "startSec": 9.542,
+          "endSec": 10.003
+        },
+        {
+          "word": "higher",
+          "startSec": 10.003,
+          "endSec": 10.464
+        },
+        {
+          "word": "to",
+          "startSec": 10.464,
+          "endSec": 10.618
+        },
+        {
+          "word": "build",
+          "startSec": 10.618,
+          "endSec": 11.002
+        },
+        {
+          "word": "a",
+          "startSec": 11.002,
+          "endSec": 11.156
+        },
+        {
+          "word": "full",
+          "startSec": 11.156,
+          "endSec": 11.463
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 11.463,
+          "endSec": 12.232
+        },
+        {
+          "word": "skyscraper",
+          "startSec": 12.232,
+          "endSec": 13.0
+        },
+        {
+          "word": "sounds",
+          "startSec": 13.0,
+          "endSec": 13.461
+        },
+        {
+          "word": "like",
+          "startSec": 13.461,
+          "endSec": 13.769
+        },
+        {
+          "word": "a",
+          "startSec": 13.769,
+          "endSec": 13.922
+        },
+        {
+          "word": "modest",
+          "startSec": 13.922,
+          "endSec": 14.384
+        },
+        {
+          "word": "20%",
+          "startSec": 14.384,
+          "endSec": 15.383
+        },
+        {
+          "word": "upgrade.",
+          "startSec": 15.383,
+          "endSec": 16.243
+        },
+        {
+          "word": "Yet",
+          "startSec": 16.243,
+          "endSec": 16.474
+        },
+        {
+          "word": "structural",
+          "startSec": 16.474,
+          "endSec": 17.242
+        },
+        {
+          "word": "engineers",
+          "startSec": 17.242,
+          "endSec": 17.934
+        },
+        {
+          "word": "know",
+          "startSec": 17.934,
+          "endSec": 18.242
+        },
+        {
+          "word": "that",
+          "startSec": 18.242,
+          "endSec": 18.549
+        },
+        {
+          "word": "crossing",
+          "startSec": 18.549,
+          "endSec": 19.164
+        },
+        {
+          "word": "the",
+          "startSec": 19.164,
+          "endSec": 19.394
+        },
+        {
+          "word": "1,000m",
+          "startSec": 19.394,
+          "endSec": 20.086
+        },
+        {
+          "word": "line",
+          "startSec": 20.086,
+          "endSec": 20.393
+        },
+        {
+          "word": "is",
+          "startSec": 20.393,
+          "endSec": 20.547
+        },
+        {
+          "word": "not",
+          "startSec": 20.547,
+          "endSec": 20.778
+        },
+        {
+          "word": "twenty",
+          "startSec": 20.778,
+          "endSec": 21.239
+        },
+        {
+          "word": "percent",
+          "startSec": 21.239,
+          "endSec": 21.777
+        },
+        {
+          "word": "harder",
+          "startSec": 21.777,
+          "endSec": 22.084
+        },
+        {
+          "word": "it",
+          "startSec": 22.084,
+          "endSec": 22.392
+        },
+        {
+          "word": "is",
+          "startSec": 22.392,
+          "endSec": 22.545
+        },
+        {
+          "word": "an",
+          "startSec": 22.545,
+          "endSec": 22.699
+        },
+        {
+          "word": "exponential",
+          "startSec": 22.699,
+          "endSec": 23.545
+        },
+        {
+          "word": "physics",
+          "startSec": 23.545,
+          "endSec": 24.082
+        },
+        {
+          "word": "cliff.",
+          "startSec": 24.082,
+          "endSec": 24.79
+        },
+        {
+          "word": "Scale",
+          "startSec": 24.79,
+          "endSec": 25.174
+        },
+        {
+          "word": "a",
+          "startSec": 25.174,
+          "endSec": 25.328
+        },
+        {
+          "word": "building",
+          "startSec": 25.328,
+          "endSec": 25.942
+        },
+        {
+          "word": "upward",
+          "startSec": 25.942,
+          "endSec": 26.403
+        },
+        {
+          "word": "by",
+          "startSec": 26.403,
+          "endSec": 26.557
+        },
+        {
+          "word": "one",
+          "startSec": 26.557,
+          "endSec": 26.788
+        },
+        {
+          "word": "fifth,",
+          "startSec": 26.788,
+          "endSec": 27.341
+        },
+        {
+          "word": "and",
+          "startSec": 27.341,
+          "endSec": 27.572
+        },
+        {
+          "word": "wind",
+          "startSec": 27.572,
+          "endSec": 27.879
+        },
+        {
+          "word": "overturning",
+          "startSec": 27.879,
+          "endSec": 28.724
+        },
+        {
+          "word": "forces",
+          "startSec": 28.724,
+          "endSec": 29.186
+        },
+        {
+          "word": "jump",
+          "startSec": 29.186,
+          "endSec": 29.493
+        },
+        {
+          "word": "nearly",
+          "startSec": 29.493,
+          "endSec": 29.954
+        },
+        {
+          "word": "seventy",
+          "startSec": 29.954,
+          "endSec": 30.492
+        },
+        {
+          "word": "percent",
+          "startSec": 30.492,
+          "endSec": 31.03
+        },
+        {
+          "word": "while",
+          "startSec": 31.03,
+          "endSec": 31.414
+        },
+        {
+          "word": "steel",
+          "startSec": 31.414,
+          "endSec": 31.799
+        },
+        {
+          "word": "elevator",
+          "startSec": 31.799,
+          "endSec": 32.413
+        },
+        {
+          "word": "cables",
+          "startSec": 32.413,
+          "endSec": 32.875
+        },
+        {
+          "word": "reach",
+          "startSec": 32.875,
+          "endSec": 33.259
+        },
+        {
+          "word": "their",
+          "startSec": 33.259,
+          "endSec": 33.643
+        },
+        {
+          "word": "own",
+          "startSec": 33.643,
+          "endSec": 33.874
+        },
+        {
+          "word": "self",
+          "startSec": 33.874,
+          "endSec": 34.258
+        },
+        {
+          "word": "weight",
+          "startSec": 34.258,
+          "endSec": 34.642
+        },
+        {
+          "word": "snap",
+          "startSec": 34.642,
+          "endSec": 34.95
+        },
+        {
+          "word": "limit.",
+          "startSec": 34.95,
+          "endSec": 35.657
+        },
+        {
+          "word": "To",
+          "startSec": 35.657,
+          "endSec": 35.81
+        },
+        {
+          "word": "understand",
+          "startSec": 35.81,
+          "endSec": 36.579
+        },
+        {
+          "word": "how",
+          "startSec": 36.579,
+          "endSec": 36.809
+        },
+        {
+          "word": "tall",
+          "startSec": 36.809,
+          "endSec": 37.117
+        },
+        {
+          "word": "buildings",
+          "startSec": 37.117,
+          "endSec": 37.809
+        },
+        {
+          "word": "fight",
+          "startSec": 37.809,
+          "endSec": 38.193
+        },
+        {
+          "word": "gravity",
+          "startSec": 38.193,
+          "endSec": 38.731
+        },
+        {
+          "word": "and",
+          "startSec": 38.731,
+          "endSec": 38.961
+        },
+        {
+          "word": "weather",
+          "startSec": 38.961,
+          "endSec": 39.499
+        },
+        {
+          "word": "simultaneously,",
+          "startSec": 39.499,
+          "endSec": 40.744
+        },
+        {
+          "word": "engineers",
+          "startSec": 40.744,
+          "endSec": 41.436
+        },
+        {
+          "word": "mount",
+          "startSec": 41.436,
+          "endSec": 41.82
+        },
+        {
+          "word": "precision",
+          "startSec": 41.82,
+          "endSec": 42.512
+        },
+        {
+          "word": "ultrasonic",
+          "startSec": 42.512,
+          "endSec": 43.281
+        },
+        {
+          "word": "wind",
+          "startSec": 43.281,
+          "endSec": 43.588
+        },
+        {
+          "word": "sensors",
+          "startSec": 43.588,
+          "endSec": 44.126
+        },
+        {
+          "word": "and",
+          "startSec": 44.126,
+          "endSec": 44.357
+        },
+        {
+          "word": "structural",
+          "startSec": 44.357,
+          "endSec": 45.125
+        },
+        {
+          "word": "strain",
+          "startSec": 45.125,
+          "endSec": 45.586
+        },
+        {
+          "word": "monitors",
+          "startSec": 45.586,
+          "endSec": 46.201
+        },
+        {
+          "word": "across",
+          "startSec": 46.201,
+          "endSec": 46.662
+        },
+        {
+          "word": "every",
+          "startSec": 46.662,
+          "endSec": 47.046
+        },
+        {
+          "word": "tier",
+          "startSec": 47.046,
+          "endSec": 47.354
+        },
+        {
+          "word": "of",
+          "startSec": 47.354,
+          "endSec": 47.508
+        },
+        {
+          "word": "a",
+          "startSec": 47.508,
+          "endSec": 47.661
+        },
+        {
+          "word": "supertall",
+          "startSec": 47.661,
+          "endSec": 48.353
+        },
+        {
+          "word": "spire.",
+          "startSec": 48.353,
+          "endSec": 49.06
+        },
+        {
+          "word": "Stack",
+          "startSec": 49.51,
+          "endSec": 49.916
+        },
+        {
+          "word": "the",
+          "startSec": 49.916,
+          "endSec": 50.16
+        },
+        {
+          "word": "Eiffel",
+          "startSec": 50.16,
+          "endSec": 50.648
+        },
+        {
+          "word": "Tower",
+          "startSec": 50.648,
+          "endSec": 51.054
+        },
+        {
+          "word": "on",
+          "startSec": 51.054,
+          "endSec": 51.217
+        },
+        {
+          "word": "top",
+          "startSec": 51.217,
+          "endSec": 51.461
+        },
+        {
+          "word": "of",
+          "startSec": 51.461,
+          "endSec": 51.623
+        },
+        {
+          "word": "the",
+          "startSec": 51.623,
+          "endSec": 51.867
+        },
+        {
+          "word": "Empire",
+          "startSec": 51.867,
+          "endSec": 52.355
+        },
+        {
+          "word": "State",
+          "startSec": 52.355,
+          "endSec": 52.761
+        },
+        {
+          "word": "Building,",
+          "startSec": 52.761,
+          "endSec": 53.59
+        },
+        {
+          "word": "add",
+          "startSec": 53.59,
+          "endSec": 53.834
+        },
+        {
+          "word": "a",
+          "startSec": 53.834,
+          "endSec": 53.996
+        },
+        {
+          "word": "60-story",
+          "startSec": 53.996,
+          "endSec": 54.809
+        },
+        {
+          "word": "downtown",
+          "startSec": 54.809,
+          "endSec": 55.459
+        },
+        {
+          "word": "high-rise",
+          "startSec": 55.459,
+          "endSec": 56.11
+        },
+        {
+          "word": "on",
+          "startSec": 56.11,
+          "endSec": 56.272
+        },
+        {
+          "word": "the",
+          "startSec": 56.272,
+          "endSec": 56.516
+        },
+        {
+          "word": "roof,",
+          "startSec": 56.516,
+          "endSec": 57.02
+        },
+        {
+          "word": "and",
+          "startSec": 57.02,
+          "endSec": 57.264
+        },
+        {
+          "word": "you",
+          "startSec": 57.264,
+          "endSec": 57.508
+        },
+        {
+          "word": "are",
+          "startSec": 57.508,
+          "endSec": 57.751
+        },
+        {
+          "word": "only",
+          "startSec": 57.751,
+          "endSec": 58.077
+        },
+        {
+          "word": "just",
+          "startSec": 58.077,
+          "endSec": 58.402
+        },
+        {
+          "word": "approaching",
+          "startSec": 58.402,
+          "endSec": 59.296
+        },
+        {
+          "word": "the",
+          "startSec": 59.296,
+          "endSec": 59.539
+        },
+        {
+          "word": "tip",
+          "startSec": 59.539,
+          "endSec": 59.783
+        },
+        {
+          "word": "of",
+          "startSec": 59.783,
+          "endSec": 59.946
+        },
+        {
+          "word": "Saudi",
+          "startSec": 59.946,
+          "endSec": 60.352
+        },
+        {
+          "word": "Arabia's",
+          "startSec": 60.352,
+          "endSec": 60.921
+        },
+        {
+          "word": "1,000m",
+          "startSec": 60.921,
+          "endSec": 61.653
+        },
+        {
+          "word": "Jeddah",
+          "startSec": 61.653,
+          "endSec": 62.14
+        },
+        {
+          "word": "Tower",
+          "startSec": 62.14,
+          "endSec": 62.506
+        },
+        {
+          "word": "more",
+          "startSec": 62.506,
+          "endSec": 62.872
+        },
+        {
+          "word": "than",
+          "startSec": 62.872,
+          "endSec": 63.197
+        },
+        {
+          "word": "three",
+          "startSec": 63.197,
+          "endSec": 63.603
+        },
+        {
+          "word": "times",
+          "startSec": 63.603,
+          "endSec": 64.01
+        },
+        {
+          "word": "taller",
+          "startSec": 64.01,
+          "endSec": 64.497
+        },
+        {
+          "word": "than",
+          "startSec": 64.497,
+          "endSec": 64.822
+        },
+        {
+          "word": "Paris's",
+          "startSec": 64.822,
+          "endSec": 65.31
+        },
+        {
+          "word": "iron",
+          "startSec": 65.31,
+          "endSec": 65.635
+        },
+        {
+          "word": "landmark.",
+          "startSec": 65.635,
+          "endSec": 66.627
+        },
+        {
+          "word": "Rising",
+          "startSec": 66.627,
+          "endSec": 67.114
+        },
+        {
+          "word": "beside",
+          "startSec": 67.114,
+          "endSec": 67.602
+        },
+        {
+          "word": "the",
+          "startSec": 67.602,
+          "endSec": 67.846
+        },
+        {
+          "word": "Red",
+          "startSec": 67.846,
+          "endSec": 68.09
+        },
+        {
+          "word": "Sea",
+          "startSec": 68.09,
+          "endSec": 68.334
+        },
+        {
+          "word": "coast",
+          "startSec": 68.334,
+          "endSec": 68.74
+        },
+        {
+          "word": "just",
+          "startSec": 68.74,
+          "endSec": 69.065
+        },
+        {
+          "word": "north",
+          "startSec": 69.065,
+          "endSec": 69.471
+        },
+        {
+          "word": "of",
+          "startSec": 69.471,
+          "endSec": 69.634
+        },
+        {
+          "word": "Jeddah,",
+          "startSec": 69.634,
+          "endSec": 70.3
+        },
+        {
+          "word": "this",
+          "startSec": 70.3,
+          "endSec": 70.626
+        },
+        {
+          "word": "900,000-ton",
+          "startSec": 70.626,
+          "endSec": 72.414
+        },
+        {
+          "word": "needle",
+          "startSec": 72.414,
+          "endSec": 72.901
+        },
+        {
+          "word": "must",
+          "startSec": 72.901,
+          "endSec": 73.226
+        },
+        {
+          "word": "survive",
+          "startSec": 73.226,
+          "endSec": 73.795
+        },
+        {
+          "word": "desert",
+          "startSec": 73.795,
+          "endSec": 74.283
+        },
+        {
+          "word": "heat,",
+          "startSec": 74.283,
+          "endSec": 74.787
+        },
+        {
+          "word": "coastal",
+          "startSec": 74.787,
+          "endSec": 75.356
+        },
+        {
+          "word": "salt",
+          "startSec": 75.356,
+          "endSec": 75.681
+        },
+        {
+          "word": "winds,",
+          "startSec": 75.681,
+          "endSec": 76.266
+        },
+        {
+          "word": "and",
+          "startSec": 76.266,
+          "endSec": 76.51
+        },
+        {
+          "word": "soft",
+          "startSec": 76.51,
+          "endSec": 76.835
+        },
+        {
+          "word": "coral",
+          "startSec": 76.835,
+          "endSec": 77.241
+        },
+        {
+          "word": "limestone",
+          "startSec": 77.241,
+          "endSec": 77.973
+        },
+        {
+          "word": "bedrock",
+          "startSec": 77.973,
+          "endSec": 78.542
+        },
+        {
+          "word": "simultaneously.",
+          "startSec": 78.542,
+          "endSec": 80.021
+        },
+        {
+          "word": "Every",
+          "startSec": 80.021,
+          "endSec": 80.427
+        },
+        {
+          "word": "hundred",
+          "startSec": 80.427,
+          "endSec": 80.996
+        },
+        {
+          "word": "meters",
+          "startSec": 80.996,
+          "endSec": 81.484
+        },
+        {
+          "word": "past",
+          "startSec": 81.484,
+          "endSec": 81.809
+        },
+        {
+          "word": "Burj",
+          "startSec": 81.809,
+          "endSec": 82.134
+        },
+        {
+          "word": "Khalifa",
+          "startSec": 82.134,
+          "endSec": 82.703
+        },
+        {
+          "word": "forces",
+          "startSec": 82.703,
+          "endSec": 83.191
+        },
+        {
+          "word": "engineers",
+          "startSec": 83.191,
+          "endSec": 83.922
+        },
+        {
+          "word": "to",
+          "startSec": 83.922,
+          "endSec": 84.085
+        },
+        {
+          "word": "reinvent",
+          "startSec": 84.085,
+          "endSec": 84.735
+        },
+        {
+          "word": "aerodynamics,",
+          "startSec": 84.735,
+          "endSec": 85.889
+        },
+        {
+          "word": "elevators,",
+          "startSec": 85.889,
+          "endSec": 86.8
+        },
+        {
+          "word": "concrete,",
+          "startSec": 86.8,
+          "endSec": 87.629
+        },
+        {
+          "word": "and",
+          "startSec": 87.629,
+          "endSec": 87.872
+        },
+        {
+          "word": "life",
+          "startSec": 87.872,
+          "endSec": 88.198
+        },
+        {
+          "word": "support",
+          "startSec": 88.198,
+          "endSec": 88.766
+        },
+        {
+          "word": "from",
+          "startSec": 88.766,
+          "endSec": 89.092
+        },
+        {
+          "word": "scratch.",
+          "startSec": 89.092,
+          "endSec": 90.002
+        },
+        {
+          "word": "Let",
+          "startSec": 90.002,
+          "endSec": 90.246
+        },
+        {
+          "word": "us",
+          "startSec": 90.246,
+          "endSec": 90.408
+        },
+        {
+          "word": "open",
+          "startSec": 90.408,
+          "endSec": 90.733
+        },
+        {
+          "word": "the",
+          "startSec": 90.733,
+          "endSec": 90.977
+        },
+        {
+          "word": "blueprint.",
+          "startSec": 90.977,
+          "endSec": 92.05
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "num": "02",
+      "title": "CONFUSING THE WIND",
+      "displayTitle": "Confusing the Wind",
+      "subtitle": "K\u00e1rm\u00e1n vortex resonance, tri-petal Y-taper aerodynamics, and tuned mass dampers",
+      "narrationFile": "audio/ep07/ch02_narration.mp3",
+      "bgmFile": "audio/ep07/ch02_bgm.mp3",
+      "durationSec": 113.12,
+      "durationFrames": 3394,
+      "masterStartSec": 92.85,
+      "masterStartFrame": 2786,
+      "segments": [
+        {
+          "id": "ch02_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_3",
+          "startSec": 1.35,
+          "endSec": 59.78,
+          "startFrame": 40,
+          "endFrame": 1793
+        },
+        {
+          "id": "ch02_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_4",
+          "startSec": 60.23,
+          "endSec": 112.32,
+          "startFrame": 1807,
+          "endFrame": 3370
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 625,
+          "durationFrames": 625
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 625,
+          "endFrame": 1248,
+          "durationFrames": 623
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1248,
+          "endFrame": 1807,
+          "durationFrames": 559
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1807,
+          "endFrame": 2375,
+          "durationFrames": 568
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2375,
+          "endFrame": 3062,
+          "durationFrames": 687
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 3062,
+          "endFrame": 3394,
+          "durationFrames": 332
+        }
+      ],
+      "words": [
+        {
+          "word": "At",
+          "startSec": 1.35,
+          "endSec": 1.51
+        },
+        {
+          "word": "1,000",
+          "startSec": 1.51,
+          "endSec": 1.831
+        },
+        {
+          "word": "meters",
+          "startSec": 1.831,
+          "endSec": 2.313
+        },
+        {
+          "word": "above",
+          "startSec": 2.313,
+          "endSec": 2.714
+        },
+        {
+          "word": "sea",
+          "startSec": 2.714,
+          "endSec": 2.954
+        },
+        {
+          "word": "level,",
+          "startSec": 2.954,
+          "endSec": 3.532
+        },
+        {
+          "word": "the",
+          "startSec": 3.532,
+          "endSec": 3.773
+        },
+        {
+          "word": "deadliest",
+          "startSec": 3.773,
+          "endSec": 4.495
+        },
+        {
+          "word": "threat",
+          "startSec": 4.495,
+          "endSec": 4.976
+        },
+        {
+          "word": "to",
+          "startSec": 4.976,
+          "endSec": 5.136
+        },
+        {
+          "word": "a",
+          "startSec": 5.136,
+          "endSec": 5.297
+        },
+        {
+          "word": "skyscraper",
+          "startSec": 5.297,
+          "endSec": 6.099
+        },
+        {
+          "word": "is",
+          "startSec": 6.099,
+          "endSec": 6.259
+        },
+        {
+          "word": "not",
+          "startSec": 6.259,
+          "endSec": 6.5
+        },
+        {
+          "word": "gravity",
+          "startSec": 6.5,
+          "endSec": 7.061
+        },
+        {
+          "word": "pulling",
+          "startSec": 7.061,
+          "endSec": 7.623
+        },
+        {
+          "word": "it",
+          "startSec": 7.623,
+          "endSec": 7.783
+        },
+        {
+          "word": "down",
+          "startSec": 7.783,
+          "endSec": 8.024
+        },
+        {
+          "word": "it",
+          "startSec": 8.024,
+          "endSec": 8.265
+        },
+        {
+          "word": "is",
+          "startSec": 8.265,
+          "endSec": 8.425
+        },
+        {
+          "word": "the",
+          "startSec": 8.425,
+          "endSec": 8.666
+        },
+        {
+          "word": "invisible",
+          "startSec": 8.666,
+          "endSec": 9.388
+        },
+        {
+          "word": "force",
+          "startSec": 9.388,
+          "endSec": 9.789
+        },
+        {
+          "word": "of",
+          "startSec": 9.789,
+          "endSec": 9.949
+        },
+        {
+          "word": "wind",
+          "startSec": 9.949,
+          "endSec": 10.27
+        },
+        {
+          "word": "pushing",
+          "startSec": 10.27,
+          "endSec": 10.832
+        },
+        {
+          "word": "it",
+          "startSec": 10.832,
+          "endSec": 10.992
+        },
+        {
+          "word": "sideways.",
+          "startSec": 10.992,
+          "endSec": 11.971
+        },
+        {
+          "word": "Upper",
+          "startSec": 11.971,
+          "endSec": 12.492
+        },
+        {
+          "word": "altitude",
+          "startSec": 12.492,
+          "endSec": 13.014
+        },
+        {
+          "word": "coastal",
+          "startSec": 13.014,
+          "endSec": 13.575
+        },
+        {
+          "word": "gusts",
+          "startSec": 13.575,
+          "endSec": 13.976
+        },
+        {
+          "word": "accelerate",
+          "startSec": 13.976,
+          "endSec": 14.778
+        },
+        {
+          "word": "past",
+          "startSec": 14.778,
+          "endSec": 15.099
+        },
+        {
+          "word": "180",
+          "startSec": 15.099,
+          "endSec": 15.34
+        },
+        {
+          "word": "kilometers",
+          "startSec": 15.34,
+          "endSec": 16.142
+        },
+        {
+          "word": "per",
+          "startSec": 16.142,
+          "endSec": 16.383
+        },
+        {
+          "word": "hour,",
+          "startSec": 16.383,
+          "endSec": 16.88
+        },
+        {
+          "word": "turning",
+          "startSec": 16.88,
+          "endSec": 17.442
+        },
+        {
+          "word": "a",
+          "startSec": 17.442,
+          "endSec": 17.602
+        },
+        {
+          "word": "slender",
+          "startSec": 17.602,
+          "endSec": 18.163
+        },
+        {
+          "word": "needle",
+          "startSec": 18.163,
+          "endSec": 18.645
+        },
+        {
+          "word": "into",
+          "startSec": 18.645,
+          "endSec": 18.966
+        },
+        {
+          "word": "a",
+          "startSec": 18.966,
+          "endSec": 19.126
+        },
+        {
+          "word": "giant",
+          "startSec": 19.126,
+          "endSec": 19.527
+        },
+        {
+          "word": "vertical",
+          "startSec": 19.527,
+          "endSec": 20.169
+        },
+        {
+          "word": "wing.",
+          "startSec": 20.169,
+          "endSec": 20.827
+        },
+        {
+          "word": "If",
+          "startSec": 20.827,
+          "endSec": 20.987
+        },
+        {
+          "word": "you",
+          "startSec": 20.987,
+          "endSec": 21.228
+        },
+        {
+          "word": "build",
+          "startSec": 21.228,
+          "endSec": 21.629
+        },
+        {
+          "word": "a",
+          "startSec": 21.629,
+          "endSec": 21.789
+        },
+        {
+          "word": "simple",
+          "startSec": 21.789,
+          "endSec": 22.271
+        },
+        {
+          "word": "rectangular",
+          "startSec": 22.271,
+          "endSec": 23.153
+        },
+        {
+          "word": "box",
+          "startSec": 23.153,
+          "endSec": 23.394
+        },
+        {
+          "word": "that",
+          "startSec": 23.394,
+          "endSec": 23.714
+        },
+        {
+          "word": "tall,",
+          "startSec": 23.714,
+          "endSec": 24.212
+        },
+        {
+          "word": "air",
+          "startSec": 24.212,
+          "endSec": 24.452
+        },
+        {
+          "word": "does",
+          "startSec": 24.452,
+          "endSec": 24.773
+        },
+        {
+          "word": "not",
+          "startSec": 24.773,
+          "endSec": 25.014
+        },
+        {
+          "word": "simply",
+          "startSec": 25.014,
+          "endSec": 25.495
+        },
+        {
+          "word": "press",
+          "startSec": 25.495,
+          "endSec": 25.896
+        },
+        {
+          "word": "against",
+          "startSec": 25.896,
+          "endSec": 26.458
+        },
+        {
+          "word": "the",
+          "startSec": 26.458,
+          "endSec": 26.699
+        },
+        {
+          "word": "front",
+          "startSec": 26.699,
+          "endSec": 27.1
+        },
+        {
+          "word": "face.",
+          "startSec": 27.1,
+          "endSec": 27.757
+        },
+        {
+          "word": "Instead,",
+          "startSec": 27.757,
+          "endSec": 28.495
+        },
+        {
+          "word": "alternating",
+          "startSec": 28.495,
+          "endSec": 29.378
+        },
+        {
+          "word": "swirls",
+          "startSec": 29.378,
+          "endSec": 29.859
+        },
+        {
+          "word": "of",
+          "startSec": 29.859,
+          "endSec": 30.02
+        },
+        {
+          "word": "low",
+          "startSec": 30.02,
+          "endSec": 30.26
+        },
+        {
+          "word": "pressure",
+          "startSec": 30.26,
+          "endSec": 30.902
+        },
+        {
+          "word": "peel",
+          "startSec": 30.902,
+          "endSec": 31.223
+        },
+        {
+          "word": "violently",
+          "startSec": 31.223,
+          "endSec": 31.945
+        },
+        {
+          "word": "off",
+          "startSec": 31.945,
+          "endSec": 32.185
+        },
+        {
+          "word": "opposite",
+          "startSec": 32.185,
+          "endSec": 32.827
+        },
+        {
+          "word": "edges",
+          "startSec": 32.827,
+          "endSec": 33.228
+        },
+        {
+          "word": "in",
+          "startSec": 33.228,
+          "endSec": 33.389
+        },
+        {
+          "word": "a",
+          "startSec": 33.389,
+          "endSec": 33.549
+        },
+        {
+          "word": "synchronized",
+          "startSec": 33.549,
+          "endSec": 34.512
+        },
+        {
+          "word": "rhythm",
+          "startSec": 34.512,
+          "endSec": 34.993
+        },
+        {
+          "word": "called",
+          "startSec": 34.993,
+          "endSec": 35.474
+        },
+        {
+          "word": "Karman",
+          "startSec": 35.474,
+          "endSec": 35.956
+        },
+        {
+          "word": "vortex",
+          "startSec": 35.956,
+          "endSec": 36.437
+        },
+        {
+          "word": "shedding,",
+          "startSec": 36.437,
+          "endSec": 37.255
+        },
+        {
+          "word": "hammering",
+          "startSec": 37.255,
+          "endSec": 37.977
+        },
+        {
+          "word": "the",
+          "startSec": 37.977,
+          "endSec": 38.218
+        },
+        {
+          "word": "tower",
+          "startSec": 38.218,
+          "endSec": 38.619
+        },
+        {
+          "word": "sideways",
+          "startSec": 38.619,
+          "endSec": 39.261
+        },
+        {
+          "word": "into",
+          "startSec": 39.261,
+          "endSec": 39.581
+        },
+        {
+          "word": "sickening",
+          "startSec": 39.581,
+          "endSec": 40.303
+        },
+        {
+          "word": "resonant",
+          "startSec": 40.303,
+          "endSec": 40.945
+        },
+        {
+          "word": "sway.",
+          "startSec": 40.945,
+          "endSec": 41.603
+        },
+        {
+          "word": "To",
+          "startSec": 41.603,
+          "endSec": 41.763
+        },
+        {
+          "word": "defeat",
+          "startSec": 41.763,
+          "endSec": 42.245
+        },
+        {
+          "word": "resonance",
+          "startSec": 42.245,
+          "endSec": 42.967
+        },
+        {
+          "word": "without",
+          "startSec": 42.967,
+          "endSec": 43.528
+        },
+        {
+          "word": "pouring",
+          "startSec": 43.528,
+          "endSec": 44.09
+        },
+        {
+          "word": "an",
+          "startSec": 44.09,
+          "endSec": 44.25
+        },
+        {
+          "word": "unaffordable",
+          "startSec": 44.25,
+          "endSec": 45.213
+        },
+        {
+          "word": "fortress",
+          "startSec": 45.213,
+          "endSec": 45.854
+        },
+        {
+          "word": "of",
+          "startSec": 45.854,
+          "endSec": 46.015
+        },
+        {
+          "word": "steel,",
+          "startSec": 46.015,
+          "endSec": 46.592
+        },
+        {
+          "word": "architects",
+          "startSec": 46.592,
+          "endSec": 47.395
+        },
+        {
+          "word": "reshape",
+          "startSec": 47.395,
+          "endSec": 47.956
+        },
+        {
+          "word": "the",
+          "startSec": 47.956,
+          "endSec": 48.197
+        },
+        {
+          "word": "building",
+          "startSec": 48.197,
+          "endSec": 48.838
+        },
+        {
+          "word": "itself",
+          "startSec": 48.838,
+          "endSec": 49.32
+        },
+        {
+          "word": "to",
+          "startSec": 49.32,
+          "endSec": 49.48
+        },
+        {
+          "word": "confuse",
+          "startSec": 49.48,
+          "endSec": 50.042
+        },
+        {
+          "word": "the",
+          "startSec": 50.042,
+          "endSec": 50.282
+        },
+        {
+          "word": "wind.",
+          "startSec": 50.282,
+          "endSec": 50.94
+        },
+        {
+          "word": "Jeddah",
+          "startSec": 50.94,
+          "endSec": 51.421
+        },
+        {
+          "word": "Tower",
+          "startSec": 51.421,
+          "endSec": 51.822
+        },
+        {
+          "word": "uses",
+          "startSec": 51.822,
+          "endSec": 52.143
+        },
+        {
+          "word": "a",
+          "startSec": 52.143,
+          "endSec": 52.304
+        },
+        {
+          "word": "sleek",
+          "startSec": 52.304,
+          "endSec": 52.705
+        },
+        {
+          "word": "tri-petal",
+          "startSec": 52.705,
+          "endSec": 53.347
+        },
+        {
+          "word": "Y-shaped",
+          "startSec": 53.347,
+          "endSec": 53.908
+        },
+        {
+          "word": "footprint",
+          "startSec": 53.908,
+          "endSec": 54.63
+        },
+        {
+          "word": "whose",
+          "startSec": 54.63,
+          "endSec": 55.031
+        },
+        {
+          "word": "three",
+          "startSec": 55.031,
+          "endSec": 55.432
+        },
+        {
+          "word": "tapered",
+          "startSec": 55.432,
+          "endSec": 55.994
+        },
+        {
+          "word": "wings",
+          "startSec": 55.994,
+          "endSec": 56.395
+        },
+        {
+          "word": "step",
+          "startSec": 56.395,
+          "endSec": 56.716
+        },
+        {
+          "word": "inward",
+          "startSec": 56.716,
+          "endSec": 57.197
+        },
+        {
+          "word": "continuously",
+          "startSec": 57.197,
+          "endSec": 58.16
+        },
+        {
+          "word": "as",
+          "startSec": 58.16,
+          "endSec": 58.32
+        },
+        {
+          "word": "the",
+          "startSec": 58.32,
+          "endSec": 58.561
+        },
+        {
+          "word": "tower",
+          "startSec": 58.561,
+          "endSec": 58.962
+        },
+        {
+          "word": "climbs.",
+          "startSec": 58.962,
+          "endSec": 59.78
+        },
+        {
+          "word": "Because",
+          "startSec": 60.23,
+          "endSec": 60.803
+        },
+        {
+          "word": "the",
+          "startSec": 60.803,
+          "endSec": 61.048
+        },
+        {
+          "word": "tower's",
+          "startSec": 61.048,
+          "endSec": 61.539
+        },
+        {
+          "word": "width",
+          "startSec": 61.539,
+          "endSec": 61.948
+        },
+        {
+          "word": "shrinks",
+          "startSec": 61.948,
+          "endSec": 62.52
+        },
+        {
+          "word": "and",
+          "startSec": 62.52,
+          "endSec": 62.766
+        },
+        {
+          "word": "shifts",
+          "startSec": 62.766,
+          "endSec": 63.257
+        },
+        {
+          "word": "geometry",
+          "startSec": 63.257,
+          "endSec": 63.911
+        },
+        {
+          "word": "at",
+          "startSec": 63.911,
+          "endSec": 64.075
+        },
+        {
+          "word": "every",
+          "startSec": 64.075,
+          "endSec": 64.484
+        },
+        {
+          "word": "elevation,",
+          "startSec": 64.484,
+          "endSec": 65.4
+        },
+        {
+          "word": "wind",
+          "startSec": 65.4,
+          "endSec": 65.727
+        },
+        {
+          "word": "can",
+          "startSec": 65.727,
+          "endSec": 65.972
+        },
+        {
+          "word": "never",
+          "startSec": 65.972,
+          "endSec": 66.381
+        },
+        {
+          "word": "organize",
+          "startSec": 66.381,
+          "endSec": 67.036
+        },
+        {
+          "word": "into",
+          "startSec": 67.036,
+          "endSec": 67.363
+        },
+        {
+          "word": "one",
+          "startSec": 67.363,
+          "endSec": 67.608
+        },
+        {
+          "word": "unified",
+          "startSec": 67.608,
+          "endSec": 68.181
+        },
+        {
+          "word": "vortex",
+          "startSec": 68.181,
+          "endSec": 68.672
+        },
+        {
+          "word": "frequency",
+          "startSec": 68.672,
+          "endSec": 69.203
+        },
+        {
+          "word": "like",
+          "startSec": 69.203,
+          "endSec": 69.735
+        },
+        {
+          "word": "breaking",
+          "startSec": 69.735,
+          "endSec": 70.39
+        },
+        {
+          "word": "a",
+          "startSec": 70.39,
+          "endSec": 70.553
+        },
+        {
+          "word": "marching",
+          "startSec": 70.553,
+          "endSec": 71.208
+        },
+        {
+          "word": "army",
+          "startSec": 71.208,
+          "endSec": 71.535
+        },
+        {
+          "word": "out",
+          "startSec": 71.535,
+          "endSec": 71.78
+        },
+        {
+          "word": "of",
+          "startSec": 71.78,
+          "endSec": 71.944
+        },
+        {
+          "word": "step",
+          "startSec": 71.944,
+          "endSec": 72.271
+        },
+        {
+          "word": "before",
+          "startSec": 72.271,
+          "endSec": 72.762
+        },
+        {
+          "word": "it",
+          "startSec": 72.762,
+          "endSec": 72.925
+        },
+        {
+          "word": "crosses",
+          "startSec": 72.925,
+          "endSec": 73.498
+        },
+        {
+          "word": "a",
+          "startSec": 73.498,
+          "endSec": 73.661
+        },
+        {
+          "word": "suspension",
+          "startSec": 73.661,
+          "endSec": 74.479
+        },
+        {
+          "word": "bridge,",
+          "startSec": 74.479,
+          "endSec": 75.15
+        },
+        {
+          "word": "cutting",
+          "startSec": 75.15,
+          "endSec": 75.723
+        },
+        {
+          "word": "lateral",
+          "startSec": 75.723,
+          "endSec": 76.295
+        },
+        {
+          "word": "wind",
+          "startSec": 76.295,
+          "endSec": 76.623
+        },
+        {
+          "word": "loads",
+          "startSec": 76.623,
+          "endSec": 77.032
+        },
+        {
+          "word": "by",
+          "startSec": 77.032,
+          "endSec": 77.195
+        },
+        {
+          "word": "more",
+          "startSec": 77.195,
+          "endSec": 77.522
+        },
+        {
+          "word": "than",
+          "startSec": 77.522,
+          "endSec": 77.85
+        },
+        {
+          "word": "sixty",
+          "startSec": 77.85,
+          "endSec": 78.259
+        },
+        {
+          "word": "percent.",
+          "startSec": 78.259,
+          "endSec": 79.175
+        },
+        {
+          "word": "On",
+          "startSec": 79.175,
+          "endSec": 79.338
+        },
+        {
+          "word": "slender",
+          "startSec": 79.338,
+          "endSec": 79.911
+        },
+        {
+          "word": "megatalls",
+          "startSec": 79.911,
+          "endSec": 80.647
+        },
+        {
+          "word": "where",
+          "startSec": 80.647,
+          "endSec": 81.056
+        },
+        {
+          "word": "high",
+          "startSec": 81.056,
+          "endSec": 81.547
+        },
+        {
+          "word": "altitude",
+          "startSec": 81.547,
+          "endSec": 82.038
+        },
+        {
+          "word": "gusts",
+          "startSec": 82.038,
+          "endSec": 82.447
+        },
+        {
+          "word": "still",
+          "startSec": 82.447,
+          "endSec": 82.856
+        },
+        {
+          "word": "excite",
+          "startSec": 82.856,
+          "endSec": 83.347
+        },
+        {
+          "word": "structural",
+          "startSec": 83.347,
+          "endSec": 84.165
+        },
+        {
+          "word": "drift,",
+          "startSec": 84.165,
+          "endSec": 84.754
+        },
+        {
+          "word": "engineers",
+          "startSec": 84.754,
+          "endSec": 85.49
+        },
+        {
+          "word": "suspend",
+          "startSec": 85.49,
+          "endSec": 86.062
+        },
+        {
+          "word": "massive",
+          "startSec": 86.062,
+          "endSec": 86.635
+        },
+        {
+          "word": "800-ton",
+          "startSec": 86.635,
+          "endSec": 87.126
+        },
+        {
+          "word": "steel",
+          "startSec": 87.126,
+          "endSec": 87.535
+        },
+        {
+          "word": "Tuned",
+          "startSec": 87.535,
+          "endSec": 87.944
+        },
+        {
+          "word": "Mass",
+          "startSec": 87.944,
+          "endSec": 88.271
+        },
+        {
+          "word": "Dampers",
+          "startSec": 88.271,
+          "endSec": 88.844
+        },
+        {
+          "word": "inside",
+          "startSec": 88.844,
+          "endSec": 89.334
+        },
+        {
+          "word": "the",
+          "startSec": 89.334,
+          "endSec": 89.58
+        },
+        {
+          "word": "crown.",
+          "startSec": 89.58,
+          "endSec": 90.332
+        },
+        {
+          "word": "Swinging",
+          "startSec": 90.332,
+          "endSec": 90.987
+        },
+        {
+          "word": "precisely",
+          "startSec": 90.987,
+          "endSec": 91.723
+        },
+        {
+          "word": "out",
+          "startSec": 91.723,
+          "endSec": 91.968
+        },
+        {
+          "word": "of",
+          "startSec": 91.968,
+          "endSec": 92.132
+        },
+        {
+          "word": "phase",
+          "startSec": 92.132,
+          "endSec": 92.541
+        },
+        {
+          "word": "on",
+          "startSec": 92.541,
+          "endSec": 92.704
+        },
+        {
+          "word": "giant",
+          "startSec": 92.704,
+          "endSec": 93.113
+        },
+        {
+          "word": "cables",
+          "startSec": 93.113,
+          "endSec": 93.604
+        },
+        {
+          "word": "and",
+          "startSec": 93.604,
+          "endSec": 93.85
+        },
+        {
+          "word": "hydraulic",
+          "startSec": 93.85,
+          "endSec": 94.586
+        },
+        {
+          "word": "pistons,",
+          "startSec": 94.586,
+          "endSec": 95.338
+        },
+        {
+          "word": "these",
+          "startSec": 95.338,
+          "endSec": 95.747
+        },
+        {
+          "word": "pendulums",
+          "startSec": 95.747,
+          "endSec": 96.484
+        },
+        {
+          "word": "cancel",
+          "startSec": 96.484,
+          "endSec": 96.974
+        },
+        {
+          "word": "wind",
+          "startSec": 96.974,
+          "endSec": 97.302
+        },
+        {
+          "word": "vibration",
+          "startSec": 97.302,
+          "endSec": 98.038
+        },
+        {
+          "word": "before",
+          "startSec": 98.038,
+          "endSec": 98.529
+        },
+        {
+          "word": "top-floor",
+          "startSec": 98.529,
+          "endSec": 99.183
+        },
+        {
+          "word": "occupants",
+          "startSec": 99.183,
+          "endSec": 99.919
+        },
+        {
+          "word": "ever",
+          "startSec": 99.919,
+          "endSec": 100.246
+        },
+        {
+          "word": "feel",
+          "startSec": 100.246,
+          "endSec": 100.574
+        },
+        {
+          "word": "motion",
+          "startSec": 100.574,
+          "endSec": 101.064
+        },
+        {
+          "word": "sickness.",
+          "startSec": 101.064,
+          "endSec": 102.062
+        },
+        {
+          "word": "Even",
+          "startSec": 102.062,
+          "endSec": 102.39
+        },
+        {
+          "word": "once",
+          "startSec": 102.39,
+          "endSec": 102.717
+        },
+        {
+          "word": "you",
+          "startSec": 102.717,
+          "endSec": 102.962
+        },
+        {
+          "word": "tame",
+          "startSec": 102.962,
+          "endSec": 103.289
+        },
+        {
+          "word": "180",
+          "startSec": 103.289,
+          "endSec": 104.066
+        },
+        {
+          "word": "km/h",
+          "startSec": 104.066,
+          "endSec": 104.844
+        },
+        {
+          "word": "gales,",
+          "startSec": 104.844,
+          "endSec": 105.432
+        },
+        {
+          "word": "a",
+          "startSec": 105.432,
+          "endSec": 105.596
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 105.596,
+          "endSec": 106.414
+        },
+        {
+          "word": "skyscraper",
+          "startSec": 106.414,
+          "endSec": 107.232
+        },
+        {
+          "word": "hits",
+          "startSec": 107.232,
+          "endSec": 107.559
+        },
+        {
+          "word": "an",
+          "startSec": 107.559,
+          "endSec": 107.723
+        },
+        {
+          "word": "even",
+          "startSec": 107.723,
+          "endSec": 108.05
+        },
+        {
+          "word": "nastier",
+          "startSec": 108.05,
+          "endSec": 108.623
+        },
+        {
+          "word": "vertical",
+          "startSec": 108.623,
+          "endSec": 109.277
+        },
+        {
+          "word": "wall",
+          "startSec": 109.277,
+          "endSec": 109.604
+        },
+        {
+          "word": "hidden",
+          "startSec": 109.604,
+          "endSec": 110.095
+        },
+        {
+          "word": "inside",
+          "startSec": 110.095,
+          "endSec": 110.586
+        },
+        {
+          "word": "its",
+          "startSec": 110.586,
+          "endSec": 110.831
+        },
+        {
+          "word": "elevator",
+          "startSec": 110.831,
+          "endSec": 111.486
+        },
+        {
+          "word": "shafts.",
+          "startSec": 111.486,
+          "endSec": 112.32
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "num": "03",
+      "title": "THE 500-METER STEEL ROPE CLIFF",
+      "displayTitle": "The 500-Meter Steel Rope Cliff",
+      "subtitle": "Why braided steel elevator cables fail under self-weight and how carbon fiber unlocks 1km shafts",
+      "narrationFile": "audio/ep07/ch03_narration.mp3",
+      "bgmFile": "audio/ep07/ch03_bgm.mp3",
+      "durationSec": 98.27,
+      "durationFrames": 2949,
+      "masterStartSec": 205.97,
+      "masterStartFrame": 6179,
+      "segments": [
+        {
+          "id": "ch03_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_5",
+          "startSec": 1.35,
+          "endSec": 28.74,
+          "startFrame": 40,
+          "endFrame": 862
+        },
+        {
+          "id": "ch03_s2",
+          "speaker": "archival",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_6",
+          "startSec": 29.14,
+          "endSec": 46.43,
+          "startFrame": 874,
+          "endFrame": 1393
+        },
+        {
+          "id": "ch03_s3",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_7",
+          "startSec": 46.83,
+          "endSec": 97.47,
+          "startFrame": 1405,
+          "endFrame": 2924
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 448,
+          "durationFrames": 448
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 448,
+          "endFrame": 874,
+          "durationFrames": 426
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 874,
+          "endFrame": 1405,
+          "durationFrames": 531
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1405,
+          "endFrame": 1842,
+          "durationFrames": 437
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1842,
+          "endFrame": 2608,
+          "durationFrames": 766
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2608,
+          "endFrame": 2949,
+          "durationFrames": 341
+        }
+      ],
+      "words": [
+        {
+          "word": "A",
+          "startSec": 1.35,
+          "endSec": 1.5
+        },
+        {
+          "word": "skyscraper",
+          "startSec": 1.5,
+          "endSec": 2.252
+        },
+        {
+          "word": "is",
+          "startSec": 2.252,
+          "endSec": 2.402
+        },
+        {
+          "word": "fundamentally",
+          "startSec": 2.402,
+          "endSec": 3.379
+        },
+        {
+          "word": "a",
+          "startSec": 3.379,
+          "endSec": 3.53
+        },
+        {
+          "word": "vertical",
+          "startSec": 3.53,
+          "endSec": 4.131
+        },
+        {
+          "word": "transit",
+          "startSec": 4.131,
+          "endSec": 4.657
+        },
+        {
+          "word": "machine.",
+          "startSec": 4.657,
+          "endSec": 5.499
+        },
+        {
+          "word": "If",
+          "startSec": 5.499,
+          "endSec": 5.649
+        },
+        {
+          "word": "residents",
+          "startSec": 5.649,
+          "endSec": 6.326
+        },
+        {
+          "word": "cannot",
+          "startSec": 6.326,
+          "endSec": 6.777
+        },
+        {
+          "word": "reach",
+          "startSec": 6.777,
+          "endSec": 7.153
+        },
+        {
+          "word": "the",
+          "startSec": 7.153,
+          "endSec": 7.378
+        },
+        {
+          "word": "top",
+          "startSec": 7.378,
+          "endSec": 7.604
+        },
+        {
+          "word": "observation",
+          "startSec": 7.604,
+          "endSec": 8.431
+        },
+        {
+          "word": "deck",
+          "startSec": 8.431,
+          "endSec": 8.731
+        },
+        {
+          "word": "in",
+          "startSec": 8.731,
+          "endSec": 8.881
+        },
+        {
+          "word": "under",
+          "startSec": 8.881,
+          "endSec": 9.257
+        },
+        {
+          "word": "two",
+          "startSec": 9.257,
+          "endSec": 9.483
+        },
+        {
+          "word": "minutes,",
+          "startSec": 9.483,
+          "endSec": 10.174
+        },
+        {
+          "word": "a",
+          "startSec": 10.174,
+          "endSec": 10.325
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 10.325,
+          "endSec": 11.076
+        },
+        {
+          "word": "tower",
+          "startSec": 11.076,
+          "endSec": 11.452
+        },
+        {
+          "word": "is",
+          "startSec": 11.452,
+          "endSec": 11.602
+        },
+        {
+          "word": "economically",
+          "startSec": 11.602,
+          "endSec": 12.504
+        },
+        {
+          "word": "dead",
+          "startSec": 12.504,
+          "endSec": 12.805
+        },
+        {
+          "word": "before",
+          "startSec": 12.805,
+          "endSec": 13.256
+        },
+        {
+          "word": "ground",
+          "startSec": 13.256,
+          "endSec": 13.707
+        },
+        {
+          "word": "is",
+          "startSec": 13.707,
+          "endSec": 13.857
+        },
+        {
+          "word": "ever",
+          "startSec": 13.857,
+          "endSec": 14.158
+        },
+        {
+          "word": "broken.",
+          "startSec": 14.158,
+          "endSec": 14.925
+        },
+        {
+          "word": "For",
+          "startSec": 14.925,
+          "endSec": 15.15
+        },
+        {
+          "word": "more",
+          "startSec": 15.15,
+          "endSec": 15.451
+        },
+        {
+          "word": "than",
+          "startSec": 15.451,
+          "endSec": 15.752
+        },
+        {
+          "word": "a",
+          "startSec": 15.752,
+          "endSec": 15.902
+        },
+        {
+          "word": "century,",
+          "startSec": 15.902,
+          "endSec": 16.593
+        },
+        {
+          "word": "every",
+          "startSec": 16.593,
+          "endSec": 16.969
+        },
+        {
+          "word": "high-rise",
+          "startSec": 16.969,
+          "endSec": 17.571
+        },
+        {
+          "word": "elevator",
+          "startSec": 17.571,
+          "endSec": 18.172
+        },
+        {
+          "word": "hung",
+          "startSec": 18.172,
+          "endSec": 18.473
+        },
+        {
+          "word": "from",
+          "startSec": 18.473,
+          "endSec": 18.773
+        },
+        {
+          "word": "braided",
+          "startSec": 18.773,
+          "endSec": 19.299
+        },
+        {
+          "word": "steel",
+          "startSec": 19.299,
+          "endSec": 19.675
+        },
+        {
+          "word": "wire",
+          "startSec": 19.675,
+          "endSec": 19.976
+        },
+        {
+          "word": "ropes.",
+          "startSec": 19.976,
+          "endSec": 20.667
+        },
+        {
+          "word": "Yet",
+          "startSec": 20.667,
+          "endSec": 20.893
+        },
+        {
+          "word": "near",
+          "startSec": 20.893,
+          "endSec": 21.193
+        },
+        {
+          "word": "500",
+          "startSec": 21.193,
+          "endSec": 21.419
+        },
+        {
+          "word": "meters",
+          "startSec": 21.419,
+          "endSec": 21.87
+        },
+        {
+          "word": "of",
+          "startSec": 21.87,
+          "endSec": 22.02
+        },
+        {
+          "word": "single",
+          "startSec": 22.02,
+          "endSec": 22.434
+        },
+        {
+          "word": "shaft",
+          "startSec": 22.434,
+          "endSec": 22.847
+        },
+        {
+          "word": "travel,",
+          "startSec": 22.847,
+          "endSec": 23.463
+        },
+        {
+          "word": "conventional",
+          "startSec": 23.463,
+          "endSec": 24.365
+        },
+        {
+          "word": "steel",
+          "startSec": 24.365,
+          "endSec": 24.741
+        },
+        {
+          "word": "cables",
+          "startSec": 24.741,
+          "endSec": 25.192
+        },
+        {
+          "word": "run",
+          "startSec": 25.192,
+          "endSec": 25.418
+        },
+        {
+          "word": "straight",
+          "startSec": 25.418,
+          "endSec": 26.019
+        },
+        {
+          "word": "into",
+          "startSec": 26.019,
+          "endSec": 26.32
+        },
+        {
+          "word": "an",
+          "startSec": 26.32,
+          "endSec": 26.47
+        },
+        {
+          "word": "unforgiving",
+          "startSec": 26.47,
+          "endSec": 27.297
+        },
+        {
+          "word": "self",
+          "startSec": 27.297,
+          "endSec": 27.672
+        },
+        {
+          "word": "weight",
+          "startSec": 27.672,
+          "endSec": 28.048
+        },
+        {
+          "word": "cliff.",
+          "startSec": 28.048,
+          "endSec": 28.74
+        },
+        {
+          "word": "Once",
+          "startSec": 29.14,
+          "endSec": 29.444
+        },
+        {
+          "word": "you",
+          "startSec": 29.444,
+          "endSec": 29.671
+        },
+        {
+          "word": "drop",
+          "startSec": 29.671,
+          "endSec": 29.975
+        },
+        {
+          "word": "braided",
+          "startSec": 29.975,
+          "endSec": 30.506
+        },
+        {
+          "word": "steel",
+          "startSec": 30.506,
+          "endSec": 30.886
+        },
+        {
+          "word": "past",
+          "startSec": 30.886,
+          "endSec": 31.189
+        },
+        {
+          "word": "half",
+          "startSec": 31.189,
+          "endSec": 31.493
+        },
+        {
+          "word": "a",
+          "startSec": 31.493,
+          "endSec": 31.645
+        },
+        {
+          "word": "kilometer,",
+          "startSec": 31.645,
+          "endSec": 32.495
+        },
+        {
+          "word": "the",
+          "startSec": 32.495,
+          "endSec": 32.722
+        },
+        {
+          "word": "rope",
+          "startSec": 32.722,
+          "endSec": 33.026
+        },
+        {
+          "word": "alone",
+          "startSec": 33.026,
+          "endSec": 33.406
+        },
+        {
+          "word": "weighs",
+          "startSec": 33.406,
+          "endSec": 33.861
+        },
+        {
+          "word": "nearly",
+          "startSec": 33.861,
+          "endSec": 34.316
+        },
+        {
+          "word": "nineteen",
+          "startSec": 34.316,
+          "endSec": 34.924
+        },
+        {
+          "word": "metric",
+          "startSec": 34.924,
+          "endSec": 35.379
+        },
+        {
+          "word": "tons.",
+          "startSec": 35.379,
+          "endSec": 36.001
+        },
+        {
+          "word": "You",
+          "startSec": 36.001,
+          "endSec": 36.229
+        },
+        {
+          "word": "thicken",
+          "startSec": 36.229,
+          "endSec": 36.76
+        },
+        {
+          "word": "the",
+          "startSec": 36.76,
+          "endSec": 36.988
+        },
+        {
+          "word": "wire",
+          "startSec": 36.988,
+          "endSec": 37.292
+        },
+        {
+          "word": "to",
+          "startSec": 37.292,
+          "endSec": 37.443
+        },
+        {
+          "word": "carry",
+          "startSec": 37.443,
+          "endSec": 37.823
+        },
+        {
+          "word": "the",
+          "startSec": 37.823,
+          "endSec": 38.051
+        },
+        {
+          "word": "load,",
+          "startSec": 38.051,
+          "endSec": 38.521
+        },
+        {
+          "word": "and",
+          "startSec": 38.521,
+          "endSec": 38.749
+        },
+        {
+          "word": "all",
+          "startSec": 38.749,
+          "endSec": 38.977
+        },
+        {
+          "word": "you",
+          "startSec": 38.977,
+          "endSec": 39.204
+        },
+        {
+          "word": "did",
+          "startSec": 39.204,
+          "endSec": 39.432
+        },
+        {
+          "word": "was",
+          "startSec": 39.432,
+          "endSec": 39.66
+        },
+        {
+          "word": "add",
+          "startSec": 39.66,
+          "endSec": 39.887
+        },
+        {
+          "word": "more",
+          "startSec": 39.887,
+          "endSec": 40.191
+        },
+        {
+          "word": "dead",
+          "startSec": 40.191,
+          "endSec": 40.495
+        },
+        {
+          "word": "steel",
+          "startSec": 40.495,
+          "endSec": 40.874
+        },
+        {
+          "word": "until",
+          "startSec": 40.874,
+          "endSec": 41.254
+        },
+        {
+          "word": "the",
+          "startSec": 41.254,
+          "endSec": 41.481
+        },
+        {
+          "word": "cable",
+          "startSec": 41.481,
+          "endSec": 41.861
+        },
+        {
+          "word": "snaps",
+          "startSec": 41.861,
+          "endSec": 42.24
+        },
+        {
+          "word": "under",
+          "startSec": 42.24,
+          "endSec": 42.62
+        },
+        {
+          "word": "its",
+          "startSec": 42.62,
+          "endSec": 42.848
+        },
+        {
+          "word": "own",
+          "startSec": 42.848,
+          "endSec": 43.075
+        },
+        {
+          "word": "weight",
+          "startSec": 43.075,
+          "endSec": 43.531
+        },
+        {
+          "word": "before",
+          "startSec": 43.531,
+          "endSec": 43.986
+        },
+        {
+          "word": "a",
+          "startSec": 43.986,
+          "endSec": 44.138
+        },
+        {
+          "word": "single",
+          "startSec": 44.138,
+          "endSec": 44.593
+        },
+        {
+          "word": "passenger",
+          "startSec": 44.593,
+          "endSec": 45.276
+        },
+        {
+          "word": "steps",
+          "startSec": 45.276,
+          "endSec": 45.656
+        },
+        {
+          "word": "inside.",
+          "startSec": 45.656,
+          "endSec": 46.43
+        },
+        {
+          "word": "Because",
+          "startSec": 46.83,
+          "endSec": 47.371
+        },
+        {
+          "word": "steel",
+          "startSec": 47.371,
+          "endSec": 47.757
+        },
+        {
+          "word": "ropes",
+          "startSec": 47.757,
+          "endSec": 48.144
+        },
+        {
+          "word": "topped",
+          "startSec": 48.144,
+          "endSec": 48.607
+        },
+        {
+          "word": "out",
+          "startSec": 48.607,
+          "endSec": 48.839
+        },
+        {
+          "word": "around",
+          "startSec": 48.839,
+          "endSec": 49.303
+        },
+        {
+          "word": "500",
+          "startSec": 49.303,
+          "endSec": 49.534
+        },
+        {
+          "word": "meters,",
+          "startSec": 49.534,
+          "endSec": 50.168
+        },
+        {
+          "word": "earlier",
+          "startSec": 50.168,
+          "endSec": 50.709
+        },
+        {
+          "word": "supertalls",
+          "startSec": 50.709,
+          "endSec": 51.481
+        },
+        {
+          "word": "had",
+          "startSec": 51.481,
+          "endSec": 51.713
+        },
+        {
+          "word": "to",
+          "startSec": 51.713,
+          "endSec": 51.868
+        },
+        {
+          "word": "stack",
+          "startSec": 51.868,
+          "endSec": 52.254
+        },
+        {
+          "word": "multiple",
+          "startSec": 52.254,
+          "endSec": 52.872
+        },
+        {
+          "word": "transfer",
+          "startSec": 52.872,
+          "endSec": 53.49
+        },
+        {
+          "word": "sky",
+          "startSec": 53.49,
+          "endSec": 53.722
+        },
+        {
+          "word": "lobbies",
+          "startSec": 53.722,
+          "endSec": 54.418
+        },
+        {
+          "word": "sacrificing",
+          "startSec": 54.418,
+          "endSec": 55.113
+        },
+        {
+          "word": "up",
+          "startSec": 55.113,
+          "endSec": 55.267
+        },
+        {
+          "word": "to",
+          "startSec": 55.267,
+          "endSec": 55.422
+        },
+        {
+          "word": "forty",
+          "startSec": 55.422,
+          "endSec": 55.808
+        },
+        {
+          "word": "percent",
+          "startSec": 55.808,
+          "endSec": 56.349
+        },
+        {
+          "word": "of",
+          "startSec": 56.349,
+          "endSec": 56.504
+        },
+        {
+          "word": "valuable",
+          "startSec": 56.504,
+          "endSec": 57.122
+        },
+        {
+          "word": "floor",
+          "startSec": 57.122,
+          "endSec": 57.508
+        },
+        {
+          "word": "space",
+          "startSec": 57.508,
+          "endSec": 57.894
+        },
+        {
+          "word": "purely",
+          "startSec": 57.894,
+          "endSec": 58.358
+        },
+        {
+          "word": "to",
+          "startSec": 58.358,
+          "endSec": 58.513
+        },
+        {
+          "word": "elevator",
+          "startSec": 58.513,
+          "endSec": 59.131
+        },
+        {
+          "word": "shafts",
+          "startSec": 59.131,
+          "endSec": 59.594
+        },
+        {
+          "word": "and",
+          "startSec": 59.594,
+          "endSec": 59.826
+        },
+        {
+          "word": "lobby",
+          "startSec": 59.826,
+          "endSec": 60.212
+        },
+        {
+          "word": "bottlenecks.",
+          "startSec": 60.212,
+          "endSec": 61.387
+        },
+        {
+          "word": "The",
+          "startSec": 61.387,
+          "endSec": 61.619
+        },
+        {
+          "word": "breakthrough",
+          "startSec": 61.619,
+          "endSec": 62.546
+        },
+        {
+          "word": "came",
+          "startSec": 62.546,
+          "endSec": 62.855
+        },
+        {
+          "word": "from",
+          "startSec": 62.855,
+          "endSec": 63.164
+        },
+        {
+          "word": "swapping",
+          "startSec": 63.164,
+          "endSec": 63.782
+        },
+        {
+          "word": "heavy",
+          "startSec": 63.782,
+          "endSec": 64.168
+        },
+        {
+          "word": "steel",
+          "startSec": 64.168,
+          "endSec": 64.555
+        },
+        {
+          "word": "wire",
+          "startSec": 64.555,
+          "endSec": 64.864
+        },
+        {
+          "word": "for",
+          "startSec": 64.864,
+          "endSec": 65.096
+        },
+        {
+          "word": "carbon",
+          "startSec": 65.096,
+          "endSec": 65.521
+        },
+        {
+          "word": "fiber",
+          "startSec": 65.521,
+          "endSec": 65.946
+        },
+        {
+          "word": "core",
+          "startSec": 65.946,
+          "endSec": 66.255
+        },
+        {
+          "word": "hoisting",
+          "startSec": 66.255,
+          "endSec": 66.873
+        },
+        {
+          "word": "belts",
+          "startSec": 66.873,
+          "endSec": 67.259
+        },
+        {
+          "word": "like",
+          "startSec": 67.259,
+          "endSec": 67.568
+        },
+        {
+          "word": "KONE",
+          "startSec": 67.568,
+          "endSec": 67.877
+        },
+        {
+          "word": "UltraRope.",
+          "startSec": 67.877,
+          "endSec": 68.897
+        },
+        {
+          "word": "Weighing",
+          "startSec": 68.897,
+          "endSec": 69.515
+        },
+        {
+          "word": "up",
+          "startSec": 69.515,
+          "endSec": 69.67
+        },
+        {
+          "word": "to",
+          "startSec": 69.67,
+          "endSec": 69.824
+        },
+        {
+          "word": "ninety",
+          "startSec": 69.824,
+          "endSec": 70.288
+        },
+        {
+          "word": "percent",
+          "startSec": 70.288,
+          "endSec": 70.829
+        },
+        {
+          "word": "less",
+          "startSec": 70.829,
+          "endSec": 71.138
+        },
+        {
+          "word": "than",
+          "startSec": 71.138,
+          "endSec": 71.447
+        },
+        {
+          "word": "equivalent",
+          "startSec": 71.447,
+          "endSec": 72.22
+        },
+        {
+          "word": "steel",
+          "startSec": 72.22,
+          "endSec": 72.606
+        },
+        {
+          "word": "rope,",
+          "startSec": 72.606,
+          "endSec": 73.085
+        },
+        {
+          "word": "four",
+          "startSec": 73.085,
+          "endSec": 73.394
+        },
+        {
+          "word": "woven",
+          "startSec": 73.394,
+          "endSec": 73.78
+        },
+        {
+          "word": "carbon",
+          "startSec": 73.78,
+          "endSec": 74.205
+        },
+        {
+          "word": "fiber",
+          "startSec": 74.205,
+          "endSec": 74.63
+        },
+        {
+          "word": "bands",
+          "startSec": 74.63,
+          "endSec": 75.017
+        },
+        {
+          "word": "sealed",
+          "startSec": 75.017,
+          "endSec": 75.48
+        },
+        {
+          "word": "in",
+          "startSec": 75.48,
+          "endSec": 75.635
+        },
+        {
+          "word": "high",
+          "startSec": 75.635,
+          "endSec": 76.099
+        },
+        {
+          "word": "friction",
+          "startSec": 76.099,
+          "endSec": 76.562
+        },
+        {
+          "word": "polymer",
+          "startSec": 76.562,
+          "endSec": 77.103
+        },
+        {
+          "word": "unlock",
+          "startSec": 77.103,
+          "endSec": 77.566
+        },
+        {
+          "word": "single",
+          "startSec": 77.566,
+          "endSec": 78.03
+        },
+        {
+          "word": "uninterrupted",
+          "startSec": 78.03,
+          "endSec": 79.034
+        },
+        {
+          "word": "1,000m",
+          "startSec": 79.034,
+          "endSec": 79.73
+        },
+        {
+          "word": "express",
+          "startSec": 79.73,
+          "endSec": 80.271
+        },
+        {
+          "word": "shafts",
+          "startSec": 80.271,
+          "endSec": 80.734
+        },
+        {
+          "word": "racing",
+          "startSec": 80.734,
+          "endSec": 81.198
+        },
+        {
+          "word": "smoothly",
+          "startSec": 81.198,
+          "endSec": 81.816
+        },
+        {
+          "word": "at",
+          "startSec": 81.816,
+          "endSec": 81.97
+        },
+        {
+          "word": "10",
+          "startSec": 81.97,
+          "endSec": 82.125
+        },
+        {
+          "word": "meters",
+          "startSec": 82.125,
+          "endSec": 82.589
+        },
+        {
+          "word": "per",
+          "startSec": 82.589,
+          "endSec": 82.82
+        },
+        {
+          "word": "second",
+          "startSec": 82.82,
+          "endSec": 83.284
+        },
+        {
+          "word": "while",
+          "startSec": 83.284,
+          "endSec": 83.67
+        },
+        {
+          "word": "slashing",
+          "startSec": 83.67,
+          "endSec": 84.288
+        },
+        {
+          "word": "moving",
+          "startSec": 84.288,
+          "endSec": 84.674
+        },
+        {
+          "word": "mass",
+          "startSec": 84.674,
+          "endSec": 85.061
+        },
+        {
+          "word": "energy",
+          "startSec": 85.061,
+          "endSec": 85.525
+        },
+        {
+          "word": "by",
+          "startSec": 85.525,
+          "endSec": 85.679
+        },
+        {
+          "word": "sixty",
+          "startSec": 85.679,
+          "endSec": 86.066
+        },
+        {
+          "word": "percent.",
+          "startSec": 86.066,
+          "endSec": 86.931
+        },
+        {
+          "word": "With",
+          "startSec": 86.931,
+          "endSec": 87.24
+        },
+        {
+          "word": "wind",
+          "startSec": 87.24,
+          "endSec": 87.549
+        },
+        {
+          "word": "tamed",
+          "startSec": 87.549,
+          "endSec": 87.935
+        },
+        {
+          "word": "and",
+          "startSec": 87.935,
+          "endSec": 88.167
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 88.167,
+          "endSec": 88.94
+        },
+        {
+          "word": "elevators",
+          "startSec": 88.94,
+          "endSec": 89.635
+        },
+        {
+          "word": "solved,",
+          "startSec": 89.635,
+          "endSec": 90.269
+        },
+        {
+          "word": "engineers",
+          "startSec": 90.269,
+          "endSec": 90.964
+        },
+        {
+          "word": "still",
+          "startSec": 90.964,
+          "endSec": 91.351
+        },
+        {
+          "word": "face",
+          "startSec": 91.351,
+          "endSec": 91.66
+        },
+        {
+          "word": "the",
+          "startSec": 91.66,
+          "endSec": 91.891
+        },
+        {
+          "word": "brutal",
+          "startSec": 91.891,
+          "endSec": 92.355
+        },
+        {
+          "word": "physics",
+          "startSec": 92.355,
+          "endSec": 92.896
+        },
+        {
+          "word": "of",
+          "startSec": 92.896,
+          "endSec": 93.05
+        },
+        {
+          "word": "hauling",
+          "startSec": 93.05,
+          "endSec": 93.591
+        },
+        {
+          "word": "half",
+          "startSec": 93.591,
+          "endSec": 93.9
+        },
+        {
+          "word": "a",
+          "startSec": 93.9,
+          "endSec": 94.055
+        },
+        {
+          "word": "million",
+          "startSec": 94.055,
+          "endSec": 94.596
+        },
+        {
+          "word": "cubic",
+          "startSec": 94.596,
+          "endSec": 94.982
+        },
+        {
+          "word": "meters",
+          "startSec": 94.982,
+          "endSec": 95.446
+        },
+        {
+          "word": "of",
+          "startSec": 95.446,
+          "endSec": 95.6
+        },
+        {
+          "word": "liquid",
+          "startSec": 95.6,
+          "endSec": 96.064
+        },
+        {
+          "word": "rock",
+          "startSec": 96.064,
+          "endSec": 96.373
+        },
+        {
+          "word": "into",
+          "startSec": 96.373,
+          "endSec": 96.682
+        },
+        {
+          "word": "the",
+          "startSec": 96.682,
+          "endSec": 96.914
+        },
+        {
+          "word": "sky.",
+          "startSec": 96.914,
+          "endSec": 97.47
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "num": "04",
+      "title": "PUMPING LIQUID ROCK 600 METERS STRAIGHT UP",
+      "displayTitle": "Pumping Liquid Rock 600 Meters Straight Up",
+      "subtitle": "250-bar ice-chilled concrete risers and a 105-meter deep 270-pile Red Sea foundation",
+      "narrationFile": "audio/ep07/ch04_narration.mp3",
+      "bgmFile": "audio/ep07/ch04_bgm.mp3",
+      "durationSec": 116.5,
+      "durationFrames": 3495,
+      "masterStartSec": 304.24,
+      "masterStartFrame": 9127,
+      "segments": [
+        {
+          "id": "ch04_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_8",
+          "startSec": 1.35,
+          "endSec": 53.61,
+          "startFrame": 40,
+          "endFrame": 1608
+        },
+        {
+          "id": "ch04_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_1",
+          "startSec": 54.06,
+          "endSec": 115.7,
+          "startFrame": 1622,
+          "endFrame": 3471
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 512,
+          "durationFrames": 512
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 512,
+          "endFrame": 1201,
+          "durationFrames": 689
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1201,
+          "endFrame": 1622,
+          "durationFrames": 421
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1622,
+          "endFrame": 2262,
+          "durationFrames": 640
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2262,
+          "endFrame": 3143,
+          "durationFrames": 881
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 3143,
+          "endFrame": 3495,
+          "durationFrames": 352
+        }
+      ],
+      "words": [
+        {
+          "word": "To",
+          "startSec": 1.35,
+          "endSec": 1.52
+        },
+        {
+          "word": "support",
+          "startSec": 1.52,
+          "endSec": 2.113
+        },
+        {
+          "word": "a",
+          "startSec": 2.113,
+          "endSec": 2.283
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 2.283,
+          "endSec": 3.131
+        },
+        {
+          "word": "concrete",
+          "startSec": 3.131,
+          "endSec": 3.809
+        },
+        {
+          "word": "core",
+          "startSec": 3.809,
+          "endSec": 4.149
+        },
+        {
+          "word": "without",
+          "startSec": 4.149,
+          "endSec": 4.742
+        },
+        {
+          "word": "buckling,",
+          "startSec": 4.742,
+          "endSec": 5.607
+        },
+        {
+          "word": "Jeddah",
+          "startSec": 5.607,
+          "endSec": 6.116
+        },
+        {
+          "word": "Tower",
+          "startSec": 6.116,
+          "endSec": 6.54
+        },
+        {
+          "word": "demands",
+          "startSec": 6.54,
+          "endSec": 7.134
+        },
+        {
+          "word": "roughly",
+          "startSec": 7.134,
+          "endSec": 7.728
+        },
+        {
+          "word": "500,000",
+          "startSec": 7.728,
+          "endSec": 8.237
+        },
+        {
+          "word": "cubic",
+          "startSec": 8.237,
+          "endSec": 8.661
+        },
+        {
+          "word": "meters",
+          "startSec": 8.661,
+          "endSec": 9.169
+        },
+        {
+          "word": "of",
+          "startSec": 9.169,
+          "endSec": 9.339
+        },
+        {
+          "word": "ultra-high",
+          "startSec": 9.339,
+          "endSec": 10.06
+        },
+        {
+          "word": "strength",
+          "startSec": 10.06,
+          "endSec": 10.781
+        },
+        {
+          "word": "concrete",
+          "startSec": 10.781,
+          "endSec": 11.459
+        },
+        {
+          "word": "and",
+          "startSec": 11.459,
+          "endSec": 11.714
+        },
+        {
+          "word": "80,000",
+          "startSec": 11.714,
+          "endSec": 12.138
+        },
+        {
+          "word": "metric",
+          "startSec": 12.138,
+          "endSec": 12.647
+        },
+        {
+          "word": "tons",
+          "startSec": 12.647,
+          "endSec": 12.986
+        },
+        {
+          "word": "of",
+          "startSec": 12.986,
+          "endSec": 13.156
+        },
+        {
+          "word": "steel",
+          "startSec": 13.156,
+          "endSec": 13.58
+        },
+        {
+          "word": "rebar",
+          "startSec": 13.58,
+          "endSec": 14.131
+        },
+        {
+          "word": "weighing",
+          "startSec": 14.131,
+          "endSec": 14.682
+        },
+        {
+          "word": "close",
+          "startSec": 14.682,
+          "endSec": 15.106
+        },
+        {
+          "word": "to",
+          "startSec": 15.106,
+          "endSec": 15.276
+        },
+        {
+          "word": "900,000",
+          "startSec": 15.276,
+          "endSec": 15.785
+        },
+        {
+          "word": "tons",
+          "startSec": 15.785,
+          "endSec": 16.124
+        },
+        {
+          "word": "in",
+          "startSec": 16.124,
+          "endSec": 16.294
+        },
+        {
+          "word": "total.",
+          "startSec": 16.294,
+          "endSec": 17.074
+        },
+        {
+          "word": "Hauling",
+          "startSec": 17.074,
+          "endSec": 17.667
+        },
+        {
+          "word": "wet",
+          "startSec": 17.667,
+          "endSec": 17.922
+        },
+        {
+          "word": "concrete",
+          "startSec": 17.922,
+          "endSec": 18.6
+        },
+        {
+          "word": "up",
+          "startSec": 18.6,
+          "endSec": 18.77
+        },
+        {
+          "word": "a",
+          "startSec": 18.77,
+          "endSec": 18.94
+        },
+        {
+          "word": "kilometer",
+          "startSec": 18.94,
+          "endSec": 19.703
+        },
+        {
+          "word": "in",
+          "startSec": 19.703,
+          "endSec": 19.873
+        },
+        {
+          "word": "crane",
+          "startSec": 19.873,
+          "endSec": 20.297
+        },
+        {
+          "word": "buckets",
+          "startSec": 20.297,
+          "endSec": 20.89
+        },
+        {
+          "word": "would",
+          "startSec": 20.89,
+          "endSec": 21.314
+        },
+        {
+          "word": "take",
+          "startSec": 21.314,
+          "endSec": 21.654
+        },
+        {
+          "word": "decades.",
+          "startSec": 21.654,
+          "endSec": 22.603
+        },
+        {
+          "word": "Yet",
+          "startSec": 22.603,
+          "endSec": 22.858
+        },
+        {
+          "word": "push",
+          "startSec": 22.858,
+          "endSec": 23.197
+        },
+        {
+          "word": "ordinary",
+          "startSec": 23.197,
+          "endSec": 23.876
+        },
+        {
+          "word": "concrete",
+          "startSec": 23.876,
+          "endSec": 24.554
+        },
+        {
+          "word": "straight",
+          "startSec": 24.554,
+          "endSec": 25.233
+        },
+        {
+          "word": "up",
+          "startSec": 25.233,
+          "endSec": 25.402
+        },
+        {
+          "word": "a",
+          "startSec": 25.402,
+          "endSec": 25.572
+        },
+        {
+          "word": "vertical",
+          "startSec": 25.572,
+          "endSec": 26.25
+        },
+        {
+          "word": "steel",
+          "startSec": 26.25,
+          "endSec": 26.674
+        },
+        {
+          "word": "pipeline",
+          "startSec": 26.674,
+          "endSec": 27.353
+        },
+        {
+          "word": "under",
+          "startSec": 27.353,
+          "endSec": 27.777
+        },
+        {
+          "word": "desert",
+          "startSec": 27.777,
+          "endSec": 28.286
+        },
+        {
+          "word": "sun,",
+          "startSec": 28.286,
+          "endSec": 28.727
+        },
+        {
+          "word": "and",
+          "startSec": 28.727,
+          "endSec": 28.981
+        },
+        {
+          "word": "intense",
+          "startSec": 28.981,
+          "endSec": 29.575
+        },
+        {
+          "word": "pressure",
+          "startSec": 29.575,
+          "endSec": 30.253
+        },
+        {
+          "word": "forces",
+          "startSec": 30.253,
+          "endSec": 30.762
+        },
+        {
+          "word": "water",
+          "startSec": 30.762,
+          "endSec": 31.186
+        },
+        {
+          "word": "out",
+          "startSec": 31.186,
+          "endSec": 31.441
+        },
+        {
+          "word": "of",
+          "startSec": 31.441,
+          "endSec": 31.61
+        },
+        {
+          "word": "the",
+          "startSec": 31.61,
+          "endSec": 31.865
+        },
+        {
+          "word": "gravel",
+          "startSec": 31.865,
+          "endSec": 32.374
+        },
+        {
+          "word": "while",
+          "startSec": 32.374,
+          "endSec": 32.798
+        },
+        {
+          "word": "45\u00b0C",
+          "startSec": 32.798,
+          "endSec": 33.476
+        },
+        {
+          "word": "heat",
+          "startSec": 33.476,
+          "endSec": 33.815
+        },
+        {
+          "word": "flashes",
+          "startSec": 33.815,
+          "endSec": 34.409
+        },
+        {
+          "word": "the",
+          "startSec": 34.409,
+          "endSec": 34.663
+        },
+        {
+          "word": "mix",
+          "startSec": 34.663,
+          "endSec": 34.918
+        },
+        {
+          "word": "solid",
+          "startSec": 34.918,
+          "endSec": 35.342
+        },
+        {
+          "word": "inside",
+          "startSec": 35.342,
+          "endSec": 35.851
+        },
+        {
+          "word": "the",
+          "startSec": 35.851,
+          "endSec": 36.105
+        },
+        {
+          "word": "pipe",
+          "startSec": 36.105,
+          "endSec": 36.614
+        },
+        {
+          "word": "creating",
+          "startSec": 36.614,
+          "endSec": 37.123
+        },
+        {
+          "word": "a",
+          "startSec": 37.123,
+          "endSec": 37.293
+        },
+        {
+          "word": "600m",
+          "startSec": 37.293,
+          "endSec": 37.971
+        },
+        {
+          "word": "steel",
+          "startSec": 37.971,
+          "endSec": 38.395
+        },
+        {
+          "word": "plug",
+          "startSec": 38.395,
+          "endSec": 38.734
+        },
+        {
+          "word": "of",
+          "startSec": 38.734,
+          "endSec": 38.904
+        },
+        {
+          "word": "solid",
+          "startSec": 38.904,
+          "endSec": 39.328
+        },
+        {
+          "word": "rock.",
+          "startSec": 39.328,
+          "endSec": 40.023
+        },
+        {
+          "word": "Engineers",
+          "startSec": 40.023,
+          "endSec": 40.787
+        },
+        {
+          "word": "solve",
+          "startSec": 40.787,
+          "endSec": 41.211
+        },
+        {
+          "word": "this",
+          "startSec": 41.211,
+          "endSec": 41.55
+        },
+        {
+          "word": "with",
+          "startSec": 41.55,
+          "endSec": 41.889
+        },
+        {
+          "word": "colossal",
+          "startSec": 41.889,
+          "endSec": 42.568
+        },
+        {
+          "word": "250-bar",
+          "startSec": 42.568,
+          "endSec": 43.077
+        },
+        {
+          "word": "dual",
+          "startSec": 43.077,
+          "endSec": 43.585
+        },
+        {
+          "word": "cylinder",
+          "startSec": 43.585,
+          "endSec": 44.094
+        },
+        {
+          "word": "hydraulic",
+          "startSec": 44.094,
+          "endSec": 44.858
+        },
+        {
+          "word": "piston",
+          "startSec": 44.858,
+          "endSec": 45.366
+        },
+        {
+          "word": "pumps",
+          "startSec": 45.366,
+          "endSec": 45.791
+        },
+        {
+          "word": "firing",
+          "startSec": 45.791,
+          "endSec": 46.299
+        },
+        {
+          "word": "specialized",
+          "startSec": 46.299,
+          "endSec": 47.232
+        },
+        {
+          "word": "C85",
+          "startSec": 47.232,
+          "endSec": 47.487
+        },
+        {
+          "word": "self",
+          "startSec": 47.487,
+          "endSec": 48.081
+        },
+        {
+          "word": "compacting",
+          "startSec": 48.081,
+          "endSec": 48.674
+        },
+        {
+          "word": "concrete",
+          "startSec": 48.674,
+          "endSec": 49.353
+        },
+        {
+          "word": "600",
+          "startSec": 49.353,
+          "endSec": 49.607
+        },
+        {
+          "word": "meters",
+          "startSec": 49.607,
+          "endSec": 50.116
+        },
+        {
+          "word": "straight",
+          "startSec": 50.116,
+          "endSec": 50.794
+        },
+        {
+          "word": "upward",
+          "startSec": 50.794,
+          "endSec": 51.303
+        },
+        {
+          "word": "in",
+          "startSec": 51.303,
+          "endSec": 51.473
+        },
+        {
+          "word": "a",
+          "startSec": 51.473,
+          "endSec": 51.642
+        },
+        {
+          "word": "single",
+          "startSec": 51.642,
+          "endSec": 52.151
+        },
+        {
+          "word": "vertical",
+          "startSec": 52.151,
+          "endSec": 52.83
+        },
+        {
+          "word": "riser.",
+          "startSec": 52.83,
+          "endSec": 53.61
+        },
+        {
+          "word": "Batch",
+          "startSec": 54.06,
+          "endSec": 54.521
+        },
+        {
+          "word": "plants",
+          "startSec": 54.521,
+          "endSec": 55.075
+        },
+        {
+          "word": "replace",
+          "startSec": 55.075,
+          "endSec": 55.72
+        },
+        {
+          "word": "mixing",
+          "startSec": 55.72,
+          "endSec": 56.274
+        },
+        {
+          "word": "water",
+          "startSec": 56.274,
+          "endSec": 56.735
+        },
+        {
+          "word": "with",
+          "startSec": 56.735,
+          "endSec": 57.104
+        },
+        {
+          "word": "crushed",
+          "startSec": 57.104,
+          "endSec": 57.75
+        },
+        {
+          "word": "flake",
+          "startSec": 57.75,
+          "endSec": 58.211
+        },
+        {
+          "word": "ice",
+          "startSec": 58.211,
+          "endSec": 58.488
+        },
+        {
+          "word": "so",
+          "startSec": 58.488,
+          "endSec": 58.672
+        },
+        {
+          "word": "wet",
+          "startSec": 58.672,
+          "endSec": 58.949
+        },
+        {
+          "word": "concrete",
+          "startSec": 58.949,
+          "endSec": 59.687
+        },
+        {
+          "word": "enters",
+          "startSec": 59.687,
+          "endSec": 60.241
+        },
+        {
+          "word": "the",
+          "startSec": 60.241,
+          "endSec": 60.517
+        },
+        {
+          "word": "pumps",
+          "startSec": 60.517,
+          "endSec": 60.979
+        },
+        {
+          "word": "below",
+          "startSec": 60.979,
+          "endSec": 61.44
+        },
+        {
+          "word": "10",
+          "startSec": 61.44,
+          "endSec": 61.624
+        },
+        {
+          "word": "degrees",
+          "startSec": 61.624,
+          "endSec": 62.27
+        },
+        {
+          "word": "Celsius",
+          "startSec": 62.27,
+          "endSec": 62.916
+        },
+        {
+          "word": "during",
+          "startSec": 62.916,
+          "endSec": 63.469
+        },
+        {
+          "word": "cool",
+          "startSec": 63.469,
+          "endSec": 63.838
+        },
+        {
+          "word": "desert",
+          "startSec": 63.838,
+          "endSec": 64.392
+        },
+        {
+          "word": "nights",
+          "startSec": 64.392,
+          "endSec": 65.13
+        },
+        {
+          "word": "overcoming",
+          "startSec": 65.13,
+          "endSec": 65.868
+        },
+        {
+          "word": "145",
+          "startSec": 65.868,
+          "endSec": 66.144
+        },
+        {
+          "word": "bar",
+          "startSec": 66.144,
+          "endSec": 66.421
+        },
+        {
+          "word": "of",
+          "startSec": 66.421,
+          "endSec": 66.606
+        },
+        {
+          "word": "dead",
+          "startSec": 66.606,
+          "endSec": 66.975
+        },
+        {
+          "word": "gravity",
+          "startSec": 66.975,
+          "endSec": 67.62
+        },
+        {
+          "word": "head",
+          "startSec": 67.62,
+          "endSec": 67.989
+        },
+        {
+          "word": "and",
+          "startSec": 67.989,
+          "endSec": 68.266
+        },
+        {
+          "word": "105",
+          "startSec": 68.266,
+          "endSec": 68.543
+        },
+        {
+          "word": "bar",
+          "startSec": 68.543,
+          "endSec": 68.82
+        },
+        {
+          "word": "of",
+          "startSec": 68.82,
+          "endSec": 69.004
+        },
+        {
+          "word": "steel",
+          "startSec": 69.004,
+          "endSec": 69.465
+        },
+        {
+          "word": "pipe",
+          "startSec": 69.465,
+          "endSec": 69.834
+        },
+        {
+          "word": "friction",
+          "startSec": 69.834,
+          "endSec": 70.572
+        },
+        {
+          "word": "like",
+          "startSec": 70.572,
+          "endSec": 70.941
+        },
+        {
+          "word": "squeezing",
+          "startSec": 70.941,
+          "endSec": 71.772
+        },
+        {
+          "word": "toothpaste",
+          "startSec": 71.772,
+          "endSec": 72.694
+        },
+        {
+          "word": "straight",
+          "startSec": 72.694,
+          "endSec": 73.432
+        },
+        {
+          "word": "up",
+          "startSec": 73.432,
+          "endSec": 73.617
+        },
+        {
+          "word": "two",
+          "startSec": 73.617,
+          "endSec": 73.893
+        },
+        {
+          "word": "Eiffel",
+          "startSec": 73.893,
+          "endSec": 74.447
+        },
+        {
+          "word": "Towers.",
+          "startSec": 74.447,
+          "endSec": 75.388
+        },
+        {
+          "word": "Below",
+          "startSec": 75.388,
+          "endSec": 75.849
+        },
+        {
+          "word": "ground,",
+          "startSec": 75.849,
+          "endSec": 76.605
+        },
+        {
+          "word": "anchoring",
+          "startSec": 76.605,
+          "endSec": 77.436
+        },
+        {
+          "word": "900,000",
+          "startSec": 77.436,
+          "endSec": 77.989
+        },
+        {
+          "word": "tons",
+          "startSec": 77.989,
+          "endSec": 78.358
+        },
+        {
+          "word": "into",
+          "startSec": 78.358,
+          "endSec": 78.727
+        },
+        {
+          "word": "soft",
+          "startSec": 78.727,
+          "endSec": 79.096
+        },
+        {
+          "word": "coastal",
+          "startSec": 79.096,
+          "endSec": 79.742
+        },
+        {
+          "word": "Red",
+          "startSec": 79.742,
+          "endSec": 80.019
+        },
+        {
+          "word": "Sea",
+          "startSec": 80.019,
+          "endSec": 80.295
+        },
+        {
+          "word": "coral",
+          "startSec": 80.295,
+          "endSec": 80.757
+        },
+        {
+          "word": "limestone",
+          "startSec": 80.757,
+          "endSec": 81.587
+        },
+        {
+          "word": "and",
+          "startSec": 81.587,
+          "endSec": 81.863
+        },
+        {
+          "word": "silty",
+          "startSec": 81.863,
+          "endSec": 82.325
+        },
+        {
+          "word": "sand",
+          "startSec": 82.325,
+          "endSec": 82.694
+        },
+        {
+          "word": "is",
+          "startSec": 82.694,
+          "endSec": 82.878
+        },
+        {
+          "word": "equally",
+          "startSec": 82.878,
+          "endSec": 83.524
+        },
+        {
+          "word": "extreme.",
+          "startSec": 83.524,
+          "endSec": 84.557
+        },
+        {
+          "word": "Crews",
+          "startSec": 84.557,
+          "endSec": 85.018
+        },
+        {
+          "word": "poured",
+          "startSec": 85.018,
+          "endSec": 85.572
+        },
+        {
+          "word": "a",
+          "startSec": 85.572,
+          "endSec": 85.756
+        },
+        {
+          "word": "massive",
+          "startSec": 85.756,
+          "endSec": 86.402
+        },
+        {
+          "word": "5m-thick",
+          "startSec": 86.402,
+          "endSec": 87.417
+        },
+        {
+          "word": "reinforced",
+          "startSec": 87.417,
+          "endSec": 88.339
+        },
+        {
+          "word": "concrete",
+          "startSec": 88.339,
+          "endSec": 89.077
+        },
+        {
+          "word": "raft",
+          "startSec": 89.077,
+          "endSec": 89.446
+        },
+        {
+          "word": "pinned",
+          "startSec": 89.446,
+          "endSec": 90.0
+        },
+        {
+          "word": "onto",
+          "startSec": 90.0,
+          "endSec": 90.369
+        },
+        {
+          "word": "270",
+          "startSec": 90.369,
+          "endSec": 90.645
+        },
+        {
+          "word": "cast-in",
+          "startSec": 90.645,
+          "endSec": 91.153
+        },
+        {
+          "word": "place",
+          "startSec": 91.153,
+          "endSec": 91.66
+        },
+        {
+          "word": "bored",
+          "startSec": 91.66,
+          "endSec": 92.121
+        },
+        {
+          "word": "piles",
+          "startSec": 92.121,
+          "endSec": 92.583
+        },
+        {
+          "word": "up",
+          "startSec": 92.583,
+          "endSec": 92.767
+        },
+        {
+          "word": "to",
+          "startSec": 92.767,
+          "endSec": 92.952
+        },
+        {
+          "word": "1.8",
+          "startSec": 92.952,
+          "endSec": 93.136
+        },
+        {
+          "word": "meters",
+          "startSec": 93.136,
+          "endSec": 93.69
+        },
+        {
+          "word": "wide",
+          "startSec": 93.69,
+          "endSec": 94.059
+        },
+        {
+          "word": "and",
+          "startSec": 94.059,
+          "endSec": 94.335
+        },
+        {
+          "word": "driven",
+          "startSec": 94.335,
+          "endSec": 94.889
+        },
+        {
+          "word": "105",
+          "startSec": 94.889,
+          "endSec": 95.166
+        },
+        {
+          "word": "meters",
+          "startSec": 95.166,
+          "endSec": 95.719
+        },
+        {
+          "word": "deep",
+          "startSec": 95.719,
+          "endSec": 96.272
+        },
+        {
+          "word": "gripping",
+          "startSec": 96.272,
+          "endSec": 96.826
+        },
+        {
+          "word": "the",
+          "startSec": 96.826,
+          "endSec": 97.103
+        },
+        {
+          "word": "earth",
+          "startSec": 97.103,
+          "endSec": 97.564
+        },
+        {
+          "word": "through",
+          "startSec": 97.564,
+          "endSec": 98.21
+        },
+        {
+          "word": "colossal",
+          "startSec": 98.21,
+          "endSec": 98.948
+        },
+        {
+          "word": "shaft",
+          "startSec": 98.948,
+          "endSec": 99.409
+        },
+        {
+          "word": "skin",
+          "startSec": 99.409,
+          "endSec": 99.778
+        },
+        {
+          "word": "friction",
+          "startSec": 99.778,
+          "endSec": 100.516
+        },
+        {
+          "word": "so",
+          "startSec": 100.516,
+          "endSec": 100.701
+        },
+        {
+          "word": "the",
+          "startSec": 100.701,
+          "endSec": 100.977
+        },
+        {
+          "word": "spire",
+          "startSec": 100.977,
+          "endSec": 101.438
+        },
+        {
+          "word": "cannot",
+          "startSec": 101.438,
+          "endSec": 101.992
+        },
+        {
+          "word": "tilt",
+          "startSec": 101.992,
+          "endSec": 102.361
+        },
+        {
+          "word": "by",
+          "startSec": 102.361,
+          "endSec": 102.545
+        },
+        {
+          "word": "a",
+          "startSec": 102.545,
+          "endSec": 102.73
+        },
+        {
+          "word": "fraction",
+          "startSec": 102.73,
+          "endSec": 103.468
+        },
+        {
+          "word": "of",
+          "startSec": 103.468,
+          "endSec": 103.652
+        },
+        {
+          "word": "a",
+          "startSec": 103.652,
+          "endSec": 103.837
+        },
+        {
+          "word": "degree.",
+          "startSec": 103.837,
+          "endSec": 104.778
+        },
+        {
+          "word": "Yet",
+          "startSec": 104.778,
+          "endSec": 105.055
+        },
+        {
+          "word": "once",
+          "startSec": 105.055,
+          "endSec": 105.424
+        },
+        {
+          "word": "the",
+          "startSec": 105.424,
+          "endSec": 105.7
+        },
+        {
+          "word": "concrete",
+          "startSec": 105.7,
+          "endSec": 106.438
+        },
+        {
+          "word": "hardens",
+          "startSec": 106.438,
+          "endSec": 107.084
+        },
+        {
+          "word": "and",
+          "startSec": 107.084,
+          "endSec": 107.361
+        },
+        {
+          "word": "glass",
+          "startSec": 107.361,
+          "endSec": 107.822
+        },
+        {
+          "word": "seals",
+          "startSec": 107.822,
+          "endSec": 108.283
+        },
+        {
+          "word": "the",
+          "startSec": 108.283,
+          "endSec": 108.56
+        },
+        {
+          "word": "facade,",
+          "startSec": 108.56,
+          "endSec": 109.316
+        },
+        {
+          "word": "a",
+          "startSec": 109.316,
+          "endSec": 109.501
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 109.501,
+          "endSec": 110.423
+        },
+        {
+          "word": "skyscraper",
+          "startSec": 110.423,
+          "endSec": 111.346
+        },
+        {
+          "word": "comes",
+          "startSec": 111.346,
+          "endSec": 111.807
+        },
+        {
+          "word": "alive",
+          "startSec": 111.807,
+          "endSec": 112.268
+        },
+        {
+          "word": "with",
+          "startSec": 112.268,
+          "endSec": 112.637
+        },
+        {
+          "word": "fierce",
+          "startSec": 112.637,
+          "endSec": 113.191
+        },
+        {
+          "word": "internal",
+          "startSec": 113.191,
+          "endSec": 113.929
+        },
+        {
+          "word": "weather",
+          "startSec": 113.929,
+          "endSec": 114.575
+        },
+        {
+          "word": "of",
+          "startSec": 114.575,
+          "endSec": 114.759
+        },
+        {
+          "word": "its",
+          "startSec": 114.759,
+          "endSec": 115.036
+        },
+        {
+          "word": "own.",
+          "startSec": 115.036,
+          "endSec": 115.7
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "num": "05",
+      "title": "THE HIDDEN LIFE-SUPPORT SPINE",
+      "displayTitle": "The Hidden Life-Support Spine",
+      "subtitle": "80 km/h stack-effect shaft winds, pressurized refuge floors, and 100-bar water zoning",
+      "narrationFile": "audio/ep07/ch05_narration.mp3",
+      "bgmFile": "audio/ep07/ch05_bgm.mp3",
+      "durationSec": 109.02,
+      "durationFrames": 3271,
+      "masterStartSec": 420.74,
+      "masterStartFrame": 12622,
+      "segments": [
+        {
+          "id": "ch05_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_2",
+          "startSec": 1.35,
+          "endSec": 58.93,
+          "startFrame": 40,
+          "endFrame": 1768
+        },
+        {
+          "id": "ch05_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_3",
+          "startSec": 59.38,
+          "endSec": 108.22,
+          "startFrame": 1781,
+          "endFrame": 3247
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 464,
+          "durationFrames": 464
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 464,
+          "endFrame": 1170,
+          "durationFrames": 706
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1170,
+          "endFrame": 1781,
+          "durationFrames": 611
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1781,
+          "endFrame": 2448,
+          "durationFrames": 667
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2448,
+          "endFrame": 2926,
+          "durationFrames": 478
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2926,
+          "endFrame": 3271,
+          "durationFrames": 345
+        }
+      ],
+      "words": [
+        {
+          "word": "Close",
+          "startSec": 1.35,
+          "endSec": 1.759
+        },
+        {
+          "word": "every",
+          "startSec": 1.759,
+          "endSec": 2.168
+        },
+        {
+          "word": "exterior",
+          "startSec": 2.168,
+          "endSec": 2.822
+        },
+        {
+          "word": "window",
+          "startSec": 2.822,
+          "endSec": 3.313
+        },
+        {
+          "word": "on",
+          "startSec": 3.313,
+          "endSec": 3.477
+        },
+        {
+          "word": "a",
+          "startSec": 3.477,
+          "endSec": 3.64
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 3.64,
+          "endSec": 4.458
+        },
+        {
+          "word": "skyscraper,",
+          "startSec": 4.458,
+          "endSec": 5.456
+        },
+        {
+          "word": "and",
+          "startSec": 5.456,
+          "endSec": 5.701
+        },
+        {
+          "word": "you",
+          "startSec": 5.701,
+          "endSec": 5.947
+        },
+        {
+          "word": "can",
+          "startSec": 5.947,
+          "endSec": 6.192
+        },
+        {
+          "word": "still",
+          "startSec": 6.192,
+          "endSec": 6.601
+        },
+        {
+          "word": "get",
+          "startSec": 6.601,
+          "endSec": 6.846
+        },
+        {
+          "word": "blasted",
+          "startSec": 6.846,
+          "endSec": 7.419
+        },
+        {
+          "word": "by",
+          "startSec": 7.419,
+          "endSec": 7.582
+        },
+        {
+          "word": "hurricane",
+          "startSec": 7.582,
+          "endSec": 8.155
+        },
+        {
+          "word": "force",
+          "startSec": 8.155,
+          "endSec": 8.727
+        },
+        {
+          "word": "indoor",
+          "startSec": 8.727,
+          "endSec": 9.218
+        },
+        {
+          "word": "winds",
+          "startSec": 9.218,
+          "endSec": 9.627
+        },
+        {
+          "word": "and",
+          "startSec": 9.627,
+          "endSec": 9.872
+        },
+        {
+          "word": "plumbing",
+          "startSec": 9.872,
+          "endSec": 10.527
+        },
+        {
+          "word": "pressure",
+          "startSec": 10.527,
+          "endSec": 11.181
+        },
+        {
+          "word": "strong",
+          "startSec": 11.181,
+          "endSec": 11.672
+        },
+        {
+          "word": "enough",
+          "startSec": 11.672,
+          "endSec": 12.163
+        },
+        {
+          "word": "to",
+          "startSec": 12.163,
+          "endSec": 12.326
+        },
+        {
+          "word": "burst",
+          "startSec": 12.326,
+          "endSec": 12.735
+        },
+        {
+          "word": "cast-iron",
+          "startSec": 12.735,
+          "endSec": 13.389
+        },
+        {
+          "word": "valves",
+          "startSec": 13.389,
+          "endSec": 13.88
+        },
+        {
+          "word": "clean",
+          "startSec": 13.88,
+          "endSec": 14.289
+        },
+        {
+          "word": "off",
+          "startSec": 14.289,
+          "endSec": 14.535
+        },
+        {
+          "word": "the",
+          "startSec": 14.535,
+          "endSec": 14.78
+        },
+        {
+          "word": "wall.",
+          "startSec": 14.78,
+          "endSec": 15.451
+        },
+        {
+          "word": "When",
+          "startSec": 15.451,
+          "endSec": 15.778
+        },
+        {
+          "word": "45\u00b0C",
+          "startSec": 15.778,
+          "endSec": 16.432
+        },
+        {
+          "word": "desert",
+          "startSec": 16.432,
+          "endSec": 16.923
+        },
+        {
+          "word": "air",
+          "startSec": 16.923,
+          "endSec": 17.168
+        },
+        {
+          "word": "outside",
+          "startSec": 17.168,
+          "endSec": 17.741
+        },
+        {
+          "word": "collides",
+          "startSec": 17.741,
+          "endSec": 18.395
+        },
+        {
+          "word": "with",
+          "startSec": 18.395,
+          "endSec": 18.722
+        },
+        {
+          "word": "a",
+          "startSec": 18.722,
+          "endSec": 18.886
+        },
+        {
+          "word": "chilled",
+          "startSec": 18.886,
+          "endSec": 19.458
+        },
+        {
+          "word": "22\u00b0C",
+          "startSec": 19.458,
+          "endSec": 20.113
+        },
+        {
+          "word": "interior",
+          "startSec": 20.113,
+          "endSec": 20.767
+        },
+        {
+          "word": "column",
+          "startSec": 20.767,
+          "endSec": 21.258
+        },
+        {
+          "word": "a",
+          "startSec": 21.258,
+          "endSec": 21.421
+        },
+        {
+          "word": "full",
+          "startSec": 21.421,
+          "endSec": 21.748
+        },
+        {
+          "word": "kilometer",
+          "startSec": 21.748,
+          "endSec": 22.484
+        },
+        {
+          "word": "tall,",
+          "startSec": 22.484,
+          "endSec": 22.992
+        },
+        {
+          "word": "buoyancy",
+          "startSec": 22.992,
+          "endSec": 23.646
+        },
+        {
+          "word": "creates",
+          "startSec": 23.646,
+          "endSec": 24.218
+        },
+        {
+          "word": "a",
+          "startSec": 24.218,
+          "endSec": 24.382
+        },
+        {
+          "word": "fierce",
+          "startSec": 24.382,
+          "endSec": 24.873
+        },
+        {
+          "word": "reverse",
+          "startSec": 24.873,
+          "endSec": 25.445
+        },
+        {
+          "word": "chimney",
+          "startSec": 25.445,
+          "endSec": 26.018
+        },
+        {
+          "word": "known",
+          "startSec": 26.018,
+          "endSec": 26.427
+        },
+        {
+          "word": "as",
+          "startSec": 26.427,
+          "endSec": 26.59
+        },
+        {
+          "word": "the",
+          "startSec": 26.59,
+          "endSec": 26.836
+        },
+        {
+          "word": "thermal",
+          "startSec": 26.836,
+          "endSec": 27.408
+        },
+        {
+          "word": "stack",
+          "startSec": 27.408,
+          "endSec": 27.817
+        },
+        {
+          "word": "effect.",
+          "startSec": 27.817,
+          "endSec": 28.651
+        },
+        {
+          "word": "Dense",
+          "startSec": 28.651,
+          "endSec": 29.06
+        },
+        {
+          "word": "cold",
+          "startSec": 29.06,
+          "endSec": 29.388
+        },
+        {
+          "word": "air",
+          "startSec": 29.388,
+          "endSec": 29.633
+        },
+        {
+          "word": "sinks",
+          "startSec": 29.633,
+          "endSec": 30.042
+        },
+        {
+          "word": "like",
+          "startSec": 30.042,
+          "endSec": 30.369
+        },
+        {
+          "word": "a",
+          "startSec": 30.369,
+          "endSec": 30.533
+        },
+        {
+          "word": "waterfall",
+          "startSec": 30.533,
+          "endSec": 31.269
+        },
+        {
+          "word": "down",
+          "startSec": 31.269,
+          "endSec": 31.596
+        },
+        {
+          "word": "open",
+          "startSec": 31.596,
+          "endSec": 31.923
+        },
+        {
+          "word": "elevator",
+          "startSec": 31.923,
+          "endSec": 32.577
+        },
+        {
+          "word": "shafts,",
+          "startSec": 32.577,
+          "endSec": 33.248
+        },
+        {
+          "word": "howling",
+          "startSec": 33.248,
+          "endSec": 33.821
+        },
+        {
+          "word": "past",
+          "startSec": 33.821,
+          "endSec": 34.148
+        },
+        {
+          "word": "80",
+          "startSec": 34.148,
+          "endSec": 34.311
+        },
+        {
+          "word": "kilometers",
+          "startSec": 34.311,
+          "endSec": 35.129
+        },
+        {
+          "word": "per",
+          "startSec": 35.129,
+          "endSec": 35.375
+        },
+        {
+          "word": "hour",
+          "startSec": 35.375,
+          "endSec": 35.702
+        },
+        {
+          "word": "and",
+          "startSec": 35.702,
+          "endSec": 35.947
+        },
+        {
+          "word": "jamming",
+          "startSec": 35.947,
+          "endSec": 36.52
+        },
+        {
+          "word": "automatic",
+          "startSec": 36.52,
+          "endSec": 37.256
+        },
+        {
+          "word": "elevator",
+          "startSec": 37.256,
+          "endSec": 37.91
+        },
+        {
+          "word": "doors",
+          "startSec": 37.91,
+          "endSec": 38.319
+        },
+        {
+          "word": "shut.",
+          "startSec": 38.319,
+          "endSec": 38.99
+        },
+        {
+          "word": "To",
+          "startSec": 38.99,
+          "endSec": 39.153
+        },
+        {
+          "word": "defeat",
+          "startSec": 39.153,
+          "endSec": 39.644
+        },
+        {
+          "word": "indoor",
+          "startSec": 39.644,
+          "endSec": 40.135
+        },
+        {
+          "word": "storms,",
+          "startSec": 40.135,
+          "endSec": 40.805
+        },
+        {
+          "word": "mechanical",
+          "startSec": 40.805,
+          "endSec": 41.623
+        },
+        {
+          "word": "engineers",
+          "startSec": 41.623,
+          "endSec": 42.359
+        },
+        {
+          "word": "seal",
+          "startSec": 42.359,
+          "endSec": 42.687
+        },
+        {
+          "word": "the",
+          "startSec": 42.687,
+          "endSec": 42.932
+        },
+        {
+          "word": "spire",
+          "startSec": 42.932,
+          "endSec": 43.341
+        },
+        {
+          "word": "with",
+          "startSec": 43.341,
+          "endSec": 43.668
+        },
+        {
+          "word": "revolving",
+          "startSec": 43.668,
+          "endSec": 44.404
+        },
+        {
+          "word": "entrance",
+          "startSec": 44.404,
+          "endSec": 45.058
+        },
+        {
+          "word": "airlocks,",
+          "startSec": 45.058,
+          "endSec": 45.893
+        },
+        {
+          "word": "pressurized",
+          "startSec": 45.893,
+          "endSec": 46.792
+        },
+        {
+          "word": "elevator",
+          "startSec": 46.792,
+          "endSec": 47.447
+        },
+        {
+          "word": "vestibules,",
+          "startSec": 47.447,
+          "endSec": 48.445
+        },
+        {
+          "word": "and",
+          "startSec": 48.445,
+          "endSec": 48.69
+        },
+        {
+          "word": "fire",
+          "startSec": 48.69,
+          "endSec": 49.18
+        },
+        {
+          "word": "hardened",
+          "startSec": 49.18,
+          "endSec": 49.671
+        },
+        {
+          "word": "pressurized",
+          "startSec": 49.671,
+          "endSec": 50.571
+        },
+        {
+          "word": "refuge",
+          "startSec": 50.571,
+          "endSec": 51.062
+        },
+        {
+          "word": "floors",
+          "startSec": 51.062,
+          "endSec": 51.553
+        },
+        {
+          "word": "spaced",
+          "startSec": 51.553,
+          "endSec": 52.043
+        },
+        {
+          "word": "every",
+          "startSec": 52.043,
+          "endSec": 52.452
+        },
+        {
+          "word": "20",
+          "startSec": 52.452,
+          "endSec": 52.616
+        },
+        {
+          "word": "levels",
+          "startSec": 52.616,
+          "endSec": 53.025
+        },
+        {
+          "word": "each",
+          "startSec": 53.025,
+          "endSec": 53.434
+        },
+        {
+          "word": "acting",
+          "startSec": 53.434,
+          "endSec": 53.924
+        },
+        {
+          "word": "as",
+          "startSec": 53.924,
+          "endSec": 54.088
+        },
+        {
+          "word": "an",
+          "startSec": 54.088,
+          "endSec": 54.252
+        },
+        {
+          "word": "independent",
+          "startSec": 54.252,
+          "endSec": 55.151
+        },
+        {
+          "word": "lifeboat",
+          "startSec": 55.151,
+          "endSec": 55.806
+        },
+        {
+          "word": "with",
+          "startSec": 55.806,
+          "endSec": 56.133
+        },
+        {
+          "word": "2-hour",
+          "startSec": 56.133,
+          "endSec": 56.705
+        },
+        {
+          "word": "fire",
+          "startSec": 56.705,
+          "endSec": 57.032
+        },
+        {
+          "word": "barriers",
+          "startSec": 57.032,
+          "endSec": 57.687
+        },
+        {
+          "word": "and",
+          "startSec": 57.687,
+          "endSec": 57.932
+        },
+        {
+          "word": "fresh",
+          "startSec": 57.932,
+          "endSec": 58.341
+        },
+        {
+          "word": "air.",
+          "startSec": 58.341,
+          "endSec": 58.93
+        },
+        {
+          "word": "Plumbing",
+          "startSec": 59.38,
+          "endSec": 60.039
+        },
+        {
+          "word": "faces",
+          "startSec": 60.039,
+          "endSec": 60.451
+        },
+        {
+          "word": "an",
+          "startSec": 60.451,
+          "endSec": 60.615
+        },
+        {
+          "word": "identical",
+          "startSec": 60.615,
+          "endSec": 61.357
+        },
+        {
+          "word": "vertical",
+          "startSec": 61.357,
+          "endSec": 62.016
+        },
+        {
+          "word": "cliff.",
+          "startSec": 62.016,
+          "endSec": 62.773
+        },
+        {
+          "word": "Every",
+          "startSec": 62.773,
+          "endSec": 63.185
+        },
+        {
+          "word": "10",
+          "startSec": 63.185,
+          "endSec": 63.35
+        },
+        {
+          "word": "meters",
+          "startSec": 63.35,
+          "endSec": 63.844
+        },
+        {
+          "word": "of",
+          "startSec": 63.844,
+          "endSec": 64.009
+        },
+        {
+          "word": "vertical",
+          "startSec": 64.009,
+          "endSec": 64.668
+        },
+        {
+          "word": "water",
+          "startSec": 64.668,
+          "endSec": 65.079
+        },
+        {
+          "word": "column",
+          "startSec": 65.079,
+          "endSec": 65.574
+        },
+        {
+          "word": "adds",
+          "startSec": 65.574,
+          "endSec": 65.903
+        },
+        {
+          "word": "one",
+          "startSec": 65.903,
+          "endSec": 66.15
+        },
+        {
+          "word": "full",
+          "startSec": 66.15,
+          "endSec": 66.48
+        },
+        {
+          "word": "atmosphere",
+          "startSec": 66.48,
+          "endSec": 67.303
+        },
+        {
+          "word": "of",
+          "startSec": 67.303,
+          "endSec": 67.468
+        },
+        {
+          "word": "hydrostatic",
+          "startSec": 67.468,
+          "endSec": 68.374
+        },
+        {
+          "word": "pressure",
+          "startSec": 68.374,
+          "endSec": 68.992
+        },
+        {
+          "word": "meaning",
+          "startSec": 68.992,
+          "endSec": 69.609
+        },
+        {
+          "word": "a",
+          "startSec": 69.609,
+          "endSec": 69.774
+        },
+        {
+          "word": "single",
+          "startSec": 69.774,
+          "endSec": 70.268
+        },
+        {
+          "word": "unbroken",
+          "startSec": 70.268,
+          "endSec": 70.927
+        },
+        {
+          "word": "pipe",
+          "startSec": 70.927,
+          "endSec": 71.256
+        },
+        {
+          "word": "from",
+          "startSec": 71.256,
+          "endSec": 71.586
+        },
+        {
+          "word": "the",
+          "startSec": 71.586,
+          "endSec": 71.833
+        },
+        {
+          "word": "1,000m",
+          "startSec": 71.833,
+          "endSec": 72.574
+        },
+        {
+          "word": "summit",
+          "startSec": 72.574,
+          "endSec": 73.068
+        },
+        {
+          "word": "would",
+          "startSec": 73.068,
+          "endSec": 73.48
+        },
+        {
+          "word": "slam",
+          "startSec": 73.48,
+          "endSec": 73.81
+        },
+        {
+          "word": "basement",
+          "startSec": 73.81,
+          "endSec": 74.469
+        },
+        {
+          "word": "faucets",
+          "startSec": 74.469,
+          "endSec": 75.045
+        },
+        {
+          "word": "with",
+          "startSec": 75.045,
+          "endSec": 75.374
+        },
+        {
+          "word": "100",
+          "startSec": 75.374,
+          "endSec": 75.622
+        },
+        {
+          "word": "bar,",
+          "startSec": 75.622,
+          "endSec": 76.05
+        },
+        {
+          "word": "or",
+          "startSec": 76.05,
+          "endSec": 76.215
+        },
+        {
+          "word": "1,450",
+          "startSec": 76.215,
+          "endSec": 76.544
+        },
+        {
+          "word": "pounds",
+          "startSec": 76.544,
+          "endSec": 77.038
+        },
+        {
+          "word": "per",
+          "startSec": 77.038,
+          "endSec": 77.285
+        },
+        {
+          "word": "square",
+          "startSec": 77.285,
+          "endSec": 77.779
+        },
+        {
+          "word": "inch,",
+          "startSec": 77.779,
+          "endSec": 78.29
+        },
+        {
+          "word": "equivalent",
+          "startSec": 78.29,
+          "endSec": 79.114
+        },
+        {
+          "word": "to",
+          "startSec": 79.114,
+          "endSec": 79.278
+        },
+        {
+          "word": "deep-sea",
+          "startSec": 79.278,
+          "endSec": 79.855
+        },
+        {
+          "word": "submarine",
+          "startSec": 79.855,
+          "endSec": 80.596
+        },
+        {
+          "word": "pressure.",
+          "startSec": 80.596,
+          "endSec": 81.601
+        },
+        {
+          "word": "Instead",
+          "startSec": 81.601,
+          "endSec": 82.177
+        },
+        {
+          "word": "of",
+          "startSec": 82.177,
+          "endSec": 82.342
+        },
+        {
+          "word": "one",
+          "startSec": 82.342,
+          "endSec": 82.589
+        },
+        {
+          "word": "suicidal",
+          "startSec": 82.589,
+          "endSec": 83.248
+        },
+        {
+          "word": "riser,",
+          "startSec": 83.248,
+          "endSec": 83.841
+        },
+        {
+          "word": "engineers",
+          "startSec": 83.841,
+          "endSec": 84.582
+        },
+        {
+          "word": "slice",
+          "startSec": 84.582,
+          "endSec": 84.994
+        },
+        {
+          "word": "the",
+          "startSec": 84.994,
+          "endSec": 85.241
+        },
+        {
+          "word": "tower",
+          "startSec": 85.241,
+          "endSec": 85.653
+        },
+        {
+          "word": "into",
+          "startSec": 85.653,
+          "endSec": 85.983
+        },
+        {
+          "word": "stacked",
+          "startSec": 85.983,
+          "endSec": 86.559
+        },
+        {
+          "word": "mechanical",
+          "startSec": 86.559,
+          "endSec": 87.383
+        },
+        {
+          "word": "break",
+          "startSec": 87.383,
+          "endSec": 87.754
+        },
+        {
+          "word": "tank",
+          "startSec": 87.754,
+          "endSec": 88.124
+        },
+        {
+          "word": "zones",
+          "startSec": 88.124,
+          "endSec": 88.536
+        },
+        {
+          "word": "every",
+          "startSec": 88.536,
+          "endSec": 88.948
+        },
+        {
+          "word": "thirty",
+          "startSec": 88.948,
+          "endSec": 89.442
+        },
+        {
+          "word": "floors,",
+          "startSec": 89.442,
+          "endSec": 90.117
+        },
+        {
+          "word": "staging",
+          "startSec": 90.117,
+          "endSec": 90.694
+        },
+        {
+          "word": "potable",
+          "startSec": 90.694,
+          "endSec": 91.27
+        },
+        {
+          "word": "water",
+          "startSec": 91.27,
+          "endSec": 91.682
+        },
+        {
+          "word": "and",
+          "startSec": 91.682,
+          "endSec": 91.929
+        },
+        {
+          "word": "fire",
+          "startSec": 91.929,
+          "endSec": 92.547
+        },
+        {
+          "word": "suppression",
+          "startSec": 92.547,
+          "endSec": 93.164
+        },
+        {
+          "word": "pumps",
+          "startSec": 93.164,
+          "endSec": 93.576
+        },
+        {
+          "word": "so",
+          "startSec": 93.576,
+          "endSec": 93.741
+        },
+        {
+          "word": "pressure",
+          "startSec": 93.741,
+          "endSec": 94.4
+        },
+        {
+          "word": "at",
+          "startSec": 94.4,
+          "endSec": 94.565
+        },
+        {
+          "word": "every",
+          "startSec": 94.565,
+          "endSec": 94.976
+        },
+        {
+          "word": "tap",
+          "startSec": 94.976,
+          "endSec": 95.223
+        },
+        {
+          "word": "stays",
+          "startSec": 95.223,
+          "endSec": 95.635
+        },
+        {
+          "word": "a",
+          "startSec": 95.635,
+          "endSec": 95.8
+        },
+        {
+          "word": "gentle",
+          "startSec": 95.8,
+          "endSec": 96.294
+        },
+        {
+          "word": "15",
+          "startSec": 96.294,
+          "endSec": 96.459
+        },
+        {
+          "word": "bar",
+          "startSec": 96.459,
+          "endSec": 96.706
+        },
+        {
+          "word": "or",
+          "startSec": 96.706,
+          "endSec": 96.871
+        },
+        {
+          "word": "less.",
+          "startSec": 96.871,
+          "endSec": 97.546
+        },
+        {
+          "word": "Every",
+          "startSec": 97.546,
+          "endSec": 97.958
+        },
+        {
+          "word": "single",
+          "startSec": 97.958,
+          "endSec": 98.452
+        },
+        {
+          "word": "system",
+          "startSec": 98.452,
+          "endSec": 98.946
+        },
+        {
+          "word": "works",
+          "startSec": 98.946,
+          "endSec": 99.275
+        },
+        {
+          "word": "yet",
+          "startSec": 99.275,
+          "endSec": 99.605
+        },
+        {
+          "word": "stacking",
+          "startSec": 99.605,
+          "endSec": 100.264
+        },
+        {
+          "word": "all",
+          "startSec": 100.264,
+          "endSec": 100.511
+        },
+        {
+          "word": "those",
+          "startSec": 100.511,
+          "endSec": 100.923
+        },
+        {
+          "word": "wind",
+          "startSec": 100.923,
+          "endSec": 101.252
+        },
+        {
+          "word": "walls,",
+          "startSec": 101.252,
+          "endSec": 101.845
+        },
+        {
+          "word": "carbon",
+          "startSec": 101.845,
+          "endSec": 102.339
+        },
+        {
+          "word": "shafts,",
+          "startSec": 102.339,
+          "endSec": 103.015
+        },
+        {
+          "word": "and",
+          "startSec": 103.015,
+          "endSec": 103.262
+        },
+        {
+          "word": "mechanical",
+          "startSec": 103.262,
+          "endSec": 104.085
+        },
+        {
+          "word": "decks",
+          "startSec": 104.085,
+          "endSec": 104.497
+        },
+        {
+          "word": "exposes",
+          "startSec": 104.497,
+          "endSec": 105.074
+        },
+        {
+          "word": "the",
+          "startSec": 105.074,
+          "endSec": 105.321
+        },
+        {
+          "word": "ultimate",
+          "startSec": 105.321,
+          "endSec": 105.98
+        },
+        {
+          "word": "ceiling",
+          "startSec": 105.98,
+          "endSec": 106.556
+        },
+        {
+          "word": "of",
+          "startSec": 106.556,
+          "endSec": 106.721
+        },
+        {
+          "word": "megatall",
+          "startSec": 106.721,
+          "endSec": 107.38
+        },
+        {
+          "word": "towers.",
+          "startSec": 107.38,
+          "endSec": 108.22
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "num": "06",
+      "title": "THE ECONOMIC & PHYSICAL CEILING",
+      "displayTitle": "The Economic & Physical Ceiling",
+      "subtitle": "Why 1 kilometer nears the practical limit, Jeddah Tower's 2025-2026 restart, and modular megastructures",
+      "narrationFile": "audio/ep07/ch06_narration.mp3",
+      "bgmFile": "audio/ep07/ch06_bgm.mp3",
+      "durationSec": 105.03,
+      "durationFrames": 3151,
+      "masterStartSec": 529.76,
+      "masterStartFrame": 15893,
+      "segments": [
+        {
+          "id": "ch06_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_4",
+          "startSec": 1.35,
+          "endSec": 46.9,
+          "startFrame": 40,
+          "endFrame": 1407
+        },
+        {
+          "id": "ch06_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_5",
+          "startSec": 47.35,
+          "endSec": 104.13,
+          "startFrame": 1420,
+          "endFrame": 3124
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 528,
+          "durationFrames": 528
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 528,
+          "endFrame": 975,
+          "durationFrames": 447
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 975,
+          "endFrame": 1420,
+          "durationFrames": 445
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1420,
+          "endFrame": 1918,
+          "durationFrames": 498
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1918,
+          "endFrame": 2625,
+          "durationFrames": 707
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2625,
+          "endFrame": 3151,
+          "durationFrames": 526
+        }
+      ],
+      "words": [
+        {
+          "word": "Physically,",
+          "startSec": 1.35,
+          "endSec": 2.28
+        },
+        {
+          "word": "structural",
+          "startSec": 2.28,
+          "endSec": 3.043
+        },
+        {
+          "word": "engineers",
+          "startSec": 3.043,
+          "endSec": 3.729
+        },
+        {
+          "word": "can",
+          "startSec": 3.729,
+          "endSec": 3.958
+        },
+        {
+          "word": "design",
+          "startSec": 3.958,
+          "endSec": 4.415
+        },
+        {
+          "word": "concrete,",
+          "startSec": 4.415,
+          "endSec": 5.193
+        },
+        {
+          "word": "steel,",
+          "startSec": 5.193,
+          "endSec": 5.742
+        },
+        {
+          "word": "and",
+          "startSec": 5.742,
+          "endSec": 5.971
+        },
+        {
+          "word": "carbon",
+          "startSec": 5.971,
+          "endSec": 6.39
+        },
+        {
+          "word": "fiber",
+          "startSec": 6.39,
+          "endSec": 6.809
+        },
+        {
+          "word": "towers",
+          "startSec": 6.809,
+          "endSec": 7.267
+        },
+        {
+          "word": "beyond",
+          "startSec": 7.267,
+          "endSec": 7.724
+        },
+        {
+          "word": "1,000",
+          "startSec": 7.724,
+          "endSec": 8.029
+        },
+        {
+          "word": "meters",
+          "startSec": 8.029,
+          "endSec": 8.372
+        },
+        {
+          "word": "yet",
+          "startSec": 8.372,
+          "endSec": 8.715
+        },
+        {
+          "word": "almost",
+          "startSec": 8.715,
+          "endSec": 9.173
+        },
+        {
+          "word": "no",
+          "startSec": 9.173,
+          "endSec": 9.325
+        },
+        {
+          "word": "city",
+          "startSec": 9.325,
+          "endSec": 9.63
+        },
+        {
+          "word": "on",
+          "startSec": 9.63,
+          "endSec": 9.783
+        },
+        {
+          "word": "Earth",
+          "startSec": 9.783,
+          "endSec": 10.164
+        },
+        {
+          "word": "builds",
+          "startSec": 10.164,
+          "endSec": 10.622
+        },
+        {
+          "word": "them.",
+          "startSec": 10.622,
+          "endSec": 11.247
+        },
+        {
+          "word": "The",
+          "startSec": 11.247,
+          "endSec": 11.476
+        },
+        {
+          "word": "real",
+          "startSec": 11.476,
+          "endSec": 11.781
+        },
+        {
+          "word": "barrier",
+          "startSec": 11.781,
+          "endSec": 12.314
+        },
+        {
+          "word": "at",
+          "startSec": 12.314,
+          "endSec": 12.467
+        },
+        {
+          "word": "one",
+          "startSec": 12.467,
+          "endSec": 12.696
+        },
+        {
+          "word": "kilometer",
+          "startSec": 12.696,
+          "endSec": 13.382
+        },
+        {
+          "word": "is",
+          "startSec": 13.382,
+          "endSec": 13.534
+        },
+        {
+          "word": "where",
+          "startSec": 13.534,
+          "endSec": 13.916
+        },
+        {
+          "word": "physics",
+          "startSec": 13.916,
+          "endSec": 14.449
+        },
+        {
+          "word": "collides",
+          "startSec": 14.449,
+          "endSec": 15.059
+        },
+        {
+          "word": "head-on",
+          "startSec": 15.059,
+          "endSec": 15.517
+        },
+        {
+          "word": "with",
+          "startSec": 15.517,
+          "endSec": 15.822
+        },
+        {
+          "word": "floorplate",
+          "startSec": 15.822,
+          "endSec": 16.584
+        },
+        {
+          "word": "economics.",
+          "startSec": 16.584,
+          "endSec": 17.591
+        },
+        {
+          "word": "Every",
+          "startSec": 17.591,
+          "endSec": 17.972
+        },
+        {
+          "word": "extra",
+          "startSec": 17.972,
+          "endSec": 18.353
+        },
+        {
+          "word": "hundred",
+          "startSec": 18.353,
+          "endSec": 18.887
+        },
+        {
+          "word": "meters",
+          "startSec": 18.887,
+          "endSec": 19.344
+        },
+        {
+          "word": "of",
+          "startSec": 19.344,
+          "endSec": 19.497
+        },
+        {
+          "word": "altitude",
+          "startSec": 19.497,
+          "endSec": 20.107
+        },
+        {
+          "word": "forces",
+          "startSec": 20.107,
+          "endSec": 20.564
+        },
+        {
+          "word": "thicker",
+          "startSec": 20.564,
+          "endSec": 21.098
+        },
+        {
+          "word": "concrete",
+          "startSec": 21.098,
+          "endSec": 21.708
+        },
+        {
+          "word": "shear",
+          "startSec": 21.708,
+          "endSec": 22.089
+        },
+        {
+          "word": "walls",
+          "startSec": 22.089,
+          "endSec": 22.47
+        },
+        {
+          "word": "at",
+          "startSec": 22.47,
+          "endSec": 22.623
+        },
+        {
+          "word": "the",
+          "startSec": 22.623,
+          "endSec": 22.852
+        },
+        {
+          "word": "base,",
+          "startSec": 22.852,
+          "endSec": 23.324
+        },
+        {
+          "word": "wider",
+          "startSec": 23.324,
+          "endSec": 23.706
+        },
+        {
+          "word": "elevator",
+          "startSec": 23.706,
+          "endSec": 24.316
+        },
+        {
+          "word": "cores,",
+          "startSec": 24.316,
+          "endSec": 24.865
+        },
+        {
+          "word": "and",
+          "startSec": 24.865,
+          "endSec": 25.093
+        },
+        {
+          "word": "extra",
+          "startSec": 25.093,
+          "endSec": 25.475
+        },
+        {
+          "word": "mechanical",
+          "startSec": 25.475,
+          "endSec": 26.237
+        },
+        {
+          "word": "refuge",
+          "startSec": 26.237,
+          "endSec": 26.695
+        },
+        {
+          "word": "floors",
+          "startSec": 26.695,
+          "endSec": 27.114
+        },
+        {
+          "word": "while",
+          "startSec": 27.114,
+          "endSec": 27.533
+        },
+        {
+          "word": "the",
+          "startSec": 27.533,
+          "endSec": 27.762
+        },
+        {
+          "word": "aerodynamic",
+          "startSec": 27.762,
+          "endSec": 28.601
+        },
+        {
+          "word": "taper",
+          "startSec": 28.601,
+          "endSec": 28.982
+        },
+        {
+          "word": "narrows",
+          "startSec": 28.982,
+          "endSec": 29.516
+        },
+        {
+          "word": "upper",
+          "startSec": 29.516,
+          "endSec": 29.897
+        },
+        {
+          "word": "stories",
+          "startSec": 29.897,
+          "endSec": 30.431
+        },
+        {
+          "word": "toward",
+          "startSec": 30.431,
+          "endSec": 30.888
+        },
+        {
+          "word": "an",
+          "startSec": 30.888,
+          "endSec": 31.041
+        },
+        {
+          "word": "acute",
+          "startSec": 31.041,
+          "endSec": 31.422
+        },
+        {
+          "word": "glass",
+          "startSec": 31.422,
+          "endSec": 31.803
+        },
+        {
+          "word": "point.",
+          "startSec": 31.803,
+          "endSec": 32.505
+        },
+        {
+          "word": "Above",
+          "startSec": 32.505,
+          "endSec": 32.886
+        },
+        {
+          "word": "800",
+          "startSec": 32.886,
+          "endSec": 33.115
+        },
+        {
+          "word": "meters,",
+          "startSec": 33.115,
+          "endSec": 33.74
+        },
+        {
+          "word": "net",
+          "startSec": 33.74,
+          "endSec": 33.968
+        },
+        {
+          "word": "rentable",
+          "startSec": 33.968,
+          "endSec": 34.578
+        },
+        {
+          "word": "floor",
+          "startSec": 34.578,
+          "endSec": 34.96
+        },
+        {
+          "word": "efficiency",
+          "startSec": 34.96,
+          "endSec": 35.722
+        },
+        {
+          "word": "collapses",
+          "startSec": 35.722,
+          "endSec": 36.408
+        },
+        {
+          "word": "rapidly",
+          "startSec": 36.408,
+          "endSec": 36.942
+        },
+        {
+          "word": "as",
+          "startSec": 36.942,
+          "endSec": 37.095
+        },
+        {
+          "word": "more",
+          "startSec": 37.095,
+          "endSec": 37.4
+        },
+        {
+          "word": "than",
+          "startSec": 37.4,
+          "endSec": 37.705
+        },
+        {
+          "word": "half",
+          "startSec": 37.705,
+          "endSec": 38.01
+        },
+        {
+          "word": "the",
+          "startSec": 38.01,
+          "endSec": 38.238
+        },
+        {
+          "word": "tower's",
+          "startSec": 38.238,
+          "endSec": 38.696
+        },
+        {
+          "word": "interior",
+          "startSec": 38.696,
+          "endSec": 39.306
+        },
+        {
+          "word": "volume",
+          "startSec": 39.306,
+          "endSec": 39.763
+        },
+        {
+          "word": "surrenders",
+          "startSec": 39.763,
+          "endSec": 40.526
+        },
+        {
+          "word": "to",
+          "startSec": 40.526,
+          "endSec": 40.678
+        },
+        {
+          "word": "structure,",
+          "startSec": 40.678,
+          "endSec": 41.532
+        },
+        {
+          "word": "transit,",
+          "startSec": 41.532,
+          "endSec": 42.234
+        },
+        {
+          "word": "and",
+          "startSec": 42.234,
+          "endSec": 42.462
+        },
+        {
+          "word": "life",
+          "startSec": 42.462,
+          "endSec": 42.767
+        },
+        {
+          "word": "support",
+          "startSec": 42.767,
+          "endSec": 43.301
+        },
+        {
+          "word": "sending",
+          "startSec": 43.301,
+          "endSec": 43.835
+        },
+        {
+          "word": "cost",
+          "startSec": 43.835,
+          "endSec": 44.14
+        },
+        {
+          "word": "per",
+          "startSec": 44.14,
+          "endSec": 44.369
+        },
+        {
+          "word": "usable",
+          "startSec": 44.369,
+          "endSec": 44.826
+        },
+        {
+          "word": "square",
+          "startSec": 44.826,
+          "endSec": 45.284
+        },
+        {
+          "word": "meter",
+          "startSec": 45.284,
+          "endSec": 45.665
+        },
+        {
+          "word": "skyrocketing.",
+          "startSec": 45.665,
+          "endSec": 46.9
+        },
+        {
+          "word": "That",
+          "startSec": 47.35,
+          "endSec": 47.662
+        },
+        {
+          "word": "unforgiving",
+          "startSec": 47.662,
+          "endSec": 48.522
+        },
+        {
+          "word": "balance",
+          "startSec": 48.522,
+          "endSec": 49.068
+        },
+        {
+          "word": "explains",
+          "startSec": 49.068,
+          "endSec": 49.693
+        },
+        {
+          "word": "why",
+          "startSec": 49.693,
+          "endSec": 49.927
+        },
+        {
+          "word": "Jeddah",
+          "startSec": 49.927,
+          "endSec": 50.396
+        },
+        {
+          "word": "Tower",
+          "startSec": 50.396,
+          "endSec": 50.787
+        },
+        {
+          "word": "begun",
+          "startSec": 50.787,
+          "endSec": 51.177
+        },
+        {
+          "word": "in",
+          "startSec": 51.177,
+          "endSec": 51.333
+        },
+        {
+          "word": "2013",
+          "startSec": 51.333,
+          "endSec": 51.646
+        },
+        {
+          "word": "and",
+          "startSec": 51.646,
+          "endSec": 51.88
+        },
+        {
+          "word": "paused",
+          "startSec": 51.88,
+          "endSec": 52.349
+        },
+        {
+          "word": "at",
+          "startSec": 52.349,
+          "endSec": 52.505
+        },
+        {
+          "word": "63",
+          "startSec": 52.505,
+          "endSec": 52.661
+        },
+        {
+          "word": "stories",
+          "startSec": 52.661,
+          "endSec": 53.208
+        },
+        {
+          "word": "in",
+          "startSec": 53.208,
+          "endSec": 53.364
+        },
+        {
+          "word": "2018",
+          "startSec": 53.364,
+          "endSec": 53.832
+        },
+        {
+          "word": "required",
+          "startSec": 53.832,
+          "endSec": 54.301
+        },
+        {
+          "word": "years",
+          "startSec": 54.301,
+          "endSec": 54.692
+        },
+        {
+          "word": "of",
+          "startSec": 54.692,
+          "endSec": 54.848
+        },
+        {
+          "word": "financial",
+          "startSec": 54.848,
+          "endSec": 55.551
+        },
+        {
+          "word": "and",
+          "startSec": 55.551,
+          "endSec": 55.785
+        },
+        {
+          "word": "engineering",
+          "startSec": 55.785,
+          "endSec": 56.644
+        },
+        {
+          "word": "restructuring",
+          "startSec": 56.644,
+          "endSec": 57.659
+        },
+        {
+          "word": "before",
+          "startSec": 57.659,
+          "endSec": 58.128
+        },
+        {
+          "word": "concrete",
+          "startSec": 58.128,
+          "endSec": 58.753
+        },
+        {
+          "word": "pours",
+          "startSec": 58.753,
+          "endSec": 59.143
+        },
+        {
+          "word": "dramatically",
+          "startSec": 59.143,
+          "endSec": 60.081
+        },
+        {
+          "word": "restarted",
+          "startSec": 60.081,
+          "endSec": 60.784
+        },
+        {
+          "word": "in",
+          "startSec": 60.784,
+          "endSec": 60.94
+        },
+        {
+          "word": "2025",
+          "startSec": 60.94,
+          "endSec": 61.252
+        },
+        {
+          "word": "and",
+          "startSec": 61.252,
+          "endSec": 61.486
+        },
+        {
+          "word": "2026",
+          "startSec": 61.486,
+          "endSec": 61.799
+        },
+        {
+          "word": "toward",
+          "startSec": 61.799,
+          "endSec": 62.267
+        },
+        {
+          "word": "its",
+          "startSec": 62.267,
+          "endSec": 62.502
+        },
+        {
+          "word": "1,000m",
+          "startSec": 62.502,
+          "endSec": 63.205
+        },
+        {
+          "word": "crown.",
+          "startSec": 63.205,
+          "endSec": 63.923
+        },
+        {
+          "word": "Even",
+          "startSec": 63.923,
+          "endSec": 64.236
+        },
+        {
+          "word": "after",
+          "startSec": 64.236,
+          "endSec": 64.626
+        },
+        {
+          "word": "Jeddah",
+          "startSec": 64.626,
+          "endSec": 65.095
+        },
+        {
+          "word": "claims",
+          "startSec": 65.095,
+          "endSec": 65.563
+        },
+        {
+          "word": "the",
+          "startSec": 65.563,
+          "endSec": 65.798
+        },
+        {
+          "word": "world",
+          "startSec": 65.798,
+          "endSec": 66.188
+        },
+        {
+          "word": "record,",
+          "startSec": 66.188,
+          "endSec": 66.829
+        },
+        {
+          "word": "lone",
+          "startSec": 66.829,
+          "endSec": 67.141
+        },
+        {
+          "word": "needle",
+          "startSec": 67.141,
+          "endSec": 67.61
+        },
+        {
+          "word": "skyscrapers",
+          "startSec": 67.61,
+          "endSec": 68.469
+        },
+        {
+          "word": "are",
+          "startSec": 68.469,
+          "endSec": 68.703
+        },
+        {
+          "word": "nearing",
+          "startSec": 68.703,
+          "endSec": 69.25
+        },
+        {
+          "word": "their",
+          "startSec": 69.25,
+          "endSec": 69.64
+        },
+        {
+          "word": "practical",
+          "startSec": 69.64,
+          "endSec": 70.343
+        },
+        {
+          "word": "frontier.",
+          "startSec": 70.343,
+          "endSec": 71.296
+        },
+        {
+          "word": "Future",
+          "startSec": 71.296,
+          "endSec": 71.765
+        },
+        {
+          "word": "high",
+          "startSec": 71.765,
+          "endSec": 72.195
+        },
+        {
+          "word": "density",
+          "startSec": 72.195,
+          "endSec": 72.624
+        },
+        {
+          "word": "cities",
+          "startSec": 72.624,
+          "endSec": 73.092
+        },
+        {
+          "word": "will",
+          "startSec": 73.092,
+          "endSec": 73.405
+        },
+        {
+          "word": "likely",
+          "startSec": 73.405,
+          "endSec": 73.873
+        },
+        {
+          "word": "push",
+          "startSec": 73.873,
+          "endSec": 74.186
+        },
+        {
+          "word": "upward",
+          "startSec": 74.186,
+          "endSec": 74.654
+        },
+        {
+          "word": "through",
+          "startSec": 74.654,
+          "endSec": 75.201
+        },
+        {
+          "word": "linked",
+          "startSec": 75.201,
+          "endSec": 75.67
+        },
+        {
+          "word": "multi",
+          "startSec": 75.67,
+          "endSec": 76.06
+        },
+        {
+          "word": "tower",
+          "startSec": 76.06,
+          "endSec": 76.451
+        },
+        {
+          "word": "skybridges,",
+          "startSec": 76.451,
+          "endSec": 77.404
+        },
+        {
+          "word": "braced",
+          "startSec": 77.404,
+          "endSec": 77.872
+        },
+        {
+          "word": "diagrid",
+          "startSec": 77.872,
+          "endSec": 78.419
+        },
+        {
+          "word": "exoskeletons,",
+          "startSec": 78.419,
+          "endSec": 79.528
+        },
+        {
+          "word": "and",
+          "startSec": 79.528,
+          "endSec": 79.762
+        },
+        {
+          "word": "modular",
+          "startSec": 79.762,
+          "endSec": 80.309
+        },
+        {
+          "word": "vertical",
+          "startSec": 80.309,
+          "endSec": 80.934
+        },
+        {
+          "word": "megastructures",
+          "startSec": 80.934,
+          "endSec": 82.027
+        },
+        {
+          "word": "that",
+          "startSec": 82.027,
+          "endSec": 82.34
+        },
+        {
+          "word": "share",
+          "startSec": 82.34,
+          "endSec": 82.73
+        },
+        {
+          "word": "wind",
+          "startSec": 82.73,
+          "endSec": 83.043
+        },
+        {
+          "word": "loads",
+          "startSec": 83.043,
+          "endSec": 83.433
+        },
+        {
+          "word": "across",
+          "startSec": 83.433,
+          "endSec": 83.902
+        },
+        {
+          "word": "wide",
+          "startSec": 83.902,
+          "endSec": 84.214
+        },
+        {
+          "word": "footprints",
+          "startSec": 84.214,
+          "endSec": 84.995
+        },
+        {
+          "word": "instead",
+          "startSec": 84.995,
+          "endSec": 85.542
+        },
+        {
+          "word": "of",
+          "startSec": 85.542,
+          "endSec": 85.698
+        },
+        {
+          "word": "fighting",
+          "startSec": 85.698,
+          "endSec": 86.323
+        },
+        {
+          "word": "the",
+          "startSec": 86.323,
+          "endSec": 86.557
+        },
+        {
+          "word": "sky",
+          "startSec": 86.557,
+          "endSec": 86.791
+        },
+        {
+          "word": "alone.",
+          "startSec": 86.791,
+          "endSec": 87.51
+        },
+        {
+          "word": "Building",
+          "startSec": 87.51,
+          "endSec": 88.135
+        },
+        {
+          "word": "one",
+          "startSec": 88.135,
+          "endSec": 88.369
+        },
+        {
+          "word": "kilometer",
+          "startSec": 88.369,
+          "endSec": 89.072
+        },
+        {
+          "word": "straight",
+          "startSec": 89.072,
+          "endSec": 89.697
+        },
+        {
+          "word": "up",
+          "startSec": 89.697,
+          "endSec": 89.853
+        },
+        {
+          "word": "proves",
+          "startSec": 89.853,
+          "endSec": 90.322
+        },
+        {
+          "word": "humans",
+          "startSec": 90.322,
+          "endSec": 90.79
+        },
+        {
+          "word": "can",
+          "startSec": 90.79,
+          "endSec": 91.025
+        },
+        {
+          "word": "bend",
+          "startSec": 91.025,
+          "endSec": 91.337
+        },
+        {
+          "word": "wind,",
+          "startSec": 91.337,
+          "endSec": 91.821
+        },
+        {
+          "word": "gravity,",
+          "startSec": 91.821,
+          "endSec": 92.54
+        },
+        {
+          "word": "and",
+          "startSec": 92.54,
+          "endSec": 92.774
+        },
+        {
+          "word": "rock",
+          "startSec": 92.774,
+          "endSec": 93.087
+        },
+        {
+          "word": "just",
+          "startSec": 93.087,
+          "endSec": 93.399
+        },
+        {
+          "word": "as",
+          "startSec": 93.399,
+          "endSec": 93.555
+        },
+        {
+          "word": "long",
+          "startSec": 93.555,
+          "endSec": 93.867
+        },
+        {
+          "word": "as",
+          "startSec": 93.867,
+          "endSec": 94.024
+        },
+        {
+          "word": "we",
+          "startSec": 94.024,
+          "endSec": 94.18
+        },
+        {
+          "word": "respect",
+          "startSec": 94.18,
+          "endSec": 94.727
+        },
+        {
+          "word": "the",
+          "startSec": 94.727,
+          "endSec": 94.961
+        },
+        {
+          "word": "invisible",
+          "startSec": 94.961,
+          "endSec": 95.664
+        },
+        {
+          "word": "limits",
+          "startSec": 95.664,
+          "endSec": 96.132
+        },
+        {
+          "word": "written",
+          "startSec": 96.132,
+          "endSec": 96.679
+        },
+        {
+          "word": "in",
+          "startSec": 96.679,
+          "endSec": 96.835
+        },
+        {
+          "word": "physics.",
+          "startSec": 96.835,
+          "endSec": 97.71
+        },
+        {
+          "word": "Subscribe",
+          "startSec": 97.71,
+          "endSec": 98.413
+        },
+        {
+          "word": "to",
+          "startSec": 98.413,
+          "endSec": 98.569
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 98.569,
+          "endSec": 99.272
+        },
+        {
+          "word": "Earth",
+          "startSec": 99.272,
+          "endSec": 99.663
+        },
+        {
+          "word": "for",
+          "startSec": 99.663,
+          "endSec": 99.897
+        },
+        {
+          "word": "the",
+          "startSec": 99.897,
+          "endSec": 100.131
+        },
+        {
+          "word": "next",
+          "startSec": 100.131,
+          "endSec": 100.444
+        },
+        {
+          "word": "deep",
+          "startSec": 100.444,
+          "endSec": 100.756
+        },
+        {
+          "word": "dive",
+          "startSec": 100.756,
+          "endSec": 101.068
+        },
+        {
+          "word": "into",
+          "startSec": 101.068,
+          "endSec": 101.381
+        },
+        {
+          "word": "the",
+          "startSec": 101.381,
+          "endSec": 101.615
+        },
+        {
+          "word": "hidden",
+          "startSec": 101.615,
+          "endSec": 102.084
+        },
+        {
+          "word": "systems",
+          "startSec": 102.084,
+          "endSec": 102.63
+        },
+        {
+          "word": "shaping",
+          "startSec": 102.63,
+          "endSec": 103.177
+        },
+        {
+          "word": "our",
+          "startSec": 103.177,
+          "endSec": 103.411
+        },
+        {
+          "word": "world.",
+          "startSec": 103.411,
+          "endSec": 104.13
+        }
+      ]
+    }
+  ],
+  "teasers": {
+    "teaser1": {
+      "id": "teaser1",
+      "title": "Why Steel Elevator Cables Snap at 500 Meters in a 1KM Skyscraper",
+      "narrationFile": "audio/ep07/teaser1_narration.mp3",
+      "bgmFile": "audio/ep07/teaser1_bgm.mp3",
+      "durationSec": 55.3,
+      "durationFrames": 1659,
+      "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+      "account": "acct_8",
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 264,
+          "durationFrames": 264
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 264,
+          "endFrame": 567,
+          "durationFrames": 303
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 567,
+          "endFrame": 902,
+          "durationFrames": 335
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 902,
+          "endFrame": 1177,
+          "durationFrames": 275
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1177,
+          "endFrame": 1501,
+          "durationFrames": 324
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 1501,
+          "endFrame": 1659,
+          "durationFrames": 158
+        }
+      ],
+      "words": [
+        {
+          "word": "Climbing",
+          "startSec": 0.0,
+          "endSec": 0.717
+        },
+        {
+          "word": "past",
+          "startSec": 0.717,
+          "endSec": 1.076
+        },
+        {
+          "word": "the",
+          "startSec": 1.076,
+          "endSec": 1.345
+        },
+        {
+          "word": "828m",
+          "startSec": 1.345,
+          "endSec": 2.062
+        },
+        {
+          "word": "Burj",
+          "startSec": 2.062,
+          "endSec": 2.421
+        },
+        {
+          "word": "Khalifa",
+          "startSec": 2.421,
+          "endSec": 3.049
+        },
+        {
+          "word": "to",
+          "startSec": 3.049,
+          "endSec": 3.228
+        },
+        {
+          "word": "a",
+          "startSec": 3.228,
+          "endSec": 3.408
+        },
+        {
+          "word": "full",
+          "startSec": 3.408,
+          "endSec": 3.766
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 3.766,
+          "endSec": 4.663
+        },
+        {
+          "word": "skyscraper",
+          "startSec": 4.663,
+          "endSec": 5.56
+        },
+        {
+          "word": "hits",
+          "startSec": 5.56,
+          "endSec": 5.918
+        },
+        {
+          "word": "a",
+          "startSec": 5.918,
+          "endSec": 6.098
+        },
+        {
+          "word": "brutal",
+          "startSec": 6.098,
+          "endSec": 6.636
+        },
+        {
+          "word": "elevator",
+          "startSec": 6.636,
+          "endSec": 7.353
+        },
+        {
+          "word": "physics",
+          "startSec": 7.353,
+          "endSec": 7.981
+        },
+        {
+          "word": "cliff.",
+          "startSec": 7.981,
+          "endSec": 8.806
+        },
+        {
+          "word": "Near",
+          "startSec": 8.806,
+          "endSec": 9.165
+        },
+        {
+          "word": "500",
+          "startSec": 9.165,
+          "endSec": 9.434
+        },
+        {
+          "word": "meters,",
+          "startSec": 9.434,
+          "endSec": 10.169
+        },
+        {
+          "word": "a",
+          "startSec": 10.169,
+          "endSec": 10.348
+        },
+        {
+          "word": "braided",
+          "startSec": 10.348,
+          "endSec": 10.976
+        },
+        {
+          "word": "steel",
+          "startSec": 10.976,
+          "endSec": 11.424
+        },
+        {
+          "word": "elevator",
+          "startSec": 11.424,
+          "endSec": 12.142
+        },
+        {
+          "word": "rope",
+          "startSec": 12.142,
+          "endSec": 12.501
+        },
+        {
+          "word": "weighs",
+          "startSec": 12.501,
+          "endSec": 13.039
+        },
+        {
+          "word": "nearly",
+          "startSec": 13.039,
+          "endSec": 13.577
+        },
+        {
+          "word": "nineteen",
+          "startSec": 13.577,
+          "endSec": 14.294
+        },
+        {
+          "word": "tons",
+          "startSec": 14.294,
+          "endSec": 14.787
+        },
+        {
+          "word": "burning",
+          "startSec": 14.787,
+          "endSec": 15.28
+        },
+        {
+          "word": "its",
+          "startSec": 15.28,
+          "endSec": 15.549
+        },
+        {
+          "word": "entire",
+          "startSec": 15.549,
+          "endSec": 16.087
+        },
+        {
+          "word": "strength",
+          "startSec": 16.087,
+          "endSec": 16.805
+        },
+        {
+          "word": "just",
+          "startSec": 16.805,
+          "endSec": 17.164
+        },
+        {
+          "word": "holding",
+          "startSec": 17.164,
+          "endSec": 17.791
+        },
+        {
+          "word": "itself",
+          "startSec": 17.791,
+          "endSec": 18.329
+        },
+        {
+          "word": "up.",
+          "startSec": 18.329,
+          "endSec": 18.885
+        },
+        {
+          "word": "To",
+          "startSec": 18.885,
+          "endSec": 19.065
+        },
+        {
+          "word": "unlock",
+          "startSec": 19.065,
+          "endSec": 19.603
+        },
+        {
+          "word": "1,000m",
+          "startSec": 19.603,
+          "endSec": 20.41
+        },
+        {
+          "word": "shafts,",
+          "startSec": 20.41,
+          "endSec": 21.145
+        },
+        {
+          "word": "engineers",
+          "startSec": 21.145,
+          "endSec": 21.952
+        },
+        {
+          "word": "ditched",
+          "startSec": 21.952,
+          "endSec": 22.58
+        },
+        {
+          "word": "steel",
+          "startSec": 22.58,
+          "endSec": 23.028
+        },
+        {
+          "word": "for",
+          "startSec": 23.028,
+          "endSec": 23.297
+        },
+        {
+          "word": "carbon",
+          "startSec": 23.297,
+          "endSec": 23.791
+        },
+        {
+          "word": "fiber",
+          "startSec": 23.791,
+          "endSec": 24.284
+        },
+        {
+          "word": "KONE",
+          "startSec": 24.284,
+          "endSec": 24.642
+        },
+        {
+          "word": "UltraRope",
+          "startSec": 24.642,
+          "endSec": 25.315
+        },
+        {
+          "word": "ninety",
+          "startSec": 25.315,
+          "endSec": 25.988
+        },
+        {
+          "word": "percent",
+          "startSec": 25.988,
+          "endSec": 26.615
+        },
+        {
+          "word": "lighter,",
+          "startSec": 26.615,
+          "endSec": 27.44
+        },
+        {
+          "word": "racing",
+          "startSec": 27.44,
+          "endSec": 27.978
+        },
+        {
+          "word": "at",
+          "startSec": 27.978,
+          "endSec": 28.158
+        },
+        {
+          "word": "10",
+          "startSec": 28.158,
+          "endSec": 28.337
+        },
+        {
+          "word": "meters",
+          "startSec": 28.337,
+          "endSec": 28.875
+        },
+        {
+          "word": "per",
+          "startSec": 28.875,
+          "endSec": 29.144
+        },
+        {
+          "word": "second.",
+          "startSec": 29.144,
+          "endSec": 30.059
+        },
+        {
+          "word": "Meanwhile,",
+          "startSec": 30.059,
+          "endSec": 31.063
+        },
+        {
+          "word": "250-bar",
+          "startSec": 31.063,
+          "endSec": 31.601
+        },
+        {
+          "word": "piston",
+          "startSec": 31.601,
+          "endSec": 32.139
+        },
+        {
+          "word": "pumps",
+          "startSec": 32.139,
+          "endSec": 32.588
+        },
+        {
+          "word": "fire",
+          "startSec": 32.588,
+          "endSec": 32.946
+        },
+        {
+          "word": "ice",
+          "startSec": 32.946,
+          "endSec": 33.395
+        },
+        {
+          "word": "chilled",
+          "startSec": 33.395,
+          "endSec": 33.843
+        },
+        {
+          "word": "liquid",
+          "startSec": 33.843,
+          "endSec": 34.381
+        },
+        {
+          "word": "concrete",
+          "startSec": 34.381,
+          "endSec": 35.098
+        },
+        {
+          "word": "600",
+          "startSec": 35.098,
+          "endSec": 35.367
+        },
+        {
+          "word": "meters",
+          "startSec": 35.367,
+          "endSec": 35.905
+        },
+        {
+          "word": "straight",
+          "startSec": 35.905,
+          "endSec": 36.623
+        },
+        {
+          "word": "up",
+          "startSec": 36.623,
+          "endSec": 36.802
+        },
+        {
+          "word": "through",
+          "startSec": 36.802,
+          "endSec": 37.43
+        },
+        {
+          "word": "cool",
+          "startSec": 37.43,
+          "endSec": 37.789
+        },
+        {
+          "word": "desert",
+          "startSec": 37.789,
+          "endSec": 38.327
+        },
+        {
+          "word": "nights.",
+          "startSec": 38.327,
+          "endSec": 39.241
+        },
+        {
+          "word": "Pinned",
+          "startSec": 39.241,
+          "endSec": 39.779
+        },
+        {
+          "word": "by",
+          "startSec": 39.779,
+          "endSec": 39.959
+        },
+        {
+          "word": "270",
+          "startSec": 39.959,
+          "endSec": 40.228
+        },
+        {
+          "word": "piles",
+          "startSec": 40.228,
+          "endSec": 40.676
+        },
+        {
+          "word": "driven",
+          "startSec": 40.676,
+          "endSec": 41.214
+        },
+        {
+          "word": "105",
+          "startSec": 41.214,
+          "endSec": 41.483
+        },
+        {
+          "word": "meters",
+          "startSec": 41.483,
+          "endSec": 42.021
+        },
+        {
+          "word": "into",
+          "startSec": 42.021,
+          "endSec": 42.38
+        },
+        {
+          "word": "Red",
+          "startSec": 42.38,
+          "endSec": 42.649
+        },
+        {
+          "word": "Sea",
+          "startSec": 42.649,
+          "endSec": 42.918
+        },
+        {
+          "word": "limestone,",
+          "startSec": 42.918,
+          "endSec": 43.922
+        },
+        {
+          "word": "Jeddah",
+          "startSec": 43.922,
+          "endSec": 44.46
+        },
+        {
+          "word": "Tower",
+          "startSec": 44.46,
+          "endSec": 44.909
+        },
+        {
+          "word": "restarted",
+          "startSec": 44.909,
+          "endSec": 45.716
+        },
+        {
+          "word": "climbing",
+          "startSec": 45.716,
+          "endSec": 46.433
+        },
+        {
+          "word": "in",
+          "startSec": 46.433,
+          "endSec": 46.613
+        },
+        {
+          "word": "2025",
+          "startSec": 46.613,
+          "endSec": 46.971
+        },
+        {
+          "word": "and",
+          "startSec": 46.971,
+          "endSec": 47.24
+        },
+        {
+          "word": "2026",
+          "startSec": 47.24,
+          "endSec": 47.599
+        },
+        {
+          "word": "toward",
+          "startSec": 47.599,
+          "endSec": 48.137
+        },
+        {
+          "word": "the",
+          "startSec": 48.137,
+          "endSec": 48.406
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 48.406,
+          "endSec": 49.303
+        },
+        {
+          "word": "mark.",
+          "startSec": 49.303,
+          "endSec": 50.038
+        },
+        {
+          "word": "Watch",
+          "startSec": 50.038,
+          "endSec": 50.486
+        },
+        {
+          "word": "the",
+          "startSec": 50.486,
+          "endSec": 50.755
+        },
+        {
+          "word": "full",
+          "startSec": 50.755,
+          "endSec": 51.114
+        },
+        {
+          "word": "megatall",
+          "startSec": 51.114,
+          "endSec": 51.832
+        },
+        {
+          "word": "blueprint",
+          "startSec": 51.832,
+          "endSec": 52.639
+        },
+        {
+          "word": "on",
+          "startSec": 52.639,
+          "endSec": 52.818
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 52.818,
+          "endSec": 53.625
+        },
+        {
+          "word": "Earth.",
+          "startSec": 53.625,
+          "endSec": 54.45
+        }
+      ]
+    },
+    "teaser2": {
+      "id": "teaser2",
+      "title": "How a 1-Kilometer Skyscraper Confuses 180 km/h Wind Without Snapping",
+      "narrationFile": "audio/ep07/teaser2_narration.mp3",
+      "bgmFile": "audio/ep07/teaser2_bgm.mp3",
+      "durationSec": 57.99,
+      "durationFrames": 1740,
+      "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+      "account": "acct_7",
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 251,
+          "durationFrames": 251
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 251,
+          "endFrame": 582,
+          "durationFrames": 331
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 582,
+          "endFrame": 1013,
+          "durationFrames": 431
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1013,
+          "endFrame": 1304,
+          "durationFrames": 291
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1304,
+          "endFrame": 1597,
+          "durationFrames": 293
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 1597,
+          "endFrame": 1740,
+          "durationFrames": 143
+        }
+      ],
+      "words": [
+        {
+          "word": "At",
+          "startSec": 0.0,
+          "endSec": 0.156
+        },
+        {
+          "word": "1,000",
+          "startSec": 0.156,
+          "endSec": 0.468
+        },
+        {
+          "word": "meters",
+          "startSec": 0.468,
+          "endSec": 0.935
+        },
+        {
+          "word": "up,",
+          "startSec": 0.935,
+          "endSec": 1.263
+        },
+        {
+          "word": "gravity",
+          "startSec": 1.263,
+          "endSec": 1.808
+        },
+        {
+          "word": "is",
+          "startSec": 1.808,
+          "endSec": 1.964
+        },
+        {
+          "word": "not",
+          "startSec": 1.964,
+          "endSec": 2.198
+        },
+        {
+          "word": "what",
+          "startSec": 2.198,
+          "endSec": 2.509
+        },
+        {
+          "word": "tries",
+          "startSec": 2.509,
+          "endSec": 2.899
+        },
+        {
+          "word": "to",
+          "startSec": 2.899,
+          "endSec": 3.055
+        },
+        {
+          "word": "destroy",
+          "startSec": 3.055,
+          "endSec": 3.6
+        },
+        {
+          "word": "a",
+          "startSec": 3.6,
+          "endSec": 3.756
+        },
+        {
+          "word": "skyscraper",
+          "startSec": 3.756,
+          "endSec": 4.224
+        },
+        {
+          "word": "it",
+          "startSec": 4.224,
+          "endSec": 4.692
+        },
+        {
+          "word": "is",
+          "startSec": 4.692,
+          "endSec": 4.847
+        },
+        {
+          "word": "180",
+          "startSec": 4.847,
+          "endSec": 5.588
+        },
+        {
+          "word": "km/h",
+          "startSec": 5.588,
+          "endSec": 6.328
+        },
+        {
+          "word": "wind",
+          "startSec": 6.328,
+          "endSec": 6.64
+        },
+        {
+          "word": "whipping",
+          "startSec": 6.64,
+          "endSec": 7.263
+        },
+        {
+          "word": "it",
+          "startSec": 7.263,
+          "endSec": 7.419
+        },
+        {
+          "word": "sideways.",
+          "startSec": 7.419,
+          "endSec": 8.37
+        },
+        {
+          "word": "Build",
+          "startSec": 8.37,
+          "endSec": 8.76
+        },
+        {
+          "word": "a",
+          "startSec": 8.76,
+          "endSec": 8.915
+        },
+        {
+          "word": "blunt",
+          "startSec": 8.915,
+          "endSec": 9.305
+        },
+        {
+          "word": "rectangular",
+          "startSec": 9.305,
+          "endSec": 10.162
+        },
+        {
+          "word": "tower",
+          "startSec": 10.162,
+          "endSec": 10.552
+        },
+        {
+          "word": "that",
+          "startSec": 10.552,
+          "endSec": 10.864
+        },
+        {
+          "word": "tall,",
+          "startSec": 10.864,
+          "endSec": 11.347
+        },
+        {
+          "word": "and",
+          "startSec": 11.347,
+          "endSec": 11.581
+        },
+        {
+          "word": "alternating",
+          "startSec": 11.581,
+          "endSec": 12.438
+        },
+        {
+          "word": "Karman",
+          "startSec": 12.438,
+          "endSec": 12.906
+        },
+        {
+          "word": "wind",
+          "startSec": 12.906,
+          "endSec": 13.217
+        },
+        {
+          "word": "vortices",
+          "startSec": 13.217,
+          "endSec": 13.841
+        },
+        {
+          "word": "peel",
+          "startSec": 13.841,
+          "endSec": 14.153
+        },
+        {
+          "word": "off",
+          "startSec": 14.153,
+          "endSec": 14.386
+        },
+        {
+          "word": "opposite",
+          "startSec": 14.386,
+          "endSec": 15.01
+        },
+        {
+          "word": "corners,",
+          "startSec": 15.01,
+          "endSec": 15.727
+        },
+        {
+          "word": "hammering",
+          "startSec": 15.727,
+          "endSec": 16.428
+        },
+        {
+          "word": "the",
+          "startSec": 16.428,
+          "endSec": 16.662
+        },
+        {
+          "word": "building",
+          "startSec": 16.662,
+          "endSec": 17.285
+        },
+        {
+          "word": "into",
+          "startSec": 17.285,
+          "endSec": 17.597
+        },
+        {
+          "word": "violent",
+          "startSec": 17.597,
+          "endSec": 18.143
+        },
+        {
+          "word": "resonant",
+          "startSec": 18.143,
+          "endSec": 18.766
+        },
+        {
+          "word": "sway.",
+          "startSec": 18.766,
+          "endSec": 19.405
+        },
+        {
+          "word": "So",
+          "startSec": 19.405,
+          "endSec": 19.561
+        },
+        {
+          "word": "engineers",
+          "startSec": 19.561,
+          "endSec": 20.262
+        },
+        {
+          "word": "designed",
+          "startSec": 20.262,
+          "endSec": 20.886
+        },
+        {
+          "word": "Jeddah",
+          "startSec": 20.886,
+          "endSec": 21.353
+        },
+        {
+          "word": "Tower",
+          "startSec": 21.353,
+          "endSec": 21.743
+        },
+        {
+          "word": "as",
+          "startSec": 21.743,
+          "endSec": 21.899
+        },
+        {
+          "word": "a",
+          "startSec": 21.899,
+          "endSec": 22.055
+        },
+        {
+          "word": "razor",
+          "startSec": 22.055,
+          "endSec": 22.523
+        },
+        {
+          "word": "tapered",
+          "startSec": 22.523,
+          "endSec": 22.99
+        },
+        {
+          "word": "tri-petal",
+          "startSec": 22.99,
+          "endSec": 23.614
+        },
+        {
+          "word": "Y-shape",
+          "startSec": 23.614,
+          "endSec": 24.081
+        },
+        {
+          "word": "that",
+          "startSec": 24.081,
+          "endSec": 24.393
+        },
+        {
+          "word": "continuously",
+          "startSec": 24.393,
+          "endSec": 25.328
+        },
+        {
+          "word": "shrinks",
+          "startSec": 25.328,
+          "endSec": 25.874
+        },
+        {
+          "word": "with",
+          "startSec": 25.874,
+          "endSec": 26.185
+        },
+        {
+          "word": "height",
+          "startSec": 26.185,
+          "endSec": 26.808
+        },
+        {
+          "word": "scrambling",
+          "startSec": 26.808,
+          "endSec": 27.432
+        },
+        {
+          "word": "vortex",
+          "startSec": 27.432,
+          "endSec": 27.9
+        },
+        {
+          "word": "frequencies",
+          "startSec": 27.9,
+          "endSec": 28.757
+        },
+        {
+          "word": "across",
+          "startSec": 28.757,
+          "endSec": 29.225
+        },
+        {
+          "word": "every",
+          "startSec": 29.225,
+          "endSec": 29.614
+        },
+        {
+          "word": "floor",
+          "startSec": 29.614,
+          "endSec": 30.004
+        },
+        {
+          "word": "and",
+          "startSec": 30.004,
+          "endSec": 30.238
+        },
+        {
+          "word": "slicing",
+          "startSec": 30.238,
+          "endSec": 30.783
+        },
+        {
+          "word": "lateral",
+          "startSec": 30.783,
+          "endSec": 31.329
+        },
+        {
+          "word": "wind",
+          "startSec": 31.329,
+          "endSec": 31.641
+        },
+        {
+          "word": "loads",
+          "startSec": 31.641,
+          "endSec": 32.03
+        },
+        {
+          "word": "by",
+          "startSec": 32.03,
+          "endSec": 32.186
+        },
+        {
+          "word": "over",
+          "startSec": 32.186,
+          "endSec": 32.498
+        },
+        {
+          "word": "sixty",
+          "startSec": 32.498,
+          "endSec": 32.887
+        },
+        {
+          "word": "percent.",
+          "startSec": 32.887,
+          "endSec": 33.76
+        },
+        {
+          "word": "Inside",
+          "startSec": 33.76,
+          "endSec": 34.228
+        },
+        {
+          "word": "slender",
+          "startSec": 34.228,
+          "endSec": 34.773
+        },
+        {
+          "word": "crowns,",
+          "startSec": 34.773,
+          "endSec": 35.412
+        },
+        {
+          "word": "giant",
+          "startSec": 35.412,
+          "endSec": 35.802
+        },
+        {
+          "word": "800-ton",
+          "startSec": 35.802,
+          "endSec": 36.27
+        },
+        {
+          "word": "Tuned",
+          "startSec": 36.27,
+          "endSec": 36.659
+        },
+        {
+          "word": "Mass",
+          "startSec": 36.659,
+          "endSec": 36.971
+        },
+        {
+          "word": "Damper",
+          "startSec": 36.971,
+          "endSec": 37.439
+        },
+        {
+          "word": "pendulums",
+          "startSec": 37.439,
+          "endSec": 38.14
+        },
+        {
+          "word": "swing",
+          "startSec": 38.14,
+          "endSec": 38.53
+        },
+        {
+          "word": "out",
+          "startSec": 38.53,
+          "endSec": 38.764
+        },
+        {
+          "word": "of",
+          "startSec": 38.764,
+          "endSec": 38.919
+        },
+        {
+          "word": "phase",
+          "startSec": 38.919,
+          "endSec": 39.309
+        },
+        {
+          "word": "to",
+          "startSec": 39.309,
+          "endSec": 39.465
+        },
+        {
+          "word": "cancel",
+          "startSec": 39.465,
+          "endSec": 39.933
+        },
+        {
+          "word": "gale",
+          "startSec": 39.933,
+          "endSec": 40.244
+        },
+        {
+          "word": "vibrations",
+          "startSec": 40.244,
+          "endSec": 41.024
+        },
+        {
+          "word": "before",
+          "startSec": 41.024,
+          "endSec": 41.491
+        },
+        {
+          "word": "top",
+          "startSec": 41.491,
+          "endSec": 41.725
+        },
+        {
+          "word": "floors",
+          "startSec": 41.725,
+          "endSec": 42.193
+        },
+        {
+          "word": "ever",
+          "startSec": 42.193,
+          "endSec": 42.504
+        },
+        {
+          "word": "feel",
+          "startSec": 42.504,
+          "endSec": 42.816
+        },
+        {
+          "word": "sick.",
+          "startSec": 42.816,
+          "endSec": 43.455
+        },
+        {
+          "word": "Add",
+          "startSec": 43.455,
+          "endSec": 43.689
+        },
+        {
+          "word": "80",
+          "startSec": 43.689,
+          "endSec": 44.391
+        },
+        {
+          "word": "km/h",
+          "startSec": 44.391,
+          "endSec": 45.092
+        },
+        {
+          "word": "stack",
+          "startSec": 45.092,
+          "endSec": 45.52
+        },
+        {
+          "word": "effect",
+          "startSec": 45.52,
+          "endSec": 45.949
+        },
+        {
+          "word": "shaft",
+          "startSec": 45.949,
+          "endSec": 46.339
+        },
+        {
+          "word": "drafts",
+          "startSec": 46.339,
+          "endSec": 46.806
+        },
+        {
+          "word": "and",
+          "startSec": 46.806,
+          "endSec": 47.04
+        },
+        {
+          "word": "100-bar",
+          "startSec": 47.04,
+          "endSec": 47.508
+        },
+        {
+          "word": "vertical",
+          "startSec": 47.508,
+          "endSec": 48.131
+        },
+        {
+          "word": "water",
+          "startSec": 48.131,
+          "endSec": 48.521
+        },
+        {
+          "word": "pressure,",
+          "startSec": 48.521,
+          "endSec": 49.316
+        },
+        {
+          "word": "and",
+          "startSec": 49.316,
+          "endSec": 49.549
+        },
+        {
+          "word": "a",
+          "startSec": 49.549,
+          "endSec": 49.705
+        },
+        {
+          "word": "1-kilometer",
+          "startSec": 49.705,
+          "endSec": 50.485
+        },
+        {
+          "word": "tower",
+          "startSec": 50.485,
+          "endSec": 50.874
+        },
+        {
+          "word": "becomes",
+          "startSec": 50.874,
+          "endSec": 51.42
+        },
+        {
+          "word": "a",
+          "startSec": 51.42,
+          "endSec": 51.576
+        },
+        {
+          "word": "vertical",
+          "startSec": 51.576,
+          "endSec": 52.199
+        },
+        {
+          "word": "spaceship.",
+          "startSec": 52.199,
+          "endSec": 53.228
+        },
+        {
+          "word": "Open",
+          "startSec": 53.228,
+          "endSec": 53.54
+        },
+        {
+          "word": "the",
+          "startSec": 53.54,
+          "endSec": 53.773
+        },
+        {
+          "word": "full",
+          "startSec": 53.773,
+          "endSec": 54.085
+        },
+        {
+          "word": "structural",
+          "startSec": 54.085,
+          "endSec": 54.864
+        },
+        {
+          "word": "breakdown",
+          "startSec": 54.864,
+          "endSec": 55.566
+        },
+        {
+          "word": "on",
+          "startSec": 55.566,
+          "endSec": 55.722
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 55.722,
+          "endSec": 56.423
+        },
+        {
+          "word": "Earth.",
+          "startSec": 56.423,
+          "endSec": 57.14
+        }
+      ]
+    }
+  }
+}

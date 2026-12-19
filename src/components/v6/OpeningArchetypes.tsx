@@ -189,27 +189,94 @@ export const SplitCompareReveal: React.FC<{
   leftTag: string;
   rightTag: string;
   headline: string;
-}> = ({ leftImageSrc, leftVideoSrc, rightImageSrc, rightVideoSrc, leftTag, rightTag, headline }) => {
+  vertical?: boolean;
+}> = ({ leftImageSrc, leftVideoSrc, rightImageSrc, rightVideoSrc, leftTag, rightTag, headline, vertical = false }) => {
   const frame = useCurrentFrame();
   const split = interpolate(frame, [0, 38], [82, 50], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
 
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
       <AbsoluteFill>
-        <CinemaMediaPlate imageSrc={rightImageSrc} videoSrc={rightVideoSrc} preset="dolly-in" darken={0.3} lightBeam="none" particles={false} />
+        <CinemaMediaPlate imageSrc={rightImageSrc} videoSrc={rightVideoSrc} preset="dolly-in" darken={0.34} lightBeam="none" particles={false} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ clipPath: `polygon(0% 0%, ${split + 5}% 0%, ${split - 5}% 100%, 0% 100%)` }}>
-        <CinemaMediaPlate imageSrc={leftImageSrc} videoSrc={leftVideoSrc} preset="dolly-out" darken={0.3} lightBeam="none" particles={false} />
+      <AbsoluteFill
+        style={{
+          clipPath: vertical
+            ? `polygon(0% 0%, 100% 0%, 100% ${split - 4}%, 0% ${split + 4}%)`
+            : `polygon(0% 0%, ${split + 5}% 0%, ${split - 5}% 100%, 0% 100%)`,
+        }}
+      >
+        <CinemaMediaPlate imageSrc={leftImageSrc} videoSrc={leftVideoSrc} preset="dolly-out" darken={0.34} lightBeam="none" particles={false} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", top: 72, left: 72, fontFamily: FONTS.mono, fontSize: 15, fontWeight: 700, letterSpacing: 3, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.blueprintNavy, padding: "6px 14px" }}>
-        {leftTag}
-      </div>
-      <div style={{ position: "absolute", top: 72, right: 72, fontFamily: FONTS.mono, fontSize: 15, fontWeight: 700, letterSpacing: 3, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.obsidian, border: `1px solid ${EDITORIAL.oxidizedBrass}`, padding: "6px 14px" }}>
-        {rightTag}
-      </div>
-      <div style={{ position: "absolute", left: 72, right: 72, bottom: 136, textAlign: "center", fontFamily: FONTS.condensed, fontSize: 88, fontWeight: 700, color: EDITORIAL.boneWhite, textTransform: "uppercase", textShadow: "0 10px 36px rgba(0,0,0,0.95)" }}>
-        {headline}
-      </div>
+      {/* Crisp oxidized-brass diagonal split seam */}
+      <svg
+        width="100%"
+        height="100%"
+        viewBox={vertical ? "0 0 1080 1920" : "0 0 1920 1080"}
+        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+      >
+        {vertical ? (
+          <line
+            x1={0}
+            y1={(1920 * (split + 4)) / 100}
+            x2={1080}
+            y2={(1920 * (split - 4)) / 100}
+            stroke={EDITORIAL.oxidizedBrass}
+            strokeWidth={4}
+            strokeOpacity={0.92}
+          />
+        ) : (
+          <line
+            x1={(1920 * (split + 5)) / 100}
+            y1={0}
+            x2={(1920 * (split - 5)) / 100}
+            y2={1080}
+            stroke={EDITORIAL.oxidizedBrass}
+            strokeWidth={4}
+            strokeOpacity={0.92}
+          />
+        )}
+      </svg>
+      {vertical ? (
+        <>
+          <div style={{ position: "absolute", top: 186, left: SAFE_9X16.left, fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: 2.8, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.blueprintNavy, padding: "8px 16px" }}>
+            {leftTag}
+          </div>
+          <div style={{ position: "absolute", top: 1030, left: SAFE_9X16.left, fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: 2.8, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.obsidian, border: `1px solid ${EDITORIAL.oxidizedBrass}`, padding: "8px 16px" }}>
+            {rightTag}
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: SAFE_9X16.left,
+              right: SAFE_9X16.right,
+              top: 264,
+              textAlign: "left",
+              fontFamily: FONTS.condensed,
+              fontSize: 72,
+              lineHeight: 0.94,
+              fontWeight: 700,
+              color: EDITORIAL.boneWhite,
+              textTransform: "uppercase",
+              textShadow: "0 10px 36px rgba(0,0,0,0.96)",
+            }}
+          >
+            {headline}
+          </div>
+        </>
+      ) : (
+        <>
+          <div style={{ position: "absolute", top: 96, left: 72, fontFamily: FONTS.mono, fontSize: 15, fontWeight: 700, letterSpacing: 3, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.blueprintNavy, padding: "7px 16px" }}>
+            {leftTag}
+          </div>
+          <div style={{ position: "absolute", top: 96, right: 72, fontFamily: FONTS.mono, fontSize: 15, fontWeight: 700, letterSpacing: 3, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.obsidian, border: `1px solid ${EDITORIAL.oxidizedBrass}`, padding: "7px 16px" }}>
+            {rightTag}
+          </div>
+          <div style={{ position: "absolute", left: 72, right: 72, bottom: 146, textAlign: "center", fontFamily: FONTS.condensed, fontSize: 88, fontWeight: 700, color: EDITORIAL.boneWhite, textTransform: "uppercase", textShadow: "0 10px 36px rgba(0,0,0,0.95)" }}>
+            {headline}
+          </div>
+        </>
+      )}
     </AbsoluteFill>
   );
 };
