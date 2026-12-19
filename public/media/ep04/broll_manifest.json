@@ -1,0 +1,79 @@
+{
+  "episode": "ep04",
+  "totalMB": 3.57,
+  "maxMB": 18.0,
+  "clips": [
+    {
+      "file": "public/media/ep04/broll_01_b2_flyover.mp4",
+      "startSec": 172.0,
+      "durationSec": 5.0,
+      "vertical": false,
+      "sizeBytes": 292883,
+      "id": "wikimedia_197556644",
+      "source": "wikimedia",
+      "license": "Wikimedia Commons (Public domain)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:B-1B_Lancer_and_B-2_Bomber_Perform_Flyovers.webm",
+      "query": "B-2 bomber"
+    },
+    {
+      "file": "public/media/ep04/broll_02_radar_sweep.mp4",
+      "startSec": 1.0,
+      "durationSec": 4.5,
+      "vertical": false,
+      "sizeBytes": 162007,
+      "id": "pixabay_57670",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-57670/",
+      "query": "radar screen"
+    },
+    {
+      "file": "public/media/ep04/broll_03_jet_turbine.mp4",
+      "startSec": 1.0,
+      "durationSec": 5.0,
+      "vertical": false,
+      "sizeBytes": 1132454,
+      "id": "pixabay_52536",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-52536/",
+      "query": "jet engine turbine"
+    },
+    {
+      "file": "public/media/ep04/broll_04_night_storm.mp4",
+      "startSec": 2.0,
+      "durationSec": 5.0,
+      "vertical": false,
+      "sizeBytes": 861102,
+      "id": "pixabay_16160",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-16160/",
+      "query": "night storm clouds"
+    },
+    {
+      "file": "public/media/ep04/broll_05_teaser1_vert.mp4",
+      "startSec": 172.0,
+      "durationSec": 5.0,
+      "vertical": true,
+      "sizeBytes": 306743,
+      "id": "wikimedia_197556644_vert",
+      "source": "wikimedia",
+      "license": "Wikimedia Commons (Public domain)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:B-1B_Lancer_and_B-2_Bomber_Perform_Flyovers.webm",
+      "query": "B-2 bomber vertical"
+    },
+    {
+      "file": "public/media/ep04/broll_06_teaser2_vert.mp4",
+      "startSec": 4.0,
+      "durationSec": 5.0,
+      "vertical": true,
+      "sizeBytes": 990765,
+      "id": "wikimedia_195468984_vert",
+      "source": "wikimedia",
+      "license": "Wikimedia Commons (Public domain)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:B-52s_touch_down_in_England_for_Bomber_Task_Force_25-2_(952608).webm",
+      "query": "B-52 bomber vertical"
+    }
+  ]
+}

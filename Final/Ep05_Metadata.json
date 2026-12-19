@@ -1,0 +1,25 @@
+{
+  "episodeCode": "EP05",
+  "pipelineVersion": "v6",
+  "openingArchetype": "MacroPortalZoom",
+  "primaryTitle": "How Pulsed Magnetic Fusion Crushes Plasma to 100 Million Degrees in Nanoseconds",
+  "abTitles": [
+    "60 Million Amps in 100 Nanoseconds: Inside Pulsed Magnetic Fusion",
+    "Why Pulsed Fusion Crushes Plasma Instead of Holding It (Z-Pinch & MagLIF)"
+  ],
+  "durationSec": 633.29,
+  "youtubeDescription": "While giant 23,000-ton superconducting tokamaks spend decades trying to hold fragile plasma steadily for minutes, pulsed magnetic fusion takes a radically different path: unleashing 26 to 60 million amperes in just 100 nanoseconds\u2014outshining every power plant on Earth combined to crush a 5-millimeter target to 100 million degrees Celsius.\n\nIn this Blueprint Earth v6 engineering breakdown, we animate the exact physics behind Z-pinch and MagLIF pulsed fusion: how oil-submerged Marx capacitor rings and deionized water pulse-forming lines compress time by a factor of a billion, how the Lorentz J\u00d7B force crushes plasma inward at 200\u00d7 the speed of sound, how 10,000-Tesla trapped magnetic flux defeats Rayleigh-Taylor instability, and how next-generation solid-state driver bricks and regenerative magnetic recovery aim to turn single-shot lightning into grid power.\n\nCHAPTERS:\n00:00 The 100-Nanosecond Star\n01:35 Why Steady Magnets Hit A Wall\n03:16 The 60-Mega-Amp Lightning Ring\n05:11 J\u00d7B \u2014 The Lorentz Magnetic Crush\n06:55 The Magnetized Liner Trick\n08:57 From Single Shot To Power Plant\n\n#BlueprintEarth #NuclearFusion #PulsedFusion #ZMachine #PlasmaPhysics #EngineeringExplained",
+  "youtubeTags": [
+    "pulsed magnetic fusion",
+    "Z-pinch fusion explained",
+    "Sandia Z machine",
+    "MagLIF fusion",
+    "Lorentz force JxB plasma",
+    "100 million degrees fusion",
+    "Blueprint Earth",
+    "extreme engineering documentary"
+  ],
+  "facebookLongCaption": "For 100 billionths of a second, a circular machine beneath the New Mexico desert unleashes more electrical power than every power plant on Earth combined\u2014crushing a 5mm cylinder to 100 million degrees Celsius. See how pulsed magnetic fusion uses the J\u00d7B Lorentz squeeze, 60-MA capacitor rings, and 10,000-Tesla trapped flux to bypass 23,000-ton tokamaks. Watch the full blueprint on Blueprint Earth. #BlueprintEarth #FusionEnergy #Engineering #Physics",
+  "facebookReelsCaption1": "60 MILLION AMPS in 100 NANOSECONDS. Instead of building a 23,000-ton tokamak to hold plasma still, pulsed magnetic fusion crushes a 5mm fuel tube at 200\u00d7 the speed of sound to 100 million degrees! Full breakdown on Blueprint Earth. #BlueprintEarth #NuclearFusion #Engineering #PlasmaPhysics",
+  "facebookReelsCaption2": "How do you fire 80+ TERAWATTS into a fusion target without blacking out a continent? Oil Marx banks + laser spark switches + 2 million liters of water compress minutes of energy into 100 nanoseconds\u2014a billion-to-one time squeeze! Watch the full episode on Blueprint Earth. #BlueprintEarth #ZMachine #FusionPower #Engineering"
+}

@@ -1,0 +1,127 @@
+{
+  "episode": "ep05",
+  "totalMB": 13.91,
+  "maxMB": 18.0,
+  "clips": [
+    {
+      "file": "public/media/ep05/broll_01_plasma_electrode.mp4",
+      "startSec": 1.0,
+      "durationSec": 5.0,
+      "vertical": false,
+      "sizeBytes": 1713698,
+      "id": "pixabay_11414",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-11414/",
+      "query": "plasma energy sparks"
+    },
+    {
+      "file": "public/media/ep05/broll_02_electric_arc.mp4",
+      "startSec": 0.5,
+      "durationSec": 4.5,
+      "vertical": false,
+      "sizeBytes": 1503187,
+      "id": "pixabay_37582",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-37582/",
+      "query": "lightning electricity arc"
+    },
+    {
+      "file": "public/media/ep05/broll_03_laser_sparks.mp4",
+      "startSec": 2.0,
+      "durationSec": 4.5,
+      "vertical": false,
+      "sizeBytes": 1483727,
+      "id": "pixabay_88226",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-88226/",
+      "query": "laser physics laboratory"
+    },
+    {
+      "file": "public/media/ep05/broll_04_power_substation.mp4",
+      "startSec": 2.0,
+      "durationSec": 5.0,
+      "vertical": false,
+      "sizeBytes": 258201,
+      "id": "pixabay_159678",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-159678/",
+      "query": "electrical power station substation"
+    },
+    {
+      "file": "public/media/ep05/broll_05_lightning_bolt.mp4",
+      "startSec": 1.0,
+      "durationSec": 4.5,
+      "vertical": false,
+      "sizeBytes": 1604115,
+      "id": "pixabay_176918",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-176918/",
+      "query": "lightning electricity arc"
+    },
+    {
+      "file": "public/media/ep05/broll_06_nasa_solar_plasma.mp4",
+      "startSec": 2.0,
+      "durationSec": 5.0,
+      "vertical": false,
+      "sizeBytes": 489972,
+      "id": "nasa_GSFC_20160624_IRIS_m12292_PlasmaRain",
+      "source": "nasa",
+      "license": "Public Domain (NASA)",
+      "sourceUrl": "https://images.nasa.gov/details/GSFC_20160624_IRIS_m12292_PlasmaRain",
+      "query": "solar flare sun plasma"
+    },
+    {
+      "file": "public/media/ep05/broll_v01_plasma_electrode.mp4",
+      "startSec": 1.0,
+      "durationSec": 4.5,
+      "vertical": true,
+      "sizeBytes": 2639855,
+      "id": "pixabay_11414_vert",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-11414/",
+      "query": "plasma energy sparks (vertical 9x16)"
+    },
+    {
+      "file": "public/media/ep05/broll_v02_electric_arc.mp4",
+      "startSec": 0.5,
+      "durationSec": 4.5,
+      "vertical": true,
+      "sizeBytes": 1654987,
+      "id": "pixabay_37582_vert",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-37582/",
+      "query": "lightning electricity arc (vertical 9x16)"
+    },
+    {
+      "file": "public/media/ep05/broll_v04_power_substation.mp4",
+      "startSec": 2.0,
+      "durationSec": 4.5,
+      "vertical": true,
+      "sizeBytes": 468530,
+      "id": "pixabay_159678_vert",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-159678/",
+      "query": "electrical power station substation (vertical 9x16)"
+    },
+    {
+      "file": "public/media/ep05/broll_v05_lightning_bolt.mp4",
+      "startSec": 1.0,
+      "durationSec": 4.5,
+      "vertical": true,
+      "sizeBytes": 2769136,
+      "id": "pixabay_176918_vert",
+      "source": "pixabay",
+      "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
+      "sourceUrl": "https://pixabay.com/videos/id-176918/",
+      "query": "lightning electricity arc (vertical 9x16)"
+    }
+  ]
+}

@@ -96,7 +96,14 @@ export const MacroPortalZoom: React.FC<{
       <AbsoluteFill style={{ clipPath: `circle(${radius}% at 50% 50%)`, transform: `scale(${zoom})` }}>
         <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-out" darken={0.34} lightBeam="bone" particles={false} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: vertical ? SAFE_9X16.left : 96, right: vertical ? SAFE_9X16.right : 96, bottom: vertical ? 290 : 152 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: vertical ? SAFE_9X16.left : 96,
+          right: vertical ? SAFE_9X16.right : 96,
+          ...(vertical ? { top: 168 } : { bottom: 152 }),
+        }}
+      >
         <div
           style={{
             display: "inline-block",
@@ -116,7 +123,7 @@ export const MacroPortalZoom: React.FC<{
         <div
           style={{
             fontFamily: FONTS.condensed,
-            fontSize: vertical ? 78 : 96,
+            fontSize: vertical ? 72 : 96,
             fontWeight: 700,
             lineHeight: 0.94,
             color: EDITORIAL.boneWhite,

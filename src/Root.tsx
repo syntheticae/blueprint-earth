@@ -17,6 +17,8 @@ import { Ep01ThumbV2_FoldedDepth } from "./episodes/ep01/Ep01ThumbV2_FoldedDepth
 import { Ep01ThumbV3_TornBlueprint } from "./episodes/ep01/Ep01ThumbV3_TornBlueprint";
 import { Ep02Compositions } from "./episodes/ep02/compositions";
 import { Ep03Compositions } from "./episodes/ep03/compositions";
+import { Ep04Compositions } from "./episodes/ep04/compositions";
+import { Ep05Compositions } from "./episodes/ep05/compositions";
 import {
   BlueprintBannerFacebook,
   BlueprintBannerYouTube,
@@ -164,6 +166,8 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Ep02Compositions />
       <Ep03Compositions />
+      <Ep04Compositions />
+      <Ep05Compositions />
       <Folder name="BlueprintEarth-Brand">
         <Composition
           id="BlueprintLogo1x1"

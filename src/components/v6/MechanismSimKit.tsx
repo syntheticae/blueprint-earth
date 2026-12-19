@@ -59,6 +59,9 @@ export const ForceVectorOverlay: React.FC<{
   color?: string;
   enterFrame?: number;
   pulse?: boolean;
+  labelDx?: number;
+  labelDy?: number;
+  textAnchor?: "start" | "middle" | "end";
 }> = ({
   x1,
   y1,
@@ -68,6 +71,9 @@ export const ForceVectorOverlay: React.FC<{
   color = EDITORIAL.signalCrimson,
   enterFrame = 10,
   pulse = true,
+  labelDx = 0,
+  labelDy = 0,
+  textAnchor = "middle",
 }) => {
   const frame = useCurrentFrame();
   const grow = interpolate(frame, [enterFrame, enterFrame + 22], [0, 1], {
@@ -83,20 +89,25 @@ export const ForceVectorOverlay: React.FC<{
   const h2x = cx - head * Math.cos(angle + 0.45);
   const h2y = cy - head * Math.sin(angle + 0.45);
   const alpha = pulse ? 0.85 + 0.15 * Math.sin(frame * 0.14) : 1;
+  const isVertical = Math.abs(x2 - x1) < Math.abs(y2 - y1);
+  const autoVert = isVertical && labelDx === 0 && labelDy === 0 && textAnchor === "middle";
+  const tx = (x1 + x2) / 2 + (autoVert ? 18 : labelDx);
+  const ty = (y1 + y2) / 2 + (autoVert ? 5 : -14 + labelDy);
+  const resolvedAnchor = autoVert ? "start" : textAnchor;
 
   return (
     <g opacity={grow * alpha}>
       <line x1={x1} y1={y1} x2={cx} y2={cy} stroke={color} strokeWidth={4} strokeLinecap="round" />
       <polygon points={`${cx},${cy} ${h1x},${h1y} ${h2x},${h2y}`} fill={color} />
       <text
-        x={(x1 + x2) / 2}
-        y={(y1 + y2) / 2 - 14}
+        x={tx}
+        y={ty}
         fill={EDITORIAL.boneWhite}
         fontFamily={FONTS.mono}
         fontSize={16}
         fontWeight={700}
         letterSpacing={1.5}
-        textAnchor="middle"
+        textAnchor={resolvedAnchor}
       >
         {label}
       </text>
@@ -217,7 +228,7 @@ export const StepMechanismStage: React.FC<{
             <div style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700, letterSpacing: 2, color: accentColor }}>
               {st.code}
             </div>
-            <div style={{ fontFamily: FONTS.condensed, fontSize: 24, fontWeight: 700, color: EDITORIAL.boneWhite, textTransform: "uppercase" }}>
+            <div style={{ fontFamily: FONTS.condensed, fontSize: 24, fontWeight: 700, color: EDITORIAL.boneWhite }}>
               {st.title}
             </div>
             <div style={{ fontFamily: FONTS.body, fontSize: 13, color: "rgba(244, 241, 234, 0.82)", marginTop: 3 }}>
