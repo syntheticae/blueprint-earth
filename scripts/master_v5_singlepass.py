@@ -33,7 +33,7 @@ def run_capture(cmd: list[str]) -> subprocess.CompletedProcess:
     return proc
 
 
-def measure_loudnorm(inputs: list[Path], target_i: float = -14.0, target_tp: float = -1.5, target_lra: float = 11.0) -> dict:
+def measure_loudnorm(inputs: list[Path], target_i: float = -14.0, target_tp: float = -2.0, target_lra: float = 11.0) -> dict:
     cmd = ["ffmpeg", "-hide_banner", "-nostats"]
     for p in inputs:
         cmd.extend(["-i", str(p)])
@@ -57,7 +57,7 @@ def single_pass_encode(
     measured: dict,
     preset: str = "youtube",
     target_i: float = -14.0,
-    target_tp: float = -1.5,
+    target_tp: float = -2.0,
     target_lra: float = 11.0,
 ) -> float:
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -81,7 +81,8 @@ def single_pass_encode(
         v_src, a_src = "[vcat]", "[acat]"
 
     parts.append(
-        f"{v_src}scale=in_range=pc:out_range=tv:out_color_matrix=bt709,setsar=1,format=yuv420p[vout]"
+        f"{v_src}scale=in_range=pc:out_range=tv:out_color_matrix=bt709,setsar=1,format=yuv420p,"
+        "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv[vout]"
     )
     ln = (
         f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}"
@@ -92,7 +93,7 @@ def single_pass_encode(
         f":offset={measured['target_offset']}"
         f":linear=true:print_format=summary"
     )
-    parts.append(f"{a_src}{ln},alimiter=limit=0.87:attack=2:release=40:level=disabled,aresample=48000[aout]")
+    parts.append(f"{a_src}{ln},alimiter=limit=0.79:attack=1:release=50:level=disabled,aresample=48000[aout]")
 
     crf = "18" if preset == "youtube" else "19"
     maxrate = "18M" if preset == "youtube" else "12M"
