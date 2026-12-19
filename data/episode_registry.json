@@ -70,6 +70,16 @@
         "MagLIFThreeStageChoreographySim"
       ],
       "completedUtc": "2026-12-19T11:42:00Z"
+    },
+    {
+      "id": "ep06",
+      "title": "How 30-Meter Rogue Waves Break 100,000-Ton Ships — The Impossible Ocean Physics",
+      "status": "in_progress",
+      "pipelineVersion": "v7",
+      "openingArchetype": "TelemetryCountdownHook",
+      "signatureTechniques": [
+        "Animated Nonlinear Wave-Focusing Simulator (Benjamin-Feir Modulational Instability turning 5 normal swells into a 30m 100-ton/m² rogue wall) + Ship Hull Hogging/Sagging Structural Bending-Stress Simulator + Satellite SAR Wave-Radar Orbital Scan Simulator + MapLibre North Sea Draupner Platform (1995) + --seamless-loop 4K storm ocean B-roll"
+      ]
     }
   ]
 }
