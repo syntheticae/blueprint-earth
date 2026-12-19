@@ -16,6 +16,7 @@ import {
   BlueprintBannerFacebook,
   BlueprintBannerYouTube,
   BlueprintLogo1x1,
+  BlueprintLogo1x1Paper,
 } from "./brand/BlueprintBrandKit";
 
 const CH_MAP = Object.fromEntries(timeline.chapters.map((c) => [c.id, c])) as Record<
@@ -126,6 +127,14 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="BlueprintLogo1x1"
           component={BlueprintLogo1x1}
+          durationInFrames={1}
+          fps={30}
+          width={1024}
+          height={1024}
+        />
+        <Composition
+          id="BlueprintLogo1x1Paper"
+          component={BlueprintLogo1x1Paper}
           durationInFrames={1}
           fps={30}
           width={1024}
