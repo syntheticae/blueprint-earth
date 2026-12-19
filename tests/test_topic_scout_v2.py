@@ -1,0 +1,145 @@
+"""TDD tests for scripts/topic_scout_v2.py (live YouTube outliers + Google Trends + Reddit market scout)."""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+SAMPLE_YT_ATOM = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015"
+      xmlns:media="http://search.yahoo.com/mrss/"
+      xmlns="http://www.w3.org/2005/Atom">
+  <title>Real Engineering</title>
+  <entry>
+    <yt:videoId>vid001</yt:videoId>
+    <title>How Undersea Internet Cables Survive 8km Deep</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=vid001"/>
+    <published>2026-12-15T12:00:00+00:00</published>
+    <media:group>
+      <media:community>
+        <media:statistics views="420000"/>
+      </media:community>
+    </media:group>
+  </entry>
+  <entry>
+    <yt:videoId>vid002</yt:videoId>
+    <title>How Nuclear Data Centers Power Frontier AI Clusters</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=vid002"/>
+    <published>2026-12-17T12:00:00+00:00</published>
+    <media:group>
+      <media:community>
+        <media:statistics views="1850000"/>
+      </media:community>
+    </media:group>
+  </entry>
+  <entry>
+    <yt:videoId>vid003</yt:videoId>
+    <title>The Insane Engineering of Deep-Sea Mining Robots</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=vid003"/>
+    <published>2026-12-10T12:00:00+00:00</published>
+    <media:group>
+      <media:community>
+        <media:statistics views="950000"/>
+      </media:community>
+    </media:group>
+  </entry>
+</feed>
+"""
+
+
+class TestTopicScoutV2(unittest.TestCase):
+    def test_score_candidate_weights(self) -> None:
+        import topic_scout_v2
+
+        score = topic_scout_v2.score_candidate(
+            market_velocity=90.0,
+            rpm_tier=80.0,
+            visual_physics=70.0,
+        )
+        # 0.40 * 90 + 0.30 * 80 + 0.30 * 70 = 36 + 24 + 21 = 81.0
+        self.assertAlmostEqual(score, 81.0, places=2)
+
+    def test_partial_network_failure_survives_and_excludes_completed(self) -> None:
+        import topic_scout_v2
+
+        def fake_fetch_text(url: str, timeout: int = 15) -> str:
+            if "youtube.com/feeds/videos.xml" in url:
+                return SAMPLE_YT_ATOM
+            if "trends.google.com" in url:
+                raise TimeoutError("Google Trends timeout")
+            if "reddit.com" in url:
+                raise RuntimeError("HTTP 429 Too Many Requests")
+            raise RuntimeError(f"Unexpected URL: {url}")
+
+        with tempfile.TemporaryDirectory() as td:
+            out_path = pathlib.Path(td) / "topic_queue.json"
+            with mock.patch.object(topic_scout_v2, "_fetch_text", side_effect=fake_fetch_text):
+                payload = topic_scout_v2.run_scout(
+                    registry_path=ROOT / "data" / "episode_registry.json",
+                    out_path=out_path,
+                    channels=[{"name": "Real Engineering", "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg"}],
+                )
+
+            self.assertTrue(out_path.exists())
+            saved = json.loads(out_path.read_text(encoding="utf-8"))
+            for key in ("updatedUtc", "completedEpisodes", "curatedBacklog", "rankedCandidates", "liveFeeds"):
+                self.assertIn(key, saved)
+            self.assertIn("ep01", saved["completedEpisodes"])
+            self.assertIn("ep02", saved["completedEpisodes"])
+            self.assertIn("ep03", saved["completedEpisodes"])
+
+            titles = [c["title"].lower() for c in saved["rankedCandidates"]]
+            self.assertGreaterEqual(len(titles), 2)
+            # Must filter out Ep01 already-covered undersea cables topic!
+            self.assertFalse(any("undersea internet cables" in t for t in titles))
+            self.assertTrue(any("nuclear data centers" in t for t in titles))
+            # Higher-velocity Nuclear AI cluster should outrank slower older video
+            self.assertIn("nuclear data centers", titles[0])
+
+    def test_opening_archetype_never_repeats_latest_completed(self) -> None:
+        import topic_scout_v2
+
+        with tempfile.TemporaryDirectory() as td:
+            reg_path = pathlib.Path(td) / "reg.json"
+            reg_path.write_text(
+                json.dumps({
+                    "schemaVersion": 1,
+                    "openingArchetypes": [
+                        "LiveFootageKineticSlam",
+                        "MacroPortalZoom",
+                        "TelemetryCountdownHook",
+                        "SplitCompareReveal",
+                        "BlueprintUnfoldStage",
+                    ],
+                    "episodes": [
+                        {
+                            "id": "ep04",
+                            "title": "Sample Completed Ep04",
+                            "status": "completed",
+                            "openingArchetype": "LiveFootageKineticSlam",
+                        }
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            out_path = pathlib.Path(td) / "topic_queue.json"
+            with mock.patch.object(topic_scout_v2, "_fetch_text", return_value=SAMPLE_YT_ATOM):
+                payload = topic_scout_v2.run_scout(
+                    registry_path=reg_path,
+                    out_path=out_path,
+                    channels=[{"name": "Real Engineering", "channelId": "UCR1IuLEqb6UEA_zQ81kwXfg"}],
+                )
+            top = payload["rankedCandidates"][0]
+            self.assertNotEqual(top["suggestedOpeningArchetype"], "LiveFootageKineticSlam")
+
+
+if __name__ == "__main__":
+    unittest.main()
