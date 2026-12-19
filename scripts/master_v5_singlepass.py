@@ -4,7 +4,7 @@ Eliminates:
 1. Double x264 re-encode (cuts mastering time ~50%).
 2. Stream-copy AAC seam padding mismatches at chapter joins (0 frame timing gaps, 0 dropouts).
 
-Works cross-platform on Windows laptop, GitHub Actions Ubuntu runners, and Matilda Singapore VPS.
+Works cross-platform on Windows laptop, GitHub Actions Ubuntu runners, and Linux VPS workers.
 
 Usage:
   py scripts/master_v5_singlepass.py --inputs out/ep01_ch01_raw.mp4 ... --output Final/Ep01_Master_16x9.mp4 --preset youtube
@@ -94,7 +94,9 @@ def single_pass_encode(
         f":offset={measured['target_offset']}"
         f":linear=true:print_format=summary"
     )
-    parts.append(f"{a_src}{ln},alimiter=limit=0.79:attack=1:release=50:level=disabled,aresample=48000[aout]")
+    parts.append(
+        f"{a_src}{ln},aresample=192000,alimiter=limit=0.70:attack=0.5:release=30:level=disabled,aresample=48000[aout]"
+    )
 
     crf = "18" if preset == "youtube" else "19"
     maxrate = "18M" if preset == "youtube" else "12M"

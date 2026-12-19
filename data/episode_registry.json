@@ -74,12 +74,19 @@
     {
       "id": "ep06",
       "title": "How 30-Meter Rogue Waves Break 100,000-Ton Ships — The Impossible Ocean Physics",
-      "status": "in_progress",
+      "status": "completed",
       "pipelineVersion": "v7",
       "openingArchetype": "TelemetryCountdownHook",
       "signatureTechniques": [
-        "Animated Nonlinear Wave-Focusing Simulator (Benjamin-Feir Modulational Instability turning 5 normal swells into a 30m 100-ton/m² rogue wall) + Ship Hull Hogging/Sagging Structural Bending-Stress Simulator + Satellite SAR Wave-Radar Orbital Scan Simulator + MapLibre North Sea Draupner Platform (1995) + --seamless-loop 4K storm ocean B-roll"
-      ]
+        "Benjamin-Feir Nonlinear Wave-Focusing Simulator (30.2m Rogue Wall + Drained Troughs)",
+        "Agulhas Current Caustic Wave-Refraction Lens",
+        "Ship Hull Hogging & Sagging Structural Bending-Stress Simulator (15.5 GN-m / 137% Yield)",
+        "Hydrostatic Flared-Bow & EH47 Crack-Arrest Defense Simulator",
+        "ESA MaxWave C-Band SAR Orbital Scan + X-Band Marine Wave Radar PPI Scope",
+        "AI Dynamic Caustic-Avoidance Routing Simulator",
+        "10x --seamless-loop Pixabay Ocean B-Roll (0 Flashes)"
+      ],
+      "completedUtc": "2026-12-19T14:15:00Z"
     }
   ]
 }
