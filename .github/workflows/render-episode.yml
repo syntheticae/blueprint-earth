@@ -98,7 +98,7 @@ jobs:
         run: |
           mkdir -p out/chunks
           npx remotion render out/shared_bundle "${{ matrix.comp }}" "out/chunks/${{ matrix.comp }}_raw.mp4" \
-            --gl=swiftshader --concurrency=2 --timeout=120000 --overwrite
+            --gl=swangle --concurrency=2 --timeout=120000 --overwrite
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.comp }}-${{ github.run_id }}

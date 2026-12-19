@@ -143,6 +143,7 @@ export const MapLibreCableFlyover: React.FC<MapFlyoverProps> = ({
       fadeDuration: 0,
       canvasContextAttributes: {
         preserveDrawingBuffer: true,
+        failIfMajorPerformanceCaveat: false,
       },
     });
 
