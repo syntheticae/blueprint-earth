@@ -91,12 +91,20 @@
     {
       "id": "ep07",
       "title": "Why Building a 1-Kilometer Skyscraper Almost Breaks Wind & Elevator Physics",
-      "status": "in_progress",
-      "pipelineVersion": "v7",
+      "status": "completed",
+      "pipelineVersion": "v7.1",
       "openingArchetype": "SplitCompareReveal",
       "signatureTechniques": [
-        "True Full-HD 1080p+/4K Anti-Buriq B-Roll Pipeline (1920x1080 CRF 18 lanczos+unsharp, <=45MB) + Animated Kármán Vortex-Shedding Wind-Tunnel Taper Simulator + Steel vs Carbon-Fiber Elevator Rope Self-Weight Snap Simulator (500m Yield Wall vs 1km UltraRope) + 600m High-Pressure Concrete Pumping & 105m Piled-Raft Foundation Simulator + MapLibre Jeddah Red Sea Coastline"
-      ]
+        "12x 4K/Full-HD Anti-Buriq B-Roll (11x 4K Pixabay + 1x NASA 1080p Wind Tunnel, 100% seamlessLoop, 0 Flashes)",
+        "14x Native 1920x1080 Photographic Plates",
+        "Karman Vortex-Shedding Aerodynamic Wind-Tunnel Taper Simulator (-62% Lateral Load)",
+        "800-Ton Tuned Mass Damper Pendulum & Live Oscilloscope (-81% Sway)",
+        "Steel vs Carbon UltraRope 500m Self-Weight Yield Snap Simulator (1km Single Shaft)",
+        "600m 250-Bar Ice-Chilled Concrete Riser + 105m 270-Pile Raft Foundation Simulator",
+        "Thermal Stack-Effect Airlock Spine + 100-Bar 6-Zone Vertical Plumbing Simulator",
+        "MapLibre Red Sea Jeddah Coastline"
+      ],
+      "completedUtc": "2026-12-19T16:07:00Z"
     }
   ]
 }
