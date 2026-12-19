@@ -48,22 +48,28 @@
     {
       "id": "ep04",
       "title": "How Stealth Bombers Hide From Radar — The Impossible Physics of Invisibility",
-      "status": "in_progress",
+      "status": "completed",
       "pipelineVersion": "v6",
       "openingArchetype": "LiveFootageKineticSlam",
       "signatureTechniques": [
-        "Animated Phased-Array Radar Wavefront Deflection & S-Duct RAM Absorption Physics Simulator (RadarWaveSim + Dynamic RCS Sphere Shrinkage Telemetry HUD)"
-      ]
+        "Animated Phased-Array Radar Wavefront Deflection & S-Duct RAM Absorption Physics Simulator (RadarWaveSim + Dynamic RCS Sphere Shrinkage Telemetry HUD)",
+        "OverWingIRDiffuserSim",
+        "SplitDragRudderBlueprintStage"
+      ],
+      "completedUtc": "2026-12-19T11:42:00Z"
     },
     {
       "id": "ep05",
       "title": "How Pulsed Magnetic Fusion Crushes Plasma to 100 Million Degrees in Nanoseconds",
-      "status": "in_progress",
+      "status": "completed",
       "pipelineVersion": "v6",
       "openingArchetype": "MacroPortalZoom",
       "signatureTechniques": [
-        "Animated Lorentz Force JxB Magnetic Pinch & 60-MA Capacitor-Bank Discharge Physics Simulator (MagneticPinchSim + 100-Nanosecond Pulse vs Tokamak Scale Comparator)"
-      ]
+        "Animated Lorentz Force JxB Magnetic Pinch & 60-MA Capacitor-Bank Discharge Physics Simulator (MagneticPinchSim + 100-Nanosecond Pulse vs Tokamak Scale Comparator)",
+        "RadialMarx36RingSim",
+        "MagLIFThreeStageChoreographySim"
+      ],
+      "completedUtc": "2026-12-19T11:42:00Z"
     }
   ]
 }

@@ -57,7 +57,7 @@ async def build_and_critique_episode(ep: dict) -> dict:
 
     builder = agent(
         prompt=(
-            f"You are the Blueprint Earth v5 Producer for {ep_id} ('{title}').\n"
+            f"You are the Blueprint Earth v6 Hybrid Cinema Producer for {ep_id} ('{title}').\n"
             "Strictly follow D:/Project/Facebook/BlueprintEarth/AGENTS.md and "
             "D:/Project/Facebook/BlueprintEarth/.agents/skills/blueprint-earth-pipeline/SKILL.md.\n"
             "CRITICAL ENVIRONMENT RULE:\n"
@@ -185,7 +185,7 @@ async def build_and_critique_episode(ep: dict) -> dict:
 
     del builder
     del critic
-    return {"build": build_out, "review": review}
+    return {"ep": ep, "build": build_out, "review": review}
 
 
 results = await parallel(episodes, build_and_critique_episode)
@@ -198,6 +198,9 @@ if approved_items and dispatch_cloud:
     ep_specs = [
         {
             "episode_id": item["build"]["episode_id"],
+            "title": item["ep"]["title"],
+            "opening_archetype": item["ep"]["assigned_archetype"],
+            "signature_techniques": [item["ep"].get("new_technique", "")],
             "compositions": item["build"]["compositions"],
         }
         for item in approved_items
@@ -206,7 +209,7 @@ if approved_items and dispatch_cloud:
         prompt=(
             "You are the Blueprint Earth Release Integrator & Cloud Render Dispatcher.\n"
             "Working in D:/Project/Facebook/BlueprintEarth:\n"
-            "1. Wire every approved episode's `compositions.tsx` cleanly into `src/Root.tsx` and append each episode's `{id, title, status: 'in_progress', pipelineVersion: 'v6', openingArchetype, signatureTechniques}` record to `data/episode_registry.json` (marked `completed` after final QA).\n"
+            "1. Wire every approved episode's `compositions.tsx` cleanly into `src/Root.tsx`, verify `src/episodes/<ep>/entry.ts` exists for each episode, and append each episode's `{id, title, status: 'in_progress', pipelineVersion: 'v6', openingArchetype, signatureTechniques}` record to `data/episode_registry.json` (marked `completed` after final QA).\n"
             "2. Run `npx tsc --noEmit` and verify zero TypeScript errors.\n"
             "3. Verify audio files for the new episodes are compact 256kbps `.mp3` (no large `.wav` tracked in public/audio/ep02+).\n"
             "4. Stage and commit ONLY the new episode source/media/audio/scripts/Final thumbnails & metadata "
