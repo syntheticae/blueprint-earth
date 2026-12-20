@@ -178,6 +178,23 @@
         "10x Zero-Upscale Multi-Source 4K/NASA-Glenn PD B-Roll (39.12 MB <= 45 MB, 9x Pixabay 4K + 1x Wikimedia NASA Glenn Test-Stand Plume 1080p, 100% seamlessLoop, 0 strobeFlashes)"
       ],
       "completedUtc": "2026-12-20T15:54:00Z"
+    },
+    {
+      "id": "ep12",
+      "title": "How 2-Kilometer Suspension Bridges Don't Snap in Hurricanes — The Physics of Impossible Spans",
+      "status": "completed",
+      "pipelineVersion": "v8",
+      "openingArchetype": "SplitCompareReveal",
+      "signatureTechniques": [
+        "v8 SplitCompareReveal Cold Open (1940 Tacoma Narrows 68 km/h vs 2022 1915 Canakkale 2,023m / 300 km/h + Word-Synced Upper-Right KineticPhraseSlam, Frame-0 Spread 151.3/152.7/61.8)",
+        "v8 True Documentary Pacing Engine (BrollMontageReel 3-6 clip cuts @ 4.2-4.8s, GuidedCameraTour 6-stop macro zooms, VisualMetaphorStage 3x scale/force analogies, AnnotatedCutawayOverlay, computeSubShots() & computeMicroSfxFrames(), Anti-Template Caps: 2x Workbench / 3x DepthLayeredHero / 0x HUD bars)",
+        "v8 AeroelasticFlutterSim (1940 Solid Plate Girder 68 km/h Negative Aerodynamic Damping vs 2022 Twin-Box 9m Central Air-Slot Pressure Equalizer >300 km/h)",
+        "v8 CatenaryTensionLoadSim (13 Animated Vertical Suspender Hangers & 120,000T Catenary Pull, Exaggerated +10.1 cm Earth Curvature Tower Tilt, Interleaved Steel-Brass Thermal Breathing Comb Joints +1.5m)",
+        "Cold-Drawn 1,960 MPa Wire Dry-Air (<40% RH) Corrosion Purge, 1995 Kobe M6.9 +1.0m Fault Rupture & 60m Granite Caisson + 20 Tower TMD Sim, and 3,300m Messina 80% Self-Weight Steel Cliff Sim",
+        "v8 Multi-Section 5-Arc Dynamic BGM (beat_boundaries_sec pre-climax breath/surge) + 6 Tactile 48kHz Micro-SFX Layer",
+        "11x Zero-Upscale Multi-Source 4K/NASA-Langley PD B-Roll (39.28 MB <= 45 MB, 10x Pixabay 4K + 1x text-free Wikimedia/NASA Langley 14x22 Wind Tunnel 1080p, 11/11 seamlessLoop, 0 strobeFlashes, vertical_crop_qa.jpg verified)"
+      ],
+      "completedUtc": "2026-12-20T18:10:00Z"
     }
   ]
 }

@@ -96,6 +96,7 @@ DISTINCTIVE_ENTITIES = {
     "chunnel", "eurotunnel", "eurostar", "folkestone", "sangatte",
     "lunar", "shackleton", "regolith", "kilopower", "cislunar",
     "turbofan", "ge9x", "cmsx-4", "superalloy", "trent", "blade-off",
+    "canakkale", "akashi", "kaikyo", "tacoma", "flutter", "suspension", "messina", "catenary", "dardanelles",
 }
 
 
