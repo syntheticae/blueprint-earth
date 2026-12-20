@@ -31,7 +31,7 @@ min_critic_score = int(args.get("min_critic_score", 90))
 if not ep or not ep.get("id") or not ep.get("title"):
     raise ValueError("Provide args['episode'] as {id, title, new_technique, [opening_archetype], [angle_brief]}.")
 
-ROOT = Path("D:/Project/Facebook/BlueprintEarth")
+ROOT = Path.cwd()
 REG_PATH = ROOT / "data" / "episode_registry.json"
 EVO_PATH = ROOT / ".agents" / "skills" / "blueprint-earth-pipeline" / "references" / "evolution-log.md"
 
@@ -85,7 +85,7 @@ media_builder = agent(
         f"You are the Blueprint Earth v7.3 Pre-Production & Media Producer for {ep_id.upper()} ('{title}').\n"
         "Strictly follow AGENTS.md and .agents/skills/blueprint-earth-pipeline/SKILL.md.\n"
         "ENVIRONMENT & PUBLIC-REPO HYGIENE:\n"
-        "- On Windows, ALWAYS invoke Python via `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe`.\n"
+        "- On Linux/Remote sandboxes invoke `python3`; on Windows invoke `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe`.\n"
         "- Work strictly inside this repository; NEVER commit `.env`, API keys, private spreadsheet IDs, VPS hostnames, or `Final/*.mp4`.\n\n"
         "MANDATORY PRE-FLIGHT LESSON INHERITANCE (v7.3):\n"
         f"- Latest prior episode critique row to inherit & surpass:\n  {_latest_critique}\n"
@@ -135,7 +135,7 @@ builder = agent(
         f"You are the Blueprint Earth v7.3 Motion Director & Remotion Engineer for {ep_id.upper()} ('{title}').\n"
         "Strictly follow AGENTS.md and .agents/skills/blueprint-earth-pipeline/SKILL.md.\n"
         "ENVIRONMENT & PUBLIC-REPO HYGIENE:\n"
-        "- On Windows, ALWAYS invoke Python via `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe`.\n"
+        "- On Linux/Remote sandboxes invoke `python3`; on Windows invoke `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe`.\n"
         "- Phase 1A already produced all audio, timeline, B-roll, plates, and cutouts:\n"
         f"  {json.dumps(media_out, indent=2)}\n"
         "- Export a self-contained `<EpXXCompositions />` from `src/episodes/" + ep_id + "/compositions.tsx` AND a standalone `src/episodes/" + ep_id + "/entry.ts` "
