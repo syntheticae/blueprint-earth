@@ -94,6 +94,7 @@ DISTINCTIVE_ENTITIES = {
     "submarine", "undersea", "rogue", "draupner", "jeddah", "tallest",
     "gigawatt", "datacenter", "ashburn", "all-reduce",
     "chunnel", "eurotunnel", "eurostar", "folkestone", "sangatte",
+    "lunar", "shackleton", "regolith", "kilopower", "cislunar",
 }
 
 

@@ -142,6 +142,24 @@
         "MapLibre Strait of Dover Folkestone to Sangatte Crossing (Mount-Once)"
       ],
       "completedUtc": "2026-12-20T01:40:00Z"
+    },
+    {
+      "id": "ep10",
+      "title": "Why Solar Won't Work on the Moon — Surviving the 14-Day Lunar Night",
+      "status": "completed",
+      "pipelineVersion": "v7.4",
+      "openingArchetype": "MacroPortalZoom",
+      "signatureTechniques": [
+        "v7.4 MacroPortalZoom Elevated Optical Iris Opening (Contrast Gradient + Brass Aperture + Subline, Frame-0 Spread 37.6/44.1/36.8)",
+        "v7.4 OrbitalIlluminationArc (29.53-Day Synodic Terminator +120C to -180C Diurnal & 1.5-Degree Shackleton Polar-Grazing Modes)",
+        "v7.4 VacuumRadiatorFinArray (Stefan-Boltzmann P = e*sigma*A*T^4 16m / 134 m^2 Infrared Wings in Hard Vacuum)",
+        "95-Ton Space Lithium-Ion Battery Mass Wall & $1M+/kg Cislunar Launch Cascade Simulator",
+        "Electrostatic UV Photoionization 20-Micron Volcanic Glass Levitation & 1,000 m/s Apollo 12 Plume Sandblast + EDS Simulator",
+        "NASA KRUSTY 2018 / 40 kWe Self-Regulating Uranium Core + 800C Passive Liquid-Sodium Heat Pipes & Free-Piston Stirling Simulator",
+        "2-Phase Mid-Beat Visual Evolution + Right-Rail-Safe ContinuousCameraStage on All >8s 9:16 Teaser Beats",
+        "10x Zero-Upscale Multi-Source 4K/NASA/IA B-Roll at Native CRF 18 (27.25 MB <= 45 MB, 3x NASA PD + 1x IA NASA SVS + 6x Pixabay 4K, 100% seamlessLoop, 0 strobeFlashes via v7.4 detect_strobe_flash_metrics)"
+      ],
+      "completedUtc": "2026-12-20T14:06:00Z"
     }
   ]
 }
