@@ -160,6 +160,24 @@
         "10x Zero-Upscale Multi-Source 4K/NASA/IA B-Roll at Native CRF 18 (27.25 MB <= 45 MB, 3x NASA PD + 1x IA NASA SVS + 6x Pixabay 4K, 100% seamlessLoop, 0 strobeFlashes via v7.4 detect_strobe_flash_metrics)"
       ],
       "completedUtc": "2026-12-20T14:06:00Z"
+    },
+    {
+      "id": "ep11",
+      "title": "How Jet Engine Blades Survive 1,700°C — Hotter Than Melting Metal",
+      "status": "completed",
+      "pipelineVersion": "v7.5",
+      "openingArchetype": "TelemetryCountdownHook",
+      "signatureTechniques": [
+        "v7.5 TelemetryCountdownHook Elevated Redline Cold Open (Live Threshold Gauge + Directional Scrim + SAFE_9X16, Frame-0 Spread 47.4/49.4/86.9)",
+        "v7.5 GrainBoundaryCreepSim (Polycrystalline Intergranular Creep Fracture vs Bridgman Spiral-Helix [001] Single-Crystal CMSX-4 Superalloy)",
+        "v7.5 BoundaryLayerCoolingFlow (600C Compressor Bleed Air -> 400 Laser-Drilled 0.3mm Micro-Holes -> 0.5mm Protective Laminar Curtain inside 1,700C Flame)",
+        "Turbofan 60:1 Overall Pressure Ratio & 10:1 High-Bypass Brayton Cutaway + 18-Ton Centrifugal Pull Simulator",
+        "200-Micron EB-PVD Columnar YSZ Thermal Barrier Coating Flex & 1,300C Silicon-Carbide CMC Shroud Simulator",
+        "FAR 33.94 Redline Explosive Fan Blade-Off Detonation & 10-Millisecond Braided Composite Containment Ring Flex Simulator",
+        "v7.5 broll_fetcher.py Focal-Point --crop-x Vertical Reframing + Automatic 3-Frame vertical_crop_qa.jpg + Incremental --only-clip Re-Trim",
+        "10x Zero-Upscale Multi-Source 4K/NASA-Glenn PD B-Roll (39.12 MB <= 45 MB, 9x Pixabay 4K + 1x Wikimedia NASA Glenn Test-Stand Plume 1080p, 100% seamlessLoop, 0 strobeFlashes)"
+      ],
+      "completedUtc": "2026-12-20T15:54:00Z"
     }
   ]
 }

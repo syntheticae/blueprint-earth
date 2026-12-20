@@ -95,6 +95,7 @@ DISTINCTIVE_ENTITIES = {
     "gigawatt", "datacenter", "ashburn", "all-reduce",
     "chunnel", "eurotunnel", "eurostar", "folkestone", "sangatte",
     "lunar", "shackleton", "regolith", "kilopower", "cislunar",
+    "turbofan", "ge9x", "cmsx-4", "superalloy", "trent", "blade-off",
 }
 
 
