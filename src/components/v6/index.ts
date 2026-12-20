@@ -17,6 +17,8 @@ export {
   VacuumRadiatorFinArray,
   GrainBoundaryCreepSim,
   BoundaryLayerCoolingFlow,
+  AeroelasticFlutterSim,
+  CatenaryTensionLoadSim,
 } from "./MechanismSimKit";
 export type { StrataLayer } from "./MechanismSimKit";
 

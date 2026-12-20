@@ -178,65 +178,123 @@ export const VisualMetaphorStage: React.FC<{
         </div>
       </div>
 
-      {/* Physical Comparison Stage */}
-      <div
-        style={{
-          position: "absolute",
-          left: vertical ? SAFE_9X16.left : 110,
-          right: vertical ? SAFE_9X16.right : 110,
-          top: vertical ? 380 : 225,
-          bottom: vertical ? 360 : 155,
-          display: "flex",
-          flexDirection: vertical ? "column" : "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: vertical ? 24 : 44,
-        }}
-      >
-        {renderSpecimen(leftObject, enterLeft, false)}
-
-        {/* Center Physical Force / Equivalence Link */}
+      {/* Physical Comparison Stage — in 9:16 vertical mode, keep strictly above y=1200 to clear karaoke9x16 subtitles! */}
+      {vertical ? (
         <div
           style={{
+            position: "absolute",
+            left: SAFE_9X16.left,
+            right: SAFE_9X16.right,
+            top: 395,
+            bottom: 690,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
-            opacity: badgePop,
-            transform: `scale(${interpolate(badgePop, [0, 1], [0.85, 1], CLAMP)}) translateX(${clashSlide * 14}px)`,
-            flexShrink: 0,
+            justifyContent: "space-between",
+            gap: 20,
           }}
         >
           <div
             style={{
-              backgroundColor: EDITORIAL.blueprintNavy,
-              border: `2.5px solid ${accent}`,
-              padding: vertical ? "12px 22px" : "16px 28px",
-              fontFamily: FONTS.condensed,
-              fontSize: vertical ? 40 : 48,
-              fontWeight: 700,
-              letterSpacing: 1.2,
-              color: EDITORIAL.boneWhite,
-              textTransform: "uppercase",
-              boxShadow: "0 14px 36px rgba(0,0,0,0.85)",
-              whiteSpace: "nowrap",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              width: "100%",
+              gap: 22,
             }}
           >
-            {relationBadge}
+            {renderSpecimen(leftObject, enterLeft, false)}
+            {renderSpecimen(rightObject, enterRight, true)}
           </div>
           <div
             style={{
-              width: vertical ? 3 : 160,
-              height: vertical ? 44 : 3,
-              backgroundColor: accent,
-              marginTop: 10,
-              opacity: 0.85,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              opacity: badgePop,
+              transform: `scale(${interpolate(badgePop, [0, 1], [0.85, 1], CLAMP)}) translateX(${clashSlide * 12}px)`,
             }}
-          />
+          >
+            <div
+              style={{
+                backgroundColor: EDITORIAL.blueprintNavy,
+                border: `2.5px solid ${accent}`,
+                padding: "12px 26px",
+                fontFamily: FONTS.condensed,
+                fontSize: 42,
+                fontWeight: 700,
+                letterSpacing: 1.2,
+                color: EDITORIAL.boneWhite,
+                textTransform: "uppercase",
+                boxShadow: "0 14px 36px rgba(0,0,0,0.85)",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {relationBadge}
+            </div>
+          </div>
         </div>
+      ) : (
+        <div
+          style={{
+            position: "absolute",
+            left: 110,
+            right: 110,
+            top: 225,
+            bottom: 155,
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 44,
+          }}
+        >
+          {renderSpecimen(leftObject, enterLeft, false)}
 
-        {renderSpecimen(rightObject, enterRight, true)}
-      </div>
+          {/* Center Physical Force / Equivalence Link */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              opacity: badgePop,
+              transform: `scale(${interpolate(badgePop, [0, 1], [0.85, 1], CLAMP)}) translateX(${clashSlide * 14}px)`,
+              flexShrink: 0,
+            }}
+          >
+            <div
+              style={{
+                backgroundColor: EDITORIAL.blueprintNavy,
+                border: `2.5px solid ${accent}`,
+                padding: "16px 28px",
+                fontFamily: FONTS.condensed,
+                fontSize: 48,
+                fontWeight: 700,
+                letterSpacing: 1.2,
+                color: EDITORIAL.boneWhite,
+                textTransform: "uppercase",
+                boxShadow: "0 14px 36px rgba(0,0,0,0.85)",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {relationBadge}
+            </div>
+            <div
+              style={{
+                width: 160,
+                height: 3,
+                backgroundColor: accent,
+                marginTop: 10,
+                opacity: 0.85,
+              }}
+            />
+          </div>
+
+          {renderSpecimen(rightObject, enterRight, true)}
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

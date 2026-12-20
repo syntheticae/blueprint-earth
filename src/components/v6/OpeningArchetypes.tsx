@@ -463,7 +463,7 @@ export const SplitCompareReveal: React.FC<{
           <div style={{ position: "absolute", top: 186, left: SAFE_9X16.left, fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: 2.8, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.blueprintNavy, padding: "8px 16px" }}>
             {leftTag}
           </div>
-          <div style={{ position: "absolute", top: 1030, left: SAFE_9X16.left, fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: 2.8, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.obsidian, border: `1px solid ${EDITORIAL.oxidizedBrass}`, padding: "8px 16px" }}>
+          <div style={{ position: "absolute", top: 1030, left: SAFE_9X16.left, opacity: interpolate(frame, [24, 34], [0, 1], CLAMP), fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: 2.8, color: EDITORIAL.boneWhite, backgroundColor: EDITORIAL.obsidian, border: `1px solid ${EDITORIAL.oxidizedBrass}`, padding: "8px 16px" }}>
             {rightTag}
           </div>
           <div

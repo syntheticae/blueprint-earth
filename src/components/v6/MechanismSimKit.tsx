@@ -1276,3 +1276,422 @@ export const BoundaryLayerCoolingFlow: React.FC<{
     </svg>
   );
 };
+
+/**
+ * v8 AeroelasticFlutterSim: GPU-fast wind-tunnel cross-section physics simulator comparing
+ * 1940 Tacoma Narrows bluff solid plate-girder torsional flutter (negative aerodynamic damping at 68 km/h)
+ * against the 2022 1915 Canakkale slotted twin-box airfoil deck (9-meter central air gap venting pressure
+ * past 300 km/h). Supports `bare` mode for direct placement inside v8 AnnotatedCutawayOverlay.
+ */
+export const AeroelasticFlutterSim: React.FC<{
+  width?: number;
+  height?: number;
+  mode?: "tacoma-solid" | "twin-box-slotted" | "compare";
+  bare?: boolean;
+  accentColor?: string;
+}> = ({
+  width = 1040,
+  height = 420,
+  mode = "compare",
+  bare = false,
+  accentColor = EDITORIAL.oxidizedBrass,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const compact = width < 860;
+  const ampGrow = interpolate(frame, [0, Math.min(180, Math.max(60, durationInFrames * 0.72))], [0.22, 1.0], CLAMP);
+  const tacomaTiltDeg = Math.sin(frame * 0.14) * 26 * ampGrow;
+  const tacomaHeaveY = Math.cos(frame * 0.14) * 14 * ampGrow;
+  const twinTiltDeg = Math.sin(frame * 0.08) * 0.8;
+
+  const renderTacoma = (ox: number, w: number, h: number) => {
+    const cx = ox + w * 0.52;
+    const cy = h * 0.52;
+    const solo = mode === "tacoma-solid";
+    const deckW = solo ? Math.min(440, w * 0.44) : Math.min(260, w * 0.56);
+    const girderH = solo ? (compact ? 44 : 58) : (compact ? 38 : 44);
+    return (
+      <g>
+        {!bare && (
+          <rect x={ox} y={8} width={w} height={h - 16} fill="rgba(26,10,14,0.88)" stroke={EDITORIAL.signalCrimson} strokeWidth={1.6} />
+        )}
+        <text x={ox + 18} y={34} fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 14} fontWeight={700} letterSpacing={1.4}>
+          1940 SOLID PLATE GIRDER (68 KM/H)
+        </text>
+
+        {/* Steady oncoming wind streamlines from left */}
+        {[-68, -24, 24, 68].map((dy, i) => (
+          <line
+            key={i}
+            x1={ox + 22}
+            y1={cy + dy}
+            x2={cx - deckW * 0.58}
+            y2={cy + dy}
+            stroke="rgba(244,241,234,0.68)"
+            strokeWidth={solo ? 3.2 : 2.4}
+            strokeDasharray="18 12"
+            strokeDashoffset={-frame * 4.4}
+          />
+        ))}
+
+        {/* Shedding Karman vortices behind bluff wall */}
+        {[0, 1, 2].map((v) => {
+          const phase = ((frame * 3.4 + v * 58) % 174);
+          const vx = cx + deckW * 0.50 + phase * (compact ? 0.52 : 0.85);
+          const vy = cy + Math.sin(phase * 0.09 + v * 2.1) * (36 + ampGrow * 18);
+          const r = (solo ? 15 : 11) + v * 4;
+          return (
+            <circle
+              key={v}
+              cx={vx}
+              cy={vy}
+              r={r}
+              fill="none"
+              stroke={EDITORIAL.signalCrimson}
+              strokeWidth={solo ? 3.0 : 2.2}
+              strokeDasharray="9 6"
+              strokeOpacity={Math.max(0.22, 0.9 - phase / 210)}
+            />
+          );
+        })}
+
+        {/* Twisting solid H-section bridge deck */}
+        <g transform={`translate(${cx}, ${cy + tacomaHeaveY}) rotate(${tacomaTiltDeg.toFixed(2)})`}>
+          {/* Asymmetric trapped pressure arrows pumping energy into twist */}
+          <line x1={-deckW * 0.34} y1={girderH * 0.6 + 32} x2={-deckW * 0.34} y2={girderH * 0.5 + 4} stroke={EDITORIAL.signalCrimson} strokeWidth={4} />
+          <polygon points={`${-deckW * 0.34},${girderH * 0.5 - 2} ${-deckW * 0.34 - 8},${girderH * 0.5 + 12} ${-deckW * 0.34 + 8},${girderH * 0.5 + 12}`} fill={EDITORIAL.signalCrimson} />
+          <line x1={deckW * 0.34} y1={-girderH * 0.6 - 32} x2={deckW * 0.34} y2={-girderH * 0.5 - 4} stroke={EDITORIAL.signalCrimson} strokeWidth={4} />
+          <polygon points={`${deckW * 0.34},${-girderH * 0.5 + 2} ${deckW * 0.34 - 8},${-girderH * 0.5 - 12} ${deckW * 0.34 + 8},${-girderH * 0.5 - 12}`} fill={EDITORIAL.signalCrimson} />
+          {/* Solid H-plate girder cross-section */}
+          <rect x={-deckW / 2} y={-girderH / 2} width={14} height={girderH} fill="#94A3B8" stroke={EDITORIAL.boneWhite} strokeWidth={1.8} />
+          <rect x={deckW / 2 - 14} y={-girderH / 2} width={14} height={girderH} fill="#94A3B8" stroke={EDITORIAL.boneWhite} strokeWidth={1.8} />
+          <rect x={-deckW / 2} y={-7} width={deckW} height={14} fill="#475569" stroke={EDITORIAL.boneWhite} strokeWidth={1.8} />
+        </g>
+
+        <rect x={ox + w * 0.5 - (compact ? 210 : 240)} y={h - 46} width={compact ? 420 : 480} height={30} fill="rgba(26,10,14,0.94)" stroke={EDITORIAL.signalCrimson} strokeWidth={1.2} />
+        <text x={ox + w * 0.5} y={h - 26} textAnchor="middle" fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 13} fontWeight={700}>
+          TORSION {Math.abs(tacomaTiltDeg).toFixed(0)}° • NEGATIVE DAMPING SNAP
+        </text>
+      </g>
+    );
+  };
+
+  const renderTwinBox = (ox: number, w: number, h: number) => {
+    const cx = ox + w * 0.52;
+    const cy = h * 0.48;
+    const boxW = Math.min(124, w * 0.24);
+    const slotW = Math.min(68, w * 0.14);
+    const boxH = compact ? 22 : 26;
+    const leftBoxRight = -slotW / 2;
+    const rightBoxLeft = slotW / 2;
+    const leftNose = leftBoxRight - boxW;
+    const rightTail = rightBoxLeft + boxW;
+
+    return (
+      <g>
+        {!bare && (
+          <rect x={ox} y={8} width={w} height={h - 16} fill="rgba(9,18,32,0.88)" stroke={accentColor} strokeWidth={1.6} />
+        )}
+        <text x={ox + 18} y={34} fill={accentColor} fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 13.5} fontWeight={700} letterSpacing={1.4}>
+          2022 TWIN-BOX SLOTTED DECK (300+ KM/H)
+        </text>
+
+        {/* Smooth laminar streamlines slicing cleanly across airfoil noses (strictly above cy+40) */}
+        {[-44, -22, 22, 40].map((dy, i) => (
+          <path
+            key={i}
+            d={`M ${ox + 18} ${cy + dy} C ${cx - boxW} ${cy + dy * 1.04}, ${cx + boxW} ${cy + dy * 1.04}, ${ox + w - 22} ${cy + dy}`}
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth={2.3}
+            strokeDasharray="18 12"
+            strokeDashoffset={-frame * 5.0}
+            strokeOpacity={0.82}
+          />
+        ))}
+
+        {/* Central 9-meter pressure-relief vent jet shooting vertically up through slot (terminates strictly above slot pill) */}
+        {[-12, 0, 12].map((dx, i) => (
+          <g key={i}>
+            <line
+              x1={cx + dx}
+              y1={cy + 38}
+              x2={cx + dx}
+              y2={cy - 58}
+              stroke={accentColor}
+              strokeWidth={2.6}
+              strokeDasharray="10 8"
+              strokeDashoffset={frame * 3.4}
+            />
+            <polygon points={`${cx + dx},${cy - 64} ${cx + dx - 5},${cy - 52} ${cx + dx + 5},${cy - 52}`} fill={accentColor} />
+          </g>
+        ))}
+
+        {/* Streamlined twin-box airfoil cross-section with 9m open central air slot */}
+        <g transform={`translate(${cx}, ${cy}) rotate(${twinTiltDeg.toFixed(2)})`}>
+          {/* Transverse crossbeam bridging the 9m open slot */}
+          <line x1={leftBoxRight} y1={0} x2={rightBoxLeft} y2={0} stroke="rgba(244,241,234,0.55)" strokeWidth={3} strokeDasharray="6 4" />
+          {/* Left tapered aerodynamic box */}
+          <polygon
+            points={`${leftNose},0 ${leftNose + 24},${-boxH / 2} ${leftBoxRight - 10},${-boxH / 2} ${leftBoxRight},0 ${leftBoxRight - 10},${boxH / 2} ${leftNose + 24},${boxH / 2}`}
+            fill="rgba(30,45,68,0.96)"
+            stroke={EDITORIAL.boneWhite}
+            strokeWidth={2}
+          />
+          {/* Right tapered aerodynamic box */}
+          <polygon
+            points={`${rightBoxLeft},0 ${rightBoxLeft + 10},${-boxH / 2} ${rightTail - 24},${-boxH / 2} ${rightTail},0 ${rightTail - 24},${boxH / 2} ${rightBoxLeft + 10},${boxH / 2}`}
+            fill="rgba(30,45,68,0.96)"
+            stroke={EDITORIAL.boneWhite}
+            strokeWidth={2}
+          />
+        </g>
+
+        {/* Clean non-overlapping 9M AIR SLOT pill strictly below cy + 40 streamline & arrows */}
+        <line x1={cx + leftBoxRight} y1={cy + 58} x2={cx + rightBoxLeft} y2={cy + 58} stroke={accentColor} strokeWidth={2.2} />
+        <rect x={cx - 64} y={cy + 66} width={128} height={26} fill="rgba(9,18,32,0.96)" stroke={accentColor} strokeWidth={1.3} />
+        <text x={cx} y={cy + 83} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+          9M AIR SLOT
+        </text>
+
+        <rect x={ox + w * 0.5 - (compact ? 210 : 240)} y={h - 46} width={compact ? 420 : 480} height={30} fill="rgba(9,18,32,0.94)" stroke="#38BDF8" strokeWidth={1.2} />
+        <text x={ox + w * 0.5} y={h - 26} textAnchor="middle" fill="#7DD3FC" fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 13} fontWeight={700}>
+          PRESSURE EQUALIZED • ZERO FLUTTER &gt; 300 KM/H
+        </text>
+      </g>
+    );
+  };
+
+  if (mode === "tacoma-solid") {
+    return (
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+        {renderTacoma(12, width - 24, height)}
+      </svg>
+    );
+  }
+  if (mode === "twin-box-slotted") {
+    return (
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+        {renderTwinBox(12, width - 24, height)}
+      </svg>
+    );
+  }
+  const gap = compact ? 14 : 22;
+  const halfW = Math.floor((width - 24 - gap) / 2);
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+      {renderTacoma(12, halfW, height)}
+      {renderTwinBox(12 + halfW + gap, halfW, height)}
+    </svg>
+  );
+};
+
+/**
+ * v8 CatenaryTensionLoadSim: GPU-fast suspension bridge global-geometry simulator with 3 modes:
+ *   - "catenary-load": Live 120,000-ton horizontal pull vectors, 13 animated vertical hangers & 318m tower compression
+ *   - "earth-curvature": Exaggerated Earth-arc plumb-line geometry showing 10.1 cm top tower divergence
+ *   - "thermal-breathe": Winter (-10C) to Summer (+40C) 1.5-meter roadway expansion across truly interleaved comb teeth
+ */
+export const CatenaryTensionLoadSim: React.FC<{
+  width?: number;
+  height?: number;
+  mode?: "catenary-load" | "earth-curvature" | "thermal-breathe";
+  bare?: boolean;
+  accentColor?: string;
+}> = ({
+  width = 1040,
+  height = 420,
+  mode = "earth-curvature",
+  bare = false,
+  accentColor = EDITORIAL.oxidizedBrass,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const compact = width < 920;
+  const prog = interpolate(frame, [10, Math.max(70, durationInFrames - 18)], [0, 1], CLAMP);
+
+  if (mode === "earth-curvature") {
+    const cx = width * 0.5;
+    const baseR = compact ? 920 : 1240;
+    const horizonBaseY = height - 80;
+    const earthCenterY = horizonBaseY + baseR;
+    const spanAngleRad = 0.21;
+    const towerLen = compact ? 172 : 205;
+
+    const pt = (ang: number, r: number) => ({
+      x: cx + Math.sin(ang) * r,
+      y: earthCenterY - Math.cos(ang) * r,
+    });
+    const leftBase = pt(-spanAngleRad, baseR);
+    const rightBase = pt(spanAngleRad, baseR);
+    const leftTop = pt(-spanAngleRad, baseR + towerLen);
+    const rightTop = pt(spanAngleRad, baseR + towerLen);
+    const midSag = pt(0, baseR + towerLen * 0.34);
+
+    const revealArc = interpolate(prog, [0, 0.55], [0, 1], CLAMP);
+    const footerW = compact ? Math.min(width - 44, 560) : 700;
+    return (
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+        {!bare && (
+          <rect x={10} y={8} width={width - 20} height={height - 16} fill="rgba(9,14,24,0.88)" stroke="rgba(244,241,234,0.18)" strokeWidth={1.4} />
+        )}
+        {/* Exaggerated curved Earth horizon strictly above footer pill */}
+        <path
+          d={`M 36 ${horizonBaseY + 18} Q ${cx} ${horizonBaseY - 72} ${width - 36} ${horizonBaseY + 18}`}
+          fill="rgba(14,42,77,0.52)"
+          stroke="#38BDF8"
+          strokeWidth={2.5}
+        />
+        {/* Radial gravity plumb lines converging toward Earth's core (stopping strictly above footer) */}
+        <line x1={leftTop.x} y1={leftTop.y} x2={leftBase.x + (leftBase.x - leftTop.x) * 0.16} y2={horizonBaseY + 16} stroke="rgba(244,241,234,0.28)" strokeWidth={1.4} strokeDasharray="5 5" />
+        <line x1={rightTop.x} y1={rightTop.y} x2={rightBase.x + (rightBase.x - rightTop.x) * 0.16} y2={horizonBaseY + 16} stroke="rgba(244,241,234,0.28)" strokeWidth={1.4} strokeDasharray="5 5" />
+
+        {/* Vertical reference dashed lines straight up from tower bases to reveal angular tilt */}
+        <line x1={leftBase.x} y1={leftBase.y} x2={leftBase.x} y2={leftTop.y - 12} stroke="rgba(200,155,84,0.45)" strokeWidth={1.6} strokeDasharray="4 4" />
+        <line x1={rightBase.x} y1={rightBase.y} x2={rightBase.x} y2={rightTop.y - 12} stroke="rgba(200,155,84,0.45)" strokeWidth={1.6} strokeDasharray="4 4" />
+
+        {/* 318m Crimson Bridge Pylons standing dead-perpendicular to Earth's curved surface */}
+        <line x1={leftBase.x} y1={leftBase.y} x2={leftTop.x} y2={leftTop.y} stroke={EDITORIAL.signalCrimson} strokeWidth={10} strokeLinecap="butt" />
+        <line x1={rightBase.x} y1={rightBase.y} x2={rightTop.x} y2={rightTop.y} stroke={EDITORIAL.signalCrimson} strokeWidth={10} strokeLinecap="butt" />
+
+        {/* Parabolic catenary cable linking both diverging tower tops */}
+        <path
+          d={`M ${leftTop.x} ${leftTop.y} Q ${midSag.x} ${midSag.y} ${rightTop.x} ${rightTop.y}`}
+          fill="none"
+          stroke={EDITORIAL.boneWhite}
+          strokeWidth={3.2}
+        />
+
+        {/* Top width caliper callout: +10.1 CM wider at 318m top */}
+        <g opacity={revealArc}>
+          <line x1={leftTop.x} y1={leftTop.y - 26} x2={rightTop.x} y2={rightTop.y - 26} stroke={accentColor} strokeWidth={2.4} />
+          <line x1={leftTop.x} y1={leftTop.y - 34} x2={leftTop.x} y2={leftTop.y - 18} stroke={accentColor} strokeWidth={2.4} />
+          <line x1={rightTop.x} y1={rightTop.y - 34} x2={rightTop.x} y2={rightTop.y - 18} stroke={accentColor} strokeWidth={2.4} />
+          <rect x={cx - 148} y={leftTop.y - 54} width={296} height={36} fill="rgba(14,42,77,0.96)" stroke={accentColor} strokeWidth={1.4} />
+          <text x={cx} y={leftTop.y - 30} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={compact ? 12 : 14} fontWeight={700}>
+            TOP SPAN: 2,023 M + 10.1 CM
+          </text>
+        </g>
+
+        {/* Clean non-overlapping footer pill strictly below horizonBaseY + 18 */}
+        <rect x={cx - footerW / 2} y={height - 46} width={footerW} height={32} fill="rgba(9,16,28,0.96)" stroke="#38BDF8" strokeWidth={1.2} />
+        <text x={cx} y={height - 25} textAnchor="middle" fill="#7DD3FC" fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 13} fontWeight={700} letterSpacing={1.2}>
+          {compact ? "BASE SPAN: 2,023 M • EARTH R = 6,371 KM" : "BASE SPAN: 2,023 M • EARTH RADIUS 6,371 KM (EXAGGERATED ARC)"}
+        </text>
+      </svg>
+    );
+  }
+
+  if (mode === "thermal-breathe") {
+    const tempPhase = Math.sin(frame * 0.045) * 0.5 + 0.5;
+    const tempC = Math.round(-10 + tempPhase * 50);
+    const expandM = (tempPhase * 1.5).toFixed(2);
+    // Slide distance pulls interlocked comb teeth smoothly together/apart without head-on collision
+    const slidePx = interpolate(tempPhase, [0, 1], [34, 4], CLAMP);
+    const cy = height * 0.50;
+    const midX = width * 0.5;
+    const leftTeethY = [-62, -30, 2, 34];
+    const rightTeethY = [-46, -14, 18, 50];
+    return (
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+        {!bare && (
+          <rect x={10} y={8} width={width - 20} height={height - 16} fill="rgba(9,14,24,0.88)" stroke="rgba(244,241,234,0.18)" strokeWidth={1.4} />
+        )}
+        <rect x={24} y={18} width={compact ? 460 : 620} height={32} fill="rgba(9,16,28,0.92)" stroke={tempC > 22 ? EDITORIAL.signalCrimson : "#38BDF8"} strokeWidth={1.2} />
+        <text x={38} y={39} fill={tempC > 22 ? EDITORIAL.crimsonText : "#7DD3FC"} fontFamily={FONTS.mono} fontSize={compact ? 12 : 14} fontWeight={700} letterSpacing={1.4}>
+          STEEL DECK TEMP: {tempC > 0 ? `+${tempC}` : tempC}°C • THERMAL GROWTH: +{expandM} M
+        </text>
+        {/* Left deck edge + 4 staggered steel comb fingers (rows -62, -30, +2, +34) */}
+        <g transform={`translate(${(-slidePx).toFixed(1)}, 0)`}>
+          <rect x={64} y={cy - 78} width={midX - 118} height={156} fill="rgba(18,28,44,0.72)" stroke={EDITORIAL.boneWhite} strokeWidth={2} />
+          {leftTeethY.map((dy, i) => (
+            <rect key={`l-${i}`} x={midX - 54} y={cy + dy} width={96} height={14} rx={3} fill="#CBD5E1" stroke={EDITORIAL.boneWhite} strokeWidth={1.3} />
+          ))}
+        </g>
+        {/* Right deck edge + 4 interleaved brass comb fingers (rows -46, -14, +18, +50 — strictly between left teeth!) */}
+        <g transform={`translate(${slidePx.toFixed(1)}, 0)`}>
+          <rect x={midX + 54} y={cy - 78} width={midX - 118} height={156} fill="rgba(18,28,44,0.72)" stroke={accentColor} strokeWidth={2} />
+          {rightTeethY.map((dy, i) => (
+            <rect key={`r-${i}`} x={midX - 42} y={cy + dy} width={96} height={14} rx={3} fill={accentColor} stroke={EDITORIAL.boneWhite} strokeWidth={1.3} />
+          ))}
+        </g>
+        <rect x={midX - 330} y={height - 46} width={660} height={30} fill="rgba(9,16,28,0.94)" stroke={accentColor} strokeWidth={1.2} />
+        <text x={midX} y={height - 26} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 13} fontWeight={700}>
+          INTERLOCKING STEEL FINGER JOINTS ABSORB 1.5M WINTER-TO-SUMMER EXPANSION
+        </text>
+      </svg>
+    );
+  }
+
+  // Default: "catenary-load" — live parabolic main cable tension + 13 animated vertical hangers + 318m tower compression
+  const lAncX = 86;
+  const rAncX = width - 86;
+  const lTowX = width * 0.28;
+  const rTowX = width * 0.72;
+  const deckY = height * 0.66;
+  const topY = height * 0.22;
+  const cablePath = `M ${lAncX} ${deckY + 34} Q ${(lAncX + lTowX) * 0.5} ${deckY - 12} ${lTowX} ${topY} Q ${width * 0.5} ${deckY + 26} ${rTowX} ${topY} Q ${(rTowX + rAncX) * 0.5} ${deckY - 12} ${rAncX} ${deckY + 34}`;
+
+  // Exact quadratic Bezier Y lookup along main span for crisp vertical suspender hangers
+  const quadY = (t: number, y0: number, cyCtrl: number, y2: number) =>
+    (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cyCtrl + t * t * y2;
+  const mainHangerTs = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+  const sideHangerTs = [0.35, 0.68];
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+      {!bare && (
+        <rect x={10} y={8} width={width - 20} height={height - 16} fill="rgba(9,14,24,0.88)" stroke="rgba(244,241,234,0.18)" strokeWidth={1.4} />
+      )}
+      {/* Animated vertical suspender hangers pulling downward from main cable to roadway deck */}
+      {mainHangerTs.map((t, idx) => {
+        const hx = lTowX + (rTowX - lTowX) * t;
+        const hy = quadY(t, topY, deckY + 26, topY);
+        return (
+          <line
+            key={`mh-${idx}`}
+            x1={hx}
+            y1={hy}
+            x2={hx}
+            y2={deckY}
+            stroke="#38BDF8"
+            strokeWidth={2.0}
+            strokeDasharray="10 6"
+            strokeDashoffset={frame * 1.8}
+            strokeOpacity={0.78}
+          />
+        );
+      })}
+      {sideHangerTs.map((t, idx) => {
+        const lx = lAncX + (lTowX - lAncX) * t;
+        const ly = quadY(t, deckY + 34, deckY - 12, topY);
+        const rx = rTowX + (rAncX - rTowX) * (1 - t);
+        const ry = quadY(1 - t, topY, deckY - 12, deckY + 34);
+        return (
+          <g key={`sh-${idx}`}>
+            <line x1={lx} y1={Math.min(ly, deckY)} x2={lx} y2={deckY} stroke="#38BDF8" strokeWidth={1.8} strokeOpacity={0.65} />
+            <line x1={rx} y1={Math.min(ry, deckY)} x2={rx} y2={deckY} stroke="#38BDF8" strokeWidth={1.8} strokeOpacity={0.65} />
+          </g>
+        );
+      })}
+      {/* Gravity anchorage blocks */}
+      <rect x={28} y={deckY + 12} width={76} height={74} fill="rgba(14,42,77,0.94)" stroke={accentColor} strokeWidth={2} />
+      <rect x={width - 104} y={deckY + 12} width={76} height={74} fill="rgba(14,42,77,0.94)" stroke={accentColor} strokeWidth={2} />
+      {/* 318m twin steel pylons under axial compression */}
+      <rect x={lTowX - 8} y={topY} width={16} height={deckY + 72 - topY} fill={EDITORIAL.signalCrimson} />
+      <rect x={rTowX - 8} y={topY} width={16} height={deckY + 72 - topY} fill={EDITORIAL.signalCrimson} />
+      {/* Suspended deck */}
+      <line x1={lAncX + 16} y1={deckY} x2={rAncX - 16} y2={deckY} stroke={EDITORIAL.boneWhite} strokeWidth={6} />
+      {/* Parabolic main cable with animated axial tension flow */}
+      <path d={cablePath} fill="none" stroke="rgba(244,241,234,0.34)" strokeWidth={6} />
+      <path d={cablePath} fill="none" stroke={accentColor} strokeWidth={3.5} strokeDasharray="22 14" strokeDashoffset={-frame * 3.8} />
+      <text x={width * 0.5} y={40} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={compact ? 12 : 14} fontWeight={700} letterSpacing={1.6}>
+        120,000T HORIZONTAL CABLE TENSION • 318M AXIAL COMPRESSION
+      </text>
+      <text x={width * 0.5} y={height - 22} textAnchor="middle" fill="rgba(244,241,234,0.88)" fontFamily={FONTS.mono} fontSize={compact ? 11 : 12.5} fontWeight={700}>
+        VERTICAL HANGERS → PARABOLIC CATENARY → 350,000T GRAVITY ANCHORAGES
+      </text>
+    </svg>
+  );
+};
+

@@ -113,5 +113,32 @@ test("v8 visual-first cinema kit exports BrollMontageReel, KineticPhraseSlam, Gu
     kitSrc.includes("const panelW = compact ? 276 : 316;"),
     "BoundaryLayerCoolingFlow panelW must preserve widened non-overflowing telemetry box",
   );
+  assert.ok(
+    kitSrc.includes("export const AeroelasticFlutterSim") &&
+      kitSrc.includes("export const CatenaryTensionLoadSim") &&
+      idxV6.includes("AeroelasticFlutterSim") &&
+      idxV6.includes("CatenaryTensionLoadSim"),
+    "v8 bridge structural simulators must be exported from MechanismSimKit and v6/index.ts",
+  );
+  // Regression guards from Ep12 Critic Round-1 SVG geometry & safe-zone audit
+  assert.ok(kitSrc.includes("const horizonBaseY = height - 80;"), "earth-curvature horizon must stay strictly above footer pill");
+  assert.ok(kitSrc.includes("const leftTeethY = [-62, -30, 2, 34];"), "thermal-breathe comb teeth must be staggered/interleaved without overlapping");
+  assert.ok(kitSrc.includes("const mainHangerTs =") && kitSrc.includes("const sideHangerTs ="), "catenary-load must render vertical suspender hangers");
+
+  const dlhSrc = fs.readFileSync(path.join(ROOT, "src", "components", "DepthLayeredHero.tsx"), "utf-8");
+  assert.ok(dlhSrc.includes("topOffsetPx?: number"), "DepthLayeredHero must support vertical topOffsetPx safe margin");
+
+  const t1Src = fs.readFileSync(path.join(ROOT, "src", "episodes", "ep12", "Ep12Teaser1Vertical.tsx"), "utf-8");
+  const t2Src = fs.readFileSync(path.join(ROOT, "src", "episodes", "ep12", "Ep12Teaser2Vertical.tsx"), "utf-8");
+  assert.ok(t1Src.includes("SAFE_9X16.right") && t2Src.includes("SAFE_9X16.right"), "Ep12 vertical teasers must enforce SAFE_9X16 right rail");
+  assert.equal(t1Src.includes("right: 152") || t2Src.includes("right: 152"), false, "Ep12 vertical teasers must not encroach on 175px right rail");
+  assert.ok(t2Src.includes("topOffsetPx={182}"), "Ep12Teaser2Vertical DepthLayeredHero must clear Reels/Shorts top safe zone");
+
+  for (let i = 1; i <= 6; i++) {
+    const chSrc = fs.readFileSync(path.join(ROOT, "src", "episodes", "ep12", `Ep12Chapter0${i}.tsx`), "utf-8");
+    const transitions = (chSrc.match(/<TransitionSeries\.Transition/g) || []).length;
+    assert.ok(transitions >= 4, `Ep12Chapter0${i} must have >= 4 distinct zero-blur transitions (got ${transitions})`);
+  }
 });
+
 

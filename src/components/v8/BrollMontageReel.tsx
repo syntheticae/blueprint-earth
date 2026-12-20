@@ -31,8 +31,8 @@ const MontageShotTile: React.FC<{
 }> = ({ clip, idx, vertical, cutFlash }) => {
   const frame = useCurrentFrame();
   const flashOp = cutFlash && idx > 0 ? interpolate(frame, [0, 4], [0.42, 0], CLAMP) : 0;
-  const stampOp = interpolate(frame, [4, 14], [0, 1], CLAMP);
-  const stampY = interpolate(frame, [4, 14], [18, 0], CLAMP);
+  const stampOp = idx === 0 ? 1 : interpolate(frame, [4, 14], [0, 1], CLAMP);
+  const stampY = idx === 0 ? 0 : interpolate(frame, [4, 14], [18, 0], CLAMP);
   const accent = clip.accent ?? EDITORIAL.oxidizedBrass;
   const textAccent = accent === EDITORIAL.signalCrimson ? EDITORIAL.crimsonText : accent;
 

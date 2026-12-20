@@ -35,6 +35,11 @@ export const DepthLayeredHero: React.FC<{
   topEyebrow?: string;
   topHeadline?: string;
   topAccentColor?: string;
+  topOffsetPx?: number;
+  topLeftPx?: number;
+  topRightPx?: number;
+  topHeadlineFontSize?: number;
+  topEyebrowFontSize?: number;
   fgWidthPx?: number;
   fgBottomPx?: number;
   fgLeftPx?: number;
@@ -54,6 +59,11 @@ export const DepthLayeredHero: React.FC<{
   topEyebrow,
   topHeadline,
   topAccentColor = EDITORIAL.signalCrimson,
+  topOffsetPx = 46,
+  topLeftPx = 0,
+  topRightPx = 0,
+  topHeadlineFontSize = 72,
+  topEyebrowFontSize = 32,
   fgWidthPx = 1280,
   fgBottomPx = -20,
   fgLeftPx,
@@ -203,9 +213,9 @@ export const DepthLayeredHero: React.FC<{
         <div
           style={{
             position: "absolute",
-            top: 46,
-            left: 0,
-            right: 0,
+            top: topOffsetPx,
+            left: topLeftPx,
+            right: topRightPx,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -219,7 +229,7 @@ export const DepthLayeredHero: React.FC<{
             <div
               style={{
                 fontFamily: FONTS.condensed,
-                fontSize: 72,
+                fontSize: topHeadlineFontSize,
                 fontWeight: 700,
                 letterSpacing: 3,
                 lineHeight: 0.96,
@@ -239,7 +249,7 @@ export const DepthLayeredHero: React.FC<{
               style={{
                 marginTop: 6,
                 fontFamily: FONTS.condensed,
-                fontSize: 32,
+                fontSize: topEyebrowFontSize,
                 fontWeight: 600,
                 letterSpacing: 5,
                 color: EDITORIAL.boneWhite,
