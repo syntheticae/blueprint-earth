@@ -120,7 +120,8 @@ export const ScaleComparator: React.FC<{
   title: string;
   items: { label: string; metric: string; ratio: number; highlight?: boolean }[];
   enterFrame?: number;
-}> = ({ title, items, enterFrame = 12 }) => {
+  width?: number | string;
+}> = ({ title, items, enterFrame = 12, width = 540 }) => {
   const frame = useCurrentFrame();
   return (
     <div
@@ -128,7 +129,8 @@ export const ScaleComparator: React.FC<{
         backgroundColor: "rgba(9, 13, 20, 0.86)",
         border: `1px solid rgba(244, 241, 234, 0.16)`,
         padding: "22px 26px",
-        width: 540,
+        width,
+        boxSizing: "border-box",
       }}
     >
       <div
@@ -156,6 +158,7 @@ export const ScaleComparator: React.FC<{
               style={{
                 display: "flex",
                 justifyContent: "space-between",
+                gap: 14,
                 fontFamily: FONTS.body,
                 fontSize: 16,
                 fontWeight: 700,
@@ -164,7 +167,7 @@ export const ScaleComparator: React.FC<{
               }}
             >
               <span>{it.label}</span>
-              <span style={{ fontFamily: FONTS.mono, color: it.highlight ? EDITORIAL.oxidizedBrass : EDITORIAL.boneWhite }}>
+              <span style={{ fontFamily: FONTS.mono, whiteSpace: "nowrap", color: it.highlight ? EDITORIAL.oxidizedBrass : EDITORIAL.boneWhite }}>
                 {it.metric}
               </span>
             </div>
@@ -194,6 +197,7 @@ export const StepMechanismStage: React.FC<{
   const { durationInFrames } = useVideoConfig();
   const perStep = Math.max(1, durationInFrames / Math.max(1, steps.length));
   const activeIdx = Math.min(steps.length - 1, Math.floor(frame / perStep));
+  const codeColor = accentColor === EDITORIAL.signalCrimson ? EDITORIAL.crimsonText : accentColor;
 
   return (
     <div
@@ -219,22 +223,22 @@ export const StepMechanismStage: React.FC<{
             key={st.code}
             style={{
               flex: 1,
-              backgroundColor: active ? "rgba(14, 42, 77, 0.92)" : "rgba(9, 13, 20, 0.78)",
-              borderTop: `3px solid ${active ? accentColor : "rgba(244, 241, 234, 0.2)"}`,
+              backgroundColor: active ? "rgba(14, 42, 77, 0.92)" : "rgba(9, 13, 20, 0.84)",
+              borderTop: `3px solid ${active ? accentColor : "rgba(244, 241, 234, 0.28)"}`,
               padding: "12px 16px",
-              opacity: active ? 1 : done ? 0.78 : 0.45,
+              opacity: active ? 1 : done ? 0.84 : 0.66,
             }}
           >
-            <div style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700, letterSpacing: 2, color: accentColor }}>
+            <div style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700, letterSpacing: 2, color: codeColor }}>
               {st.code}
             </div>
             <div style={{ fontFamily: FONTS.condensed, fontSize: 24, fontWeight: 700, color: EDITORIAL.boneWhite }}>
               {st.title}
             </div>
-            <div style={{ fontFamily: FONTS.body, fontSize: 13, color: "rgba(244, 241, 234, 0.82)", marginTop: 3 }}>
+            <div style={{ fontFamily: FONTS.body, fontSize: 13, color: "rgba(244, 241, 234, 0.86)", marginTop: 3 }}>
               {st.detail}
             </div>
-            <div style={{ marginTop: 8, height: 3, backgroundColor: "rgba(244, 241, 234, 0.14)" }}>
+            <div style={{ marginTop: 8, height: 3, backgroundColor: "rgba(244, 241, 234, 0.16)" }}>
               <div style={{ width: `${progress}%`, height: "100%", backgroundColor: accentColor }} />
             </div>
           </div>
@@ -711,6 +715,307 @@ export const PressureWaveTube: React.FC<{
       <text x={36} y={height - 10} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={11} letterSpacing={1.4}>
         {reliefDuctsOpen ? "250M PISTON-RELIEF DUCTS: EQUALIZING BOW AIR INTO TWIN RUNNING BORE" : "UNVENTED SINGLE BORE: COMPRESSED AIR PISTON SPIKES POWER DRAW"}
       </text>
+    </svg>
+  );
+};
+
+/**
+ * v7.4 OrbitalIlluminationArc: GPU-fast orbital & diurnal illumination geometry simulator.
+ * Supports:
+ *   - "diurnal": 29.53-Earth-day synodic rotation sweeping a base through 14.7 days of +120C sun
+ *     into 354 uninterrupted hours of -180C lunar night.
+ *   - "polar-grazing": 1.5-degree axial tilt grazing Shackleton Crater's 86%-lit rim while its
+ *     4.2 km crater abyss remains frozen at -230C in permanent shadow.
+ */
+export const OrbitalIlluminationArc: React.FC<{
+  width?: number;
+  height?: number;
+  mode: "diurnal" | "polar-grazing";
+  accentColor?: string;
+  nightColor?: string;
+}> = ({
+  width = 960,
+  height = 360,
+  mode,
+  accentColor = EDITORIAL.oxidizedBrass,
+  nightColor = EDITORIAL.signalCrimson,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const progress = interpolate(frame, [6, Math.max(48, durationInFrames - 18)], [0, 1], CLAMP);
+
+  if (mode === "diurnal") {
+    const compact = width < 900;
+    const panelW = compact ? 256 : 278;
+    const panelX = width - panelW - 14;
+    const cx = compact ? width * 0.39 : width * 0.43;
+    const cy = height * 0.56;
+    const r = Math.min(width * (compact ? 0.132 : 0.15), height * 0.31);
+    // Start at sunlit noon and rotate into deep night on right
+    const angle = Math.PI + progress * Math.PI * 1.45;
+    const baseX = cx + Math.cos(angle) * (r + 12);
+    const baseY = cy + Math.sin(angle) * (r + 12);
+    const inNight = Math.cos(angle) > 0;
+    const earthDay = progress * 29.53;
+    const tempC = inNight
+      ? Math.round(interpolate(Math.cos(angle), [0, 0.35, 1], [-10, -140, -180], CLAMP))
+      : Math.round(interpolate(-Math.cos(angle), [0, 0.5, 1], [15, 95, 120], CLAMP));
+    const statusColor = inNight ? nightColor : accentColor;
+
+    return (
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+        {/* Incoming parallel solar irradiance rays from left */}
+        {[-60, -30, 0, 30, 60].map((dy, idx) => (
+          <g key={idx}>
+            <line
+              x1={22}
+              y1={cy + dy}
+              x2={cx - r - 18}
+              y2={cy + dy}
+              stroke={accentColor}
+              strokeWidth={2.5}
+              strokeDasharray="14 10"
+              strokeDashoffset={-frame * 2.8}
+              strokeOpacity={0.78}
+            />
+          </g>
+        ))}
+        <text x={22} y={32} fill={accentColor} fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 13} fontWeight={700} letterSpacing={1.4}>
+          UNFILTERED SUN • 1,361 W/M²
+        </text>
+
+        {/* Lunar globe with sharp terminator split: sunlit left hemisphere vs pitch-black night hemisphere */}
+        <circle cx={cx} cy={cy} r={r} fill="rgba(22, 28, 38, 0.96)" stroke="rgba(244,241,234,0.3)" strokeWidth={2} />
+        <path
+          d={`M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} Z`}
+          fill="rgba(200, 155, 84, 0.24)"
+        />
+        {/* Night-side shadow cone */}
+        <rect x={cx} y={cy - r} width={Math.max(40, panelX - cx - 16)} height={r * 2} fill="rgba(6, 9, 15, 0.62)" />
+        <line x1={cx} y1={cy - r - 18} x2={cx} y2={cy + r + 18} stroke={nightColor} strokeWidth={2} strokeDasharray="6 6" />
+        <text x={cx} y={cy - r - 24} textAnchor="middle" fill={nightColor} fontFamily={FONTS.mono} fontSize={compact ? 10.5 : 12} fontWeight={700} letterSpacing={1.1}>
+          TERMINATOR (354 HR NIGHT)
+        </text>
+
+        {/* Orbiting surface base beacon */}
+        <circle cx={cx} cy={cy} r={r + 12} fill="none" stroke="rgba(244,241,234,0.16)" strokeWidth={1.5} strokeDasharray="4 6" />
+        <circle cx={baseX} cy={baseY} r={10} fill={statusColor} stroke={EDITORIAL.boneWhite} strokeWidth={2.5} />
+
+        {/* Live Telemetry Panel cleanly anchored inside right bound */}
+        <g transform={`translate(${panelX}, 44)`}>
+          <rect width={panelW} height={248} fill="rgba(9,13,20,0.94)" stroke={statusColor} strokeWidth={1.8} />
+          <text x={16} y={32} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={11} fontWeight={700} letterSpacing={1.6}>
+            SYNODIC CLOCK
+          </text>
+          <text x={16} y={66} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={compact ? 29 : 33} fontWeight={700}>
+            DAY {earthDay.toFixed(1)} / 29.5
+          </text>
+          <line x1={16} y1={84} x2={panelW - 16} y2={84} stroke="rgba(244,241,234,0.16)" />
+          <text x={16} y={114} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={11} fontWeight={700} letterSpacing={1.6}>
+            REGOLITH TEMP
+          </text>
+          <text x={16} y={154} fill={statusColor} fontFamily={FONTS.condensed} fontSize={compact ? 42 : 46} fontWeight={700}>
+            {tempC > 0 ? `+${tempC}°C` : `${tempC}°C`}
+          </text>
+          <text x={16} y={194} fill={statusColor} fontFamily={FONTS.mono} fontSize={12} fontWeight={700} letterSpacing={1.2}>
+            {inNight ? "SOLAR OUTPUT: 0 W" : "SOLAR ACTIVE: 100%"}
+          </text>
+          <text x={16} y={218} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={10.5} letterSpacing={0.8}>
+            {inNight ? "VACUUM FREEZE — NO AIR" : "DAYTIME THERMAL PEAK"}
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  // Polar-grazing mode (1.5-degree axial tilt across Shackleton Crater 21km wide x 4.2km deep)
+  const rimY = height * 0.44;
+  const floorY = height * 0.84;
+  const mastX = width * 0.28;
+  const sunOsc = Math.sin(frame * 0.055) * 14;
+  const eclipsePhase = progress > 0.72;
+  const beamColor = eclipsePhase ? nightColor : accentColor;
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+      {/* Grazing 1.5-degree sunlight beam skimming the rim */}
+      {!eclipsePhase && (
+        <polygon
+          points={`0,${rimY - 72 + sunOsc} ${width},${rimY - 12 + sunOsc} ${width},${rimY + 14} 0,${rimY - 6}`}
+          fill="rgba(200, 155, 84, 0.16)"
+        />
+      )}
+      <line
+        x1={16}
+        y1={rimY - 46 + sunOsc}
+        x2={width - 24}
+        y2={rimY + 6 + sunOsc}
+        stroke={beamColor}
+        strokeWidth={3}
+        strokeDasharray="16 10"
+        strokeDashoffset={-frame * 3}
+        strokeOpacity={eclipsePhase ? 0.55 : 0.92}
+      />
+
+      {/* Crater geological cross-section: sunlit rim left/right & pitch-black 4.2km permanently shadowed floor */}
+      <path
+        d={`M 0 ${rimY + 20} L ${mastX - 50} ${rimY} L ${mastX + 52} ${rimY} L ${width * 0.44} ${floorY} L ${width * 0.72} ${floorY} L ${width * 0.86} ${rimY + 8} L ${width} ${rimY + 24} L ${width} ${height} L 0 ${height} Z`}
+        fill="rgba(28, 34, 44, 0.96)"
+        stroke="rgba(244,241,234,0.34)"
+        strokeWidth={2}
+      />
+      {/* Permanently shadowed ice zone */}
+      <polygon
+        points={`${mastX + 52},${rimY} ${width * 0.44},${floorY} ${width * 0.72},${floorY} ${width * 0.86},${rimY + 8}`}
+        fill="rgba(6, 9, 15, 0.82)"
+      />
+      <rect x={width * 0.45} y={floorY - 10} width={width * 0.26} height={10} fill="#38BDF8" opacity={0.68} />
+
+      {/* 16m Vertical Roll-Out Solar Tower perched on sunlit Shackleton Rim */}
+      <g transform={`translate(${mastX}, ${rimY})`}>
+        <line x1={0} y1={0} x2={0} y2={-96} stroke={EDITORIAL.boneWhite} strokeWidth={4} />
+        <rect x={-16} y={-90} width={32} height={74} fill={EDITORIAL.blueprintNavy} stroke={beamColor} strokeWidth={2} />
+        <line x1={-18} y1={0} x2={18} y2={0} stroke={EDITORIAL.boneWhite} strokeWidth={3} />
+      </g>
+
+      {/* Labels */}
+      <text x={24} y={34} fill={beamColor} fontFamily={FONTS.mono} fontSize={width < 900 ? 12 : 14} fontWeight={700} letterSpacing={1.5}>
+        {eclipsePhase
+          ? "WINTER CRATER-RIM ECLIPSE • 100–160 HR BLACKOUT (0 W)"
+          : "1.5° AXIAL TILT • SHACKLETON RIM SUNLIGHT 86% / YEAR"}
+      </text>
+      <text x={mastX + 32} y={rimY - 62} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+        16M VERTICAL SOLAR TOWER
+      </text>
+      <text x={width * 0.58} y={floorY - 46} textAnchor="middle" fill="#38BDF8" fontFamily={FONTS.mono} fontSize={13} fontWeight={700} letterSpacing={1.5}>
+        PERMANENT SHADOW • -230°C
+      </text>
+      <text x={width * 0.58} y={floorY - 24} textAnchor="middle" fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={11}>
+        4.2 KM DEEP • TRAPPED WATER ICE
+      </text>
+    </svg>
+  );
+};
+
+/**
+ * v7.4 VacuumRadiatorFinArray: GPU-fast Stefan-Boltzmann (P = e*sigma*A*T^4) infrared heat
+ * rejection simulator proving why cooling a 40 kWe nuclear reactor in lunar vacuum requires
+ * towering 16-meter, 134 m^2 double-sided radiator wings.
+ */
+export const VacuumRadiatorFinArray: React.FC<{
+  width?: number;
+  height?: number;
+  thermalInputKw?: number;
+  electricalOutputKw?: number;
+  accentColor?: string;
+}> = ({
+  width = 960,
+  height = 380,
+  thermalInputKw = 160,
+  electricalOutputKw = 40,
+  accentColor = EDITORIAL.oxidizedBrass,
+}) => {
+  const frame = useCurrentFrame();
+  const rejectKw = Math.max(0, thermalInputKw - electricalOutputKw);
+  const compact = width < 900;
+  const cx = Math.round(width * (compact ? 0.30 : 0.33));
+  const panelX = Math.round(width * (compact ? 0.58 : 0.62));
+  const panelRightW = Math.max(220, width - panelX - 28);
+  const baseY = height - 42;
+  const wingTop = 40;
+  const wingH = baseY - wingTop - 68;
+  const wingW = compact ? 58 : 70;
+  const halfGap = compact ? 12 : 16;
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+      {/* Vacuum background indicator */}
+      <rect x={14} y={12} width={width - 28} height={height - 24} fill="rgba(9,13,20,0.90)" stroke="rgba(244,241,234,0.18)" strokeWidth={1.5} />
+
+      {/* Double-sided 16m radiator sails flanking central truss */}
+      <rect x={cx - halfGap - wingW} y={wingTop} width={wingW} height={wingH} fill="rgba(244,241,234,0.10)" stroke={EDITORIAL.boneWhite} strokeWidth={2} />
+      <rect x={cx + halfGap} y={wingTop} width={wingW} height={wingH} fill="rgba(244,241,234,0.10)" stroke={EDITORIAL.boneWhite} strokeWidth={2} />
+
+      {/* Internal hot coolant channels */}
+      {[-halfGap - wingW * 0.72, -halfGap - wingW * 0.28, halfGap + wingW * 0.28, halfGap + wingW * 0.72].map((dx, i) => (
+        <line
+          key={i}
+          x1={cx + dx}
+          y1={baseY - 68}
+          x2={cx + dx}
+          y2={wingTop + 8}
+          stroke={EDITORIAL.signalCrimson}
+          strokeWidth={4}
+          strokeDasharray="14 10"
+          strokeDashoffset={-frame * 3.4}
+          strokeOpacity={0.9}
+        />
+      ))}
+
+      {/* Compact uranium core + Stirling convertor drum at base (10x smaller than radiator!) */}
+      <rect x={cx - 38} y={baseY - 64} width={76} height={50} rx={4} fill={EDITORIAL.blueprintNavy} stroke={accentColor} strokeWidth={2.5} />
+      <text x={cx} y={baseY - 35} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+        40KW CORE
+      </text>
+      {/* Outrigger sled base */}
+      <line x1={cx - 88} y1={baseY} x2={cx + 88} y2={baseY} stroke={EDITORIAL.boneWhite} strokeWidth={3} />
+      <line x1={cx - 38} y1={baseY - 22} x2={cx - 82} y2={baseY} stroke={accentColor} strokeWidth={2.5} />
+      <line x1={cx + 38} y1={baseY - 22} x2={cx + 82} y2={baseY} stroke={accentColor} strokeWidth={2.5} />
+
+      {/* Animated Stefan-Boltzmann T^4 infrared wave fronts radiating left and right (strictly bounded clear of telemetry column!) */}
+      {[0, 1, 2, 3].map((idx) => {
+        const phase = (frame * 0.03 + idx * 0.25) % 1;
+        const maxDist = compact ? 64 : 88;
+        const dist = 12 + phase * maxDist;
+        const op = (1 - phase) * 0.88;
+        const outerEdge = halfGap + wingW + 6;
+        return (
+          <g key={idx} opacity={op}>
+            <path
+              d={`M ${cx - outerEdge - dist} ${wingTop + 26} Q ${cx - outerEdge - 14 - dist} ${wingTop + wingH / 2} ${cx - outerEdge - dist} ${wingTop + wingH - 26}`}
+              fill="none"
+              stroke={EDITORIAL.signalCrimson}
+              strokeWidth={3}
+            />
+            <path
+              d={`M ${cx + outerEdge + dist} ${wingTop + 26} Q ${cx + outerEdge + 14 + dist} ${wingTop + wingH / 2} ${cx + outerEdge + dist} ${wingTop + wingH - 26}`}
+              fill="none"
+              stroke={EDITORIAL.signalCrimson}
+              strokeWidth={3}
+            />
+          </g>
+        );
+      })}
+
+      {/* Right telemetry column — strictly separated from infrared arcs with generous right padding */}
+      <g transform={`translate(${panelX}, 46)`}>
+        <text x={0} y={18} fill={accentColor} fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 13} fontWeight={700} letterSpacing={1.5}>
+          STEFAN-BOLTZMANN LAW
+        </text>
+        <text x={0} y={54} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={compact ? 32 : 38} fontWeight={700}>
+          P = ε · σ · A · T⁴
+        </text>
+        <line x1={0} y1={70} x2={panelRightW} y2={70} stroke="rgba(244,241,234,0.18)" />
+        <text x={0} y={102} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={compact ? 11.5 : 12.5} fontWeight={700}>
+          THERMAL INPUT: {thermalInputKw} KWt
+        </text>
+        <text x={0} y={130} fill={accentColor} fontFamily={FONTS.mono} fontSize={compact ? 12 : 13} fontWeight={700}>
+          ELECTRIC OUT: {electricalOutputKw} KWe (25%)
+        </text>
+        <text x={0} y={158} fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={compact ? 12 : 13} fontWeight={700}>
+          VACUUM IR REJECT: {rejectKw} KWt
+        </text>
+        <line x1={0} y1={178} x2={panelRightW} y2={178} stroke="rgba(244,241,234,0.18)" />
+        <text x={0} y={212} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={compact ? 30 : 34} fontWeight={700}>
+          16M TALL • 134 M² SAIL
+        </text>
+        <text x={0} y={242} fill="rgba(244,241,234,0.76)" fontFamily={FONTS.mono} fontSize={compact ? 11 : 12}>
+          AIR CONVECTION: 0 W (VACUUM)
+        </text>
+        <text x={0} y={266} fill="rgba(244,241,234,0.76)" fontFamily={FONTS.mono} fontSize={compact ? 11 : 12}>
+          RADIATOR = 10X CORE HEIGHT
+        </text>
+      </g>
     </svg>
   );
 };

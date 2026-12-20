@@ -410,6 +410,30 @@ def _probe_video_stream(src: Path) -> dict[str, int]:
         return {"width": 0, "height": 0, "bitrateKbps": 0}
 
 
+def detect_strobe_flash_metrics(video_path: Path, jump_threshold: float = 14.0) -> dict[str, Any]:
+    """Measure frame-to-frame average luminance (YAVG) jumps so fast-strobing lamps are caught before render."""
+    try:
+        proc = subprocess.run(
+            [
+                "ffmpeg", "-hide_banner", "-v", "info",
+                "-i", str(video_path),
+                "-vf", "scale=160:-1,signalstats,metadata=mode=print:key=lavfi.signalstats.YAVG",
+                "-f", "null", "-",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        vals = [float(m) for m in re.findall(r"lavfi\.signalstats\.YAVG=([0-9]+(?:\.[0-9]+)?)", proc.stderr or "")]
+        if len(vals) < 2:
+            return {"strobeFlashes": 0, "maxLumaJump": 0.0}
+        diffs = [abs(vals[i] - vals[i - 1]) for i in range(1, len(vals))]
+        flashes = sum(1 for d in diffs if d >= jump_threshold)
+        return {"strobeFlashes": int(flashes), "maxLumaJump": round(max(diffs), 2)}
+    except Exception:
+        return {"strobeFlashes": 0, "maxLumaJump": 0.0}
+
+
 def trim_and_grade_clip(
     src: Path,
     dst: Path,
@@ -420,8 +444,9 @@ def trim_and_grade_clip(
     seamless_loop: bool = False,
     loop_fade_sec: float = 0.5,
     strict_hd: bool = True,
+    slow_mo: float = 1.0,
 ) -> dict[str, Any]:
-    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked editorial LUT & optional seamless loop."""
+    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked editorial LUT, optional slow-mo & seamless loop."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     src_info = _probe_video_stream(src)
     src_w, src_h = src_info["width"], src_info["height"]
@@ -442,26 +467,30 @@ def trim_and_grade_clip(
     clamped_dur = max(2.5, min(6.0, float(duration_sec)))
     safe_start = max(0.0, float(start_sec))
     fade = max(0.25, min(1.0, float(loop_fade_sec)))
+    speed = max(0.25, min(1.0, float(slow_mo)))
+    pts_filter = f"setpts={(1.0 / speed):.4f}*PTS," if speed < 0.999 else ""
     if vertical:
         scale_crop = "scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,crop=1080:1920"
     else:
         scale_crop = "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080"
     base_grade = (
-        f"{scale_crop},unsharp=5:5:0.35:3:3:0.0,fps=30,"
+        f"{pts_filter}{scale_crop},unsharp=5:5:0.35:3:3:0.0,fps=30,"
         "eq=contrast=1.10:saturation=0.72,format=yuv420p"
     )
     color_tags = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
 
     use_seamless = False
+    needed_src_dur = (clamped_dur + fade) * speed
     if seamless_loop and clamped_dur > fade * 2.5:
         src_dur = _probe_video_duration(src)
-        if src_dur is None or src_dur >= safe_start + clamped_dur + fade + 0.05:
+        if src_dur is None or src_dur >= safe_start + needed_src_dur + 0.05:
             use_seamless = True
 
     if use_seamless:
         # Crossfade-wrap [0..fade] onto [clamped_dur..clamped_dur+fade] so frame(D) === frame(0)
         offset = round(clamped_dur - fade, 3)
         read_dur = round(clamped_dur + fade, 3)
+        input_read_dur = round(read_dur * speed + 0.25, 2)
         fc = (
             f"[0:v]{base_grade},split[s1][s2];"
             f"[s1]trim=start={fade:.3f}:end={read_dur:.3f},setpts=PTS-STARTPTS[body];"
@@ -473,7 +502,7 @@ def trim_and_grade_clip(
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
             "-ss", f"{safe_start:.2f}",
             "-i", str(src),
-            "-t", f"{read_dur + 0.15:.2f}",
+            "-t", f"{input_read_dur:.2f}",
             "-an",
             "-filter_complex", fc,
             "-map", "[outv]",
@@ -490,9 +519,10 @@ def trim_and_grade_clip(
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
             "-ss", f"{safe_start:.2f}",
             "-i", str(src),
-            "-t", f"{clamped_dur:.2f}",
+            "-t", f"{round(clamped_dur * speed + 0.15, 2):.2f}",
             "-an",
             "-vf", vf,
+            "-t", f"{clamped_dur:.2f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
             "-profile:v", "high", "-pix_fmt", "yuv420p",
             "-r", "30", "-fps_mode", "cfr",
@@ -501,6 +531,7 @@ def trim_and_grade_clip(
         ]
     subprocess.run(cmd, check=True)
     out_info = _probe_video_stream(dst)
+    strobe = detect_strobe_flash_metrics(dst)
     return {
         "file": str(dst.relative_to(ROOT_DIR)).replace("\\", "/") if dst.is_relative_to(ROOT_DIR) else str(dst),
         "startSec": round(safe_start, 2),
@@ -512,7 +543,10 @@ def trim_and_grade_clip(
         "sourceHeight": src_h,
         "bitrateKbps": out_info["bitrateKbps"],
         "crf": crf,
+        "slowMo": round(speed, 2),
         "seamlessLoop": use_seamless,
+        "strobeFlashes": strobe["strobeFlashes"],
+        "maxLumaJump": strobe["maxLumaJump"],
         "sizeBytes": dst.stat().st_size,
     }
 
@@ -576,6 +610,7 @@ def run_trim_mode(
     selections_path: Path,
     max_mb: float = MAX_EPISODE_MB,
     default_seamless_loop: bool = False,
+    default_slow_mo: float = 1.0,
 ) -> Path:
     selections = json.loads(selections_path.read_text(encoding="utf-8"))
     if isinstance(selections, dict):
@@ -619,6 +654,7 @@ def run_trim_mode(
                     vertical=bool(sel.get("vertical", False)),
                     crf=crf,
                     seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
+                    slow_mo=float(sel.get("slowMo", default_slow_mo)),
                 )
                 staged_paths.append(dst_stage)
                 final_rel = f"public/media/{episode}/{out_name}"
@@ -665,6 +701,7 @@ def main() -> None:
     ap.add_argument("--selections", default="")
     ap.add_argument("--max-mb", type=float, default=MAX_EPISODE_MB)
     ap.add_argument("--seamless-loop", action="store_true", help="Crossfade-wrap 0.5s tail onto head for zero-seam looping")
+    ap.add_argument("--slow-mo", type=float, default=1.0, help="Optional slow-motion speed factor (0.25-1.0) to tame fast motion/strobe lamps")
     args = ap.parse_args()
     if args.mode == "search":
         if not args.queries:
@@ -673,7 +710,13 @@ def main() -> None:
     else:
         if not args.selections:
             raise SystemExit("--selections required for --mode trim")
-        run_trim_mode(args.episode, Path(args.selections), max_mb=args.max_mb, default_seamless_loop=args.seamless_loop)
+        run_trim_mode(
+            args.episode,
+            Path(args.selections),
+            max_mb=args.max_mb,
+            default_seamless_loop=args.seamless_loop,
+            default_slow_mo=args.slow_mo,
+        )
 
 
 if __name__ == "__main__":

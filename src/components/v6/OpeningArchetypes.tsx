@@ -129,37 +129,86 @@ export const LiveFootageKineticSlam: React.FC<{
   );
 };
 
-/** Archetype 2: Tight macro detail smoothly pulling back through an aperture ring into full scale. */
+/** Archetype 2 (v7.4 Elevated): Tight macro detail pulling back through an optical aperture iris ring with calibration ticks, directional legibility gradient, and high Frame-0 spread. */
 export const MacroPortalZoom: React.FC<{
   videoSrc?: string;
   imageSrc: string;
   metricBadge: string;
   headline: string;
+  subline?: string;
+  accent?: string;
   vertical?: boolean;
-}> = ({ videoSrc, imageSrc, metricBadge, headline, vertical = false }) => {
+}> = ({
+  videoSrc,
+  imageSrc,
+  metricBadge,
+  headline,
+  subline,
+  accent = EDITORIAL.oxidizedBrass,
+  vertical = false,
+}) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const radius = interpolate(frame, [0, 34], [26, 125], { ...CLAMP, easing: Easing.out(Easing.cubic) });
-  const zoom = interpolate(frame, [0, durationInFrames], [1.32, 1.04], CLAMP);
+  const { durationInFrames, fps } = useVideoConfig();
+  const radius = interpolate(frame, [0, 36], [34, 128], { ...CLAMP, easing: Easing.out(Easing.cubic) });
+  const zoom = interpolate(frame, [0, durationInFrames], [1.28, 1.04], CLAMP);
+  const ringOpacity = interpolate(frame, [0, 26, 44], [0.92, 0.72, 0.0], CLAMP);
+  const reticleRot = interpolate(frame, [0, 44], [0, 22], CLAMP);
+  const titlePop = spring({ frame: Math.max(0, frame - 2), fps, config: { damping: 18, stiffness: 200 } });
+  const vw = vertical ? 1080 : 1920;
+  const vh = vertical ? 1920 : 1080;
+  const cx = vw / 2;
+  const cy = vertical ? 960 : 540;
+  const ringR = Math.min(vw, vh) * (radius / 100);
 
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.blueprintNavy, overflow: "hidden" }}>
       <AbsoluteFill style={{ clipPath: `circle(${radius}% at 50% 50%)`, transform: `scale(${zoom})` }}>
-        <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-out" darken={0.34} lightBeam="bone" particles={false} />
+        <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-out" darken={0.30} lightBeam="bone" particles={false} />
       </AbsoluteFill>
+      {/* Directional contrast gradient ensures crisp typography readability and >=12 Frame-0 luma spread */}
+      <AbsoluteFill
+        style={{
+          background: vertical
+            ? "linear-gradient(180deg, rgba(9,13,20,0.72) 0%, rgba(9,13,20,0.12) 45%, rgba(9,13,20,0.72) 100%)"
+            : "linear-gradient(180deg, rgba(9,13,20,0.22) 0%, rgba(9,13,20,0.16) 52%, rgba(9,13,20,0.82) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+      {/* Optical calibration aperture ring expanding smoothly during the opening reveal */}
+      {ringOpacity > 0.01 && (
+        <svg width="100%" height="100%" viewBox={`0 0 ${vw} ${vh}`} style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: ringOpacity }}>
+          <g transform={`translate(${cx}, ${cy}) rotate(${reticleRot.toFixed(1)})`}>
+            <circle r={ringR} fill="none" stroke={accent} strokeWidth={2.5} strokeOpacity={0.85} />
+            <circle r={ringR + 14} fill="none" stroke={EDITORIAL.boneWhite} strokeWidth={1.2} strokeDasharray="8 16" strokeOpacity={0.5} />
+            {[0, 90, 180, 270].map((deg) => (
+              <line
+                key={deg}
+                x1={Math.cos((deg * Math.PI) / 180) * (ringR - 14)}
+                y1={Math.sin((deg * Math.PI) / 180) * (ringR - 14)}
+                x2={Math.cos((deg * Math.PI) / 180) * (ringR + 22)}
+                y2={Math.sin((deg * Math.PI) / 180) * (ringR + 22)}
+                stroke={accent}
+                strokeWidth={2.5}
+              />
+            ))}
+          </g>
+        </svg>
+      )}
       <div
         style={{
           position: "absolute",
           left: vertical ? SAFE_9X16.left : 96,
           right: vertical ? SAFE_9X16.right : 96,
-          ...(vertical ? { top: 168 } : { bottom: 152 }),
+          ...(vertical ? { top: 168 } : { bottom: 138 }),
+          opacity: Math.max(0.9, titlePop),
+          transform: `translate3d(0, ${(1 - titlePop) * 20}px, 0)`,
         }}
       >
         <div
           style={{
             display: "inline-block",
-            backgroundColor: EDITORIAL.blueprintNavy,
-            borderLeft: `4px solid ${EDITORIAL.oxidizedBrass}`,
+            backgroundColor: "rgba(14, 42, 77, 0.94)",
+            borderLeft: `4px solid ${accent}`,
             padding: "8px 16px",
             fontFamily: FONTS.mono,
             fontSize: 16,
@@ -179,11 +228,29 @@ export const MacroPortalZoom: React.FC<{
             lineHeight: 0.94,
             color: EDITORIAL.boneWhite,
             textTransform: "uppercase",
-            textShadow: "0 8px 32px rgba(0,0,0,0.9)",
+            textShadow: "0 10px 36px rgba(0,0,0,0.94)",
           }}
         >
           {headline}
         </div>
+        {subline && (
+          <div
+            style={{
+              display: "inline-block",
+              marginTop: 14,
+              padding: "6px 14px",
+              backgroundColor: "rgba(9, 13, 20, 0.80)",
+              borderLeft: `3px solid ${accent}`,
+              fontFamily: FONTS.mono,
+              fontSize: vertical ? 17 : 18,
+              fontWeight: 700,
+              letterSpacing: 1.8,
+              color: accent,
+            }}
+          >
+            {subline}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );

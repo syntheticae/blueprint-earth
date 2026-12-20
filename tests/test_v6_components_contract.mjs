@@ -71,12 +71,16 @@ test("v7.2+ MechanismSimKit exports ThermalGradientTube, LiveTelemetryWaveform, 
   assert.ok(kitSrc.includes("export const LiveTelemetryWaveform"), "Missing LiveTelemetryWaveform primitive");
   assert.ok(kitSrc.includes("export const GeologicalStrataCrossSection"), "Missing v7.3 GeologicalStrataCrossSection primitive");
   assert.ok(kitSrc.includes("export const PressureWaveTube"), "Missing v7.3 PressureWaveTube primitive");
+  assert.ok(kitSrc.includes("export const OrbitalIlluminationArc"), "Missing v7.4 OrbitalIlluminationArc primitive");
+  assert.ok(kitSrc.includes("export const VacuumRadiatorFinArray"), "Missing v7.4 VacuumRadiatorFinArray primitive");
   assert.ok(
     idxSrc.includes("ThermalGradientTube") &&
       idxSrc.includes("LiveTelemetryWaveform") &&
       idxSrc.includes("GeologicalStrataCrossSection") &&
-      idxSrc.includes("PressureWaveTube"),
-    "v6/index.ts must export v7.2+v7.3 primitives",
+      idxSrc.includes("PressureWaveTube") &&
+      idxSrc.includes("OrbitalIlluminationArc") &&
+      idxSrc.includes("VacuumRadiatorFinArray"),
+    "v6/index.ts must export v7.2+v7.3+v7.4 primitives",
   );
   assert.ok(rigSrc.includes('"slow-dolly"'), "CinemaCameraRig must support slow-dolly archival preset");
 });

@@ -13,6 +13,8 @@ export {
   LiveTelemetryWaveform,
   GeologicalStrataCrossSection,
   PressureWaveTube,
+  OrbitalIlluminationArc,
+  VacuumRadiatorFinArray,
 } from "./MechanismSimKit";
 export type { StrataLayer } from "./MechanismSimKit";
 
