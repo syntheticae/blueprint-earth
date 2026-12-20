@@ -248,29 +248,56 @@ def _synthesize_gemini_tts_once(
     model: str,
     vertex_mode: bool,
 ) -> tuple[bytes, str]:
-    client = _build_client(api_key, vertex_mode=vertex_mode)
     if not vertex_mode:
-        interaction = client.interactions.create(
-            model=model,
-            input=[
-                {
-                    "type": "user_input",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": text,
-                            "annotations": [{"type": "speech_metadata", "style": style}],
-                        }
-                    ],
-                }
-            ],
-            response_format={"type": "audio"},
-            generation_config={"speech_config": [{"voice": voice}]},
+        import urllib.error
+        import urllib.request
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/interactions?key={api_key}"
+        payload = json.dumps(
+            {
+                "model": model,
+                "input": [
+                    {
+                        "type": "user_input",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": text,
+                                "annotations": [{"type": "speech_metadata", "style": style}],
+                            }
+                        ],
+                    }
+                ],
+                "response_format": {"type": "audio"},
+                "generation_config": {"speech_config": [{"voice": voice}]},
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
         )
-        extracted = _extract_audio_bytes(interaction)
-        if not extracted:
-            raise RuntimeError(f"Gemini TTS returned no audio payload (status={getattr(interaction, 'status', None)})")
-        return extracted
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as he:
+            err_body = he.read().decode("utf-8", errors="replace")[:400]
+            raise RuntimeError(f"HTTP {he.code}: {err_body}") from he
+
+        out_audio = data.get("output_audio")
+        if isinstance(out_audio, dict) and out_audio.get("data"):
+            raw = out_audio["data"]
+            return base64.b64decode(raw), out_audio.get("mime_type") or "audio/wav"
+        for step in data.get("steps") or []:
+            if step.get("type") != "model_output":
+                continue
+            for item in step.get("content") or []:
+                if item.get("type") == "audio" and item.get("data"):
+                    return base64.b64decode(item["data"]), item.get("mime_type") or "audio/wav"
+        raise RuntimeError(f"Gemini TTS returned no audio payload (status={data.get('status')})")
+
+    client = _build_client(api_key, vertex_mode=vertex_mode)
 
     # Vertex Express Mode fallback via generate_content AUDIO modality if Interactions is unavailable
     from google.genai import types
@@ -513,12 +540,14 @@ def synthesize_segment(
         modes_to_try = [state["vertex_mode"]] if state.get("vertex_mode") is not None else [False, True]
         start_idx = int(state.get("rr_index", 0)) % len(keys)
         ordered_indices = [(start_idx + offset) % len(keys) for offset in range(len(keys))]
-        for idx in ordered_indices:
-            api_key = keys[idx]
-            key_id = f"acct_{idx + 1}"
-            if state["exhausted"].get(key_id):
-                continue
-            for model in (primary_model, secondary_model):
+        for model in (primary_model, secondary_model):
+            is_primary = model == primary_model
+            for idx in ordered_indices:
+                api_key = keys[idx]
+                key_id = f"acct_{idx + 1}"
+                model_key = f"{key_id}:{model}"
+                if (is_primary and state.get("exhausted", {}).get(key_id)) or state.get("exhaustedModels", {}).get(model_key):
+                    continue
                 for vmode in modes_to_try:
                     try:
                         audio_bytes, mime = _synthesize_gemini_tts_once(
@@ -538,7 +567,10 @@ def synthesize_segment(
                         def _record_success(st: dict[str, Any]) -> None:
                             st["vertex_mode"] = bool(vmode)
                             st["rr_index"] = (idx + 1) % len(keys)
-                            st.setdefault("calls", {})[key_id] = int(st.get("calls", {}).get(key_id, 0)) + 1
+                            if is_primary:
+                                st.setdefault("calls", {})[key_id] = int(st.get("calls", {}).get(key_id, 0)) + 1
+                            else:
+                                st.setdefault("fallbackCalls", {})[key_id] = int(st.get("fallbackCalls", {}).get(key_id, 0)) + 1
 
                         state = _update_quota_state(_record_success)
                         words = align_words_with_transcribe(dst_wav, clean_text, dur)
@@ -561,14 +593,14 @@ def synthesize_segment(
                         low = err_str.lower()
                         if "429" in low or "resource_exhausted" in low or "quota" in low:
                             def _record_exhausted(st: dict[str, Any]) -> None:
-                                st.setdefault("exhausted", {})[key_id] = True
+                                if is_primary:
+                                    st.setdefault("exhausted", {})[key_id] = True
+                                st.setdefault("exhaustedModels", {})[model_key] = True
 
                             state = _update_quota_state(_record_exhausted)
                             break
                         if "api key not valid" in low or "invalid_argument" in low or "permission_denied" in low:
                             continue
-                if state["exhausted"].get(key_id):
-                    break
 
     # Automatic edge-tts fallback
     edge_voice = (

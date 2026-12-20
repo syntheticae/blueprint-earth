@@ -11,7 +11,10 @@ export {
   StepMechanismStage,
   ThermalGradientTube,
   LiveTelemetryWaveform,
+  GeologicalStrataCrossSection,
+  PressureWaveTube,
 } from "./MechanismSimKit";
+export type { StrataLayer } from "./MechanismSimKit";
 
 export {
   OPENING_ARCHETYPES,

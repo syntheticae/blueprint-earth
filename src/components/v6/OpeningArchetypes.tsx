@@ -26,53 +26,104 @@ export const OPENING_ARCHETYPES = [
 
 export type OpeningArchetypeName = (typeof OPENING_ARCHETYPES)[number];
 
-/** Archetype 1: Moving HD B-roll + punchy kinetic words slamming in on bass hit. */
+/** Archetype 1 (v7.3 Elevated): Moving HD/4K B-roll + punchy kinetic words slamming in on bass hit with architectural hairline rule & bottom-safe readability gradient. */
 export const LiveFootageKineticSlam: React.FC<{
   videoSrc?: string;
   imageSrc: string;
   eyebrow: string;
   lines: string[];
+  subline?: string;
   accent?: string;
   vertical?: boolean;
-}> = ({ videoSrc, imageSrc, eyebrow, lines, accent = EDITORIAL.oxidizedBrass, vertical = false }) => {
+}> = ({ videoSrc, imageSrc, eyebrow, lines, subline, accent = EDITORIAL.oxidizedBrass, vertical = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const ruleGrow = interpolate(frame, [0, 20], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
 
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
-      <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="tension-push" darken={0.38} lightBeam="none" particles={false} />
+      <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="tension-push" darken={0.32} lightBeam="none" particles={false} />
+      {/* Directional contrast gradient guarantees high Frame-0 luma spread and razor-sharp text legibility without washing out 4K footage */}
+      <AbsoluteFill
+        style={{
+          background: vertical
+            ? "linear-gradient(180deg, rgba(9,13,20,0.68) 0%, rgba(9,13,20,0.18) 46%, rgba(9,13,20,0.74) 100%)"
+            : "linear-gradient(90deg, rgba(9,13,20,0.74) 0%, rgba(9,13,20,0.22) 58%, rgba(9,13,20,0.34) 100%)",
+          pointerEvents: "none",
+        }}
+      />
       <div
         style={{
           position: "absolute",
           left: vertical ? SAFE_9X16.left : 96,
           right: vertical ? SAFE_9X16.right : 120,
-          top: vertical ? 210 : 190,
+          top: vertical ? 200 : 184,
         }}
       >
-        <div style={{ fontFamily: FONTS.mono, fontSize: vertical ? 18 : 16, fontWeight: 700, letterSpacing: 4, color: accent, marginBottom: 14 }}>
+        <div
+          style={{
+            display: "inline-block",
+            backgroundColor: "rgba(14, 42, 77, 0.90)",
+            borderLeft: `4px solid ${accent}`,
+            padding: "6px 14px",
+            fontFamily: FONTS.mono,
+            fontSize: vertical ? 17 : 15,
+            fontWeight: 700,
+            letterSpacing: 3.6,
+            color: EDITORIAL.boneWhite,
+            marginBottom: 14,
+          }}
+        >
           {eyebrow}
         </div>
+        <div
+          style={{
+            width: `${Math.round(ruleGrow * (vertical ? 240 : 340))}px`,
+            height: 2,
+            backgroundColor: accent,
+            marginBottom: 14,
+            opacity: 0.9,
+          }}
+        />
         {lines.map((line, idx) => {
-          const hit = spring({ frame: Math.max(0, frame - idx * 7), fps, config: { damping: 16, stiffness: 220 } });
+          const hit = spring({ frame: Math.max(0, frame - idx * 6), fps, config: { damping: 16, stiffness: 220 } });
           return (
             <div
               key={idx}
               style={{
                 fontFamily: FONTS.condensed,
-                fontSize: vertical ? 92 : 112,
+                fontSize: vertical ? 90 : 114,
                 fontWeight: 700,
                 lineHeight: 0.92,
                 color: EDITORIAL.boneWhite,
                 textTransform: "uppercase",
-                opacity: hit,
-                transform: `translate3d(0, ${(1 - hit) * 34}px, 0) scale(${0.94 + hit * 0.06})`,
-                textShadow: "0 10px 34px rgba(0, 0, 0, 0.9)",
+                opacity: Math.max(idx === 0 ? 0.92 : 0, hit),
+                transform: `translate3d(0, ${(1 - hit) * 30}px, 0) scale(${0.95 + hit * 0.05})`,
+                textShadow: "0 10px 34px rgba(0, 0, 0, 0.92)",
               }}
             >
               {line}
             </div>
           );
         })}
+        {subline && (
+          <div
+            style={{
+              display: "inline-block",
+              marginTop: 16,
+              padding: "6px 14px",
+              backgroundColor: "rgba(9, 13, 20, 0.78)",
+              borderLeft: `3px solid ${accent}`,
+              fontFamily: FONTS.mono,
+              fontSize: vertical ? 17 : 18,
+              fontWeight: 700,
+              letterSpacing: 1.8,
+              color: accent,
+            }}
+          >
+            {subline}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );
@@ -309,10 +360,10 @@ export const BlueprintUnfoldStage: React.FC<{
   const vh = vertical ? 1920 : 1080;
   const paths = schematicPaths && schematicPaths.length > 0 ? schematicPaths : [schematicPath];
 
-  // Frame 0 ALREADY shows living 4K B-roll under blueprint tint (0.48 -> 0.94) for instant scroll-stop retention
+  // Frame 0 ALREADY shows living 4K B-roll under blueprint tint (0.64 -> 0.94) for instant scroll-stop retention & high luma spread (>= 6)
   const unfold = interpolate(frame, [0, 44], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
-  const footageOpacity = interpolate(unfold, [0, 1], [0.52, 0.94], CLAMP);
-  const blueprintTintOpacity = interpolate(unfold, [0, 0.65, 1], [0.56, 0.28, 0.10], CLAMP);
+  const footageOpacity = interpolate(unfold, [0, 1], [0.64, 0.94], CLAMP);
+  const blueprintTintOpacity = interpolate(unfold, [0, 0.65, 1], [0.42, 0.24, 0.10], CLAMP);
   const scanX = interpolate(frame, [4, 42], [-6, 106], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
   const strokeOff = interpolate(frame, [0, 34], [1400, 0], { ...CLAMP, easing: Easing.out(Easing.cubic) });
   const titlePop = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 18, stiffness: 190 } });

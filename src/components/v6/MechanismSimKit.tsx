@@ -376,7 +376,7 @@ export const LiveTelemetryWaveform: React.FC<{
   const padB = 22;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
-  const maxVal = Math.max(...samples, threshold ?? 0, 1) * 1.12;
+  const maxVal = Math.max(...samples, threshold ?? 0, 1) * 1.24;
   const minVal = Math.min(...samples, 0);
   const span = Math.max(0.001, maxVal - minVal);
 
@@ -448,7 +448,7 @@ export const LiveTelemetryWaveform: React.FC<{
             {thresholdLabel && (
               <text
                 x={width - padR - 4}
-                y={Math.max(padT + 12, threshY - 5)}
+                y={threshY - padT < 20 ? threshY + 14 : threshY - 6}
                 textAnchor="end"
                 fill={EDITORIAL.signalCrimson}
                 fontFamily={FONTS.mono}
@@ -464,5 +464,253 @@ export const LiveTelemetryWaveform: React.FC<{
         <circle cx={lastPt[0]} cy={lastPt[1]} r={5} fill={traceColor} />
       </svg>
     </div>
+  );
+};
+
+/**
+ * v7.3 GeologicalStrataCrossSection: GPU-fast animated subterranean/seabed stratigraphy
+ * cutaway showing stacked geological rock layers, hydrostatic head markers, and a live
+ * animated bore/conduit trajectory (e.g., TBM following impermeable Chalk Marl under sea).
+ */
+export interface StrataLayer {
+  name: string;
+  detail?: string;
+  color: string;
+  topY: number;
+  bottomY: number;
+  /** Optional smooth SVG boundary wave amplitude in px (default 0 for flat horizon). */
+  waveAmp?: number;
+  hatched?: boolean;
+}
+
+export const GeologicalStrataCrossSection: React.FC<{
+  width?: number;
+  height?: number;
+  layers: StrataLayer[];
+  borePath: string;
+  boreColor?: string;
+  boreLabel?: string;
+  showCutterhead?: boolean;
+  enterFrame?: number;
+  boreDurationFrames?: number;
+}> = ({
+  width = 1120,
+  height = 460,
+  layers,
+  borePath,
+  boreColor = EDITORIAL.oxidizedBrass,
+  boreLabel,
+  showCutterhead = true,
+  enterFrame = 6,
+  boreDurationFrames = 90,
+}) => {
+  const frame = useCurrentFrame();
+  const boreProg = interpolate(frame, [enterFrame, enterFrame + boreDurationFrames], [0.06, 1], {
+    ...CLAMP,
+    easing: Easing.inOut(Easing.cubic),
+  });
+  const bounds = parseSvgPathEndpoints(borePath);
+  const headX = bounds.x1 + (bounds.x2 - bounds.x1) * boreProg;
+  const headY = bounds.y1 + (bounds.y2 - bounds.y1) * boreProg;
+  const spinDeg = (frame * 9) % 360;
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block" }}>
+      <defs>
+        <pattern id="strata-hatch-v73" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="14" stroke={EDITORIAL.boneWhite} strokeOpacity="0.12" strokeWidth="1.5" />
+        </pattern>
+      </defs>
+      {layers.map((layer, idx) => {
+        const amp = layer.waveAmp ?? 0;
+        const d =
+          amp > 0
+            ? `M 0 ${layer.topY} Q ${width * 0.25} ${layer.topY - amp} ${width * 0.5} ${layer.topY} T ${width} ${layer.topY} L ${width} ${layer.bottomY} L 0 ${layer.bottomY} Z`
+            : `M 0 ${layer.topY} L ${width} ${layer.topY} L ${width} ${layer.bottomY} L 0 ${layer.bottomY} Z`;
+        const midY = (layer.topY + layer.bottomY) / 2;
+        return (
+          <g key={`${layer.name}-${idx}`}>
+            <path d={d} fill={layer.color} />
+            {layer.hatched && <path d={d} fill="url(#strata-hatch-v73)" />}
+            <line x1={0} y1={layer.topY} x2={width} y2={layer.topY} stroke="rgba(244,241,234,0.22)" strokeWidth={1.2} />
+            <text
+              x={22}
+              y={midY - (layer.detail ? 4 : -5)}
+              fill={EDITORIAL.boneWhite}
+              fontFamily={FONTS.mono}
+              fontSize={13}
+              fontWeight={700}
+              letterSpacing={1.6}
+            >
+              {layer.name}
+            </text>
+            {layer.detail && (
+              <text
+                x={22}
+                y={midY + 14}
+                fill="rgba(244,241,234,0.74)"
+                fontFamily={FONTS.mono}
+                fontSize={11}
+                letterSpacing={1}
+              >
+                {layer.detail}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {/* Planned alignment dashed centerline */}
+      <path d={borePath} fill="none" stroke="rgba(244,241,234,0.34)" strokeWidth={2} strokeDasharray="8 8" />
+      {/* Excavated lined bore */}
+      <path
+        d={borePath}
+        fill="none"
+        stroke={EDITORIAL.obsidian}
+        strokeWidth={18}
+        strokeDasharray={1800}
+        strokeDashoffset={Math.max(0, 1800 * (1 - boreProg))}
+        strokeLinecap="round"
+      />
+      <path
+        d={borePath}
+        fill="none"
+        stroke={boreColor}
+        strokeWidth={6}
+        strokeDasharray={1800}
+        strokeDashoffset={Math.max(0, 1800 * (1 - boreProg))}
+        strokeLinecap="round"
+      />
+      {showCutterhead && (
+        <g transform={`translate(${headX.toFixed(1)}, ${headY.toFixed(1)})`}>
+          <circle r={16} fill={EDITORIAL.blueprintNavy} stroke={boreColor} strokeWidth={3} />
+          <g transform={`rotate(${spinDeg})`}>
+            <line x1={-11} y1={0} x2={11} y2={0} stroke={EDITORIAL.boneWhite} strokeWidth={2.5} />
+            <line x1={0} y1={-11} x2={0} y2={11} stroke={EDITORIAL.boneWhite} strokeWidth={2.5} />
+          </g>
+        </g>
+      )}
+      {boreLabel && (
+        <text
+          x={Math.min(width - 24, Math.max(24, headX))}
+          y={Math.max(26, headY - 26)}
+          textAnchor="middle"
+          fill={boreColor}
+          fontFamily={FONTS.mono}
+          fontSize={13}
+          fontWeight={700}
+          letterSpacing={1.4}
+        >
+          {boreLabel}
+        </text>
+      )}
+    </svg>
+  );
+};
+
+/**
+ * v7.3 PressureWaveTube: GPU-fast aerodynamic piston-effect & pressure-relief duct simulator.
+ * Animates a moving vehicle/piston pushing a bow compression wave down a confined bore,
+ * optionally venting high-pressure air through cross-ducts into an adjacent relief bore.
+ */
+export const PressureWaveTube: React.FC<{
+  width?: number;
+  height?: number;
+  reliefDuctsOpen: boolean;
+  trainSpeedLabel?: string;
+  pressureLabel?: string;
+  accentColor?: string;
+}> = ({
+  width = 960,
+  height = 250,
+  reliefDuctsOpen,
+  trainSpeedLabel = "160 KM/H",
+  pressureLabel,
+  accentColor = EDITORIAL.oxidizedBrass,
+}) => {
+  const frame = useCurrentFrame();
+  const cycle = (frame % 120) / 120;
+  const trainX = 76 + cycle * (width - 280);
+  const topY = 68;
+  const botY = 184;
+  const ductXs = [240, 460, 680];
+  const waveColor = reliefDuctsOpen ? accentColor : EDITORIAL.signalCrimson;
+  const resolvedPressure = pressureLabel ?? (reliefDuctsOpen ? "RELIEF OPEN: -30% DRAG" : "SEALED BORE: +4.2 KPA WALL");
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block" }}>
+      {/* Twin running tunnels */}
+      <rect x={24} y={topY - 26} width={width - 48} height={52} rx={6} fill="rgba(9,13,20,0.90)" stroke="rgba(244,241,234,0.28)" strokeWidth={2} />
+      <rect x={24} y={botY - 26} width={width - 48} height={52} rx={6} fill="rgba(9,13,20,0.84)" stroke="rgba(244,241,234,0.22)" strokeWidth={2} />
+      {/* Overhead piston-relief ducts connecting twin running tunnels */}
+      {ductXs.map((dx, i) => {
+        const active = reliefDuctsOpen && trainX + 120 > dx - 40 && trainX < dx + 120;
+        return (
+          <g key={i}>
+            <rect
+              x={dx - 11}
+              y={topY + 24}
+              width={22}
+              height={botY - topY - 48}
+              fill={reliefDuctsOpen ? "rgba(14, 42, 77, 0.92)" : "rgba(30, 36, 46, 0.45)"}
+              stroke={active ? accentColor : "rgba(244,241,234,0.25)"}
+              strokeWidth={active ? 2.5 : 1.5}
+              strokeDasharray={reliefDuctsOpen ? undefined : "4 4"}
+            />
+            {active && (
+              <path
+                d={`M ${dx} ${topY + 26} L ${dx} ${botY - 24}`}
+                fill="none"
+                stroke={accentColor}
+                strokeWidth={5}
+                strokeDasharray="10 8"
+                strokeDashoffset={-frame * 4}
+              />
+            )}
+          </g>
+        );
+      })}
+      {/* Bow compression wave rings in front of moving train nose */}
+      {[1, 2, 3].map((ring) => {
+        const offset = ring * (reliefDuctsOpen ? 22 : 30);
+        const arcX = Math.min(width - 40, trainX + 132 + offset);
+        const op = Math.max(0.15, (1 - ring * 0.24) * (reliefDuctsOpen ? 0.58 : 0.96));
+        return (
+          <path
+            key={ring}
+            d={`M ${arcX} ${topY - 20} Q ${arcX + 16} ${topY} ${arcX} ${topY + 20}`}
+            fill="none"
+            stroke={waveColor}
+            strokeWidth={reliefDuctsOpen ? 3 : 5}
+            strokeOpacity={op}
+          />
+        );
+      })}
+      {/* High-speed shuttle body */}
+      <g transform={`translate(${trainX.toFixed(1)}, ${topY - 15})`}>
+        <path d="M 0 4 L 116 4 L 136 15 L 116 26 L 0 26 Z" fill={EDITORIAL.boneWhite} stroke={EDITORIAL.blueprintNavy} strokeWidth={2} />
+        <rect x={14} y={9} width={86} height={6} fill={EDITORIAL.blueprintNavy} />
+        <text x={8} y={-18} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={11} fontWeight={700} letterSpacing={1.4}>
+          {trainSpeedLabel}
+        </text>
+      </g>
+      {/* Relief return flow along lower tunnel when ducts are open */}
+      {reliefDuctsOpen && (
+        <path
+          d={`M ${width - 60} ${botY} L 60 ${botY}`}
+          fill="none"
+          stroke={accentColor}
+          strokeWidth={4}
+          strokeDasharray="14 12"
+          strokeDashoffset={-frame * 4.5}
+          strokeOpacity={0.85}
+        />
+      )}
+      <text x={36} y={20} fill={waveColor} fontFamily={FONTS.mono} fontSize={13} fontWeight={700} letterSpacing={1.8}>
+        {resolvedPressure}
+      </text>
+      <text x={36} y={height - 10} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={11} letterSpacing={1.4}>
+        {reliefDuctsOpen ? "250M PISTON-RELIEF DUCTS: EQUALIZING BOW AIR INTO TWIN RUNNING BORE" : "UNVENTED SINGLE BORE: COMPRESSED AIR PISTON SPIKES POWER DRAW"}
+      </text>
+    </svg>
   );
 };

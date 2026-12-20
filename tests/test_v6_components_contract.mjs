@@ -58,16 +58,25 @@ test("OpeningArchetypes respects SAFE_9X16 right-rail margin on vertical layouts
   assert.equal(src.includes("right: vertical ? 110"), false, "Must not encroach on 175px Reels/Shorts right rail");
   // v7.2 BlueprintUnfoldStage vertical safe-zone + Frame-0 live footage check
   assert.ok(src.includes("schematicPaths?: string[]"), "BlueprintUnfoldStage must support multi-path schematics");
-  assert.ok(src.includes("interpolate(unfold, [0, 1], [0.52, 0.94]"), "BlueprintUnfoldStage must reveal live B-roll from Frame 0");
+  assert.ok(src.includes("interpolate(unfold, [0, 1], [0.64, 0.94]"), "BlueprintUnfoldStage must reveal live B-roll from Frame 0 with high luma spread");
+  assert.ok(src.includes("subline?: string"), "v7.3 LiveFootageKineticSlam must support architectural subline");
 });
 
-test("v7.2 MechanismSimKit exports ThermalGradientTube and LiveTelemetryWaveform & CinemaCameraRig adds slow-dolly", () => {
+test("v7.2+ MechanismSimKit exports ThermalGradientTube, LiveTelemetryWaveform, GeologicalStrataCrossSection, PressureWaveTube & CinemaCameraRig adds slow-dolly", () => {
   const kitSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "MechanismSimKit.tsx"), "utf-8");
   const idxSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "index.ts"), "utf-8");
   const rigSrc = fs.readFileSync(path.join(ROOT, "src", "components", "CinemaCameraRig.tsx"), "utf-8");
   assert.ok(kitSrc.includes("export const ThermalGradientTube"), "Missing ThermalGradientTube primitive");
   assert.ok(kitSrc.includes('gradientUnits="userSpaceOnUse"'), "ThermalGradientTube must use userSpaceOnUse so straight horizontal/vertical pipes render");
   assert.ok(kitSrc.includes("export const LiveTelemetryWaveform"), "Missing LiveTelemetryWaveform primitive");
-  assert.ok(idxSrc.includes("ThermalGradientTube") && idxSrc.includes("LiveTelemetryWaveform"), "v6/index.ts must export v7.2 primitives");
+  assert.ok(kitSrc.includes("export const GeologicalStrataCrossSection"), "Missing v7.3 GeologicalStrataCrossSection primitive");
+  assert.ok(kitSrc.includes("export const PressureWaveTube"), "Missing v7.3 PressureWaveTube primitive");
+  assert.ok(
+    idxSrc.includes("ThermalGradientTube") &&
+      idxSrc.includes("LiveTelemetryWaveform") &&
+      idxSrc.includes("GeologicalStrataCrossSection") &&
+      idxSrc.includes("PressureWaveTube"),
+    "v6/index.ts must export v7.2+v7.3 primitives",
+  );
   assert.ok(rigSrc.includes('"slow-dolly"'), "CinemaCameraRig must support slow-dolly archival preset");
 });
