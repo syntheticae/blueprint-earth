@@ -113,6 +113,12 @@ class TestV6Governance(unittest.TestCase):
             "workflows/produce_episode.py",
             "workflows/produce_batch.py",
             "scripts/topic_scout_v2.py",
+            "scripts/artifact-crypto.js",
+            "scripts/sync-to-laptop.js",
+            "scripts/sync-sheet-episode.js",
+            "scripts/next-remote-prompt.js",
+            "BlueprintEarth_Sync.bat",
+            ".github/workflows/render-episode.yml",
         ):
             txt = (ROOT / rel).read_text(encoding="utf-8")
             for label, rx in forbidden_patterns:

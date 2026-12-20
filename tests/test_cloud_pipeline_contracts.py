@@ -48,6 +48,23 @@ class TestCloudPipelineContracts(unittest.TestCase):
         self.assertIn("blueprint-${{ inputs.episode }}-final-16x9-${{ github.run_id }}", wf)
         self.assertIn("blueprint-${{ inputs.episode }}-final-teasers-${{ github.run_id }}", wf)
 
+        # v7.4 Encrypted public-repo relay invariants: preflight gate, AES-256-GCM, 1-day retention, split proofs, chunk cleanup
+        self.assertIn("node scripts/preflight-public-repo.js", wf)
+        self.assertIn("scripts/artifact-crypto.js", wf)
+        self.assertIn("secrets.ARTIFACT_PASSPHRASE", wf)
+        self.assertIn("blueprint-${{ inputs.episode }}-proof-16x9-${{ github.run_id }}", wf)
+        self.assertIn("blueprint-${{ inputs.episode }}-proof-teasers-${{ github.run_id }}", wf)
+        self.assertIn("cleanup-chunks:", wf)
+        self.assertNotIn("retention-days: 14", wf)
+        self.assertNotIn("retention-days: 3", wf)
+        self.assertIn("retention-days: 1", wf)
+
+    def test_pull_cloud_artifacts_supports_proof_only_and_keep_cloud(self) -> None:
+        src = (ROOT / "scripts" / "pull_cloud_artifacts.py").read_text(encoding="utf-8")
+        self.assertIn("--proof-only", src)
+        self.assertIn("--keep-cloud", src)
+        self.assertIn("artifact-crypto.js", src)
+
     def test_master_v5_singlepass_accepts_x264_preset_flag(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "master_v5_singlepass.py"), "--help"],

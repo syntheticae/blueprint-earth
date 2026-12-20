@@ -1,18 +1,18 @@
-name: Blueprint Earth — Parallel Cloud Render Farm (v7 Public)
+name: Blueprint Earth — Parallel Cloud Render Farm (v7.4 Encrypted Public)
 
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Episode ID (e.g. ep06)"
+        description: "Episode ID (e.g. ep10)"
         required: true
-        default: "ep06"
+        default: "ep10"
       master_chapters:
-        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep06Ch01,Ep06Ch02)"
+        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep10Ch01,Ep10Ch02)"
         required: true
-        default: "Ep06Ch01"
+        default: "Ep10Ch01"
       teasers:
-        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep06Teaser1Vertical,Ep06Teaser2Vertical)"
+        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep10Teaser1Vertical,Ep10Teaser2Vertical)"
         required: false
         default: ""
 
@@ -92,6 +92,8 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
+      - name: Public-repo zero-leak preflight audit
+        run: node scripts/preflight-public-repo.js
       - run: npm ci
       - run: npx tsc --noEmit
       - name: Bundle target episode entry (or legacy src/index.ts)
@@ -172,7 +174,7 @@ jobs:
         with:
           name: chunk-${{ matrix.item.kind }}-${{ matrix.item.comp }}-${{ github.run_id }}
           path: out/chunks/${{ matrix.item.comp }}_raw.mp4
-          retention-days: 3
+          retention-days: 1
 
   master-16x9:
     needs: [render-matrix]
@@ -183,6 +185,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             scripts/master_v5_singlepass.py
+            scripts/artifact-crypto.js
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
       - name: Install FFmpeg
         run: |
           sudo apt-get update -qq
@@ -192,25 +198,34 @@ jobs:
           pattern: chunk-ch-*-${{ github.run_id }}
           path: out/chunks
           merge-multiple: true
-      - name: Single-pass v6 FFmpeg 16x9 Master (faster preset, BT.709, -14 LUFS) & 4x3 QA sheet
+      - name: Single-pass FFmpeg 16x9 Master, Proof Sheet & AES-256-GCM Encryption
         env:
           EPISODE: ${{ inputs.episode }}
           CHAPTERS: ${{ inputs.master_chapters }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
         run: |
           python3 - <<'PY'
-          import json, os, subprocess, sys
+          import datetime, json, os, subprocess, sys
           from pathlib import Path
+
+          if not (os.environ.get("ARTIFACT_PASSPHRASE") or "").strip():
+              raise SystemExit("ERROR: GitHub Secret ARTIFACT_PASSPHRASE is required to encrypt public-repo MP4 artifacts.")
 
           raw = (os.environ["CHAPTERS"] or "").strip()
           chs = [s.strip().strip('"').strip("'") for s in raw.strip("[]").split(",") if s.strip().strip('"').strip("'")]
-          ep = os.environ["EPISODE"]
+          ep = os.environ["EPISODE"].strip().lower()
+          ep_cap = ep.capitalize()
           chunks = Path("out/chunks")
-          final_dir = Path("out/final_16x9")
-          final_dir.mkdir(parents=True, exist_ok=True)
+          work_dir = Path("out/work_16x9")
+          enc_dir = Path("out/final_16x9_enc")
+          proof_dir = Path("out/proof_16x9")
+          for d in (work_dir, enc_dir, proof_dir):
+              d.mkdir(parents=True, exist_ok=True)
 
           ch_files = [str(chunks / f"{c}_raw.mp4") for c in chs]
-          out_name = f"{ep.capitalize()}_Master_16x9.mp4" if len(chs) > 1 else f"{chs[0]}_CloudSmoke_16x9.mp4"
-          out_mp4 = final_dir / out_name
+          out_name = f"{ep_cap}_Master_16x9.mp4" if len(chs) > 1 else f"{chs[0]}_CloudSmoke_16x9.mp4"
+          out_mp4 = work_dir / out_name
           subprocess.run([
               sys.executable, "scripts/master_v5_singlepass.py",
               "--inputs", *ch_files,
@@ -218,22 +233,69 @@ jobs:
               "--preset", "youtube",
               "--x264-preset", "faster",
           ], check=True)
-          dur = max(1.0, float(subprocess.check_output([
-              "ffprobe", "-v", "error", "-show_entries", "format=duration",
-              "-of", "default=noprint_wrappers=1:nokey=1", str(out_mp4)
-          ], text=True).strip()))
+
+          probe = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-print_format", "json",
+              "-show_format", "-show_streams", str(out_mp4)
+          ], text=True))
+          dur = max(1.0, float(probe["format"]["duration"]))
+          v_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "video"), {})
+          a_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "audio"), {})
+
+          qa_name = f"{out_mp4.stem}_qa_sheet.png"
           subprocess.run([
               "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
               "-i", str(out_mp4),
               "-vf", f"fps={12.0 / dur:.5f},scale=480:-1,tile=4x3",
-              "-frames:v", "1", str(final_dir / f"{out_mp4.stem}_qa_sheet.png")
+              "-frames:v", "1", str(proof_dir / qa_name)
           ], check=True)
+
+          enc_name = f"{out_name}.enc"
+          enc_meta = json.loads(subprocess.check_output([
+              "node", "scripts/artifact-crypto.js", "encrypt",
+              "--in", str(out_mp4),
+              "--out", str(enc_dir / enc_name),
+          ], text=True))
+          out_mp4.unlink()
+
+          manifest = {
+              "schemaVersion": 1,
+              "episode": ep,
+              "runId": os.environ["RUN_ID"],
+              "kind": "16x9",
+              "cipher": "AES-256-GCM",
+              "createdUtc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+              "files": [{
+                  "plainName": out_name,
+                  "canonicalName": out_name,
+                  "encryptedName": enc_name,
+                  "qaSheetName": qa_name,
+                  "plainBytes": enc_meta["plainBytes"],
+                  "encryptedBytes": enc_meta["encryptedBytes"],
+                  "plainSha256": enc_meta["plainSha256"],
+                  "encryptedSha256": enc_meta["encryptedSha256"],
+                  "durationSec": round(dur, 2),
+                  "width": v_stream.get("width"),
+                  "height": v_stream.get("height"),
+                  "videoCodec": v_stream.get("codec_name"),
+                  "pixFmt": v_stream.get("pix_fmt"),
+                  "colorPrimaries": v_stream.get("color_primaries"),
+                  "audioCodec": a_stream.get("codec_name"),
+              }],
+          }
+          for target_dir in (enc_dir, proof_dir):
+              (target_dir / "manifest_16x9.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
           PY
       - uses: actions/upload-artifact@v7
         with:
           name: blueprint-${{ inputs.episode }}-final-16x9-${{ github.run_id }}
-          path: out/final_16x9/
-          retention-days: 14
+          path: out/final_16x9_enc/
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blueprint-${{ inputs.episode }}-proof-16x9-${{ github.run_id }}
+          path: out/proof_16x9/
+          retention-days: 1
 
   master-teasers:
     needs: [prepare-matrix, render-matrix]
@@ -245,6 +307,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             scripts/master_v5_singlepass.py
+            scripts/artifact-crypto.js
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
       - name: Install FFmpeg
         run: |
           sudo apt-get update -qq
@@ -254,23 +320,39 @@ jobs:
           pattern: chunk-ts-*-${{ github.run_id }}
           path: out/chunks
           merge-multiple: true
-      - name: Parallel v6 FFmpeg 9x16 Teasers Master (faster preset, BT.709, -14 LUFS) & QA sheets
+      - name: Parallel FFmpeg 9x16 Teasers Master, Proof Sheets & AES-256-GCM Encryption
         env:
+          EPISODE: ${{ inputs.episode }}
           TEASERS: ${{ inputs.teasers }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
         run: |
           python3 - <<'PY'
-          import os, subprocess, sys
+          import datetime, json, os, re, subprocess, sys
           from pathlib import Path
+
+          if not (os.environ.get("ARTIFACT_PASSPHRASE") or "").strip():
+              raise SystemExit("ERROR: GitHub Secret ARTIFACT_PASSPHRASE is required to encrypt public-repo MP4 artifacts.")
 
           raw = (os.environ["TEASERS"] or "").strip()
           ts = [s.strip().strip('"').strip("'") for s in raw.strip("[]").split(",") if s.strip().strip('"').strip("'")]
+          ep = os.environ["EPISODE"].strip().lower()
+          ep_cap = ep.capitalize()
           chunks = Path("out/chunks")
-          final_dir = Path("out/final_teasers")
-          final_dir.mkdir(parents=True, exist_ok=True)
+          work_dir = Path("out/work_teasers")
+          enc_dir = Path("out/final_teasers_enc")
+          proof_dir = Path("out/proof_teasers")
+          for d in (work_dir, enc_dir, proof_dir):
+              d.mkdir(parents=True, exist_ok=True)
 
-          for t in ts:
+          entries = []
+          for idx, t in enumerate(ts, start=1):
               t_file = chunks / f"{t}_raw.mp4"
-              out_mp4 = final_dir / f"{t}_9x16.mp4"
+              out_name = f"{t}_9x16.mp4"
+              m = re.search(r"Teaser(\d+)", t, re.IGNORECASE)
+              t_num = m.group(1) if m else str(idx)
+              canonical_name = f"{ep_cap}_Teaser{t_num}_9x16.mp4"
+              out_mp4 = work_dir / out_name
               subprocess.run([
                   sys.executable, "scripts/master_v5_singlepass.py",
                   "--inputs", str(t_file),
@@ -278,19 +360,121 @@ jobs:
                   "--preset", "reels",
                   "--x264-preset", "faster",
               ], check=True)
-              dur = max(1.0, float(subprocess.check_output([
-                  "ffprobe", "-v", "error", "-show_entries", "format=duration",
-                  "-of", "default=noprint_wrappers=1:nokey=1", str(out_mp4)
-              ], text=True).strip()))
+
+              probe = json.loads(subprocess.check_output([
+                  "ffprobe", "-v", "error", "-print_format", "json",
+                  "-show_format", "-show_streams", str(out_mp4)
+              ], text=True))
+              dur = max(1.0, float(probe["format"]["duration"]))
+              v_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "video"), {})
+              a_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "audio"), {})
+
+              qa_name = f"{out_mp4.stem}_qa_sheet.png"
               subprocess.run([
                   "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                   "-i", str(out_mp4),
                   "-vf", f"fps={12.0 / dur:.5f},scale=480:-1,tile=4x3",
-                  "-frames:v", "1", str(final_dir / f"{out_mp4.stem}_qa_sheet.png")
+                  "-frames:v", "1", str(proof_dir / qa_name)
               ], check=True)
+
+              enc_name = f"{out_name}.enc"
+              enc_meta = json.loads(subprocess.check_output([
+                  "node", "scripts/artifact-crypto.js", "encrypt",
+                  "--in", str(out_mp4),
+                  "--out", str(enc_dir / enc_name),
+              ], text=True))
+              out_mp4.unlink()
+
+              entries.append({
+                  "plainName": out_name,
+                  "canonicalName": canonical_name,
+                  "encryptedName": enc_name,
+                  "qaSheetName": qa_name,
+                  "plainBytes": enc_meta["plainBytes"],
+                  "encryptedBytes": enc_meta["encryptedBytes"],
+                  "plainSha256": enc_meta["plainSha256"],
+                  "encryptedSha256": enc_meta["encryptedSha256"],
+                  "durationSec": round(dur, 2),
+                  "width": v_stream.get("width"),
+                  "height": v_stream.get("height"),
+                  "videoCodec": v_stream.get("codec_name"),
+                  "pixFmt": v_stream.get("pix_fmt"),
+                  "colorPrimaries": v_stream.get("color_primaries"),
+                  "audioCodec": a_stream.get("codec_name"),
+              })
+
+          manifest = {
+              "schemaVersion": 1,
+              "episode": ep,
+              "runId": os.environ["RUN_ID"],
+              "kind": "teasers",
+              "cipher": "AES-256-GCM",
+              "createdUtc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+              "files": entries,
+          }
+          for target_dir in (enc_dir, proof_dir):
+              (target_dir / "manifest_teasers.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
           PY
       - uses: actions/upload-artifact@v7
         with:
           name: blueprint-${{ inputs.episode }}-final-teasers-${{ github.run_id }}
-          path: out/final_teasers/
-          retention-days: 14
+          path: out/final_teasers_enc/
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blueprint-${{ inputs.episode }}-proof-teasers-${{ github.run_id }}
+          path: out/proof_teasers/
+          retention-days: 1
+
+  cleanup-chunks:
+    needs: [prepare-matrix, master-16x9, master-teasers]
+    if: always() && (needs.master-16x9.result == 'success' || needs.master-teasers.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Delete intermediate shared-bundle and raw chunk artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          repo = os.environ["REPO"]
+          run_id = os.environ["RUN_ID"]
+          raw = subprocess.check_output(
+              ["gh", "api", "--paginate", f"repos/{repo}/actions/runs/{run_id}/artifacts"],
+              text=True,
+          )
+          arts = []
+          for line in raw.splitlines():
+              line = line.strip()
+              if not line:
+                  continue
+              try:
+                  arts.extend(json.loads(line).get("artifacts", []))
+              except json.JSONDecodeError:
+                  pass
+          if not arts:
+              try:
+                  arts = json.loads(raw).get("artifacts", [])
+              except Exception:
+                  arts = []
+
+          deleted = []
+          kept = []
+          for art in arts:
+              name = str(art.get("name", ""))
+              if name.startswith("shared-bundle-") or name.startswith("chunk-ch-") or name.startswith("chunk-ts-"):
+                  subprocess.run(
+                      ["gh", "api", "-X", "DELETE", f"repos/{repo}/actions/artifacts/{art['id']}"],
+                      check=True,
+                  )
+                  deleted.append(name)
+              else:
+                  kept.append(name)
+          print(f"Deleted {len(deleted)} raw chunk/bundle artifacts: {deleted}")
+          print(f"Kept {len(kept)} encrypted final/proof artifacts: {kept}")
+          PY

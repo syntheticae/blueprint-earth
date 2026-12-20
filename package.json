@@ -44,7 +44,11 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src && tsc --noEmit"
+    "lint": "eslint src && tsc --noEmit",
+    "preflight": "node scripts/preflight-public-repo.js",
+    "sync:laptop": "node scripts/sync-to-laptop.js --clean-vps",
+    "sync:refresh": "node scripts/sync-to-laptop.js --refresh-queue --dry-run",
+    "prompt:next": "node scripts/next-remote-prompt.js"
   },
   "allowScripts": {
     "esbuild": false
