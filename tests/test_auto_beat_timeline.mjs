@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { computeTransitionDurations } from "../src/lib/autoBeatTimeline.ts";
+import {
+  computeMicroSfxFrames,
+  computeSubShots,
+  computeTransitionDurations,
+  findWordFrame,
+} from "../src/lib/autoBeatTimeline.ts";
 
 test("computeTransitionDurations exact sum for 1-beat chapter", () => {
   const beats = [{ id: "b1", role: "paradox", startFrame: 0, endFrame: 300, durationFrames: 300 }];
@@ -53,12 +58,52 @@ test("computeTransitionDurations converges multi-pass drift cleanly across many 
     { id: "l2", role: "long", startFrame: 120, endFrame: 160, durationFrames: 2 },
   ];
   const t = 40;
-  const total = 30; // targetSum = 30 + 9*40 = 390; minDur = 41 -> 10*41 = 410 (impossible), try feasible total=60 -> targetSum=420 >= 410!
   const feasibleTotal = 60;
   const durs = computeTransitionDurations(beats, t, feasibleTotal);
   const effectiveTotal = durs.reduce((a, b) => a + b, 0) - (durs.length - 1) * t;
   assert.equal(effectiveTotal, feasibleTotal);
   for (const d of durs) {
     assert.ok(d > t, `Expected ${d} > ${t}`);
+  }
+});
+
+test("v8 computeSubShots slices an 18s beat into contiguous 3-5s clause-snapped sub-shots", () => {
+  const words = [
+    { word: "Inside", startSec: 10.0, endSec: 10.4 },
+    { word: "the", startSec: 10.4, endSec: 10.6 },
+    { word: "core,", startSec: 13.8, endSec: 14.3 },
+    { word: "heat", startSec: 14.4, endSec: 14.8 },
+    { word: "spikes.", startSec: 18.0, endSec: 18.6 },
+    { word: "Blades", startSec: 18.7, endSec: 19.2 },
+    { word: "survive,", startSec: 22.8, endSec: 23.4 },
+    { word: "barely.", startSec: 27.4, endSec: 28.0 },
+  ];
+  const shots = computeSubShots(540, { words, beatStartSec: 10.0, targetShotFrames: 120, minShotFrames: 75 });
+  assert.ok(shots.length >= 4, `Expected >=4 sub-shots for 18s beat, got ${shots.length}`);
+  assert.equal(shots[0].startFrame, 0);
+  assert.equal(shots[shots.length - 1].endFrame, 540);
+  for (let i = 0; i < shots.length; i++) {
+    assert.ok(shots[i].durationFrames >= 75, `Sub-shot ${i} shorter than minShotFrames`);
+    if (i > 0) {
+      assert.equal(shots[i].startFrame, shots[i - 1].endFrame, "Sub-shots must be contiguous");
+    }
+  }
+});
+
+test("v8 findWordFrame and computeMicroSfxFrames schedule word-synced and 4s micro-SFX cues", () => {
+  const words = [
+    { word: "Hanging", startSec: 20.0, endSec: 20.5 },
+    { word: "a", startSec: 20.5, endSec: 20.7 },
+    { word: "city", startSec: 20.7, endSec: 21.1 },
+    { word: "bus,", startSec: 21.1, endSec: 21.6 },
+  ];
+  assert.equal(findWordFrame(words, "bus", 20.0, 30), 33);
+  assert.equal(findWordFrame(words, "nonexistent", 20.0, 30, 42), 42);
+
+  const cues = computeMicroSfxFrames([540, 480], 16, { targetIntervalFrames: 125, minGuardFrames: 48 });
+  assert.ok(cues.length >= 6, `Expected >=6 rhythmic micro-SFX cues across two long beats, got ${cues.length}`);
+  for (const cue of cues) {
+    assert.ok(cue.file.startsWith("audio/sfx/"), `Invalid micro-SFX file: ${cue.file}`);
+    assert.ok(cue.volume > 0 && cue.volume <= 0.5);
   }
 });

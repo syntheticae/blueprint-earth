@@ -68,11 +68,34 @@ def build_chapter_ambient_bgm(
     root_hz: float = 55.0,
     seed: int = 101,
     tension: float = 0.55,
+    beat_boundaries_sec: list[float] | None = None,
 ) -> None:
-    """Synthesize a cinematic Neo x BBC Earth dark-orchestral documentary underscore."""
+    """Synthesize a v8 multi-section Neo x BBC Earth dynamic dark-orchestral documentary underscore.
+
+    Dynamic section arc prevents flat drone fatigue:
+      - 0-18%: Sparse investigative sub + clock pulse
+      - 18-55%: Warm cello ensemble + rhythmic ostinato build
+      - 55-62%: Dramatic breath/dip so key reveal hits with contrast
+      - 62-88%: High-drive mechanism surge with subtle percussive pulse
+      - 88-100%: Editorial resolve outro
+    """
     n = int(np.ceil(duration_sec * SAMPLE_RATE))
     t = np.arange(n, dtype=np.float64) / SAMPLE_RATE
     rng = np.random.default_rng(seed)
+
+    # Multi-section energy envelope across chapter runtime
+    u_glob = t / max(duration_sec, 1.0)
+    pad_arc = np.where(
+        u_glob < 0.16,
+        0.58 + 0.35 * (u_glob / 0.16),
+        np.where(
+            (u_glob >= 0.54) & (u_glob < 0.62),
+            0.46,  # dramatic breath/drop before climax surge!
+            np.where(u_glob >= 0.62, 1.08, 0.92),
+        ),
+    )
+    # Smooth section transitions over ~1.2s so arcs breathe organically without clicks
+    pad_arc = lowpass_biquad(pad_arc, 0.8)
 
     # Harmonic progression every ~14s: i -> VI -> III -> VII (dark cinematic minor lift)
     chord_len = 14.0
@@ -112,29 +135,34 @@ def build_chapter_ambient_bgm(
         seg_idx += 1
 
     # Warm analog lowpass to keep midrange crystal clear for voiceover
-    pad_l = lowpass_biquad(pad_l, 680.0 + tension * 220.0)
-    pad_r = lowpass_biquad(pad_r, 680.0 + tension * 220.0)
+    pad_l = lowpass_biquad(pad_l, 680.0 + tension * 240.0) * pad_arc
+    pad_r = lowpass_biquad(pad_r, 680.0 + tension * 240.0) * pad_arc
 
-    # Driving subtle documentary ostinato pulse (92 BPM muted analog bass-pluck + high clock tick)
+    # Driving documentary ostinato pulse (96 BPM muted analog bass-pluck + high clock tick + climax drive)
     ostinato_l = np.zeros(n, dtype=np.float64)
     ostinato_r = np.zeros(n, dtype=np.float64)
-    step_sec = 60.0 / 92.0 / 2.0  # eighth notes
+    step_sec = 60.0 / 96.0 / 2.0  # eighth notes
     arp = [2.0, 3.0, 2.378, 3.0, 4.0, 3.0, 2.378, 1.5]
     bt = 0.5
     step = 0
     while bt < duration_sec - 1.0:
         idx = int(bt * SAMPLE_RATE)
-        # Dynamic intensity builds cleanly across the chapter
         prog = bt / max(duration_sec, 1.0)
-        energy = 0.55 + 0.45 * np.sin(np.pi * prog) * (0.6 + 0.4 * tension)
+        # Drop ostinato cleanly during dramatic pre-climax breath (54-61%), then surge on climax!
+        if 0.54 <= prog < 0.61:
+            energy = 0.22
+        elif prog >= 0.62 and prog < 0.88:
+            energy = 1.15 * (0.72 + 0.35 * tension)
+        else:
+            energy = (0.58 + 0.42 * np.sin(np.pi * prog)) * (0.65 + 0.35 * tension)
 
-        # Warm muted analog bass throb on quarter beats
-        if step % 2 == 0:
+        # Warm muted analog bass throb on quarter beats (tightens on climax)
+        if step % 2 == 0 or (0.62 <= prog < 0.86 and step % 4 == 3):
             blen = min(int(0.24 * SAMPLE_RATE), n - idx)
             if blen > 0:
                 pt = np.arange(blen, dtype=np.float64) / SAMPLE_RATE
                 bass = np.sin(2.0 * np.pi * (root_hz * 2.0) * pt) * np.exp(-pt / 0.085) * (1.0 - np.exp(-pt / 0.006))
-                amp = (0.085 if step % 4 == 0 else 0.048) * energy
+                amp = (0.090 if step % 4 == 0 else 0.048) * energy
                 ostinato_l[idx : idx + blen] += bass * amp
                 ostinato_r[idx : idx + blen] += bass * amp
 
@@ -147,7 +175,7 @@ def build_chapter_ambient_bgm(
                 np.sin(2.0 * np.pi * freq * pt) * 0.7
                 + np.sin(2.0 * np.pi * freq * 2.0 * pt) * 0.22
             ) * np.exp(-pt / 0.065) * (1.0 - np.exp(-pt / 0.004))
-            amp = (0.038 if step % 4 == 0 else 0.022) * energy
+            amp = (0.040 if step % 4 == 0 else 0.022) * energy
             if step % 2 == 0:
                 ostinato_l[idx : idx + plen] += pluck * amp * 1.1
                 ostinato_r[idx : idx + plen] += pluck * amp * 0.72
@@ -158,9 +186,21 @@ def build_chapter_ambient_bgm(
         bt += step_sec
         step += 1
 
-    # Deep abyssal ocean air bed (wide stereo filtered pink-ish texture)
-    air_l = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.24
-    air_r = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.24
+    # Optional subtle musical sub-accent aligned to chapter beat boundaries
+    if beat_boundaries_sec:
+        for b_sec in beat_boundaries_sec:
+            if 1.0 < b_sec < duration_sec - 1.5:
+                s0 = int(b_sec * SAMPLE_RATE)
+                alen = min(int(0.55 * SAMPLE_RATE), n - s0)
+                if alen > 0:
+                    at = np.arange(alen, dtype=np.float64) / SAMPLE_RATE
+                    accent_sub = np.sin(2.0 * np.pi * np.cumsum(92.0 * np.exp(-at / 0.22) + root_hz) / SAMPLE_RATE) * np.exp(-at / 0.28) * 0.14
+                    ostinato_l[s0 : s0 + alen] += accent_sub
+                    ostinato_r[s0 : s0 + alen] += accent_sub
+
+    # Deep atmospheric air bed (wide stereo filtered pink-ish texture)
+    air_l = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.22
+    air_r = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.22
 
     env = np.ones(n, dtype=np.float64)
     fin = min(int(0.75 * SAMPLE_RATE), n // 4)
@@ -177,7 +217,7 @@ def build_chapter_ambient_bgm(
 
 
 def build_shared_sfx_library(sfx_dir: Path) -> None:
-    """Generate/refresh cinema documentary SFX in public/audio/sfx/ (preserves downloaded Foley)."""
+    """Generate/refresh v8 cinema documentary SFX + 6 tactile micro-SFX in public/audio/sfx/."""
     sfx_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(2026)
 
@@ -215,6 +255,62 @@ def build_shared_sfx_library(sfx_dir: Path) -> None:
     drop = np.sin(2.0 * np.pi * np.cumsum(155.0 * np.exp(-t4 / 0.30) + 26.0) / SAMPLE_RATE) * np.exp(-t4 / 0.72) * 0.72
     s4 = rumble + crack + drop
     write_wav_stereo(sfx_dir / "seismic_impact.wav", s4, np.roll(s4, 28))
+
+    # --- Blueprint Earth v8 Tactile Micro-SFX Pack (triggered every 3-5s on sub-shots!) ---
+
+    # 5. Micro Chronograph Tick (80ms crisp precision clock/counter tick)
+    nt = int(0.08 * SAMPLE_RATE)
+    tt = np.arange(nt, dtype=np.float64) / SAMPLE_RATE
+    tick = (
+        bandpass_fft(rng.normal(0.0, 0.85, nt), 1800.0, 6200.0) * np.exp(-tt / 0.009) * 0.72
+        + np.sin(2.0 * np.pi * 2400.0 * tt) * np.exp(-tt / 0.007) * 0.45
+    )
+    write_wav_stereo(sfx_dir / "micro_tick.wav", tick, np.roll(tick, 6))
+
+    # 6. Micro Editorial Pop (110ms soft warm callout/reticle pop)
+    npop = int(0.11 * SAMPLE_RATE)
+    tpop = np.arange(npop, dtype=np.float64) / SAMPLE_RATE
+    pop_freq = 420.0 * np.exp(-tpop / 0.028) + 140.0
+    pop = np.sin(2.0 * np.pi * np.cumsum(pop_freq) / SAMPLE_RATE) * np.exp(-tpop / 0.032) * (1.0 - np.exp(-tpop / 0.003)) * 0.82
+    write_wav_stereo(sfx_dir / "micro_pop.wav", pop, np.roll(pop, 8))
+
+    # 7. Tactile Blueprint Paper Snap (160ms crisp cardstock / archival fold)
+    nps = int(0.16 * SAMPLE_RATE)
+    tps = np.arange(nps, dtype=np.float64) / SAMPLE_RATE
+    snap = (
+        bandpass_fft(rng.normal(0.0, 1.0, nps), 750.0, 4800.0) * np.exp(-((tps - 0.032) ** 2) / (2.0 * 0.014 ** 2)) * 0.78
+        + lowpass_biquad(rng.normal(0.0, 0.6, nps), 420.0) * np.exp(-tps / 0.045) * 0.35
+    )
+    write_wav_stereo(sfx_dir / "paper_snap.wav", snap, np.roll(snap, 12))
+
+    # 8. Mechanical Hardware Clank (240ms subtle resonant precision latch for macro zooms)
+    nmc = int(0.24 * SAMPLE_RATE)
+    tmc = np.arange(nmc, dtype=np.float64) / SAMPLE_RATE
+    clank = (
+        (0.55 * np.sin(2.0 * np.pi * 620.0 * tmc) + 0.35 * np.sin(2.0 * np.pi * 1390.0 * tmc) + 0.22 * np.sin(2.0 * np.pi * 2210.0 * tmc))
+        * np.exp(-tmc / 0.065)
+        + bandpass_fft(rng.normal(0.0, 0.7, nmc), 1200.0, 5000.0) * np.exp(-tmc / 0.015) * 0.45
+    )
+    write_wav_stereo(sfx_dir / "metal_clank.wav", clank, np.roll(clank, 14))
+
+    # 9. Tight Sub-Bass Reveal Drop (650ms punchy metric slam impact)
+    nsd = int(0.65 * SAMPLE_RATE)
+    tsd = np.arange(nsd, dtype=np.float64) / SAMPLE_RATE
+    sub_drop = (
+        np.sin(2.0 * np.pi * np.cumsum(118.0 * np.exp(-tsd / 0.16) + 36.0) / SAMPLE_RATE) * np.exp(-tsd / 0.24) * 0.85
+        + bandpass_fft(rng.normal(0.0, 0.5, nsd), 160.0, 950.0) * np.exp(-tsd / 0.07) * 0.38
+    )
+    write_wav_stereo(sfx_dir / "sub_drop.wav", sub_drop, np.roll(sub_drop, 18))
+
+    # 10. Short Snappy Sub-Shot Riser (900ms tension breath into reveals)
+    nsr = int(0.90 * SAMPLE_RATE)
+    tsr = np.arange(nsr, dtype=np.float64) / SAMPLE_RATE
+    usr = tsr / 0.90
+    s_riser = (
+        bandpass_fft(rng.normal(0.0, 0.85, nsr), 280.0, 3400.0) * (usr ** 2.2) * 0.46
+        + np.sin(2.0 * np.pi * np.cumsum(62.0 + 210.0 * (usr ** 2.0)) / SAMPLE_RATE) * (usr ** 1.7) * 0.52
+    ) * np.minimum((0.90 - tsr) / 0.04, 1.0)
+    write_wav_stereo(sfx_dir / "short_riser.wav", s_riser, np.roll(s_riser, 16))
 
 
 if __name__ == "__main__":

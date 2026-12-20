@@ -372,16 +372,19 @@ async def _synthesize_edge_tts(
 
 
 BEAT_MARKER_RE = re.compile(r"\[\[\s*BEAT\s*:\s*([A-Za-z0-9_-]+)\s*\]\]", re.IGNORECASE)
-RESIDUAL_BEAT_RE = re.compile(r"\[\[\s*beat", re.IGNORECASE)
+PAUSE_MARKER_RE = re.compile(r"\[\[\s*PAUSE(?:\s*:\s*([0-9]+(?:\.[0-9]+)?))?\s*\]\]", re.IGNORECASE)
+RESIDUAL_BEAT_RE = re.compile(r"\[\[\s*(?:beat|pause)", re.IGNORECASE)
 
 
 def parse_beat_markers(raw_text: str) -> tuple[str, list[dict[str, Any]]]:
-    """Strip [[BEAT:role]] markers before TTS synthesis and record exact wordIndex anchors."""
+    """Strip [[BEAT:role]] and optional [[PAUSE:sec]] markers before TTS synthesis and record wordIndex anchors."""
+    # Strip optional [[PAUSE:0.8]] markers cleanly (preserving dramatic breath metadata via parse_pause_markers)
+    without_pauses = PAUSE_MARKER_RE.sub(" ", raw_text)
     markers: list[dict[str, Any]] = []
     clean_tokens: list[str] = []
     pos = 0
-    for match in BEAT_MARKER_RE.finditer(raw_text):
-        before = raw_text[pos : match.start()].strip()
+    for match in BEAT_MARKER_RE.finditer(without_pauses):
+        before = without_pauses[pos : match.start()].strip()
         if before:
             clean_tokens.extend(t for t in re.split(r"\s+", before) if t)
         markers.append({
@@ -390,13 +393,79 @@ def parse_beat_markers(raw_text: str) -> tuple[str, list[dict[str, Any]]]:
             "wordIndex": len(clean_tokens),
         })
         pos = match.end()
-    tail = raw_text[pos:].strip()
+    tail = without_pauses[pos:].strip()
     if tail:
         clean_tokens.extend(t for t in re.split(r"\s+", tail) if t)
     clean_text = " ".join(clean_tokens)
     if RESIDUAL_BEAT_RE.search(clean_text):
-        raise ValueError(f"Malformed [[BEAT:...]] marker left in clean TTS text: {clean_text[:160]}")
+        raise ValueError(f"Malformed [[BEAT:...]] / [[PAUSE:...]] marker left in clean TTS text: {clean_text[:160]}")
     return clean_text, markers
+
+
+def parse_pause_markers(raw_text: str) -> list[dict[str, Any]]:
+    """Extract [[PAUSE:sec]] dramatic breath anchors (wordIndex + durationSec) for v8 pacing."""
+    without_beats = BEAT_MARKER_RE.sub(" ", raw_text)
+    pauses: list[dict[str, Any]] = []
+    tokens_before: list[str] = []
+    pos = 0
+    for match in PAUSE_MARKER_RE.finditer(without_beats):
+        before = without_beats[pos : match.start()].strip()
+        if before:
+            tokens_before.extend(t for t in re.split(r"\s+", before) if t)
+        dur = float(match.group(1)) if match.group(1) else 0.8
+        pauses.append({
+            "wordIndex": len(tokens_before),
+            "durationSec": round(max(0.25, min(2.0, dur)), 2),
+        })
+        pos = match.end()
+    return pauses
+
+
+def _build_sub_beats(
+    beat_id: str,
+    beat_start: int,
+    beat_end: int,
+    words: list[dict[str, Any]],
+    fps: int = FPS,
+    target_sub_frames: int = 120,
+    min_sub_frames: int = 75,
+) -> list[dict[str, Any]]:
+    """Slice a macro beat into 3.5-5.0s clause-snapped subBeats for v8 cinematic visual rhythm."""
+    dur = beat_end - beat_start
+    if dur <= max(target_sub_frames + 35, min_sub_frames * 2):
+        return [{"id": f"{beat_id}_s01", "startFrame": 0, "durationFrames": dur}]
+    count = max(2, min(round(dur / target_sub_frames), dur // min_sub_frames))
+    if count <= 1:
+        return [{"id": f"{beat_id}_s01", "startFrame": 0, "durationFrames": dur}]
+
+    clause_locals: list[int] = []
+    start_s = beat_start / float(fps)
+    end_s = beat_end / float(fps)
+    for w in words:
+        w_end = float(w.get("endSec", 0.0))
+        if w_end <= start_s + min_sub_frames / float(fps) or w_end >= end_s - min_sub_frames / float(fps):
+            continue
+        if str(w.get("word", "")).strip().endswith((".", ",", ";", ":", "!", "?", "—")):
+            clause_locals.append(int(round((w_end - start_s) * fps)))
+
+    cuts = [0]
+    for i in range(1, count):
+        ideal = int(round(dur * i / count))
+        low = cuts[-1] + min_sub_frames
+        high = dur - (count - i) * min_sub_frames
+        chosen = max(low, min(high, ideal))
+        best_dist = int(round(target_sub_frames * 0.42))
+        for cf in clause_locals:
+            if low <= cf <= high and abs(cf - ideal) < best_dist:
+                best_dist = abs(cf - ideal)
+                chosen = cf
+        cuts.append(chosen)
+    cuts.append(dur)
+
+    return [
+        {"id": f"{beat_id}_s{idx + 1:02d}", "startFrame": cuts[idx], "durationFrames": cuts[idx + 1] - cuts[idx]}
+        for idx in range(len(cuts) - 1)
+    ]
 
 
 def build_beats_from_words(
@@ -405,8 +474,9 @@ def build_beats_from_words(
     total_frames: int,
     fps: int = FPS,
     min_beat_frames: int = 45,
+    target_sub_frames: int = 120,
 ) -> list[dict[str, Any]]:
-    """Map word-anchored beat markers into contiguous, minimum-length frame spans."""
+    """Map word-anchored beat markers into contiguous, minimum-length frame spans with v8 subBeats."""
     if total_frames <= 0:
         return []
     if not markers:
@@ -417,6 +487,7 @@ def build_beats_from_words(
                 "startFrame": 0,
                 "endFrame": total_frames,
                 "durationFrames": total_frames,
+                "subBeats": _build_sub_beats("b01_main", 0, total_frames, words, fps=fps, target_sub_frames=target_sub_frames),
             }
         ]
 
@@ -448,6 +519,7 @@ def build_beats_from_words(
             "startFrame": s,
             "endFrame": e,
             "durationFrames": e - s,
+            "subBeats": _build_sub_beats(m["id"], s, e, words, fps=fps, target_sub_frames=target_sub_frames),
         })
     return beats
 

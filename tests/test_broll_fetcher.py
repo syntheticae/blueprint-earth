@@ -292,6 +292,59 @@ class TestBrollFetcher(unittest.TestCase):
             with self.assertRaises(ValueError):
                 broll_fetcher.trim_and_grade_clip(src=sd_src, dst=dst, vertical=False, strict_hd=True)
 
+    def test_run_trim_mode_per_clip_max_clip_mb_guard(self) -> None:
+        import broll_fetcher
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = pathlib.Path(td)
+            sel_path = td_path / "sel.json"
+            sel_path.write_text(json.dumps([
+                {"id": "c1", "outName": "broll_01.mp4", "videoUrl": "https://example.com/normal.mp4", "source": "pixabay"},
+                {"id": "c2", "outName": "broll_02.mp4", "videoUrl": "https://example.com/heavy4k.mp4", "source": "pixabay"},
+            ]), encoding="utf-8")
+
+            recorded_calls: list[tuple[str, int]] = []
+
+            def fake_dl(url, dst, timeout=90, max_bytes=None):
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(b"raw")
+                return dst
+
+            def fake_trim(src, dst, start_sec=0.0, duration_sec=4.5, vertical=False, crf=18, seamless_loop=False, slow_mo=1.0, crop_x=0.5):
+                recorded_calls.append((dst.name, crf))
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                # broll_02 exceeds 6.5 MB at CRF 18, drops to 4.0 MB at CRF 20; broll_01 stays 3.0 MB at CRF 18
+                if dst.name == "broll_02.mp4" and crf <= 18:
+                    size_bytes = 8 * 1024 * 1024
+                elif dst.name == "broll_02.mp4":
+                    size_bytes = 4 * 1024 * 1024
+                else:
+                    size_bytes = 3 * 1024 * 1024
+                dst.write_bytes(b"\0" * size_bytes)
+                return {
+                    "file": dst.name,
+                    "startSec": start_sec,
+                    "durationSec": duration_sec,
+                    "vertical": vertical,
+                    "slowMo": slow_mo,
+                    "cropX": crop_x,
+                    "crf": crf,
+                    "sizeBytes": size_bytes,
+                }
+
+            with mock.patch.object(broll_fetcher, "ROOT_DIR", td_path), \
+                 mock.patch.object(broll_fetcher, "_download_file", side_effect=fake_dl), \
+                 mock.patch.object(broll_fetcher, "trim_and_grade_clip", side_effect=fake_trim):
+                manifest_path = broll_fetcher.run_trim_mode("ep98", sel_path, max_mb=45.0, max_clip_mb=6.5)
+
+            self.assertTrue(manifest_path.exists())
+            # Sibling broll_01 must stay untouched at CRF 18; only oversized broll_02 retries at CRF 20
+            self.assertEqual(recorded_calls, [
+                ("broll_01.mp4", 18),
+                ("broll_02.mp4", 18),
+                ("broll_02.mp4", 20),
+            ])
+
 
 if __name__ == "__main__":
     unittest.main()

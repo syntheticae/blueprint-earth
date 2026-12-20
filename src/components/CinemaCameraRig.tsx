@@ -47,6 +47,8 @@ export type CinemaMediaPlateProps = {
   seed?: string;
   /** Vertical focal point for 9:16 framing (CSS object-position) */
   objectPosition?: string;
+  /** Optional directional left contrast scrim for crisp typography over bright daytime B-roll */
+  leftScrim?: boolean;
 };
 
 const CLAMP = {
@@ -119,6 +121,7 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
   stillFallback = false,
   seed = "plate",
   objectPosition = "center center",
+  leftScrim = false,
 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, width, height } = useVideoConfig();
@@ -248,6 +251,9 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
           inset: 0,
           backgroundImage: [
             `linear-gradient(rgba(5, 10, 20, ${darken}), rgba(5, 10, 20, ${darken}))`,
+            ...(leftScrim
+              ? ["linear-gradient(90deg, rgba(6, 10, 18, 0.84) 0%, rgba(6, 10, 18, 0.44) 48%, rgba(6, 10, 18, 0.08) 100%)"]
+              : []),
             `radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(3, 7, 15, 0.72) 100%)`,
             `linear-gradient(180deg, rgba(4, 9, 18, 0.50) 0%, transparent 20%, transparent 72%, rgba(4, 9, 18, 0.88) 100%)`,
           ].join(", "),

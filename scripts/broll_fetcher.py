@@ -658,6 +658,7 @@ def run_trim_mode(
     default_slow_mo: float = 1.0,
     default_crop_x: float = 0.5,
     only_clips: set[str] | None = None,
+    max_clip_mb: float = 6.5,
 ) -> Path:
     selections = json.loads(selections_path.read_text(encoding="utf-8"))
     if isinstance(selections, dict):
@@ -699,7 +700,7 @@ def run_trim_mode(
         if p.name not in {out_name for _, out_name, _, reused in prepared if not reused}
     ]
 
-    # Stage trims atomically inside temp dir; retry once at higher CRF if total exceeds budget
+    # Stage trims atomically inside temp dir; cap oversized individual clips before bumping sibling CRFs
     with tempfile.TemporaryDirectory(prefix=f"broll_stage_{episode}_") as stage_tmp:
         stage_dir = Path(stage_tmp)
         staged_paths: list[Path] = []
@@ -714,18 +715,32 @@ def run_trim_mode(
                     continue
                 assert raw_path is not None
                 dst_stage = stage_dir / out_name
-                crf = min(21, int(sel.get("crf", 18)) + attempt_crf_bump)
+                base_crf = min(21, int(sel.get("crf", 18)) + attempt_crf_bump)
+                clip_cap = float(sel.get("maxClipMB", max_clip_mb))
                 meta = trim_and_grade_clip(
                     src=raw_path,
                     dst=dst_stage,
                     start_sec=float(sel.get("startSec", 0.0)),
                     duration_sec=float(sel.get("durationSec", 4.5)),
                     vertical=bool(sel.get("vertical", False)),
-                    crf=crf,
+                    crf=base_crf,
                     seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
                     slow_mo=float(sel.get("slowMo", default_slow_mo)),
                     crop_x=float(sel.get("cropX", default_crop_x)),
                 )
+                # v8 per-clip budget guard: nudge ONLY an oversized high-entropy clip so sibling clips stay CRF 18!
+                if clip_cap > 0 and meta.get("sizeBytes", 0) / (1024 * 1024) > clip_cap and base_crf < 22:
+                    meta = trim_and_grade_clip(
+                        src=raw_path,
+                        dst=dst_stage,
+                        start_sec=float(sel.get("startSec", 0.0)),
+                        duration_sec=float(sel.get("durationSec", 4.5)),
+                        vertical=bool(sel.get("vertical", False)),
+                        crf=min(23, base_crf + 2),
+                        seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
+                        slow_mo=float(sel.get("slowMo", default_slow_mo)),
+                        crop_x=float(sel.get("cropX", default_crop_x)),
+                    )
                 staged_paths.append(dst_stage)
                 final_rel = f"public/media/{episode}/{out_name}"
                 manifest_clips.append({
@@ -776,13 +791,14 @@ def run_trim_mode(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Blueprint Earth v7.5 Free Autonomous B-Roll Fetcher")
+    ap = argparse.ArgumentParser(description="Blueprint Earth v8 Free Autonomous B-Roll Fetcher")
     ap.add_argument("--mode", choices=["search", "trim"], required=True)
     ap.add_argument("--episode", required=True)
     ap.add_argument("--queries", nargs="+", default=[])
     ap.add_argument("--per-query", type=int, default=3)
     ap.add_argument("--selections", default="")
     ap.add_argument("--max-mb", type=float, default=MAX_EPISODE_MB)
+    ap.add_argument("--max-clip-mb", type=float, default=6.5, help="Per-clip MB cap so 1 high-entropy clip never bumps sibling CRFs")
     ap.add_argument("--seamless-loop", action="store_true", help="Crossfade-wrap 0.5s tail onto head for zero-seam looping")
     ap.add_argument("--slow-mo", type=float, default=1.0, help="Optional slow-motion speed factor (0.25-1.0) to tame fast motion/strobe lamps")
     ap.add_argument("--crop-x", type=float, default=0.5, help="Default horizontal focal crop offset (0.0 left .. 0.5 center .. 1.0 right) for vertical 9:16 trims")
@@ -804,6 +820,7 @@ def main() -> None:
             default_slow_mo=args.slow_mo,
             default_crop_x=args.crop_x,
             only_clips=only_set,
+            max_clip_mb=args.max_clip_mb,
         )
 
 

@@ -87,4 +87,31 @@ test("v7.2+ MechanismSimKit exports ThermalGradientTube, LiveTelemetryWaveform, 
     "v6/index.ts must export v7.2-v7.5 primitives",
   );
   assert.ok(rigSrc.includes('"slow-dolly"'), "CinemaCameraRig must support slow-dolly archival preset");
+  assert.ok(rigSrc.includes("leftScrim?: boolean"), "v8 CinemaMediaPlate must support leftScrim over bright daytime B-roll");
 });
+
+test("v8 visual-first cinema kit exports BrollMontageReel, KineticPhraseSlam, GuidedCameraTour, VisualMetaphorStage & AnnotatedCutawayOverlay with zero CSS blur()", () => {
+  const v8Dir = path.join(ROOT, "src", "components", "v8");
+  const idxV8 = fs.readFileSync(path.join(v8Dir, "index.ts"), "utf-8");
+  const idxV6 = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "index.ts"), "utf-8");
+  for (const name of [
+    "BrollMontageReel",
+    "KineticPhraseSlam",
+    "GuidedCameraTour",
+    "VisualMetaphorStage",
+    "AnnotatedCutawayOverlay",
+  ]) {
+    const compPath = path.join(v8Dir, `${name}.tsx`);
+    assert.ok(fs.existsSync(compPath), `Missing v8 component: ${compPath}`);
+    const src = fs.readFileSync(compPath, "utf-8");
+    assert.ok(src.includes(`export const ${name}`), `Missing export ${name}`);
+    assert.equal(/filter:\s*.*blur\(/i.test(src), false, `${name} MUST NOT use per-frame CSS blur()`);
+    assert.ok(idxV8.includes(name) && idxV6.includes(name), `${name} must be exported from v8/index.ts and v6/index.ts`);
+  }
+  const kitSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "MechanismSimKit.tsx"), "utf-8");
+  assert.ok(
+    kitSrc.includes("const panelW = compact ? 276 : 316;"),
+    "BoundaryLayerCoolingFlow panelW must preserve widened non-overflowing telemetry box",
+  );
+});
+

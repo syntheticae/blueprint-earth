@@ -101,3 +101,212 @@ export function computeTransitionTriggerFrames(
   }
   return triggers;
 }
+
+export type WordTiming = {
+  word: string;
+  startSec: number;
+  endSec: number;
+};
+
+export type SubShotSpec = {
+  index: number;
+  startFrame: number;
+  endFrame: number;
+  durationFrames: number;
+  progressStart: number;
+  progressEnd: number;
+};
+
+export type SubShotOptions = {
+  /** Target sub-shot duration in frames (default: 120 = 4.0s @ 30fps; use ~90 = 3.0s for 9:16). */
+  targetShotFrames?: number;
+  /** Minimum sub-shot duration in frames (default: 75 = 2.5s). */
+  minShotFrames?: number;
+  /** Maximum sub-shot duration in frames before forcing a cut (default: 155 = 5.17s). */
+  maxShotFrames?: number;
+  /** Optional word timestamps from timeline.json to snap cuts to clause/sentence pauses. */
+  words?: WordTiming[];
+  /** Absolute beat start in seconds (required when snapping to chapter-level `words`). */
+  beatStartSec?: number;
+  fps?: number;
+};
+
+/**
+ * Blueprint Earth v8 — Word-Synced Sub-Shot Auto-Cutter.
+ *
+ * Prevents "17-second static slide syndrome" by slicing every macro narrative beat
+ * into contiguous 3–5 second visual sub-shots, snapping boundaries onto sentence/clause
+ * punctuation inside `words[]` whenever available.
+ */
+export function computeSubShots(
+  beatDurationFrames: number,
+  options: SubShotOptions = {},
+): SubShotSpec[] {
+  const total = Math.max(1, Math.round(beatDurationFrames));
+  const target = Math.max(30, Math.round(options.targetShotFrames ?? 120));
+  const minDur = Math.max(24, Math.min(target, Math.round(options.minShotFrames ?? 75)));
+  const maxDur = Math.max(target, Math.round(options.maxShotFrames ?? 155));
+  const fps = options.fps ?? 30;
+  const beatStartSec = options.beatStartSec ?? 0;
+
+  if (total <= maxDur) {
+    return [
+      {
+        index: 0,
+        startFrame: 0,
+        endFrame: total,
+        durationFrames: total,
+        progressStart: 0,
+        progressEnd: 1,
+      },
+    ];
+  }
+
+  const desiredCount = Math.max(2, Math.round(total / target));
+  const count = Math.min(desiredCount, Math.max(1, Math.floor(total / minDur)));
+  if (count <= 1) {
+    return [
+      {
+        index: 0,
+        startFrame: 0,
+        endFrame: total,
+        durationFrames: total,
+        progressStart: 0,
+        progressEnd: 1,
+      },
+    ];
+  }
+
+  // Candidate clause/sentence boundaries (local frames inside this beat)
+  const clauseFrames: number[] = [];
+  if (options.words && options.words.length > 0) {
+    const beatEndSec = beatStartSec + total / fps;
+    for (const w of options.words) {
+      if (w.endSec <= beatStartSec + minDur / fps || w.endSec >= beatEndSec - minDur / fps) {
+        continue;
+      }
+      const trimmed = w.word.trim();
+      if (/[.,;:!?—]$/.test(trimmed)) {
+        clauseFrames.push(Math.round((w.endSec - beatStartSec) * fps));
+      }
+    }
+  }
+
+  const boundaries: number[] = [0];
+  for (let i = 1; i < count; i++) {
+    const ideal = Math.round((total * i) / count);
+    const prev = boundaries[i - 1];
+    const remaining = count - i;
+    const low = prev + minDur;
+    const high = total - remaining * minDur;
+    let chosen = Math.max(low, Math.min(high, ideal));
+
+    if (clauseFrames.length > 0) {
+      let bestFrame = chosen;
+      let bestDist = Math.round(target * 0.42);
+      for (const cf of clauseFrames) {
+        if (cf < low || cf > high) {
+          continue;
+        }
+        const dist = Math.abs(cf - ideal);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestFrame = cf;
+        }
+      }
+      chosen = bestFrame;
+    }
+    boundaries.push(chosen);
+  }
+  boundaries.push(total);
+
+  return boundaries.slice(0, -1).map((startFrame, index) => {
+    const endFrame = boundaries[index + 1];
+    return {
+      index,
+      startFrame,
+      endFrame,
+      durationFrames: endFrame - startFrame,
+      progressStart: Number((startFrame / total).toFixed(4)),
+      progressEnd: Number((endFrame / total).toFixed(4)),
+    };
+  });
+}
+
+/**
+ * Finds the exact local frame inside a beat where the narrator speaks `keyword`.
+ * Enables millisecond-accurate kinetic typography slams and visual metaphor triggers.
+ */
+export function findWordFrame(
+  words: WordTiming[],
+  keyword: string,
+  beatStartSec: number,
+  fps = 30,
+  fallbackFrame = 18,
+): number {
+  const needle = keyword.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!needle || !words || words.length === 0) {
+    return fallbackFrame;
+  }
+  for (const w of words) {
+    if (w.endSec < beatStartSec) {
+      continue;
+    }
+    const clean = w.word.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (clean === needle || (needle.length >= 4 && clean.includes(needle))) {
+      return Math.max(0, Math.round((w.startSec - beatStartSec) * fps));
+    }
+  }
+  return fallbackFrame;
+}
+
+export type MicroSfxCue = {
+  frame: number;
+  file: string;
+  volume: number;
+  kind: "tick" | "pop" | "paper_snap" | "metal_clank" | "sub_drop" | "short_riser";
+};
+
+const DEFAULT_MICRO_SFX_CYCLE: Array<{ file: string; kind: MicroSfxCue["kind"]; volume: number }> = [
+  { file: "audio/sfx/micro_pop.wav", kind: "pop", volume: 0.34 },
+  { file: "audio/sfx/micro_tick.wav", kind: "tick", volume: 0.30 },
+  { file: "audio/sfx/paper_snap.wav", kind: "paper_snap", volume: 0.34 },
+  { file: "audio/sfx/sub_drop.wav", kind: "sub_drop", volume: 0.42 },
+  { file: "audio/sfx/metal_clank.wav", kind: "metal_clank", volume: 0.30 },
+];
+
+/**
+ * Blueprint Earth v8 — Rhythmic Micro-SFX Cue Scheduler.
+ *
+ * Places subtle tactile micro-SFX every ~4 seconds inside long beats (safely buffered
+ * away from macro transition SFX) so viewer ears stay continuously engaged.
+ */
+export function computeMicroSfxFrames(
+  sequenceDurations: number[],
+  transitionFrames: number,
+  options: { targetIntervalFrames?: number; minGuardFrames?: number } = {},
+): MicroSfxCue[] {
+  const interval = Math.max(60, Math.round(options.targetIntervalFrames ?? 125));
+  const guard = Math.max(24, Math.round(options.minGuardFrames ?? 48));
+  const cues: MicroSfxCue[] = [];
+  let beatStart = 0;
+  let cycleIdx = 0;
+
+  for (let i = 0; i < sequenceDurations.length; i++) {
+    const dur = sequenceDurations[i];
+    const usableEnd = dur - (i < sequenceDurations.length - 1 ? transitionFrames + guard : guard);
+    for (let local = interval; local < usableEnd; local += interval) {
+      const spec = DEFAULT_MICRO_SFX_CYCLE[cycleIdx % DEFAULT_MICRO_SFX_CYCLE.length];
+      cues.push({
+        frame: Math.max(0, beatStart + local),
+        file: spec.file,
+        volume: spec.volume,
+        kind: spec.kind,
+      });
+      cycleIdx += 1;
+    }
+    beatStart += Math.max(0, dur - transitionFrames);
+  }
+  return cues;
+}
+

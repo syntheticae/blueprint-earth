@@ -38,3 +38,13 @@ export {
   blueprintFoldReveal,
   directionalMaskSweep,
 } from "./v6Transitions";
+
+export {
+  BrollMontageReel,
+  KineticPhraseSlam,
+  GuidedCameraTour,
+  VisualMetaphorStage,
+  AnnotatedCutawayOverlay,
+} from "../v8";
+export type { MontageClipSpec, CameraTourStop, MetaphorObjectSpec } from "../v8";
+

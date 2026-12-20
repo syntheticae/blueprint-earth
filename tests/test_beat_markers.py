@@ -91,6 +91,29 @@ class TestBeatMarkers(unittest.TestCase):
                 self.assertEqual(summary["estimatedRemainingPrimaryCalls"], 37)
                 self.assertEqual(summary["estimatedRemainingPrimaryEpisodes"], 2)
 
+    def test_pause_markers_and_v8_sub_beats(self) -> None:
+        import gemini_tts_pool
+
+        raw = (
+            "[[BEAT:paradox]] Inside a jet engine core, fire burns past melting point. "
+            "[[PAUSE:0.85]] Yet solid nickel blades spin safely for twenty thousand hours, "
+            "pulling eighteen metric tons of relentless load across every single flight."
+        )
+        clean, markers = gemini_tts_pool.parse_beat_markers(raw)
+        pauses = gemini_tts_pool.parse_pause_markers(raw)
+        self.assertNotIn("[[PAUSE", clean)
+        self.assertNotIn("[[BEAT", clean)
+        self.assertEqual(len(pauses), 1)
+        self.assertEqual(pauses[0]["durationSec"], 0.85)
+        self.assertEqual(pauses[0]["wordIndex"], 10)
+
+        words = gemini_tts_pool._weighted_word_timestamps(clean, total_dur_sec=18.0)
+        beats = gemini_tts_pool.build_beats_from_words(words=words, markers=markers, total_frames=540, fps=30)
+        self.assertEqual(len(beats), 1)
+        subs = beats[0].get("subBeats", [])
+        self.assertGreaterEqual(len(subs), 4, "18s beat must auto-slice into >=4 v8 subBeats")
+        self.assertEqual(sum(s["durationFrames"] for s in subs), 540)
+
 
 if __name__ == "__main__":
     unittest.main()
