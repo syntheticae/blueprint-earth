@@ -124,6 +124,24 @@
         "MapLibre Northern Virginia Data Center Alley to North Anna Nuclear Corridor (Mount-Once)"
       ],
       "completedUtc": "2026-12-19T23:38:00Z"
+    },
+    {
+      "id": "ep09",
+      "title": "How Engineers Dug a 50km High-Speed Tunnel Beneath the English Channel",
+      "status": "completed",
+      "pipelineVersion": "v7.3",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "signatureTechniques": [
+        "v7.3 LiveFootageKineticSlam Elevated Opening (Contrast Gradient + Brass Rule + Subline, Frame-0 Spread 17.3/32.3/15.8)",
+        "v7.3 GeologicalStrataCrossSection (Seabed Chalk-Marl Impermeable 25m Corridor & Curved 3D TBM Alignment Sim)",
+        "v7.3 PressureWaveTube (160 km/h +4.2 kPa Piston-Effect Air Wall vs 187 Overhead 250m Relief Ducts -30% Drag Sim)",
+        "1,100-Ton Split TBM Fleet (6 UK Open-Face vs 5 French 11-Bar EPB) + 358mm/58mm 1990 Laser Rendezvous Sim",
+        "480km 3C Chilled-Water ThermalGradientTube + +50Pa Pressurized Service Tunnel Fire-Lock SCADA Sim (Zero Fatalities 1996/2008)",
+        "156m Undersea Crossover Caverns & Dual-Grid 25kV Catenary Failover Sim",
+        "8x Multi-Source Native CRF 18 4K/Full-HD B-Roll (37.78 MB <= 45 MB, 7x Pixabay + 1x Wikimedia CC0, 100% seamlessLoop)",
+        "MapLibre Strait of Dover Folkestone to Sangatte Crossing (Mount-Once)"
+      ],
+      "completedUtc": "2026-12-20T01:40:00Z"
     }
   ]
 }

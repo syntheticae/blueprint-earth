@@ -93,6 +93,7 @@ DISTINCTIVE_ENTITIES = {
     "tokamak", "iter", "stealth", "b-2", "fusion", "z-machine",
     "submarine", "undersea", "rogue", "draupner", "jeddah", "tallest",
     "gigawatt", "datacenter", "ashburn", "all-reduce",
+    "chunnel", "eurotunnel", "eurostar", "folkestone", "sangatte",
 }
 
 
