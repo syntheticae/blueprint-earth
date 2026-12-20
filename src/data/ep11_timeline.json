@@ -1,0 +1,8366 @@
+{
+  "episodeCode": "EP11",
+  "pipelineVersion": "v7.5",
+  "openingArchetype": "TelemetryCountdownHook",
+  "title": "How Jet Engine Blades Survive 1,700\u00b0C \u2014 Hotter Than Melting Metal",
+  "fps": 30,
+  "totalDurationSec": 613.73,
+  "totalFrames": 18415,
+  "chapters": [
+    {
+      "id": "ch01",
+      "num": "01",
+      "title": "THE MELTING-POINT PARADOX",
+      "displayTitle": "The Melting-Point Paradox",
+      "subtitle": "1,700\u00b0C turbine gas, 1,350\u00b0C nickel alloy melting point, and 18 tons of centrifugal pull",
+      "narrationFile": "audio/ep11/ch01_narration.mp3",
+      "bgmFile": "audio/ep11/ch01_bgm.mp3",
+      "durationSec": 87.84,
+      "durationFrames": 2636,
+      "masterStartSec": 0.0,
+      "masterStartFrame": 0,
+      "segments": [
+        {
+          "id": "ch01_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_7",
+          "startSec": 0.35,
+          "endSec": 48.7,
+          "startFrame": 10,
+          "endFrame": 1461
+        },
+        {
+          "id": "ch01_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_8",
+          "startSec": 49.15,
+          "endSec": 87.04,
+          "startFrame": 1474,
+          "endFrame": 2611
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 606,
+          "durationFrames": 606
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 606,
+          "endFrame": 1098,
+          "durationFrames": 492
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1098,
+          "endFrame": 1474,
+          "durationFrames": 376
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1474,
+          "endFrame": 1861,
+          "durationFrames": 387
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1861,
+          "endFrame": 2222,
+          "durationFrames": 361
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2222,
+          "endFrame": 2636,
+          "durationFrames": 414
+        }
+      ],
+      "words": [
+        {
+          "word": "Inside",
+          "startSec": 0.35,
+          "endSec": 0.852
+        },
+        {
+          "word": "the",
+          "startSec": 0.852,
+          "endSec": 1.102
+        },
+        {
+          "word": "roaring",
+          "startSec": 1.102,
+          "endSec": 1.687
+        },
+        {
+          "word": "core",
+          "startSec": 1.687,
+          "endSec": 2.022
+        },
+        {
+          "word": "of",
+          "startSec": 2.022,
+          "endSec": 2.189
+        },
+        {
+          "word": "a",
+          "startSec": 2.189,
+          "endSec": 2.356
+        },
+        {
+          "word": "modern",
+          "startSec": 2.356,
+          "endSec": 2.858
+        },
+        {
+          "word": "airliner",
+          "startSec": 2.858,
+          "endSec": 3.527
+        },
+        {
+          "word": "jet",
+          "startSec": 3.527,
+          "endSec": 3.777
+        },
+        {
+          "word": "engine",
+          "startSec": 3.777,
+          "endSec": 4.279
+        },
+        {
+          "word": "cruising",
+          "startSec": 4.279,
+          "endSec": 4.948
+        },
+        {
+          "word": "at",
+          "startSec": 4.948,
+          "endSec": 5.115
+        },
+        {
+          "word": "35,000",
+          "startSec": 5.115,
+          "endSec": 5.533
+        },
+        {
+          "word": "feet,",
+          "startSec": 5.533,
+          "endSec": 6.051
+        },
+        {
+          "word": "combustion",
+          "startSec": 6.051,
+          "endSec": 6.887
+        },
+        {
+          "word": "gas",
+          "startSec": 6.887,
+          "endSec": 7.138
+        },
+        {
+          "word": "blasts",
+          "startSec": 7.138,
+          "endSec": 7.639
+        },
+        {
+          "word": "past",
+          "startSec": 7.639,
+          "endSec": 7.974
+        },
+        {
+          "word": "the",
+          "startSec": 7.974,
+          "endSec": 8.224
+        },
+        {
+          "word": "high-pressure",
+          "startSec": 8.224,
+          "endSec": 9.228
+        },
+        {
+          "word": "turbine",
+          "startSec": 9.228,
+          "endSec": 9.813
+        },
+        {
+          "word": "at",
+          "startSec": 9.813,
+          "endSec": 9.98
+        },
+        {
+          "word": "1,700",
+          "startSec": 9.98,
+          "endSec": 10.314
+        },
+        {
+          "word": "degrees",
+          "startSec": 10.314,
+          "endSec": 10.899
+        },
+        {
+          "word": "Celsius",
+          "startSec": 10.899,
+          "endSec": 11.359
+        },
+        {
+          "word": "more",
+          "startSec": 11.359,
+          "endSec": 11.819
+        },
+        {
+          "word": "than",
+          "startSec": 11.819,
+          "endSec": 12.153
+        },
+        {
+          "word": "300",
+          "startSec": 12.153,
+          "endSec": 12.404
+        },
+        {
+          "word": "degrees",
+          "startSec": 12.404,
+          "endSec": 12.989
+        },
+        {
+          "word": "hotter",
+          "startSec": 12.989,
+          "endSec": 13.491
+        },
+        {
+          "word": "than",
+          "startSec": 13.491,
+          "endSec": 13.825
+        },
+        {
+          "word": "the",
+          "startSec": 13.825,
+          "endSec": 14.076
+        },
+        {
+          "word": "melting",
+          "startSec": 14.076,
+          "endSec": 14.661
+        },
+        {
+          "word": "point",
+          "startSec": 14.661,
+          "endSec": 15.079
+        },
+        {
+          "word": "of",
+          "startSec": 15.079,
+          "endSec": 15.246
+        },
+        {
+          "word": "the",
+          "startSec": 15.246,
+          "endSec": 15.497
+        },
+        {
+          "word": "nickel",
+          "startSec": 15.497,
+          "endSec": 15.999
+        },
+        {
+          "word": "superalloy",
+          "startSec": 15.999,
+          "endSec": 16.834
+        },
+        {
+          "word": "blades",
+          "startSec": 16.834,
+          "endSec": 17.336
+        },
+        {
+          "word": "spinning",
+          "startSec": 17.336,
+          "endSec": 18.005
+        },
+        {
+          "word": "directly",
+          "startSec": 18.005,
+          "endSec": 18.674
+        },
+        {
+          "word": "inside",
+          "startSec": 18.674,
+          "endSec": 19.175
+        },
+        {
+          "word": "that",
+          "startSec": 19.175,
+          "endSec": 19.509
+        },
+        {
+          "word": "fire.",
+          "startSec": 19.509,
+          "endSec": 20.195
+        },
+        {
+          "word": "Drop",
+          "startSec": 20.195,
+          "endSec": 20.529
+        },
+        {
+          "word": "ordinary",
+          "startSec": 20.529,
+          "endSec": 21.198
+        },
+        {
+          "word": "aerospace",
+          "startSec": 21.198,
+          "endSec": 21.95
+        },
+        {
+          "word": "steel",
+          "startSec": 21.95,
+          "endSec": 22.368
+        },
+        {
+          "word": "or",
+          "startSec": 22.368,
+          "endSec": 22.535
+        },
+        {
+          "word": "titanium",
+          "startSec": 22.535,
+          "endSec": 23.204
+        },
+        {
+          "word": "into",
+          "startSec": 23.204,
+          "endSec": 23.539
+        },
+        {
+          "word": "that",
+          "startSec": 23.539,
+          "endSec": 23.873
+        },
+        {
+          "word": "blast",
+          "startSec": 23.873,
+          "endSec": 24.291
+        },
+        {
+          "word": "furnace",
+          "startSec": 24.291,
+          "endSec": 24.876
+        },
+        {
+          "word": "and",
+          "startSec": 24.876,
+          "endSec": 25.127
+        },
+        {
+          "word": "it",
+          "startSec": 25.127,
+          "endSec": 25.294
+        },
+        {
+          "word": "softens",
+          "startSec": 25.294,
+          "endSec": 25.879
+        },
+        {
+          "word": "into",
+          "startSec": 25.879,
+          "endSec": 26.214
+        },
+        {
+          "word": "molten",
+          "startSec": 26.214,
+          "endSec": 26.715
+        },
+        {
+          "word": "metal",
+          "startSec": 26.715,
+          "endSec": 27.133
+        },
+        {
+          "word": "within",
+          "startSec": 27.133,
+          "endSec": 27.635
+        },
+        {
+          "word": "seconds,",
+          "startSec": 27.635,
+          "endSec": 28.404
+        },
+        {
+          "word": "yet",
+          "startSec": 28.404,
+          "endSec": 28.654
+        },
+        {
+          "word": "flagship",
+          "startSec": 28.654,
+          "endSec": 29.323
+        },
+        {
+          "word": "commercial",
+          "startSec": 29.323,
+          "endSec": 30.159
+        },
+        {
+          "word": "turbofans",
+          "startSec": 30.159,
+          "endSec": 30.911
+        },
+        {
+          "word": "like",
+          "startSec": 30.911,
+          "endSec": 31.246
+        },
+        {
+          "word": "the",
+          "startSec": 31.246,
+          "endSec": 31.497
+        },
+        {
+          "word": "GE9X",
+          "startSec": 31.497,
+          "endSec": 31.831
+        },
+        {
+          "word": "and",
+          "startSec": 31.831,
+          "endSec": 32.082
+        },
+        {
+          "word": "Rolls-Royce",
+          "startSec": 32.082,
+          "endSec": 32.918
+        },
+        {
+          "word": "Trent",
+          "startSec": 32.918,
+          "endSec": 33.336
+        },
+        {
+          "word": "XWB",
+          "startSec": 33.336,
+          "endSec": 33.586
+        },
+        {
+          "word": "run",
+          "startSec": 33.586,
+          "endSec": 33.837
+        },
+        {
+          "word": "safely",
+          "startSec": 33.837,
+          "endSec": 34.339
+        },
+        {
+          "word": "for",
+          "startSec": 34.339,
+          "endSec": 34.59
+        },
+        {
+          "word": "over",
+          "startSec": 34.59,
+          "endSec": 34.924
+        },
+        {
+          "word": "25,000",
+          "startSec": 34.924,
+          "endSec": 35.342
+        },
+        {
+          "word": "flight",
+          "startSec": 35.342,
+          "endSec": 35.843
+        },
+        {
+          "word": "hours.",
+          "startSec": 35.843,
+          "endSec": 36.613
+        },
+        {
+          "word": "Even",
+          "startSec": 36.613,
+          "endSec": 36.947
+        },
+        {
+          "word": "more",
+          "startSec": 36.947,
+          "endSec": 37.281
+        },
+        {
+          "word": "extreme,",
+          "startSec": 37.281,
+          "endSec": 38.05
+        },
+        {
+          "word": "every",
+          "startSec": 38.05,
+          "endSec": 38.468
+        },
+        {
+          "word": "palm-sized",
+          "startSec": 38.468,
+          "endSec": 39.221
+        },
+        {
+          "word": "turbine",
+          "startSec": 39.221,
+          "endSec": 39.806
+        },
+        {
+          "word": "blade",
+          "startSec": 39.806,
+          "endSec": 40.224
+        },
+        {
+          "word": "spins",
+          "startSec": 40.224,
+          "endSec": 40.642
+        },
+        {
+          "word": "past",
+          "startSec": 40.642,
+          "endSec": 40.976
+        },
+        {
+          "word": "11,000",
+          "startSec": 40.976,
+          "endSec": 41.394
+        },
+        {
+          "word": "revolutions",
+          "startSec": 41.394,
+          "endSec": 42.314
+        },
+        {
+          "word": "per",
+          "startSec": 42.314,
+          "endSec": 42.564
+        },
+        {
+          "word": "minute,",
+          "startSec": 42.564,
+          "endSec": 43.25
+        },
+        {
+          "word": "yanking",
+          "startSec": 43.25,
+          "endSec": 43.835
+        },
+        {
+          "word": "outward",
+          "startSec": 43.835,
+          "endSec": 44.42
+        },
+        {
+          "word": "with",
+          "startSec": 44.42,
+          "endSec": 44.754
+        },
+        {
+          "word": "15",
+          "startSec": 44.754,
+          "endSec": 44.922
+        },
+        {
+          "word": "to",
+          "startSec": 44.922,
+          "endSec": 45.089
+        },
+        {
+          "word": "18",
+          "startSec": 45.089,
+          "endSec": 45.256
+        },
+        {
+          "word": "metric",
+          "startSec": 45.256,
+          "endSec": 45.758
+        },
+        {
+          "word": "tons",
+          "startSec": 45.758,
+          "endSec": 46.092
+        },
+        {
+          "word": "of",
+          "startSec": 46.092,
+          "endSec": 46.259
+        },
+        {
+          "word": "relentless",
+          "startSec": 46.259,
+          "endSec": 47.095
+        },
+        {
+          "word": "centrifugal",
+          "startSec": 47.095,
+          "endSec": 48.015
+        },
+        {
+          "word": "load.",
+          "startSec": 48.015,
+          "endSec": 48.7
+        },
+        {
+          "word": "Imagine",
+          "startSec": 49.15,
+          "endSec": 49.647
+        },
+        {
+          "word": "hanging",
+          "startSec": 49.647,
+          "endSec": 50.143
+        },
+        {
+          "word": "a",
+          "startSec": 50.143,
+          "endSec": 50.285
+        },
+        {
+          "word": "fully",
+          "startSec": 50.285,
+          "endSec": 50.64
+        },
+        {
+          "word": "loaded",
+          "startSec": 50.64,
+          "endSec": 51.066
+        },
+        {
+          "word": "city",
+          "startSec": 51.066,
+          "endSec": 51.35
+        },
+        {
+          "word": "bus",
+          "startSec": 51.35,
+          "endSec": 51.562
+        },
+        {
+          "word": "from",
+          "startSec": 51.562,
+          "endSec": 51.846
+        },
+        {
+          "word": "the",
+          "startSec": 51.846,
+          "endSec": 52.059
+        },
+        {
+          "word": "tip",
+          "startSec": 52.059,
+          "endSec": 52.272
+        },
+        {
+          "word": "of",
+          "startSec": 52.272,
+          "endSec": 52.414
+        },
+        {
+          "word": "a",
+          "startSec": 52.414,
+          "endSec": 52.556
+        },
+        {
+          "word": "single",
+          "startSec": 52.556,
+          "endSec": 52.982
+        },
+        {
+          "word": "metal",
+          "startSec": 52.982,
+          "endSec": 53.336
+        },
+        {
+          "word": "butter",
+          "startSec": 53.336,
+          "endSec": 53.762
+        },
+        {
+          "word": "knife,",
+          "startSec": 53.762,
+          "endSec": 54.273
+        },
+        {
+          "word": "then",
+          "startSec": 54.273,
+          "endSec": 54.557
+        },
+        {
+          "word": "plunging",
+          "startSec": 54.557,
+          "endSec": 55.124
+        },
+        {
+          "word": "that",
+          "startSec": 55.124,
+          "endSec": 55.408
+        },
+        {
+          "word": "knife",
+          "startSec": 55.408,
+          "endSec": 55.763
+        },
+        {
+          "word": "straight",
+          "startSec": 55.763,
+          "endSec": 56.331
+        },
+        {
+          "word": "into",
+          "startSec": 56.331,
+          "endSec": 56.614
+        },
+        {
+          "word": "a",
+          "startSec": 56.614,
+          "endSec": 56.756
+        },
+        {
+          "word": "white-hot",
+          "startSec": 56.756,
+          "endSec": 57.324
+        },
+        {
+          "word": "blast",
+          "startSec": 57.324,
+          "endSec": 57.679
+        },
+        {
+          "word": "furnace",
+          "startSec": 57.679,
+          "endSec": 58.034
+        },
+        {
+          "word": "and",
+          "startSec": 58.034,
+          "endSec": 58.388
+        },
+        {
+          "word": "demanding",
+          "startSec": 58.388,
+          "endSec": 59.027
+        },
+        {
+          "word": "it",
+          "startSec": 59.027,
+          "endSec": 59.169
+        },
+        {
+          "word": "never",
+          "startSec": 59.169,
+          "endSec": 59.524
+        },
+        {
+          "word": "stretch",
+          "startSec": 59.524,
+          "endSec": 60.02
+        },
+        {
+          "word": "by",
+          "startSec": 60.02,
+          "endSec": 60.162
+        },
+        {
+          "word": "even",
+          "startSec": 60.162,
+          "endSec": 60.446
+        },
+        {
+          "word": "a",
+          "startSec": 60.446,
+          "endSec": 60.588
+        },
+        {
+          "word": "single",
+          "startSec": 60.588,
+          "endSec": 61.014
+        },
+        {
+          "word": "millimeter.",
+          "startSec": 61.014,
+          "endSec": 62.021
+        },
+        {
+          "word": "If",
+          "startSec": 62.021,
+          "endSec": 62.163
+        },
+        {
+          "word": "just",
+          "startSec": 62.163,
+          "endSec": 62.447
+        },
+        {
+          "word": "one",
+          "startSec": 62.447,
+          "endSec": 62.66
+        },
+        {
+          "word": "blade",
+          "startSec": 62.66,
+          "endSec": 63.015
+        },
+        {
+          "word": "stretches",
+          "startSec": 63.015,
+          "endSec": 63.653
+        },
+        {
+          "word": "two",
+          "startSec": 63.653,
+          "endSec": 63.866
+        },
+        {
+          "word": "millimeters",
+          "startSec": 63.866,
+          "endSec": 64.647
+        },
+        {
+          "word": "under",
+          "startSec": 64.647,
+          "endSec": 65.001
+        },
+        {
+          "word": "heat",
+          "startSec": 65.001,
+          "endSec": 65.285
+        },
+        {
+          "word": "and",
+          "startSec": 65.285,
+          "endSec": 65.498
+        },
+        {
+          "word": "load,",
+          "startSec": 65.498,
+          "endSec": 65.938
+        },
+        {
+          "word": "its",
+          "startSec": 65.938,
+          "endSec": 66.151
+        },
+        {
+          "word": "tip",
+          "startSec": 66.151,
+          "endSec": 66.364
+        },
+        {
+          "word": "slams",
+          "startSec": 66.364,
+          "endSec": 66.718
+        },
+        {
+          "word": "into",
+          "startSec": 66.718,
+          "endSec": 67.002
+        },
+        {
+          "word": "the",
+          "startSec": 67.002,
+          "endSec": 67.215
+        },
+        {
+          "word": "outer",
+          "startSec": 67.215,
+          "endSec": 67.57
+        },
+        {
+          "word": "turbine",
+          "startSec": 67.57,
+          "endSec": 68.067
+        },
+        {
+          "word": "shroud",
+          "startSec": 68.067,
+          "endSec": 68.492
+        },
+        {
+          "word": "at",
+          "startSec": 68.492,
+          "endSec": 68.634
+        },
+        {
+          "word": "supersonic",
+          "startSec": 68.634,
+          "endSec": 69.344
+        },
+        {
+          "word": "velocity,",
+          "startSec": 69.344,
+          "endSec": 70.068
+        },
+        {
+          "word": "tearing",
+          "startSec": 70.068,
+          "endSec": 70.564
+        },
+        {
+          "word": "apart",
+          "startSec": 70.564,
+          "endSec": 70.919
+        },
+        {
+          "word": "a",
+          "startSec": 70.919,
+          "endSec": 71.061
+        },
+        {
+          "word": "forty-million-dollar",
+          "startSec": 71.061,
+          "endSec": 72.338
+        },
+        {
+          "word": "engine",
+          "startSec": 72.338,
+          "endSec": 72.764
+        },
+        {
+          "word": "in",
+          "startSec": 72.764,
+          "endSec": 72.906
+        },
+        {
+          "word": "milliseconds.",
+          "startSec": 72.906,
+          "endSec": 74.055
+        },
+        {
+          "word": "Surviving",
+          "startSec": 74.055,
+          "endSec": 74.694
+        },
+        {
+          "word": "300",
+          "startSec": 74.694,
+          "endSec": 74.907
+        },
+        {
+          "word": "degrees",
+          "startSec": 74.907,
+          "endSec": 75.403
+        },
+        {
+          "word": "beyond",
+          "startSec": 75.403,
+          "endSec": 75.829
+        },
+        {
+          "word": "melting",
+          "startSec": 75.829,
+          "endSec": 76.326
+        },
+        {
+          "word": "requires",
+          "startSec": 76.326,
+          "endSec": 76.893
+        },
+        {
+          "word": "five",
+          "startSec": 76.893,
+          "endSec": 77.177
+        },
+        {
+          "word": "stacked",
+          "startSec": 77.177,
+          "endSec": 77.674
+        },
+        {
+          "word": "breakthroughs",
+          "startSec": 77.674,
+          "endSec": 78.596
+        },
+        {
+          "word": "in",
+          "startSec": 78.596,
+          "endSec": 78.738
+        },
+        {
+          "word": "thermodynamics,",
+          "startSec": 78.738,
+          "endSec": 79.888
+        },
+        {
+          "word": "single-crystal",
+          "startSec": 79.888,
+          "endSec": 80.81
+        },
+        {
+          "word": "metallurgy,",
+          "startSec": 80.81,
+          "endSec": 81.676
+        },
+        {
+          "word": "microscopic",
+          "startSec": 81.676,
+          "endSec": 82.456
+        },
+        {
+          "word": "aerodynamics,",
+          "startSec": 82.456,
+          "endSec": 83.464
+        },
+        {
+          "word": "and",
+          "startSec": 83.464,
+          "endSec": 83.677
+        },
+        {
+          "word": "armored",
+          "startSec": 83.677,
+          "endSec": 84.173
+        },
+        {
+          "word": "containment.",
+          "startSec": 84.173,
+          "endSec": 85.252
+        },
+        {
+          "word": "Let",
+          "startSec": 85.252,
+          "endSec": 85.465
+        },
+        {
+          "word": "us",
+          "startSec": 85.465,
+          "endSec": 85.607
+        },
+        {
+          "word": "open",
+          "startSec": 85.607,
+          "endSec": 85.891
+        },
+        {
+          "word": "the",
+          "startSec": 85.891,
+          "endSec": 86.103
+        },
+        {
+          "word": "blueprint.",
+          "startSec": 86.103,
+          "endSec": 87.04
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "num": "02",
+      "title": "WHY HOTTER CORES BURN LESS FUEL",
+      "displayTitle": "Why Hotter Cores Burn Less Fuel",
+      "subtitle": "Brayton thermodynamics, 60:1 overall pressure ratio, and the 3.4-meter 10:1 bypass fan",
+      "narrationFile": "audio/ep11/ch02_narration.mp3",
+      "bgmFile": "audio/ep11/ch02_bgm.mp3",
+      "durationSec": 92.69,
+      "durationFrames": 2781,
+      "masterStartSec": 87.84,
+      "masterStartFrame": 2635,
+      "segments": [
+        {
+          "id": "ch02_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_4",
+          "startSec": 1.35,
+          "endSec": 44.69,
+          "startFrame": 40,
+          "endFrame": 1341
+        },
+        {
+          "id": "ch02_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_5",
+          "startSec": 45.14,
+          "endSec": 91.89,
+          "startFrame": 1354,
+          "endFrame": 2757
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 432,
+          "durationFrames": 432
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 432,
+          "endFrame": 886,
+          "durationFrames": 454
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 886,
+          "endFrame": 1354,
+          "durationFrames": 468
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1354,
+          "endFrame": 2009,
+          "durationFrames": 655
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2009,
+          "endFrame": 2425,
+          "durationFrames": 416
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2425,
+          "endFrame": 2781,
+          "durationFrames": 356
+        }
+      ],
+      "words": [
+        {
+          "word": "The",
+          "startSec": 1.35,
+          "endSec": 1.569
+        },
+        {
+          "word": "most",
+          "startSec": 1.569,
+          "endSec": 1.861
+        },
+        {
+          "word": "obvious",
+          "startSec": 1.861,
+          "endSec": 2.372
+        },
+        {
+          "word": "engineering",
+          "startSec": 2.372,
+          "endSec": 3.175
+        },
+        {
+          "word": "question",
+          "startSec": 3.175,
+          "endSec": 3.759
+        },
+        {
+          "word": "comes",
+          "startSec": 3.759,
+          "endSec": 4.124
+        },
+        {
+          "word": "first:",
+          "startSec": 4.124,
+          "endSec": 4.65
+        },
+        {
+          "word": "if",
+          "startSec": 4.65,
+          "endSec": 4.796
+        },
+        {
+          "word": "1,700-degree",
+          "startSec": 4.796,
+          "endSec": 5.526
+        },
+        {
+          "word": "exhaust",
+          "startSec": 5.526,
+          "endSec": 6.037
+        },
+        {
+          "word": "pushes",
+          "startSec": 6.037,
+          "endSec": 6.475
+        },
+        {
+          "word": "metal",
+          "startSec": 6.475,
+          "endSec": 6.841
+        },
+        {
+          "word": "straight",
+          "startSec": 6.841,
+          "endSec": 7.425
+        },
+        {
+          "word": "past",
+          "startSec": 7.425,
+          "endSec": 7.717
+        },
+        {
+          "word": "its",
+          "startSec": 7.717,
+          "endSec": 7.936
+        },
+        {
+          "word": "melting",
+          "startSec": 7.936,
+          "endSec": 8.447
+        },
+        {
+          "word": "limit,",
+          "startSec": 8.447,
+          "endSec": 8.972
+        },
+        {
+          "word": "why",
+          "startSec": 8.972,
+          "endSec": 9.192
+        },
+        {
+          "word": "not",
+          "startSec": 9.192,
+          "endSec": 9.411
+        },
+        {
+          "word": "simply",
+          "startSec": 9.411,
+          "endSec": 9.849
+        },
+        {
+          "word": "dial",
+          "startSec": 9.849,
+          "endSec": 10.141
+        },
+        {
+          "word": "the",
+          "startSec": 10.141,
+          "endSec": 10.36
+        },
+        {
+          "word": "combustion",
+          "startSec": 10.36,
+          "endSec": 11.09
+        },
+        {
+          "word": "temperature",
+          "startSec": 11.09,
+          "endSec": 11.893
+        },
+        {
+          "word": "down",
+          "startSec": 11.893,
+          "endSec": 12.185
+        },
+        {
+          "word": "to",
+          "startSec": 12.185,
+          "endSec": 12.331
+        },
+        {
+          "word": "a",
+          "startSec": 12.331,
+          "endSec": 12.477
+        },
+        {
+          "word": "comfortable",
+          "startSec": 12.477,
+          "endSec": 13.28
+        },
+        {
+          "word": "1,000",
+          "startSec": 13.28,
+          "endSec": 13.572
+        },
+        {
+          "word": "degrees?",
+          "startSec": 13.572,
+          "endSec": 14.39
+        },
+        {
+          "word": "Because",
+          "startSec": 14.39,
+          "endSec": 14.901
+        },
+        {
+          "word": "the",
+          "startSec": 14.901,
+          "endSec": 15.12
+        },
+        {
+          "word": "Brayton",
+          "startSec": 15.12,
+          "endSec": 15.631
+        },
+        {
+          "word": "and",
+          "startSec": 15.631,
+          "endSec": 15.85
+        },
+        {
+          "word": "Carnot",
+          "startSec": 15.85,
+          "endSec": 16.288
+        },
+        {
+          "word": "laws",
+          "startSec": 16.288,
+          "endSec": 16.58
+        },
+        {
+          "word": "of",
+          "startSec": 16.58,
+          "endSec": 16.726
+        },
+        {
+          "word": "thermodynamics",
+          "startSec": 16.726,
+          "endSec": 17.749
+        },
+        {
+          "word": "punish",
+          "startSec": 17.749,
+          "endSec": 18.187
+        },
+        {
+          "word": "cool",
+          "startSec": 18.187,
+          "endSec": 18.479
+        },
+        {
+          "word": "engines",
+          "startSec": 18.479,
+          "endSec": 18.99
+        },
+        {
+          "word": "ruthlessly.",
+          "startSec": 18.99,
+          "endSec": 20.027
+        },
+        {
+          "word": "The",
+          "startSec": 20.027,
+          "endSec": 20.246
+        },
+        {
+          "word": "wider",
+          "startSec": 20.246,
+          "endSec": 20.611
+        },
+        {
+          "word": "the",
+          "startSec": 20.611,
+          "endSec": 20.83
+        },
+        {
+          "word": "gap",
+          "startSec": 20.83,
+          "endSec": 21.049
+        },
+        {
+          "word": "between",
+          "startSec": 21.049,
+          "endSec": 21.56
+        },
+        {
+          "word": "freezing",
+          "startSec": 21.56,
+          "endSec": 22.144
+        },
+        {
+          "word": "outside",
+          "startSec": 22.144,
+          "endSec": 22.655
+        },
+        {
+          "word": "air",
+          "startSec": 22.655,
+          "endSec": 22.874
+        },
+        {
+          "word": "and",
+          "startSec": 22.874,
+          "endSec": 23.093
+        },
+        {
+          "word": "peak",
+          "startSec": 23.093,
+          "endSec": 23.385
+        },
+        {
+          "word": "core",
+          "startSec": 23.385,
+          "endSec": 23.677
+        },
+        {
+          "word": "temperature,",
+          "startSec": 23.677,
+          "endSec": 24.641
+        },
+        {
+          "word": "the",
+          "startSec": 24.641,
+          "endSec": 24.86
+        },
+        {
+          "word": "more",
+          "startSec": 24.86,
+          "endSec": 25.152
+        },
+        {
+          "word": "mechanical",
+          "startSec": 25.152,
+          "endSec": 25.882
+        },
+        {
+          "word": "work",
+          "startSec": 25.882,
+          "endSec": 26.174
+        },
+        {
+          "word": "you",
+          "startSec": 26.174,
+          "endSec": 26.393
+        },
+        {
+          "word": "extract",
+          "startSec": 26.393,
+          "endSec": 26.904
+        },
+        {
+          "word": "from",
+          "startSec": 26.904,
+          "endSec": 27.196
+        },
+        {
+          "word": "every",
+          "startSec": 27.196,
+          "endSec": 27.561
+        },
+        {
+          "word": "single",
+          "startSec": 27.561,
+          "endSec": 27.999
+        },
+        {
+          "word": "kilogram",
+          "startSec": 27.999,
+          "endSec": 28.584
+        },
+        {
+          "word": "of",
+          "startSec": 28.584,
+          "endSec": 28.73
+        },
+        {
+          "word": "jet",
+          "startSec": 28.73,
+          "endSec": 28.949
+        },
+        {
+          "word": "fuel.",
+          "startSec": 28.949,
+          "endSec": 29.547
+        },
+        {
+          "word": "To",
+          "startSec": 29.547,
+          "endSec": 29.693
+        },
+        {
+          "word": "maximize",
+          "startSec": 29.693,
+          "endSec": 30.277
+        },
+        {
+          "word": "thermal",
+          "startSec": 30.277,
+          "endSec": 30.788
+        },
+        {
+          "word": "efficiency,",
+          "startSec": 30.788,
+          "endSec": 31.679
+        },
+        {
+          "word": "the",
+          "startSec": 31.679,
+          "endSec": 31.898
+        },
+        {
+          "word": "GE9X",
+          "startSec": 31.898,
+          "endSec": 32.19
+        },
+        {
+          "word": "squeezes",
+          "startSec": 32.19,
+          "endSec": 32.774
+        },
+        {
+          "word": "incoming",
+          "startSec": 32.774,
+          "endSec": 33.359
+        },
+        {
+          "word": "air",
+          "startSec": 33.359,
+          "endSec": 33.578
+        },
+        {
+          "word": "across",
+          "startSec": 33.578,
+          "endSec": 34.016
+        },
+        {
+          "word": "14",
+          "startSec": 34.016,
+          "endSec": 34.162
+        },
+        {
+          "word": "spinning",
+          "startSec": 34.162,
+          "endSec": 34.746
+        },
+        {
+          "word": "compressor",
+          "startSec": 34.746,
+          "endSec": 35.476
+        },
+        {
+          "word": "stages",
+          "startSec": 35.476,
+          "endSec": 35.914
+        },
+        {
+          "word": "to",
+          "startSec": 35.914,
+          "endSec": 36.06
+        },
+        {
+          "word": "a",
+          "startSec": 36.06,
+          "endSec": 36.206
+        },
+        {
+          "word": "record",
+          "startSec": 36.206,
+          "endSec": 36.644
+        },
+        {
+          "word": "60-to-1",
+          "startSec": 36.644,
+          "endSec": 37.009
+        },
+        {
+          "word": "overall",
+          "startSec": 37.009,
+          "endSec": 37.52
+        },
+        {
+          "word": "pressure",
+          "startSec": 37.52,
+          "endSec": 38.104
+        },
+        {
+          "word": "ratio",
+          "startSec": 38.104,
+          "endSec": 38.542
+        },
+        {
+          "word": "heating",
+          "startSec": 38.542,
+          "endSec": 38.98
+        },
+        {
+          "word": "the",
+          "startSec": 38.98,
+          "endSec": 39.199
+        },
+        {
+          "word": "compressed",
+          "startSec": 39.199,
+          "endSec": 39.93
+        },
+        {
+          "word": "air",
+          "startSec": 39.93,
+          "endSec": 40.149
+        },
+        {
+          "word": "to",
+          "startSec": 40.149,
+          "endSec": 40.295
+        },
+        {
+          "word": "600",
+          "startSec": 40.295,
+          "endSec": 40.514
+        },
+        {
+          "word": "degrees",
+          "startSec": 40.514,
+          "endSec": 41.025
+        },
+        {
+          "word": "Celsius",
+          "startSec": 41.025,
+          "endSec": 41.536
+        },
+        {
+          "word": "before",
+          "startSec": 41.536,
+          "endSec": 41.974
+        },
+        {
+          "word": "a",
+          "startSec": 41.974,
+          "endSec": 42.12
+        },
+        {
+          "word": "single",
+          "startSec": 42.12,
+          "endSec": 42.558
+        },
+        {
+          "word": "drop",
+          "startSec": 42.558,
+          "endSec": 42.85
+        },
+        {
+          "word": "of",
+          "startSec": 42.85,
+          "endSec": 42.996
+        },
+        {
+          "word": "kerosene",
+          "startSec": 42.996,
+          "endSec": 43.58
+        },
+        {
+          "word": "even",
+          "startSec": 43.58,
+          "endSec": 43.872
+        },
+        {
+          "word": "ignites.",
+          "startSec": 43.872,
+          "endSec": 44.69
+        },
+        {
+          "word": "Surprisingly,",
+          "startSec": 45.14,
+          "endSec": 46.338
+        },
+        {
+          "word": "that",
+          "startSec": 46.338,
+          "endSec": 46.675
+        },
+        {
+          "word": "blistering",
+          "startSec": 46.675,
+          "endSec": 47.519
+        },
+        {
+          "word": "hot",
+          "startSec": 47.519,
+          "endSec": 47.772
+        },
+        {
+          "word": "core",
+          "startSec": 47.772,
+          "endSec": 48.109
+        },
+        {
+          "word": "does",
+          "startSec": 48.109,
+          "endSec": 48.447
+        },
+        {
+          "word": "not",
+          "startSec": 48.447,
+          "endSec": 48.7
+        },
+        {
+          "word": "push",
+          "startSec": 48.7,
+          "endSec": 49.037
+        },
+        {
+          "word": "the",
+          "startSec": 49.037,
+          "endSec": 49.29
+        },
+        {
+          "word": "airliner",
+          "startSec": 49.29,
+          "endSec": 49.965
+        },
+        {
+          "word": "forward",
+          "startSec": 49.965,
+          "endSec": 50.556
+        },
+        {
+          "word": "directly.",
+          "startSec": 50.556,
+          "endSec": 51.585
+        },
+        {
+          "word": "Its",
+          "startSec": 51.585,
+          "endSec": 51.838
+        },
+        {
+          "word": "real",
+          "startSec": 51.838,
+          "endSec": 52.175
+        },
+        {
+          "word": "job",
+          "startSec": 52.175,
+          "endSec": 52.428
+        },
+        {
+          "word": "is",
+          "startSec": 52.428,
+          "endSec": 52.597
+        },
+        {
+          "word": "driving",
+          "startSec": 52.597,
+          "endSec": 53.188
+        },
+        {
+          "word": "a",
+          "startSec": 53.188,
+          "endSec": 53.356
+        },
+        {
+          "word": "colossal",
+          "startSec": 53.356,
+          "endSec": 54.031
+        },
+        {
+          "word": "3.4-meter",
+          "startSec": 54.031,
+          "endSec": 54.622
+        },
+        {
+          "word": "carbon-fiber",
+          "startSec": 54.622,
+          "endSec": 55.55
+        },
+        {
+          "word": "front",
+          "startSec": 55.55,
+          "endSec": 55.971
+        },
+        {
+          "word": "fan",
+          "startSec": 55.971,
+          "endSec": 56.224
+        },
+        {
+          "word": "wider",
+          "startSec": 56.224,
+          "endSec": 56.646
+        },
+        {
+          "word": "than",
+          "startSec": 56.646,
+          "endSec": 56.984
+        },
+        {
+          "word": "a",
+          "startSec": 56.984,
+          "endSec": 57.152
+        },
+        {
+          "word": "Boeing",
+          "startSec": 57.152,
+          "endSec": 57.658
+        },
+        {
+          "word": "737",
+          "startSec": 57.658,
+          "endSec": 57.911
+        },
+        {
+          "word": "cabin,",
+          "startSec": 57.911,
+          "endSec": 58.519
+        },
+        {
+          "word": "accelerating",
+          "startSec": 58.519,
+          "endSec": 59.531
+        },
+        {
+          "word": "ten",
+          "startSec": 59.531,
+          "endSec": 59.784
+        },
+        {
+          "word": "times",
+          "startSec": 59.784,
+          "endSec": 60.206
+        },
+        {
+          "word": "more",
+          "startSec": 60.206,
+          "endSec": 60.543
+        },
+        {
+          "word": "cold",
+          "startSec": 60.543,
+          "endSec": 60.881
+        },
+        {
+          "word": "bypass",
+          "startSec": 60.881,
+          "endSec": 61.387
+        },
+        {
+          "word": "air",
+          "startSec": 61.387,
+          "endSec": 61.64
+        },
+        {
+          "word": "around",
+          "startSec": 61.64,
+          "endSec": 62.146
+        },
+        {
+          "word": "the",
+          "startSec": 62.146,
+          "endSec": 62.399
+        },
+        {
+          "word": "core",
+          "startSec": 62.399,
+          "endSec": 62.737
+        },
+        {
+          "word": "to",
+          "startSec": 62.737,
+          "endSec": 62.905
+        },
+        {
+          "word": "generate",
+          "startSec": 62.905,
+          "endSec": 63.58
+        },
+        {
+          "word": "roughly",
+          "startSec": 63.58,
+          "endSec": 64.171
+        },
+        {
+          "word": "85",
+          "startSec": 64.171,
+          "endSec": 64.339
+        },
+        {
+          "word": "percent",
+          "startSec": 64.339,
+          "endSec": 64.93
+        },
+        {
+          "word": "of",
+          "startSec": 64.93,
+          "endSec": 65.099
+        },
+        {
+          "word": "total",
+          "startSec": 65.099,
+          "endSec": 65.52
+        },
+        {
+          "word": "thrust",
+          "startSec": 65.52,
+          "endSec": 66.027
+        },
+        {
+          "word": "quietly.",
+          "startSec": 66.027,
+          "endSec": 66.971
+        },
+        {
+          "word": "Every",
+          "startSec": 66.971,
+          "endSec": 67.393
+        },
+        {
+          "word": "50-degree",
+          "startSec": 67.393,
+          "endSec": 68.068
+        },
+        {
+          "word": "rise",
+          "startSec": 68.068,
+          "endSec": 68.405
+        },
+        {
+          "word": "in",
+          "startSec": 68.405,
+          "endSec": 68.574
+        },
+        {
+          "word": "turbine",
+          "startSec": 68.574,
+          "endSec": 69.165
+        },
+        {
+          "word": "inlet",
+          "startSec": 69.165,
+          "endSec": 69.586
+        },
+        {
+          "word": "temperature",
+          "startSec": 69.586,
+          "endSec": 70.514
+        },
+        {
+          "word": "cuts",
+          "startSec": 70.514,
+          "endSec": 70.852
+        },
+        {
+          "word": "fuel",
+          "startSec": 70.852,
+          "endSec": 71.189
+        },
+        {
+          "word": "burn",
+          "startSec": 71.189,
+          "endSec": 71.527
+        },
+        {
+          "word": "by",
+          "startSec": 71.527,
+          "endSec": 71.695
+        },
+        {
+          "word": "roughly",
+          "startSec": 71.695,
+          "endSec": 72.286
+        },
+        {
+          "word": "one",
+          "startSec": 72.286,
+          "endSec": 72.539
+        },
+        {
+          "word": "to",
+          "startSec": 72.539,
+          "endSec": 72.707
+        },
+        {
+          "word": "two",
+          "startSec": 72.707,
+          "endSec": 72.961
+        },
+        {
+          "word": "percent",
+          "startSec": 72.961,
+          "endSec": 73.509
+        },
+        {
+          "word": "saving",
+          "startSec": 73.509,
+          "endSec": 74.057
+        },
+        {
+          "word": "airlines",
+          "startSec": 74.057,
+          "endSec": 74.732
+        },
+        {
+          "word": "billions",
+          "startSec": 74.732,
+          "endSec": 75.407
+        },
+        {
+          "word": "of",
+          "startSec": 75.407,
+          "endSec": 75.576
+        },
+        {
+          "word": "dollars",
+          "startSec": 75.576,
+          "endSec": 76.166
+        },
+        {
+          "word": "and",
+          "startSec": 76.166,
+          "endSec": 76.419
+        },
+        {
+          "word": "millions",
+          "startSec": 76.419,
+          "endSec": 77.094
+        },
+        {
+          "word": "of",
+          "startSec": 77.094,
+          "endSec": 77.263
+        },
+        {
+          "word": "tons",
+          "startSec": 77.263,
+          "endSec": 77.6
+        },
+        {
+          "word": "of",
+          "startSec": 77.6,
+          "endSec": 77.769
+        },
+        {
+          "word": "carbon",
+          "startSec": 77.769,
+          "endSec": 78.275
+        },
+        {
+          "word": "across",
+          "startSec": 78.275,
+          "endSec": 78.781
+        },
+        {
+          "word": "global",
+          "startSec": 78.781,
+          "endSec": 79.287
+        },
+        {
+          "word": "widebody",
+          "startSec": 79.287,
+          "endSec": 79.962
+        },
+        {
+          "word": "fleets.",
+          "startSec": 79.962,
+          "endSec": 80.823
+        },
+        {
+          "word": "Refusing",
+          "startSec": 80.823,
+          "endSec": 81.497
+        },
+        {
+          "word": "to",
+          "startSec": 81.497,
+          "endSec": 81.666
+        },
+        {
+          "word": "cool",
+          "startSec": 81.666,
+          "endSec": 82.003
+        },
+        {
+          "word": "the",
+          "startSec": 82.003,
+          "endSec": 82.257
+        },
+        {
+          "word": "fire",
+          "startSec": 82.257,
+          "endSec": 82.594
+        },
+        {
+          "word": "forced",
+          "startSec": 82.594,
+          "endSec": 83.1
+        },
+        {
+          "word": "metallurgists",
+          "startSec": 83.1,
+          "endSec": 84.197
+        },
+        {
+          "word": "to",
+          "startSec": 84.197,
+          "endSec": 84.365
+        },
+        {
+          "word": "rewrite",
+          "startSec": 84.365,
+          "endSec": 84.956
+        },
+        {
+          "word": "the",
+          "startSec": 84.956,
+          "endSec": 85.209
+        },
+        {
+          "word": "atomic",
+          "startSec": 85.209,
+          "endSec": 85.715
+        },
+        {
+          "word": "structure",
+          "startSec": 85.715,
+          "endSec": 86.474
+        },
+        {
+          "word": "of",
+          "startSec": 86.474,
+          "endSec": 86.643
+        },
+        {
+          "word": "metal",
+          "startSec": 86.643,
+          "endSec": 87.065
+        },
+        {
+          "word": "itself",
+          "startSec": 87.065,
+          "endSec": 87.655
+        },
+        {
+          "word": "starting",
+          "startSec": 87.655,
+          "endSec": 88.246
+        },
+        {
+          "word": "by",
+          "startSec": 88.246,
+          "endSec": 88.415
+        },
+        {
+          "word": "erasing",
+          "startSec": 88.415,
+          "endSec": 89.005
+        },
+        {
+          "word": "every",
+          "startSec": 89.005,
+          "endSec": 89.427
+        },
+        {
+          "word": "crystal",
+          "startSec": 89.427,
+          "endSec": 90.017
+        },
+        {
+          "word": "seam",
+          "startSec": 90.017,
+          "endSec": 90.355
+        },
+        {
+          "word": "inside",
+          "startSec": 90.355,
+          "endSec": 90.861
+        },
+        {
+          "word": "the",
+          "startSec": 90.861,
+          "endSec": 91.114
+        },
+        {
+          "word": "blade.",
+          "startSec": 91.114,
+          "endSec": 91.89
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "num": "03",
+      "title": "GROWING ONE UNBROKEN METAL CRYSTAL",
+      "displayTitle": "Growing One Unbroken Metal Crystal",
+      "subtitle": "Bridgman vacuum casting, spiral grain selector, CMSX-4 rhenium alloy, and gamma-prime cubes",
+      "narrationFile": "audio/ep11/ch03_narration.mp3",
+      "bgmFile": "audio/ep11/ch03_bgm.mp3",
+      "durationSec": 111.95,
+      "durationFrames": 3359,
+      "masterStartSec": 180.53,
+      "masterStartFrame": 5416,
+      "segments": [
+        {
+          "id": "ch03_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_6",
+          "startSec": 1.35,
+          "endSec": 54.18,
+          "startFrame": 40,
+          "endFrame": 1625
+        },
+        {
+          "id": "ch03_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_7",
+          "startSec": 54.63,
+          "endSec": 111.15,
+          "startFrame": 1639,
+          "endFrame": 3334
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 549,
+          "durationFrames": 549
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 549,
+          "endFrame": 1086,
+          "durationFrames": 537
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1086,
+          "endFrame": 1639,
+          "durationFrames": 553
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1639,
+          "endFrame": 2284,
+          "durationFrames": 645
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2284,
+          "endFrame": 2911,
+          "durationFrames": 627
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2911,
+          "endFrame": 3359,
+          "durationFrames": 448
+        }
+      ],
+      "words": [
+        {
+          "word": "Zoom",
+          "startSec": 1.35,
+          "endSec": 1.687
+        },
+        {
+          "word": "into",
+          "startSec": 1.687,
+          "endSec": 2.024
+        },
+        {
+          "word": "ordinary",
+          "startSec": 2.024,
+          "endSec": 2.697
+        },
+        {
+          "word": "cast",
+          "startSec": 2.697,
+          "endSec": 3.034
+        },
+        {
+          "word": "steel",
+          "startSec": 3.034,
+          "endSec": 3.455
+        },
+        {
+          "word": "or",
+          "startSec": 3.455,
+          "endSec": 3.624
+        },
+        {
+          "word": "nickel",
+          "startSec": 3.624,
+          "endSec": 4.129
+        },
+        {
+          "word": "under",
+          "startSec": 4.129,
+          "endSec": 4.55
+        },
+        {
+          "word": "an",
+          "startSec": 4.55,
+          "endSec": 4.718
+        },
+        {
+          "word": "electron",
+          "startSec": 4.718,
+          "endSec": 5.392
+        },
+        {
+          "word": "microscope",
+          "startSec": 5.392,
+          "endSec": 6.234
+        },
+        {
+          "word": "and",
+          "startSec": 6.234,
+          "endSec": 6.486
+        },
+        {
+          "word": "it",
+          "startSec": 6.486,
+          "endSec": 6.655
+        },
+        {
+          "word": "is",
+          "startSec": 6.655,
+          "endSec": 6.823
+        },
+        {
+          "word": "not",
+          "startSec": 6.823,
+          "endSec": 7.076
+        },
+        {
+          "word": "a",
+          "startSec": 7.076,
+          "endSec": 7.244
+        },
+        {
+          "word": "seamless",
+          "startSec": 7.244,
+          "endSec": 7.918
+        },
+        {
+          "word": "solid",
+          "startSec": 7.918,
+          "endSec": 8.339
+        },
+        {
+          "word": "at",
+          "startSec": 8.339,
+          "endSec": 8.507
+        },
+        {
+          "word": "all",
+          "startSec": 8.507,
+          "endSec": 8.718
+        },
+        {
+          "word": "it",
+          "startSec": 8.718,
+          "endSec": 8.928
+        },
+        {
+          "word": "is",
+          "startSec": 8.928,
+          "endSec": 9.097
+        },
+        {
+          "word": "a",
+          "startSec": 9.097,
+          "endSec": 9.265
+        },
+        {
+          "word": "chaotic",
+          "startSec": 9.265,
+          "endSec": 9.855
+        },
+        {
+          "word": "patchwork",
+          "startSec": 9.855,
+          "endSec": 10.613
+        },
+        {
+          "word": "of",
+          "startSec": 10.613,
+          "endSec": 10.781
+        },
+        {
+          "word": "millions",
+          "startSec": 10.781,
+          "endSec": 11.455
+        },
+        {
+          "word": "of",
+          "startSec": 11.455,
+          "endSec": 11.623
+        },
+        {
+          "word": "microscopic",
+          "startSec": 11.623,
+          "endSec": 12.549
+        },
+        {
+          "word": "crystal",
+          "startSec": 12.549,
+          "endSec": 13.139
+        },
+        {
+          "word": "grains",
+          "startSec": 13.139,
+          "endSec": 13.644
+        },
+        {
+          "word": "jammed",
+          "startSec": 13.644,
+          "endSec": 14.149
+        },
+        {
+          "word": "together",
+          "startSec": 14.149,
+          "endSec": 14.823
+        },
+        {
+          "word": "along",
+          "startSec": 14.823,
+          "endSec": 15.244
+        },
+        {
+          "word": "ragged",
+          "startSec": 15.244,
+          "endSec": 15.749
+        },
+        {
+          "word": "seams",
+          "startSec": 15.749,
+          "endSec": 16.17
+        },
+        {
+          "word": "called",
+          "startSec": 16.17,
+          "endSec": 16.675
+        },
+        {
+          "word": "grain",
+          "startSec": 16.675,
+          "endSec": 17.096
+        },
+        {
+          "word": "boundaries.",
+          "startSec": 17.096,
+          "endSec": 18.292
+        },
+        {
+          "word": "When",
+          "startSec": 18.292,
+          "endSec": 18.629
+        },
+        {
+          "word": "temperatures",
+          "startSec": 18.629,
+          "endSec": 19.639
+        },
+        {
+          "word": "climb",
+          "startSec": 19.639,
+          "endSec": 20.06
+        },
+        {
+          "word": "past",
+          "startSec": 20.06,
+          "endSec": 20.397
+        },
+        {
+          "word": "1,000",
+          "startSec": 20.397,
+          "endSec": 20.734
+        },
+        {
+          "word": "degrees",
+          "startSec": 20.734,
+          "endSec": 21.323
+        },
+        {
+          "word": "under",
+          "startSec": 21.323,
+          "endSec": 21.744
+        },
+        {
+          "word": "18",
+          "startSec": 21.744,
+          "endSec": 21.913
+        },
+        {
+          "word": "tons",
+          "startSec": 21.913,
+          "endSec": 22.25
+        },
+        {
+          "word": "of",
+          "startSec": 22.25,
+          "endSec": 22.418
+        },
+        {
+          "word": "centrifugal",
+          "startSec": 22.418,
+          "endSec": 23.344
+        },
+        {
+          "word": "pull,",
+          "startSec": 23.344,
+          "endSec": 23.866
+        },
+        {
+          "word": "atoms",
+          "startSec": 23.866,
+          "endSec": 24.287
+        },
+        {
+          "word": "begin",
+          "startSec": 24.287,
+          "endSec": 24.708
+        },
+        {
+          "word": "sliding",
+          "startSec": 24.708,
+          "endSec": 25.298
+        },
+        {
+          "word": "along",
+          "startSec": 25.298,
+          "endSec": 25.719
+        },
+        {
+          "word": "those",
+          "startSec": 25.719,
+          "endSec": 26.14
+        },
+        {
+          "word": "weak",
+          "startSec": 26.14,
+          "endSec": 26.477
+        },
+        {
+          "word": "horizontal",
+          "startSec": 26.477,
+          "endSec": 27.319
+        },
+        {
+          "word": "grain",
+          "startSec": 27.319,
+          "endSec": 27.74
+        },
+        {
+          "word": "boundaries",
+          "startSec": 27.74,
+          "endSec": 28.582
+        },
+        {
+          "word": "like",
+          "startSec": 28.582,
+          "endSec": 28.919
+        },
+        {
+          "word": "wet",
+          "startSec": 28.919,
+          "endSec": 29.171
+        },
+        {
+          "word": "bricks",
+          "startSec": 29.171,
+          "endSec": 29.676
+        },
+        {
+          "word": "in",
+          "startSec": 29.676,
+          "endSec": 29.845
+        },
+        {
+          "word": "an",
+          "startSec": 29.845,
+          "endSec": 30.013
+        },
+        {
+          "word": "earthquake,",
+          "startSec": 30.013,
+          "endSec": 31.041
+        },
+        {
+          "word": "opening",
+          "startSec": 31.041,
+          "endSec": 31.63
+        },
+        {
+          "word": "microscopic",
+          "startSec": 31.63,
+          "endSec": 32.556
+        },
+        {
+          "word": "creep",
+          "startSec": 32.556,
+          "endSec": 32.977
+        },
+        {
+          "word": "cracks",
+          "startSec": 32.977,
+          "endSec": 33.482
+        },
+        {
+          "word": "until",
+          "startSec": 33.482,
+          "endSec": 33.904
+        },
+        {
+          "word": "the",
+          "startSec": 33.904,
+          "endSec": 34.156
+        },
+        {
+          "word": "airfoil",
+          "startSec": 34.156,
+          "endSec": 34.746
+        },
+        {
+          "word": "snaps",
+          "startSec": 34.746,
+          "endSec": 35.167
+        },
+        {
+          "word": "clean",
+          "startSec": 35.167,
+          "endSec": 35.588
+        },
+        {
+          "word": "off.",
+          "startSec": 35.588,
+          "endSec": 36.194
+        },
+        {
+          "word": "To",
+          "startSec": 36.194,
+          "endSec": 36.362
+        },
+        {
+          "word": "eliminate",
+          "startSec": 36.362,
+          "endSec": 37.12
+        },
+        {
+          "word": "grain",
+          "startSec": 37.12,
+          "endSec": 37.541
+        },
+        {
+          "word": "boundaries",
+          "startSec": 37.541,
+          "endSec": 38.383
+        },
+        {
+          "word": "completely,",
+          "startSec": 38.383,
+          "endSec": 39.411
+        },
+        {
+          "word": "aerospace",
+          "startSec": 39.411,
+          "endSec": 40.168
+        },
+        {
+          "word": "foundries",
+          "startSec": 40.168,
+          "endSec": 40.926
+        },
+        {
+          "word": "melt",
+          "startSec": 40.926,
+          "endSec": 41.263
+        },
+        {
+          "word": "CMSX-4",
+          "startSec": 41.263,
+          "endSec": 41.684
+        },
+        {
+          "word": "nickel-rhenium",
+          "startSec": 41.684,
+          "endSec": 42.779
+        },
+        {
+          "word": "superalloy",
+          "startSec": 42.779,
+          "endSec": 43.621
+        },
+        {
+          "word": "at",
+          "startSec": 43.621,
+          "endSec": 43.789
+        },
+        {
+          "word": "1,450",
+          "startSec": 43.789,
+          "endSec": 44.126
+        },
+        {
+          "word": "degrees",
+          "startSec": 44.126,
+          "endSec": 44.715
+        },
+        {
+          "word": "inside",
+          "startSec": 44.715,
+          "endSec": 45.221
+        },
+        {
+          "word": "a",
+          "startSec": 45.221,
+          "endSec": 45.389
+        },
+        {
+          "word": "hard",
+          "startSec": 45.389,
+          "endSec": 45.726
+        },
+        {
+          "word": "vacuum,",
+          "startSec": 45.726,
+          "endSec": 46.416
+        },
+        {
+          "word": "then",
+          "startSec": 46.416,
+          "endSec": 46.753
+        },
+        {
+          "word": "slowly",
+          "startSec": 46.753,
+          "endSec": 47.258
+        },
+        {
+          "word": "pull",
+          "startSec": 47.258,
+          "endSec": 47.595
+        },
+        {
+          "word": "the",
+          "startSec": 47.595,
+          "endSec": 47.848
+        },
+        {
+          "word": "ceramic",
+          "startSec": 47.848,
+          "endSec": 48.437
+        },
+        {
+          "word": "mold",
+          "startSec": 48.437,
+          "endSec": 48.774
+        },
+        {
+          "word": "downward",
+          "startSec": 48.774,
+          "endSec": 49.448
+        },
+        {
+          "word": "out",
+          "startSec": 49.448,
+          "endSec": 49.7
+        },
+        {
+          "word": "of",
+          "startSec": 49.7,
+          "endSec": 49.869
+        },
+        {
+          "word": "the",
+          "startSec": 49.869,
+          "endSec": 50.121
+        },
+        {
+          "word": "furnace",
+          "startSec": 50.121,
+          "endSec": 50.711
+        },
+        {
+          "word": "at",
+          "startSec": 50.711,
+          "endSec": 50.879
+        },
+        {
+          "word": "just",
+          "startSec": 50.879,
+          "endSec": 51.216
+        },
+        {
+          "word": "three",
+          "startSec": 51.216,
+          "endSec": 51.637
+        },
+        {
+          "word": "to",
+          "startSec": 51.637,
+          "endSec": 51.805
+        },
+        {
+          "word": "five",
+          "startSec": 51.805,
+          "endSec": 52.142
+        },
+        {
+          "word": "millimeters",
+          "startSec": 52.142,
+          "endSec": 53.068
+        },
+        {
+          "word": "per",
+          "startSec": 53.068,
+          "endSec": 53.321
+        },
+        {
+          "word": "minute.",
+          "startSec": 53.321,
+          "endSec": 54.18
+        },
+        {
+          "word": "At",
+          "startSec": 54.63,
+          "endSec": 54.794
+        },
+        {
+          "word": "the",
+          "startSec": 54.794,
+          "endSec": 55.041
+        },
+        {
+          "word": "very",
+          "startSec": 55.041,
+          "endSec": 55.37
+        },
+        {
+          "word": "base",
+          "startSec": 55.37,
+          "endSec": 55.699
+        },
+        {
+          "word": "of",
+          "startSec": 55.699,
+          "endSec": 55.863
+        },
+        {
+          "word": "the",
+          "startSec": 55.863,
+          "endSec": 56.11
+        },
+        {
+          "word": "mold",
+          "startSec": 56.11,
+          "endSec": 56.438
+        },
+        {
+          "word": "sits",
+          "startSec": 56.438,
+          "endSec": 56.767
+        },
+        {
+          "word": "a",
+          "startSec": 56.767,
+          "endSec": 56.932
+        },
+        {
+          "word": "corkscrew",
+          "startSec": 56.932,
+          "endSec": 57.671
+        },
+        {
+          "word": "bottleneck",
+          "startSec": 57.671,
+          "endSec": 58.493
+        },
+        {
+          "word": "called",
+          "startSec": 58.493,
+          "endSec": 58.987
+        },
+        {
+          "word": "a",
+          "startSec": 58.987,
+          "endSec": 59.151
+        },
+        {
+          "word": "spiral",
+          "startSec": 59.151,
+          "endSec": 59.644
+        },
+        {
+          "word": "grain",
+          "startSec": 59.644,
+          "endSec": 60.055
+        },
+        {
+          "word": "selector.",
+          "startSec": 60.055,
+          "endSec": 61.058
+        },
+        {
+          "word": "Dozens",
+          "startSec": 61.058,
+          "endSec": 61.551
+        },
+        {
+          "word": "of",
+          "startSec": 61.551,
+          "endSec": 61.716
+        },
+        {
+          "word": "competing",
+          "startSec": 61.716,
+          "endSec": 62.455
+        },
+        {
+          "word": "crystal",
+          "startSec": 62.455,
+          "endSec": 63.031
+        },
+        {
+          "word": "grains",
+          "startSec": 63.031,
+          "endSec": 63.524
+        },
+        {
+          "word": "race",
+          "startSec": 63.524,
+          "endSec": 63.853
+        },
+        {
+          "word": "upward",
+          "startSec": 63.853,
+          "endSec": 64.346
+        },
+        {
+          "word": "from",
+          "startSec": 64.346,
+          "endSec": 64.675
+        },
+        {
+          "word": "the",
+          "startSec": 64.675,
+          "endSec": 64.921
+        },
+        {
+          "word": "chill",
+          "startSec": 64.921,
+          "endSec": 65.332
+        },
+        {
+          "word": "plate,",
+          "startSec": 65.332,
+          "endSec": 65.924
+        },
+        {
+          "word": "but",
+          "startSec": 65.924,
+          "endSec": 66.171
+        },
+        {
+          "word": "only",
+          "startSec": 66.171,
+          "endSec": 66.5
+        },
+        {
+          "word": "one",
+          "startSec": 66.5,
+          "endSec": 66.746
+        },
+        {
+          "word": "single",
+          "startSec": 66.746,
+          "endSec": 67.239
+        },
+        {
+          "word": "grain",
+          "startSec": 67.239,
+          "endSec": 67.65
+        },
+        {
+          "word": "aligned",
+          "startSec": 67.65,
+          "endSec": 68.226
+        },
+        {
+          "word": "vertically",
+          "startSec": 68.226,
+          "endSec": 69.048
+        },
+        {
+          "word": "can",
+          "startSec": 69.048,
+          "endSec": 69.294
+        },
+        {
+          "word": "survive",
+          "startSec": 69.294,
+          "endSec": 69.87
+        },
+        {
+          "word": "the",
+          "startSec": 69.87,
+          "endSec": 70.116
+        },
+        {
+          "word": "tight",
+          "startSec": 70.116,
+          "endSec": 70.527
+        },
+        {
+          "word": "helical",
+          "startSec": 70.527,
+          "endSec": 71.103
+        },
+        {
+          "word": "turn",
+          "startSec": 71.103,
+          "endSec": 71.555
+        },
+        {
+          "word": "growing",
+          "startSec": 71.555,
+          "endSec": 72.007
+        },
+        {
+          "word": "into",
+          "startSec": 72.007,
+          "endSec": 72.336
+        },
+        {
+          "word": "the",
+          "startSec": 72.336,
+          "endSec": 72.582
+        },
+        {
+          "word": "entire",
+          "startSec": 72.582,
+          "endSec": 73.075
+        },
+        {
+          "word": "blade",
+          "startSec": 73.075,
+          "endSec": 73.486
+        },
+        {
+          "word": "as",
+          "startSec": 73.486,
+          "endSec": 73.651
+        },
+        {
+          "word": "one",
+          "startSec": 73.651,
+          "endSec": 73.897
+        },
+        {
+          "word": "unbroken",
+          "startSec": 73.897,
+          "endSec": 74.555
+        },
+        {
+          "word": "metallic",
+          "startSec": 74.555,
+          "endSec": 75.213
+        },
+        {
+          "word": "crystal.",
+          "startSec": 75.213,
+          "endSec": 76.133
+        },
+        {
+          "word": "Adding",
+          "startSec": 76.133,
+          "endSec": 76.626
+        },
+        {
+          "word": "3",
+          "startSec": 76.626,
+          "endSec": 76.791
+        },
+        {
+          "word": "percent",
+          "startSec": 76.791,
+          "endSec": 77.366
+        },
+        {
+          "word": "rhenium",
+          "startSec": 77.366,
+          "endSec": 77.777
+        },
+        {
+          "word": "one",
+          "startSec": 77.777,
+          "endSec": 78.188
+        },
+        {
+          "word": "of",
+          "startSec": 78.188,
+          "endSec": 78.353
+        },
+        {
+          "word": "the",
+          "startSec": 78.353,
+          "endSec": 78.599
+        },
+        {
+          "word": "rarest",
+          "startSec": 78.599,
+          "endSec": 79.092
+        },
+        {
+          "word": "metals",
+          "startSec": 79.092,
+          "endSec": 79.586
+        },
+        {
+          "word": "in",
+          "startSec": 79.586,
+          "endSec": 79.75
+        },
+        {
+          "word": "Earth's",
+          "startSec": 79.75,
+          "endSec": 80.243
+        },
+        {
+          "word": "crust",
+          "startSec": 80.243,
+          "endSec": 80.572
+        },
+        {
+          "word": "and",
+          "startSec": 80.572,
+          "endSec": 80.901
+        },
+        {
+          "word": "baking",
+          "startSec": 80.901,
+          "endSec": 81.394
+        },
+        {
+          "word": "the",
+          "startSec": 81.394,
+          "endSec": 81.641
+        },
+        {
+          "word": "blade",
+          "startSec": 81.641,
+          "endSec": 82.052
+        },
+        {
+          "word": "through",
+          "startSec": 82.052,
+          "endSec": 82.627
+        },
+        {
+          "word": "a",
+          "startSec": 82.627,
+          "endSec": 82.791
+        },
+        {
+          "word": "precise",
+          "startSec": 82.791,
+          "endSec": 83.367
+        },
+        {
+          "word": "heat",
+          "startSec": 83.367,
+          "endSec": 83.696
+        },
+        {
+          "word": "treatment",
+          "startSec": 83.696,
+          "endSec": 84.435
+        },
+        {
+          "word": "locks",
+          "startSec": 84.435,
+          "endSec": 84.846
+        },
+        {
+          "word": "70",
+          "startSec": 84.846,
+          "endSec": 85.011
+        },
+        {
+          "word": "percent",
+          "startSec": 85.011,
+          "endSec": 85.586
+        },
+        {
+          "word": "of",
+          "startSec": 85.586,
+          "endSec": 85.751
+        },
+        {
+          "word": "the",
+          "startSec": 85.751,
+          "endSec": 85.997
+        },
+        {
+          "word": "interior",
+          "startSec": 85.997,
+          "endSec": 86.655
+        },
+        {
+          "word": "into",
+          "startSec": 86.655,
+          "endSec": 86.984
+        },
+        {
+          "word": "interlocking",
+          "startSec": 86.984,
+          "endSec": 87.97
+        },
+        {
+          "word": "microscopic",
+          "startSec": 87.97,
+          "endSec": 88.874
+        },
+        {
+          "word": "cubic",
+          "startSec": 88.874,
+          "endSec": 89.285
+        },
+        {
+          "word": "blocks",
+          "startSec": 89.285,
+          "endSec": 89.778
+        },
+        {
+          "word": "called",
+          "startSec": 89.778,
+          "endSec": 90.271
+        },
+        {
+          "word": "gamma-prime",
+          "startSec": 90.271,
+          "endSec": 91.093
+        },
+        {
+          "word": "precipitates,",
+          "startSec": 91.093,
+          "endSec": 92.261
+        },
+        {
+          "word": "delivering",
+          "startSec": 92.261,
+          "endSec": 93.083
+        },
+        {
+          "word": "over",
+          "startSec": 93.083,
+          "endSec": 93.411
+        },
+        {
+          "word": "25,000",
+          "startSec": 93.411,
+          "endSec": 93.822
+        },
+        {
+          "word": "hours",
+          "startSec": 93.822,
+          "endSec": 94.233
+        },
+        {
+          "word": "of",
+          "startSec": 94.233,
+          "endSec": 94.398
+        },
+        {
+          "word": "creep",
+          "startSec": 94.398,
+          "endSec": 94.809
+        },
+        {
+          "word": "resistance",
+          "startSec": 94.809,
+          "endSec": 95.631
+        },
+        {
+          "word": "at",
+          "startSec": 95.631,
+          "endSec": 95.795
+        },
+        {
+          "word": "1,100",
+          "startSec": 95.795,
+          "endSec": 96.124
+        },
+        {
+          "word": "degrees.",
+          "startSec": 96.124,
+          "endSec": 97.045
+        },
+        {
+          "word": "Yet",
+          "startSec": 97.045,
+          "endSec": 97.291
+        },
+        {
+          "word": "even",
+          "startSec": 97.291,
+          "endSec": 97.62
+        },
+        {
+          "word": "a",
+          "startSec": 97.62,
+          "endSec": 97.784
+        },
+        {
+          "word": "flawless",
+          "startSec": 97.784,
+          "endSec": 98.442
+        },
+        {
+          "word": "single",
+          "startSec": 98.442,
+          "endSec": 98.935
+        },
+        {
+          "word": "crystal",
+          "startSec": 98.935,
+          "endSec": 99.511
+        },
+        {
+          "word": "still",
+          "startSec": 99.511,
+          "endSec": 99.922
+        },
+        {
+          "word": "melts",
+          "startSec": 99.922,
+          "endSec": 100.333
+        },
+        {
+          "word": "around",
+          "startSec": 100.333,
+          "endSec": 100.826
+        },
+        {
+          "word": "1,350",
+          "startSec": 100.826,
+          "endSec": 101.155
+        },
+        {
+          "word": "degrees",
+          "startSec": 101.155,
+          "endSec": 101.73
+        },
+        {
+          "word": "Celsius.",
+          "startSec": 101.73,
+          "endSec": 102.651
+        },
+        {
+          "word": "To",
+          "startSec": 102.651,
+          "endSec": 102.815
+        },
+        {
+          "word": "endure",
+          "startSec": 102.815,
+          "endSec": 103.308
+        },
+        {
+          "word": "1,700-degree",
+          "startSec": 103.308,
+          "endSec": 104.13
+        },
+        {
+          "word": "exhaust,",
+          "startSec": 104.13,
+          "endSec": 104.886
+        },
+        {
+          "word": "the",
+          "startSec": 104.886,
+          "endSec": 105.133
+        },
+        {
+          "word": "blade",
+          "startSec": 105.133,
+          "endSec": 105.544
+        },
+        {
+          "word": "must",
+          "startSec": 105.544,
+          "endSec": 105.873
+        },
+        {
+          "word": "exhale",
+          "startSec": 105.873,
+          "endSec": 106.366
+        },
+        {
+          "word": "an",
+          "startSec": 106.366,
+          "endSec": 106.53
+        },
+        {
+          "word": "invisible",
+          "startSec": 106.53,
+          "endSec": 107.27
+        },
+        {
+          "word": "blanket",
+          "startSec": 107.27,
+          "endSec": 107.846
+        },
+        {
+          "word": "of",
+          "startSec": 107.846,
+          "endSec": 108.01
+        },
+        {
+          "word": "cooler",
+          "startSec": 108.01,
+          "endSec": 108.503
+        },
+        {
+          "word": "air",
+          "startSec": 108.503,
+          "endSec": 108.75
+        },
+        {
+          "word": "straight",
+          "startSec": 108.75,
+          "endSec": 109.407
+        },
+        {
+          "word": "through",
+          "startSec": 109.407,
+          "endSec": 109.983
+        },
+        {
+          "word": "its",
+          "startSec": 109.983,
+          "endSec": 110.229
+        },
+        {
+          "word": "own",
+          "startSec": 110.229,
+          "endSec": 110.476
+        },
+        {
+          "word": "skin.",
+          "startSec": 110.476,
+          "endSec": 111.15
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "num": "04",
+      "title": "THE INVISIBLE AIR BLANKET",
+      "displayTitle": "The Invisible Air Blanket",
+      "subtitle": "600\u00b0C compressor bleed air, hollow serpentine mazes, and 400 laser-drilled film-cooling holes",
+      "narrationFile": "audio/ep11/ch04_narration.mp3",
+      "bgmFile": "audio/ep11/ch04_bgm.mp3",
+      "durationSec": 105.25,
+      "durationFrames": 3158,
+      "masterStartSec": 292.48,
+      "masterStartFrame": 8774,
+      "segments": [
+        {
+          "id": "ch04_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_8",
+          "startSec": 1.35,
+          "endSec": 54.7,
+          "startFrame": 40,
+          "endFrame": 1641
+        },
+        {
+          "id": "ch04_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_1",
+          "startSec": 55.15,
+          "endSec": 104.45,
+          "startFrame": 1654,
+          "endFrame": 3134
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 560,
+          "durationFrames": 560
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 560,
+          "endFrame": 1071,
+          "durationFrames": 511
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1071,
+          "endFrame": 1654,
+          "durationFrames": 583
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1654,
+          "endFrame": 2288,
+          "durationFrames": 634
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2288,
+          "endFrame": 2785,
+          "durationFrames": 497
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2785,
+          "endFrame": 3158,
+          "durationFrames": 373
+        }
+      ],
+      "words": [
+        {
+          "word": "Hold",
+          "startSec": 1.35,
+          "endSec": 1.687
+        },
+        {
+          "word": "a",
+          "startSec": 1.687,
+          "endSec": 1.856
+        },
+        {
+          "word": "high-pressure",
+          "startSec": 1.856,
+          "endSec": 2.867
+        },
+        {
+          "word": "turbine",
+          "startSec": 2.867,
+          "endSec": 3.457
+        },
+        {
+          "word": "blade",
+          "startSec": 3.457,
+          "endSec": 3.878
+        },
+        {
+          "word": "in",
+          "startSec": 3.878,
+          "endSec": 4.047
+        },
+        {
+          "word": "your",
+          "startSec": 4.047,
+          "endSec": 4.384
+        },
+        {
+          "word": "palm",
+          "startSec": 4.384,
+          "endSec": 4.721
+        },
+        {
+          "word": "and",
+          "startSec": 4.721,
+          "endSec": 4.974
+        },
+        {
+          "word": "two",
+          "startSec": 4.974,
+          "endSec": 5.227
+        },
+        {
+          "word": "secrets",
+          "startSec": 5.227,
+          "endSec": 5.817
+        },
+        {
+          "word": "jump",
+          "startSec": 5.817,
+          "endSec": 6.154
+        },
+        {
+          "word": "out",
+          "startSec": 6.154,
+          "endSec": 6.407
+        },
+        {
+          "word": "immediately:",
+          "startSec": 6.407,
+          "endSec": 7.519
+        },
+        {
+          "word": "it",
+          "startSec": 7.519,
+          "endSec": 7.688
+        },
+        {
+          "word": "feels",
+          "startSec": 7.688,
+          "endSec": 8.109
+        },
+        {
+          "word": "unexpectedly",
+          "startSec": 8.109,
+          "endSec": 9.121
+        },
+        {
+          "word": "hollow,",
+          "startSec": 9.121,
+          "endSec": 9.812
+        },
+        {
+          "word": "and",
+          "startSec": 9.812,
+          "endSec": 10.065
+        },
+        {
+          "word": "its",
+          "startSec": 10.065,
+          "endSec": 10.318
+        },
+        {
+          "word": "aerodynamic",
+          "startSec": 10.318,
+          "endSec": 11.245
+        },
+        {
+          "word": "surface",
+          "startSec": 11.245,
+          "endSec": 11.835
+        },
+        {
+          "word": "is",
+          "startSec": 11.835,
+          "endSec": 12.003
+        },
+        {
+          "word": "pierced",
+          "startSec": 12.003,
+          "endSec": 12.593
+        },
+        {
+          "word": "by",
+          "startSec": 12.593,
+          "endSec": 12.762
+        },
+        {
+          "word": "three",
+          "startSec": 12.762,
+          "endSec": 13.183
+        },
+        {
+          "word": "to",
+          "startSec": 13.183,
+          "endSec": 13.352
+        },
+        {
+          "word": "four",
+          "startSec": 13.352,
+          "endSec": 13.689
+        },
+        {
+          "word": "hundred",
+          "startSec": 13.689,
+          "endSec": 14.279
+        },
+        {
+          "word": "pinpoint",
+          "startSec": 14.279,
+          "endSec": 14.953
+        },
+        {
+          "word": "holes",
+          "startSec": 14.953,
+          "endSec": 15.374
+        },
+        {
+          "word": "barely",
+          "startSec": 15.374,
+          "endSec": 15.88
+        },
+        {
+          "word": "three",
+          "startSec": 15.88,
+          "endSec": 16.301
+        },
+        {
+          "word": "tenths",
+          "startSec": 16.301,
+          "endSec": 16.807
+        },
+        {
+          "word": "of",
+          "startSec": 16.807,
+          "endSec": 16.976
+        },
+        {
+          "word": "a",
+          "startSec": 16.976,
+          "endSec": 17.144
+        },
+        {
+          "word": "millimeter",
+          "startSec": 17.144,
+          "endSec": 17.987
+        },
+        {
+          "word": "wide.",
+          "startSec": 17.987,
+          "endSec": 18.678
+        },
+        {
+          "word": "You",
+          "startSec": 18.678,
+          "endSec": 18.931
+        },
+        {
+          "word": "cannot",
+          "startSec": 18.931,
+          "endSec": 19.437
+        },
+        {
+          "word": "pump",
+          "startSec": 19.437,
+          "endSec": 19.774
+        },
+        {
+          "word": "liquid",
+          "startSec": 19.774,
+          "endSec": 20.28
+        },
+        {
+          "word": "coolant",
+          "startSec": 20.28,
+          "endSec": 20.87
+        },
+        {
+          "word": "into",
+          "startSec": 20.87,
+          "endSec": 21.207
+        },
+        {
+          "word": "an",
+          "startSec": 21.207,
+          "endSec": 21.375
+        },
+        {
+          "word": "11,000-RPM",
+          "startSec": 21.375,
+          "endSec": 22.049
+        },
+        {
+          "word": "jet",
+          "startSec": 22.049,
+          "endSec": 22.302
+        },
+        {
+          "word": "turbine",
+          "startSec": 22.302,
+          "endSec": 22.892
+        },
+        {
+          "word": "without",
+          "startSec": 22.892,
+          "endSec": 23.482
+        },
+        {
+          "word": "violent",
+          "startSec": 23.482,
+          "endSec": 24.072
+        },
+        {
+          "word": "boiling,",
+          "startSec": 24.072,
+          "endSec": 24.848
+        },
+        {
+          "word": "leaking",
+          "startSec": 24.848,
+          "endSec": 25.438
+        },
+        {
+          "word": "seals,",
+          "startSec": 25.438,
+          "endSec": 26.044
+        },
+        {
+          "word": "and",
+          "startSec": 26.044,
+          "endSec": 26.297
+        },
+        {
+          "word": "crushing",
+          "startSec": 26.297,
+          "endSec": 26.971
+        },
+        {
+          "word": "plumbing",
+          "startSec": 26.971,
+          "endSec": 27.646
+        },
+        {
+          "word": "weight.",
+          "startSec": 27.646,
+          "endSec": 28.505
+        },
+        {
+          "word": "At",
+          "startSec": 28.505,
+          "endSec": 28.674
+        },
+        {
+          "word": "35,000",
+          "startSec": 28.674,
+          "endSec": 29.095
+        },
+        {
+          "word": "feet,",
+          "startSec": 29.095,
+          "endSec": 29.618
+        },
+        {
+          "word": "the",
+          "startSec": 29.618,
+          "endSec": 29.871
+        },
+        {
+          "word": "only",
+          "startSec": 29.871,
+          "endSec": 30.208
+        },
+        {
+          "word": "practical",
+          "startSec": 30.208,
+          "endSec": 30.966
+        },
+        {
+          "word": "coolant",
+          "startSec": 30.966,
+          "endSec": 31.556
+        },
+        {
+          "word": "is",
+          "startSec": 31.556,
+          "endSec": 31.725
+        },
+        {
+          "word": "pressurized",
+          "startSec": 31.725,
+          "endSec": 32.652
+        },
+        {
+          "word": "air",
+          "startSec": 32.652,
+          "endSec": 32.905
+        },
+        {
+          "word": "already",
+          "startSec": 32.905,
+          "endSec": 33.495
+        },
+        {
+          "word": "rushing",
+          "startSec": 33.495,
+          "endSec": 34.085
+        },
+        {
+          "word": "inside",
+          "startSec": 34.085,
+          "endSec": 34.591
+        },
+        {
+          "word": "the",
+          "startSec": 34.591,
+          "endSec": 34.843
+        },
+        {
+          "word": "engine.",
+          "startSec": 34.843,
+          "endSec": 35.703
+        },
+        {
+          "word": "Engineers",
+          "startSec": 35.703,
+          "endSec": 36.462
+        },
+        {
+          "word": "siphon",
+          "startSec": 36.462,
+          "endSec": 36.967
+        },
+        {
+          "word": "600-degree",
+          "startSec": 36.967,
+          "endSec": 37.726
+        },
+        {
+          "word": "bleed",
+          "startSec": 37.726,
+          "endSec": 38.147
+        },
+        {
+          "word": "air",
+          "startSec": 38.147,
+          "endSec": 38.4
+        },
+        {
+          "word": "off",
+          "startSec": 38.4,
+          "endSec": 38.653
+        },
+        {
+          "word": "the",
+          "startSec": 38.653,
+          "endSec": 38.906
+        },
+        {
+          "word": "high-pressure",
+          "startSec": 38.906,
+          "endSec": 39.917
+        },
+        {
+          "word": "compressor",
+          "startSec": 39.917,
+          "endSec": 40.465
+        },
+        {
+          "word": "hot",
+          "startSec": 40.465,
+          "endSec": 41.013
+        },
+        {
+          "word": "enough",
+          "startSec": 41.013,
+          "endSec": 41.518
+        },
+        {
+          "word": "to",
+          "startSec": 41.518,
+          "endSec": 41.687
+        },
+        {
+          "word": "melt",
+          "startSec": 41.687,
+          "endSec": 42.024
+        },
+        {
+          "word": "lead,",
+          "startSec": 42.024,
+          "endSec": 42.547
+        },
+        {
+          "word": "yet",
+          "startSec": 42.547,
+          "endSec": 42.799
+        },
+        {
+          "word": "more",
+          "startSec": 42.799,
+          "endSec": 43.137
+        },
+        {
+          "word": "than",
+          "startSec": 43.137,
+          "endSec": 43.474
+        },
+        {
+          "word": "1,000",
+          "startSec": 43.474,
+          "endSec": 43.811
+        },
+        {
+          "word": "degrees",
+          "startSec": 43.811,
+          "endSec": 44.401
+        },
+        {
+          "word": "cooler",
+          "startSec": 44.401,
+          "endSec": 44.907
+        },
+        {
+          "word": "than",
+          "startSec": 44.907,
+          "endSec": 45.244
+        },
+        {
+          "word": "the",
+          "startSec": 45.244,
+          "endSec": 45.496
+        },
+        {
+          "word": "combustor",
+          "startSec": 45.496,
+          "endSec": 46.255
+        },
+        {
+          "word": "flame",
+          "startSec": 46.255,
+          "endSec": 46.592
+        },
+        {
+          "word": "and",
+          "startSec": 46.592,
+          "endSec": 46.929
+        },
+        {
+          "word": "drive",
+          "startSec": 46.929,
+          "endSec": 47.351
+        },
+        {
+          "word": "it",
+          "startSec": 47.351,
+          "endSec": 47.519
+        },
+        {
+          "word": "upward",
+          "startSec": 47.519,
+          "endSec": 48.025
+        },
+        {
+          "word": "through",
+          "startSec": 48.025,
+          "endSec": 48.615
+        },
+        {
+          "word": "winding",
+          "startSec": 48.615,
+          "endSec": 49.205
+        },
+        {
+          "word": "serpentine",
+          "startSec": 49.205,
+          "endSec": 50.048
+        },
+        {
+          "word": "cooling",
+          "startSec": 50.048,
+          "endSec": 50.638
+        },
+        {
+          "word": "mazes",
+          "startSec": 50.638,
+          "endSec": 51.059
+        },
+        {
+          "word": "cast",
+          "startSec": 51.059,
+          "endSec": 51.396
+        },
+        {
+          "word": "inside",
+          "startSec": 51.396,
+          "endSec": 51.902
+        },
+        {
+          "word": "one-millimeter-thick",
+          "startSec": 51.902,
+          "endSec": 53.419
+        },
+        {
+          "word": "hollow",
+          "startSec": 53.419,
+          "endSec": 53.925
+        },
+        {
+          "word": "walls.",
+          "startSec": 53.925,
+          "endSec": 54.7
+        },
+        {
+          "word": "After",
+          "startSec": 55.15,
+          "endSec": 55.542
+        },
+        {
+          "word": "scrubbing",
+          "startSec": 55.542,
+          "endSec": 56.247
+        },
+        {
+          "word": "heat",
+          "startSec": 56.247,
+          "endSec": 56.56
+        },
+        {
+          "word": "off",
+          "startSec": 56.56,
+          "endSec": 56.795
+        },
+        {
+          "word": "internal",
+          "startSec": 56.795,
+          "endSec": 57.422
+        },
+        {
+          "word": "trip-strip",
+          "startSec": 57.422,
+          "endSec": 58.126
+        },
+        {
+          "word": "ribs,",
+          "startSec": 58.126,
+          "endSec": 58.612
+        },
+        {
+          "word": "that",
+          "startSec": 58.612,
+          "endSec": 58.925
+        },
+        {
+          "word": "pressurized",
+          "startSec": 58.925,
+          "endSec": 59.787
+        },
+        {
+          "word": "air",
+          "startSec": 59.787,
+          "endSec": 60.022
+        },
+        {
+          "word": "jets",
+          "startSec": 60.022,
+          "endSec": 60.335
+        },
+        {
+          "word": "out",
+          "startSec": 60.335,
+          "endSec": 60.57
+        },
+        {
+          "word": "through",
+          "startSec": 60.57,
+          "endSec": 61.119
+        },
+        {
+          "word": "hundreds",
+          "startSec": 61.119,
+          "endSec": 61.745
+        },
+        {
+          "word": "of",
+          "startSec": 61.745,
+          "endSec": 61.902
+        },
+        {
+          "word": "laser-drilled",
+          "startSec": 61.902,
+          "endSec": 62.842
+        },
+        {
+          "word": "and",
+          "startSec": 62.842,
+          "endSec": 63.077
+        },
+        {
+          "word": "electrical-discharge-machined",
+          "startSec": 63.077,
+          "endSec": 65.192
+        },
+        {
+          "word": "micro-holes",
+          "startSec": 65.192,
+          "endSec": 65.975
+        },
+        {
+          "word": "angled",
+          "startSec": 65.975,
+          "endSec": 66.445
+        },
+        {
+          "word": "sharply",
+          "startSec": 66.445,
+          "endSec": 66.993
+        },
+        {
+          "word": "downstream",
+          "startSec": 66.993,
+          "endSec": 67.659
+        },
+        {
+          "word": "hugging",
+          "startSec": 67.659,
+          "endSec": 68.325
+        },
+        {
+          "word": "the",
+          "startSec": 68.325,
+          "endSec": 68.56
+        },
+        {
+          "word": "airfoil",
+          "startSec": 68.56,
+          "endSec": 69.108
+        },
+        {
+          "word": "in",
+          "startSec": 69.108,
+          "endSec": 69.265
+        },
+        {
+          "word": "a",
+          "startSec": 69.265,
+          "endSec": 69.421
+        },
+        {
+          "word": "half-millimeter",
+          "startSec": 69.421,
+          "endSec": 70.518
+        },
+        {
+          "word": "laminar",
+          "startSec": 70.518,
+          "endSec": 71.066
+        },
+        {
+          "word": "curtain",
+          "startSec": 71.066,
+          "endSec": 71.615
+        },
+        {
+          "word": "of",
+          "startSec": 71.615,
+          "endSec": 71.771
+        },
+        {
+          "word": "cooler",
+          "startSec": 71.771,
+          "endSec": 72.241
+        },
+        {
+          "word": "air",
+          "startSec": 72.241,
+          "endSec": 72.476
+        },
+        {
+          "word": "that",
+          "startSec": 72.476,
+          "endSec": 72.79
+        },
+        {
+          "word": "physically",
+          "startSec": 72.79,
+          "endSec": 73.573
+        },
+        {
+          "word": "separates",
+          "startSec": 73.573,
+          "endSec": 74.278
+        },
+        {
+          "word": "blazing",
+          "startSec": 74.278,
+          "endSec": 74.826
+        },
+        {
+          "word": "flame",
+          "startSec": 74.826,
+          "endSec": 75.218
+        },
+        {
+          "word": "from",
+          "startSec": 75.218,
+          "endSec": 75.531
+        },
+        {
+          "word": "metal.",
+          "startSec": 75.531,
+          "endSec": 76.252
+        },
+        {
+          "word": "That",
+          "startSec": 76.252,
+          "endSec": 76.565
+        },
+        {
+          "word": "invisible",
+          "startSec": 76.565,
+          "endSec": 77.27
+        },
+        {
+          "word": "film",
+          "startSec": 77.27,
+          "endSec": 77.583
+        },
+        {
+          "word": "is",
+          "startSec": 77.583,
+          "endSec": 77.74
+        },
+        {
+          "word": "razor-thin",
+          "startSec": 77.74,
+          "endSec": 78.445
+        },
+        {
+          "word": "insurance:",
+          "startSec": 78.445,
+          "endSec": 79.322
+        },
+        {
+          "word": "if",
+          "startSec": 79.322,
+          "endSec": 79.479
+        },
+        {
+          "word": "volcanic",
+          "startSec": 79.479,
+          "endSec": 80.105
+        },
+        {
+          "word": "ash",
+          "startSec": 80.105,
+          "endSec": 80.34
+        },
+        {
+          "word": "or",
+          "startSec": 80.34,
+          "endSec": 80.497
+        },
+        {
+          "word": "fine",
+          "startSec": 80.497,
+          "endSec": 80.81
+        },
+        {
+          "word": "desert",
+          "startSec": 80.81,
+          "endSec": 81.28
+        },
+        {
+          "word": "dust",
+          "startSec": 81.28,
+          "endSec": 81.594
+        },
+        {
+          "word": "melts",
+          "startSec": 81.594,
+          "endSec": 81.985
+        },
+        {
+          "word": "into",
+          "startSec": 81.985,
+          "endSec": 82.299
+        },
+        {
+          "word": "glass",
+          "startSec": 82.299,
+          "endSec": 82.69
+        },
+        {
+          "word": "and",
+          "startSec": 82.69,
+          "endSec": 82.925
+        },
+        {
+          "word": "plugs",
+          "startSec": 82.925,
+          "endSec": 83.317
+        },
+        {
+          "word": "even",
+          "startSec": 83.317,
+          "endSec": 83.63
+        },
+        {
+          "word": "a",
+          "startSec": 83.63,
+          "endSec": 83.787
+        },
+        {
+          "word": "cluster",
+          "startSec": 83.787,
+          "endSec": 84.335
+        },
+        {
+          "word": "of",
+          "startSec": 84.335,
+          "endSec": 84.492
+        },
+        {
+          "word": "those",
+          "startSec": 84.492,
+          "endSec": 84.884
+        },
+        {
+          "word": "0.3-millimeter",
+          "startSec": 84.884,
+          "endSec": 85.823
+        },
+        {
+          "word": "vents,",
+          "startSec": 85.823,
+          "endSec": 86.387
+        },
+        {
+          "word": "the",
+          "startSec": 86.387,
+          "endSec": 86.622
+        },
+        {
+          "word": "air",
+          "startSec": 86.622,
+          "endSec": 86.857
+        },
+        {
+          "word": "blanket",
+          "startSec": 86.857,
+          "endSec": 87.406
+        },
+        {
+          "word": "tears",
+          "startSec": 87.406,
+          "endSec": 87.797
+        },
+        {
+          "word": "open",
+          "startSec": 87.797,
+          "endSec": 88.111
+        },
+        {
+          "word": "and",
+          "startSec": 88.111,
+          "endSec": 88.346
+        },
+        {
+          "word": "1,700-degree",
+          "startSec": 88.346,
+          "endSec": 89.129
+        },
+        {
+          "word": "gas",
+          "startSec": 89.129,
+          "endSec": 89.364
+        },
+        {
+          "word": "burns",
+          "startSec": 89.364,
+          "endSec": 89.756
+        },
+        {
+          "word": "through",
+          "startSec": 89.756,
+          "endSec": 90.304
+        },
+        {
+          "word": "solid",
+          "startSec": 90.304,
+          "endSec": 90.696
+        },
+        {
+          "word": "superalloy",
+          "startSec": 90.696,
+          "endSec": 91.479
+        },
+        {
+          "word": "within",
+          "startSec": 91.479,
+          "endSec": 91.949
+        },
+        {
+          "word": "minutes.",
+          "startSec": 91.949,
+          "endSec": 92.826
+        },
+        {
+          "word": "Even",
+          "startSec": 92.826,
+          "endSec": 93.139
+        },
+        {
+          "word": "with",
+          "startSec": 93.139,
+          "endSec": 93.453
+        },
+        {
+          "word": "internal",
+          "startSec": 93.453,
+          "endSec": 94.079
+        },
+        {
+          "word": "mazes",
+          "startSec": 94.079,
+          "endSec": 94.471
+        },
+        {
+          "word": "and",
+          "startSec": 94.471,
+          "endSec": 94.706
+        },
+        {
+          "word": "film",
+          "startSec": 94.706,
+          "endSec": 95.019
+        },
+        {
+          "word": "air,",
+          "startSec": 95.019,
+          "endSec": 95.427
+        },
+        {
+          "word": "radiant",
+          "startSec": 95.427,
+          "endSec": 95.975
+        },
+        {
+          "word": "heat",
+          "startSec": 95.975,
+          "endSec": 96.288
+        },
+        {
+          "word": "still",
+          "startSec": 96.288,
+          "endSec": 96.68
+        },
+        {
+          "word": "hammers",
+          "startSec": 96.68,
+          "endSec": 97.228
+        },
+        {
+          "word": "the",
+          "startSec": 97.228,
+          "endSec": 97.463
+        },
+        {
+          "word": "leading",
+          "startSec": 97.463,
+          "endSec": 98.011
+        },
+        {
+          "word": "edge",
+          "startSec": 98.011,
+          "endSec": 98.246
+        },
+        {
+          "word": "so",
+          "startSec": 98.246,
+          "endSec": 98.481
+        },
+        {
+          "word": "metallurgists",
+          "startSec": 98.481,
+          "endSec": 99.5
+        },
+        {
+          "word": "add",
+          "startSec": 99.5,
+          "endSec": 99.735
+        },
+        {
+          "word": "one",
+          "startSec": 99.735,
+          "endSec": 99.97
+        },
+        {
+          "word": "final",
+          "startSec": 99.97,
+          "endSec": 100.361
+        },
+        {
+          "word": "ceramic",
+          "startSec": 100.361,
+          "endSec": 100.91
+        },
+        {
+          "word": "armor",
+          "startSec": 100.91,
+          "endSec": 101.301
+        },
+        {
+          "word": "layer",
+          "startSec": 101.301,
+          "endSec": 101.693
+        },
+        {
+          "word": "barely",
+          "startSec": 101.693,
+          "endSec": 102.163
+        },
+        {
+          "word": "twice",
+          "startSec": 102.163,
+          "endSec": 102.554
+        },
+        {
+          "word": "as",
+          "startSec": 102.554,
+          "endSec": 102.711
+        },
+        {
+          "word": "thick",
+          "startSec": 102.711,
+          "endSec": 103.103
+        },
+        {
+          "word": "as",
+          "startSec": 103.103,
+          "endSec": 103.259
+        },
+        {
+          "word": "a",
+          "startSec": 103.259,
+          "endSec": 103.416
+        },
+        {
+          "word": "human",
+          "startSec": 103.416,
+          "endSec": 103.808
+        },
+        {
+          "word": "hair.",
+          "startSec": 103.808,
+          "endSec": 104.45
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "num": "05",
+      "title": "THE 200-MICRON CERAMIC SHIELD",
+      "displayTitle": "The 200-Micron Ceramic Shield",
+      "subtitle": "Columnar YSZ thermal barrier coating, fir-tree root dovetails, and 1,300\u00b0C silicon-carbide CMCs",
+      "narrationFile": "audio/ep11/ch05_narration.mp3",
+      "bgmFile": "audio/ep11/ch05_bgm.mp3",
+      "durationSec": 103.19,
+      "durationFrames": 3096,
+      "masterStartSec": 397.73,
+      "masterStartFrame": 11932,
+      "segments": [
+        {
+          "id": "ch05_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_2",
+          "startSec": 1.35,
+          "endSec": 51.34,
+          "startFrame": 40,
+          "endFrame": 1540
+        },
+        {
+          "id": "ch05_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_3",
+          "startSec": 51.79,
+          "endSec": 102.39,
+          "startFrame": 1554,
+          "endFrame": 3072
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 505,
+          "durationFrames": 505
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 505,
+          "endFrame": 872,
+          "durationFrames": 367
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 872,
+          "endFrame": 1554,
+          "durationFrames": 682
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1554,
+          "endFrame": 2050,
+          "durationFrames": 496
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2050,
+          "endFrame": 2658,
+          "durationFrames": 608
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2658,
+          "endFrame": 3096,
+          "durationFrames": 438
+        }
+      ],
+      "words": [
+        {
+          "word": "Pour",
+          "startSec": 1.35,
+          "endSec": 1.671
+        },
+        {
+          "word": "boiling",
+          "startSec": 1.671,
+          "endSec": 2.232
+        },
+        {
+          "word": "water",
+          "startSec": 2.232,
+          "endSec": 2.633
+        },
+        {
+          "word": "into",
+          "startSec": 2.633,
+          "endSec": 2.954
+        },
+        {
+          "word": "a",
+          "startSec": 2.954,
+          "endSec": 3.115
+        },
+        {
+          "word": "frozen",
+          "startSec": 3.115,
+          "endSec": 3.596
+        },
+        {
+          "word": "ceramic",
+          "startSec": 3.596,
+          "endSec": 4.158
+        },
+        {
+          "word": "mug",
+          "startSec": 4.158,
+          "endSec": 4.398
+        },
+        {
+          "word": "and",
+          "startSec": 4.398,
+          "endSec": 4.639
+        },
+        {
+          "word": "it",
+          "startSec": 4.639,
+          "endSec": 4.799
+        },
+        {
+          "word": "cracks",
+          "startSec": 4.799,
+          "endSec": 5.281
+        },
+        {
+          "word": "instantly",
+          "startSec": 5.281,
+          "endSec": 5.762
+        },
+        {
+          "word": "yet",
+          "startSec": 5.762,
+          "endSec": 6.243
+        },
+        {
+          "word": "jet",
+          "startSec": 6.243,
+          "endSec": 6.484
+        },
+        {
+          "word": "engineers",
+          "startSec": 6.484,
+          "endSec": 7.206
+        },
+        {
+          "word": "coat",
+          "startSec": 7.206,
+          "endSec": 7.527
+        },
+        {
+          "word": "every",
+          "startSec": 7.527,
+          "endSec": 7.928
+        },
+        {
+          "word": "high-pressure",
+          "startSec": 7.928,
+          "endSec": 8.89
+        },
+        {
+          "word": "turbine",
+          "startSec": 8.89,
+          "endSec": 9.452
+        },
+        {
+          "word": "blade",
+          "startSec": 9.452,
+          "endSec": 9.853
+        },
+        {
+          "word": "in",
+          "startSec": 9.853,
+          "endSec": 10.013
+        },
+        {
+          "word": "ceramic",
+          "startSec": 10.013,
+          "endSec": 10.575
+        },
+        {
+          "word": "specifically",
+          "startSec": 10.575,
+          "endSec": 11.537
+        },
+        {
+          "word": "to",
+          "startSec": 11.537,
+          "endSec": 11.698
+        },
+        {
+          "word": "survive",
+          "startSec": 11.698,
+          "endSec": 12.259
+        },
+        {
+          "word": "thermal",
+          "startSec": 12.259,
+          "endSec": 12.821
+        },
+        {
+          "word": "shocks",
+          "startSec": 12.821,
+          "endSec": 13.302
+        },
+        {
+          "word": "from",
+          "startSec": 13.302,
+          "endSec": 13.623
+        },
+        {
+          "word": "minus",
+          "startSec": 13.623,
+          "endSec": 14.024
+        },
+        {
+          "word": "50",
+          "startSec": 14.024,
+          "endSec": 14.184
+        },
+        {
+          "word": "degrees",
+          "startSec": 14.184,
+          "endSec": 14.746
+        },
+        {
+          "word": "to",
+          "startSec": 14.746,
+          "endSec": 14.906
+        },
+        {
+          "word": "1,700",
+          "startSec": 14.906,
+          "endSec": 15.227
+        },
+        {
+          "word": "degrees",
+          "startSec": 15.227,
+          "endSec": 15.789
+        },
+        {
+          "word": "in",
+          "startSec": 15.789,
+          "endSec": 15.949
+        },
+        {
+          "word": "seconds.",
+          "startSec": 15.949,
+          "endSec": 16.848
+        },
+        {
+          "word": "A",
+          "startSec": 16.848,
+          "endSec": 17.008
+        },
+        {
+          "word": "rigid,",
+          "startSec": 17.008,
+          "endSec": 17.586
+        },
+        {
+          "word": "continuous",
+          "startSec": 17.586,
+          "endSec": 18.388
+        },
+        {
+          "word": "shell",
+          "startSec": 18.388,
+          "endSec": 18.789
+        },
+        {
+          "word": "of",
+          "startSec": 18.789,
+          "endSec": 18.949
+        },
+        {
+          "word": "ceramic",
+          "startSec": 18.949,
+          "endSec": 19.511
+        },
+        {
+          "word": "would",
+          "startSec": 19.511,
+          "endSec": 19.912
+        },
+        {
+          "word": "shatter",
+          "startSec": 19.912,
+          "endSec": 20.473
+        },
+        {
+          "word": "and",
+          "startSec": 20.473,
+          "endSec": 20.714
+        },
+        {
+          "word": "peel",
+          "startSec": 20.714,
+          "endSec": 21.035
+        },
+        {
+          "word": "off",
+          "startSec": 21.035,
+          "endSec": 21.275
+        },
+        {
+          "word": "on",
+          "startSec": 21.275,
+          "endSec": 21.436
+        },
+        {
+          "word": "the",
+          "startSec": 21.436,
+          "endSec": 21.676
+        },
+        {
+          "word": "very",
+          "startSec": 21.676,
+          "endSec": 21.997
+        },
+        {
+          "word": "first",
+          "startSec": 21.997,
+          "endSec": 22.398
+        },
+        {
+          "word": "takeoff",
+          "startSec": 22.398,
+          "endSec": 22.96
+        },
+        {
+          "word": "because",
+          "startSec": 22.96,
+          "endSec": 23.521
+        },
+        {
+          "word": "the",
+          "startSec": 23.521,
+          "endSec": 23.762
+        },
+        {
+          "word": "underlying",
+          "startSec": 23.762,
+          "endSec": 24.564
+        },
+        {
+          "word": "nickel",
+          "startSec": 24.564,
+          "endSec": 25.046
+        },
+        {
+          "word": "superalloy",
+          "startSec": 25.046,
+          "endSec": 25.848
+        },
+        {
+          "word": "expands",
+          "startSec": 25.848,
+          "endSec": 26.409
+        },
+        {
+          "word": "far",
+          "startSec": 26.409,
+          "endSec": 26.65
+        },
+        {
+          "word": "faster",
+          "startSec": 26.65,
+          "endSec": 27.131
+        },
+        {
+          "word": "than",
+          "startSec": 27.131,
+          "endSec": 27.452
+        },
+        {
+          "word": "ceramic",
+          "startSec": 27.452,
+          "endSec": 28.013
+        },
+        {
+          "word": "under",
+          "startSec": 28.013,
+          "endSec": 28.415
+        },
+        {
+          "word": "heat.",
+          "startSec": 28.415,
+          "endSec": 29.072
+        },
+        {
+          "word": "Instead,",
+          "startSec": 29.072,
+          "endSec": 29.81
+        },
+        {
+          "word": "inside",
+          "startSec": 29.81,
+          "endSec": 30.292
+        },
+        {
+          "word": "an",
+          "startSec": 30.292,
+          "endSec": 30.452
+        },
+        {
+          "word": "electron-beam",
+          "startSec": 30.452,
+          "endSec": 31.415
+        },
+        {
+          "word": "physical",
+          "startSec": 31.415,
+          "endSec": 32.056
+        },
+        {
+          "word": "vapor",
+          "startSec": 32.056,
+          "endSec": 32.457
+        },
+        {
+          "word": "deposition",
+          "startSec": 32.457,
+          "endSec": 33.26
+        },
+        {
+          "word": "chamber,",
+          "startSec": 33.26,
+          "endSec": 33.998
+        },
+        {
+          "word": "engineers",
+          "startSec": 33.998,
+          "endSec": 34.719
+        },
+        {
+          "word": "grow",
+          "startSec": 34.719,
+          "endSec": 35.04
+        },
+        {
+          "word": "a",
+          "startSec": 35.04,
+          "endSec": 35.201
+        },
+        {
+          "word": "200-micron",
+          "startSec": 35.201,
+          "endSec": 35.923
+        },
+        {
+          "word": "coat",
+          "startSec": 35.923,
+          "endSec": 36.244
+        },
+        {
+          "word": "of",
+          "startSec": 36.244,
+          "endSec": 36.404
+        },
+        {
+          "word": "yttria-stabilized",
+          "startSec": 36.404,
+          "endSec": 37.687
+        },
+        {
+          "word": "zirconia",
+          "startSec": 37.687,
+          "endSec": 38.329
+        },
+        {
+          "word": "as",
+          "startSec": 38.329,
+          "endSec": 38.49
+        },
+        {
+          "word": "millions",
+          "startSec": 38.49,
+          "endSec": 39.131
+        },
+        {
+          "word": "of",
+          "startSec": 39.131,
+          "endSec": 39.292
+        },
+        {
+          "word": "microscopic",
+          "startSec": 39.292,
+          "endSec": 40.174
+        },
+        {
+          "word": "vertical",
+          "startSec": 40.174,
+          "endSec": 40.816
+        },
+        {
+          "word": "columns",
+          "startSec": 40.816,
+          "endSec": 41.377
+        },
+        {
+          "word": "separated",
+          "startSec": 41.377,
+          "endSec": 42.099
+        },
+        {
+          "word": "by",
+          "startSec": 42.099,
+          "endSec": 42.26
+        },
+        {
+          "word": "nanoscale",
+          "startSec": 42.26,
+          "endSec": 42.982
+        },
+        {
+          "word": "strain",
+          "startSec": 42.982,
+          "endSec": 43.463
+        },
+        {
+          "word": "gaps",
+          "startSec": 43.463,
+          "endSec": 43.904
+        },
+        {
+          "word": "flexing",
+          "startSec": 43.904,
+          "endSec": 44.345
+        },
+        {
+          "word": "like",
+          "startSec": 44.345,
+          "endSec": 44.666
+        },
+        {
+          "word": "tiny",
+          "startSec": 44.666,
+          "endSec": 44.987
+        },
+        {
+          "word": "toothbrush",
+          "startSec": 44.987,
+          "endSec": 45.789
+        },
+        {
+          "word": "bristles",
+          "startSec": 45.789,
+          "endSec": 46.431
+        },
+        {
+          "word": "while",
+          "startSec": 46.431,
+          "endSec": 46.832
+        },
+        {
+          "word": "slashing",
+          "startSec": 46.832,
+          "endSec": 47.474
+        },
+        {
+          "word": "another",
+          "startSec": 47.474,
+          "endSec": 48.035
+        },
+        {
+          "word": "150",
+          "startSec": 48.035,
+          "endSec": 48.276
+        },
+        {
+          "word": "to",
+          "startSec": 48.276,
+          "endSec": 48.436
+        },
+        {
+          "word": "200",
+          "startSec": 48.436,
+          "endSec": 48.677
+        },
+        {
+          "word": "degrees",
+          "startSec": 48.677,
+          "endSec": 49.238
+        },
+        {
+          "word": "off",
+          "startSec": 49.238,
+          "endSec": 49.479
+        },
+        {
+          "word": "the",
+          "startSec": 49.479,
+          "endSec": 49.72
+        },
+        {
+          "word": "metal",
+          "startSec": 49.72,
+          "endSec": 50.121
+        },
+        {
+          "word": "temperature.",
+          "startSec": 50.121,
+          "endSec": 51.34
+        },
+        {
+          "word": "Down",
+          "startSec": 51.79,
+          "endSec": 52.114
+        },
+        {
+          "word": "at",
+          "startSec": 52.114,
+          "endSec": 52.275
+        },
+        {
+          "word": "the",
+          "startSec": 52.275,
+          "endSec": 52.518
+        },
+        {
+          "word": "base",
+          "startSec": 52.518,
+          "endSec": 52.842
+        },
+        {
+          "word": "of",
+          "startSec": 52.842,
+          "endSec": 53.004
+        },
+        {
+          "word": "the",
+          "startSec": 53.004,
+          "endSec": 53.246
+        },
+        {
+          "word": "blade,",
+          "startSec": 53.246,
+          "endSec": 53.829
+        },
+        {
+          "word": "precision",
+          "startSec": 53.829,
+          "endSec": 54.557
+        },
+        {
+          "word": "broaching",
+          "startSec": 54.557,
+          "endSec": 55.285
+        },
+        {
+          "word": "carves",
+          "startSec": 55.285,
+          "endSec": 55.771
+        },
+        {
+          "word": "a",
+          "startSec": 55.771,
+          "endSec": 55.933
+        },
+        {
+          "word": "multi-toothed",
+          "startSec": 55.933,
+          "endSec": 56.903
+        },
+        {
+          "word": "Christmas-tree",
+          "startSec": 56.903,
+          "endSec": 57.955
+        },
+        {
+          "word": "grip",
+          "startSec": 57.955,
+          "endSec": 58.279
+        },
+        {
+          "word": "called",
+          "startSec": 58.279,
+          "endSec": 58.764
+        },
+        {
+          "word": "a",
+          "startSec": 58.764,
+          "endSec": 58.926
+        },
+        {
+          "word": "fir-tree",
+          "startSec": 58.926,
+          "endSec": 59.492
+        },
+        {
+          "word": "root",
+          "startSec": 59.492,
+          "endSec": 59.816
+        },
+        {
+          "word": "dovetail,",
+          "startSec": 59.816,
+          "endSec": 60.641
+        },
+        {
+          "word": "distributing",
+          "startSec": 60.641,
+          "endSec": 61.612
+        },
+        {
+          "word": "18",
+          "startSec": 61.612,
+          "endSec": 61.774
+        },
+        {
+          "word": "tons",
+          "startSec": 61.774,
+          "endSec": 62.098
+        },
+        {
+          "word": "of",
+          "startSec": 62.098,
+          "endSec": 62.26
+        },
+        {
+          "word": "centrifugal",
+          "startSec": 62.26,
+          "endSec": 63.15
+        },
+        {
+          "word": "pull",
+          "startSec": 63.15,
+          "endSec": 63.473
+        },
+        {
+          "word": "evenly",
+          "startSec": 63.473,
+          "endSec": 63.959
+        },
+        {
+          "word": "into",
+          "startSec": 63.959,
+          "endSec": 64.282
+        },
+        {
+          "word": "the",
+          "startSec": 64.282,
+          "endSec": 64.525
+        },
+        {
+          "word": "spinning",
+          "startSec": 64.525,
+          "endSec": 65.172
+        },
+        {
+          "word": "turbine",
+          "startSec": 65.172,
+          "endSec": 65.739
+        },
+        {
+          "word": "disk",
+          "startSec": 65.739,
+          "endSec": 66.062
+        },
+        {
+          "word": "while",
+          "startSec": 66.062,
+          "endSec": 66.467
+        },
+        {
+          "word": "locking",
+          "startSec": 66.467,
+          "endSec": 67.033
+        },
+        {
+          "word": "out",
+          "startSec": 67.033,
+          "endSec": 67.276
+        },
+        {
+          "word": "vibration.",
+          "startSec": 67.276,
+          "endSec": 68.344
+        },
+        {
+          "word": "Meanwhile,",
+          "startSec": 68.344,
+          "endSec": 69.25
+        },
+        {
+          "word": "stationary",
+          "startSec": 69.25,
+          "endSec": 70.059
+        },
+        {
+          "word": "shrouds",
+          "startSec": 70.059,
+          "endSec": 70.625
+        },
+        {
+          "word": "and",
+          "startSec": 70.625,
+          "endSec": 70.868
+        },
+        {
+          "word": "combustor",
+          "startSec": 70.868,
+          "endSec": 71.596
+        },
+        {
+          "word": "liners",
+          "startSec": 71.596,
+          "endSec": 72.082
+        },
+        {
+          "word": "inside",
+          "startSec": 72.082,
+          "endSec": 72.567
+        },
+        {
+          "word": "the",
+          "startSec": 72.567,
+          "endSec": 72.81
+        },
+        {
+          "word": "GE9X",
+          "startSec": 72.81,
+          "endSec": 73.134
+        },
+        {
+          "word": "have",
+          "startSec": 73.134,
+          "endSec": 73.457
+        },
+        {
+          "word": "already",
+          "startSec": 73.457,
+          "endSec": 74.024
+        },
+        {
+          "word": "abandoned",
+          "startSec": 74.024,
+          "endSec": 74.752
+        },
+        {
+          "word": "nickel",
+          "startSec": 74.752,
+          "endSec": 75.237
+        },
+        {
+          "word": "completely",
+          "startSec": 75.237,
+          "endSec": 76.046
+        },
+        {
+          "word": "for",
+          "startSec": 76.046,
+          "endSec": 76.289
+        },
+        {
+          "word": "over",
+          "startSec": 76.289,
+          "endSec": 76.613
+        },
+        {
+          "word": "100",
+          "startSec": 76.613,
+          "endSec": 76.855
+        },
+        {
+          "word": "ceramic",
+          "startSec": 76.855,
+          "endSec": 77.422
+        },
+        {
+          "word": "matrix",
+          "startSec": 77.422,
+          "endSec": 77.907
+        },
+        {
+          "word": "composite",
+          "startSec": 77.907,
+          "endSec": 78.635
+        },
+        {
+          "word": "parts",
+          "startSec": 78.635,
+          "endSec": 79.404
+        },
+        {
+          "word": "silicon-carbide",
+          "startSec": 79.404,
+          "endSec": 80.173
+        },
+        {
+          "word": "fibers",
+          "startSec": 80.173,
+          "endSec": 80.658
+        },
+        {
+          "word": "woven",
+          "startSec": 80.658,
+          "endSec": 81.063
+        },
+        {
+          "word": "into",
+          "startSec": 81.063,
+          "endSec": 81.386
+        },
+        {
+          "word": "ceramic",
+          "startSec": 81.386,
+          "endSec": 81.953
+        },
+        {
+          "word": "resin",
+          "startSec": 81.953,
+          "endSec": 82.357
+        },
+        {
+          "word": "that",
+          "startSec": 82.357,
+          "endSec": 82.681
+        },
+        {
+          "word": "weigh",
+          "startSec": 82.681,
+          "endSec": 83.085
+        },
+        {
+          "word": "one-third",
+          "startSec": 83.085,
+          "endSec": 83.733
+        },
+        {
+          "word": "as",
+          "startSec": 83.733,
+          "endSec": 83.894
+        },
+        {
+          "word": "much",
+          "startSec": 83.894,
+          "endSec": 84.218
+        },
+        {
+          "word": "as",
+          "startSec": 84.218,
+          "endSec": 84.38
+        },
+        {
+          "word": "metal",
+          "startSec": 84.38,
+          "endSec": 84.784
+        },
+        {
+          "word": "and",
+          "startSec": 84.784,
+          "endSec": 85.027
+        },
+        {
+          "word": "survive",
+          "startSec": 85.027,
+          "endSec": 85.593
+        },
+        {
+          "word": "1,300",
+          "startSec": 85.593,
+          "endSec": 85.917
+        },
+        {
+          "word": "degrees",
+          "startSec": 85.917,
+          "endSec": 86.483
+        },
+        {
+          "word": "using",
+          "startSec": 86.483,
+          "endSec": 86.888
+        },
+        {
+          "word": "far",
+          "startSec": 86.888,
+          "endSec": 87.131
+        },
+        {
+          "word": "less",
+          "startSec": 87.131,
+          "endSec": 87.454
+        },
+        {
+          "word": "cooling",
+          "startSec": 87.454,
+          "endSec": 88.021
+        },
+        {
+          "word": "air.",
+          "startSec": 88.021,
+          "endSec": 88.603
+        },
+        {
+          "word": "Yet",
+          "startSec": 88.603,
+          "endSec": 88.846
+        },
+        {
+          "word": "pushing",
+          "startSec": 88.846,
+          "endSec": 89.412
+        },
+        {
+          "word": "colossal",
+          "startSec": 89.412,
+          "endSec": 90.06
+        },
+        {
+          "word": "3.4-meter",
+          "startSec": 90.06,
+          "endSec": 90.626
+        },
+        {
+          "word": "fans",
+          "startSec": 90.626,
+          "endSec": 90.95
+        },
+        {
+          "word": "and",
+          "startSec": 90.95,
+          "endSec": 91.192
+        },
+        {
+          "word": "red-hot",
+          "startSec": 91.192,
+          "endSec": 91.678
+        },
+        {
+          "word": "cores",
+          "startSec": 91.678,
+          "endSec": 92.082
+        },
+        {
+          "word": "to",
+          "startSec": 92.082,
+          "endSec": 92.244
+        },
+        {
+          "word": "the",
+          "startSec": 92.244,
+          "endSec": 92.487
+        },
+        {
+          "word": "thermodynamic",
+          "startSec": 92.487,
+          "endSec": 93.539
+        },
+        {
+          "word": "edge",
+          "startSec": 93.539,
+          "endSec": 93.862
+        },
+        {
+          "word": "raises",
+          "startSec": 93.862,
+          "endSec": 94.348
+        },
+        {
+          "word": "one",
+          "startSec": 94.348,
+          "endSec": 94.59
+        },
+        {
+          "word": "final",
+          "startSec": 94.59,
+          "endSec": 94.995
+        },
+        {
+          "word": "terrifying",
+          "startSec": 94.995,
+          "endSec": 95.804
+        },
+        {
+          "word": "test",
+          "startSec": 95.804,
+          "endSec": 96.128
+        },
+        {
+          "word": "regulators",
+          "startSec": 96.128,
+          "endSec": 96.937
+        },
+        {
+          "word": "demand",
+          "startSec": 96.937,
+          "endSec": 97.422
+        },
+        {
+          "word": "before",
+          "startSec": 97.422,
+          "endSec": 97.908
+        },
+        {
+          "word": "certification:",
+          "startSec": 97.908,
+          "endSec": 99.137
+        },
+        {
+          "word": "deliberately",
+          "startSec": 99.137,
+          "endSec": 100.108
+        },
+        {
+          "word": "blowing",
+          "startSec": 100.108,
+          "endSec": 100.675
+        },
+        {
+          "word": "up",
+          "startSec": 100.675,
+          "endSec": 100.837
+        },
+        {
+          "word": "a",
+          "startSec": 100.837,
+          "endSec": 100.998
+        },
+        {
+          "word": "running",
+          "startSec": 100.998,
+          "endSec": 101.565
+        },
+        {
+          "word": "engine.",
+          "startSec": 101.565,
+          "endSec": 102.39
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "num": "06",
+      "title": "THE EXPLOSIVE BLADE-OFF TEST",
+      "displayTitle": "The Explosive Blade-Off Test",
+      "subtitle": "FAR 33.94 redline detonation, braided Kevlar/composite containment rings, and open-fan futures",
+      "narrationFile": "audio/ep11/ch06_narration.mp3",
+      "bgmFile": "audio/ep11/ch06_bgm.mp3",
+      "durationSec": 112.81,
+      "durationFrames": 3385,
+      "masterStartSec": 500.92,
+      "masterStartFrame": 15028,
+      "segments": [
+        {
+          "id": "ch06_s1",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_4",
+          "startSec": 1.35,
+          "endSec": 55.49,
+          "startFrame": 40,
+          "endFrame": 1665
+        },
+        {
+          "id": "ch06_s2",
+          "speaker": "narrator",
+          "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+          "account": "acct_5",
+          "startSec": 55.94,
+          "endSec": 111.96,
+          "startFrame": 1678,
+          "endFrame": 3359
+        }
+      ],
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 520,
+          "durationFrames": 520
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 520,
+          "endFrame": 1020,
+          "durationFrames": 500
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 1020,
+          "endFrame": 1678,
+          "durationFrames": 658
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 1678,
+          "endFrame": 2253,
+          "durationFrames": 575
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 2253,
+          "endFrame": 2914,
+          "durationFrames": 661
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 2914,
+          "endFrame": 3385,
+          "durationFrames": 471
+        }
+      ],
+      "words": [
+        {
+          "word": "Before",
+          "startSec": 1.35,
+          "endSec": 1.839
+        },
+        {
+          "word": "any",
+          "startSec": 1.839,
+          "endSec": 2.083
+        },
+        {
+          "word": "widebody",
+          "startSec": 2.083,
+          "endSec": 2.735
+        },
+        {
+          "word": "turbofan",
+          "startSec": 2.735,
+          "endSec": 3.387
+        },
+        {
+          "word": "is",
+          "startSec": 3.387,
+          "endSec": 3.549
+        },
+        {
+          "word": "legally",
+          "startSec": 3.549,
+          "endSec": 4.12
+        },
+        {
+          "word": "cleared",
+          "startSec": 4.12,
+          "endSec": 4.69
+        },
+        {
+          "word": "to",
+          "startSec": 4.69,
+          "endSec": 4.853
+        },
+        {
+          "word": "carry",
+          "startSec": 4.853,
+          "endSec": 5.26
+        },
+        {
+          "word": "passengers,",
+          "startSec": 5.26,
+          "endSec": 6.254
+        },
+        {
+          "word": "aviation",
+          "startSec": 6.254,
+          "endSec": 6.906
+        },
+        {
+          "word": "law",
+          "startSec": 6.906,
+          "endSec": 7.15
+        },
+        {
+          "word": "under",
+          "startSec": 7.15,
+          "endSec": 7.557
+        },
+        {
+          "word": "Federal",
+          "startSec": 7.557,
+          "endSec": 8.128
+        },
+        {
+          "word": "Aviation",
+          "startSec": 8.128,
+          "endSec": 8.779
+        },
+        {
+          "word": "Regulation",
+          "startSec": 8.779,
+          "endSec": 9.594
+        },
+        {
+          "word": "33.94",
+          "startSec": 9.594,
+          "endSec": 9.92
+        },
+        {
+          "word": "requires",
+          "startSec": 9.92,
+          "endSec": 10.572
+        },
+        {
+          "word": "engineers",
+          "startSec": 10.572,
+          "endSec": 11.305
+        },
+        {
+          "word": "to",
+          "startSec": 11.305,
+          "endSec": 11.468
+        },
+        {
+          "word": "sacrifice",
+          "startSec": 11.468,
+          "endSec": 12.201
+        },
+        {
+          "word": "a",
+          "startSec": 12.201,
+          "endSec": 12.364
+        },
+        {
+          "word": "brand-new",
+          "startSec": 12.364,
+          "endSec": 13.015
+        },
+        {
+          "word": "engine",
+          "startSec": 13.015,
+          "endSec": 13.504
+        },
+        {
+          "word": "by",
+          "startSec": 13.504,
+          "endSec": 13.667
+        },
+        {
+          "word": "detonating",
+          "startSec": 13.667,
+          "endSec": 14.482
+        },
+        {
+          "word": "a",
+          "startSec": 14.482,
+          "endSec": 14.645
+        },
+        {
+          "word": "fan",
+          "startSec": 14.645,
+          "endSec": 14.889
+        },
+        {
+          "word": "blade",
+          "startSec": 14.889,
+          "endSec": 15.296
+        },
+        {
+          "word": "at",
+          "startSec": 15.296,
+          "endSec": 15.459
+        },
+        {
+          "word": "maximum",
+          "startSec": 15.459,
+          "endSec": 16.03
+        },
+        {
+          "word": "takeoff",
+          "startSec": 16.03,
+          "endSec": 16.6
+        },
+        {
+          "word": "power.",
+          "startSec": 16.6,
+          "endSec": 17.349
+        },
+        {
+          "word": "Spinning",
+          "startSec": 17.349,
+          "endSec": 18.001
+        },
+        {
+          "word": "at",
+          "startSec": 18.001,
+          "endSec": 18.164
+        },
+        {
+          "word": "2,500",
+          "startSec": 18.164,
+          "endSec": 18.49
+        },
+        {
+          "word": "revolutions",
+          "startSec": 18.49,
+          "endSec": 19.386
+        },
+        {
+          "word": "per",
+          "startSec": 19.386,
+          "endSec": 19.63
+        },
+        {
+          "word": "minute,",
+          "startSec": 19.63,
+          "endSec": 20.298
+        },
+        {
+          "word": "the",
+          "startSec": 20.298,
+          "endSec": 20.543
+        },
+        {
+          "word": "tips",
+          "startSec": 20.543,
+          "endSec": 20.868
+        },
+        {
+          "word": "of",
+          "startSec": 20.868,
+          "endSec": 21.031
+        },
+        {
+          "word": "a",
+          "startSec": 21.031,
+          "endSec": 21.194
+        },
+        {
+          "word": "three-meter",
+          "startSec": 21.194,
+          "endSec": 22.009
+        },
+        {
+          "word": "fan",
+          "startSec": 22.009,
+          "endSec": 22.253
+        },
+        {
+          "word": "slice",
+          "startSec": 22.253,
+          "endSec": 22.661
+        },
+        {
+          "word": "through",
+          "startSec": 22.661,
+          "endSec": 23.231
+        },
+        {
+          "word": "air",
+          "startSec": 23.231,
+          "endSec": 23.475
+        },
+        {
+          "word": "faster",
+          "startSec": 23.475,
+          "endSec": 23.964
+        },
+        {
+          "word": "than",
+          "startSec": 23.964,
+          "endSec": 24.29
+        },
+        {
+          "word": "the",
+          "startSec": 24.29,
+          "endSec": 24.534
+        },
+        {
+          "word": "speed",
+          "startSec": 24.534,
+          "endSec": 24.942
+        },
+        {
+          "word": "of",
+          "startSec": 24.942,
+          "endSec": 25.104
+        },
+        {
+          "word": "sound",
+          "startSec": 25.104,
+          "endSec": 25.593
+        },
+        {
+          "word": "packing",
+          "startSec": 25.593,
+          "endSec": 26.082
+        },
+        {
+          "word": "a",
+          "startSec": 26.082,
+          "endSec": 26.245
+        },
+        {
+          "word": "detached",
+          "startSec": 26.245,
+          "endSec": 26.897
+        },
+        {
+          "word": "fan",
+          "startSec": 26.897,
+          "endSec": 27.141
+        },
+        {
+          "word": "blade",
+          "startSec": 27.141,
+          "endSec": 27.548
+        },
+        {
+          "word": "with",
+          "startSec": 27.548,
+          "endSec": 27.874
+        },
+        {
+          "word": "roughly",
+          "startSec": 27.874,
+          "endSec": 28.444
+        },
+        {
+          "word": "the",
+          "startSec": 28.444,
+          "endSec": 28.689
+        },
+        {
+          "word": "kinetic",
+          "startSec": 28.689,
+          "endSec": 29.259
+        },
+        {
+          "word": "energy",
+          "startSec": 29.259,
+          "endSec": 29.748
+        },
+        {
+          "word": "of",
+          "startSec": 29.748,
+          "endSec": 29.911
+        },
+        {
+          "word": "a",
+          "startSec": 29.911,
+          "endSec": 30.074
+        },
+        {
+          "word": "compact",
+          "startSec": 30.074,
+          "endSec": 30.644
+        },
+        {
+          "word": "car",
+          "startSec": 30.644,
+          "endSec": 30.888
+        },
+        {
+          "word": "slamming",
+          "startSec": 30.888,
+          "endSec": 31.54
+        },
+        {
+          "word": "into",
+          "startSec": 31.54,
+          "endSec": 31.866
+        },
+        {
+          "word": "concrete",
+          "startSec": 31.866,
+          "endSec": 32.518
+        },
+        {
+          "word": "at",
+          "startSec": 32.518,
+          "endSec": 32.68
+        },
+        {
+          "word": "highway",
+          "startSec": 32.68,
+          "endSec": 33.251
+        },
+        {
+          "word": "speed.",
+          "startSec": 33.251,
+          "endSec": 34.0
+        },
+        {
+          "word": "In",
+          "startSec": 34.0,
+          "endSec": 34.163
+        },
+        {
+          "word": "certification",
+          "startSec": 34.163,
+          "endSec": 35.222
+        },
+        {
+          "word": "tests",
+          "startSec": 35.222,
+          "endSec": 35.629
+        },
+        {
+          "word": "proven",
+          "startSec": 35.629,
+          "endSec": 36.118
+        },
+        {
+          "word": "on",
+          "startSec": 36.118,
+          "endSec": 36.281
+        },
+        {
+          "word": "engines",
+          "startSec": 36.281,
+          "endSec": 36.851
+        },
+        {
+          "word": "like",
+          "startSec": 36.851,
+          "endSec": 37.177
+        },
+        {
+          "word": "the",
+          "startSec": 37.177,
+          "endSec": 37.422
+        },
+        {
+          "word": "Rolls-Royce",
+          "startSec": 37.422,
+          "endSec": 38.236
+        },
+        {
+          "word": "Trent",
+          "startSec": 38.236,
+          "endSec": 38.644
+        },
+        {
+          "word": "900",
+          "startSec": 38.644,
+          "endSec": 38.888
+        },
+        {
+          "word": "in",
+          "startSec": 38.888,
+          "endSec": 39.051
+        },
+        {
+          "word": "2004",
+          "startSec": 39.051,
+          "endSec": 39.377
+        },
+        {
+          "word": "and",
+          "startSec": 39.377,
+          "endSec": 39.621
+        },
+        {
+          "word": "the",
+          "startSec": 39.621,
+          "endSec": 39.865
+        },
+        {
+          "word": "GE9X",
+          "startSec": 39.865,
+          "endSec": 40.191
+        },
+        {
+          "word": "before",
+          "startSec": 40.191,
+          "endSec": 40.68
+        },
+        {
+          "word": "its",
+          "startSec": 40.68,
+          "endSec": 40.924
+        },
+        {
+          "word": "2026",
+          "startSec": 40.924,
+          "endSec": 41.25
+        },
+        {
+          "word": "commercial",
+          "startSec": 41.25,
+          "endSec": 42.065
+        },
+        {
+          "word": "push,",
+          "startSec": 42.065,
+          "endSec": 42.57
+        },
+        {
+          "word": "technicians",
+          "startSec": 42.57,
+          "endSec": 43.466
+        },
+        {
+          "word": "wire",
+          "startSec": 43.466,
+          "endSec": 43.792
+        },
+        {
+          "word": "an",
+          "startSec": 43.792,
+          "endSec": 43.955
+        },
+        {
+          "word": "explosive",
+          "startSec": 43.955,
+          "endSec": 44.688
+        },
+        {
+          "word": "charge",
+          "startSec": 44.688,
+          "endSec": 45.177
+        },
+        {
+          "word": "into",
+          "startSec": 45.177,
+          "endSec": 45.503
+        },
+        {
+          "word": "the",
+          "startSec": 45.503,
+          "endSec": 45.747
+        },
+        {
+          "word": "outermost",
+          "startSec": 45.747,
+          "endSec": 46.48
+        },
+        {
+          "word": "blade",
+          "startSec": 46.48,
+          "endSec": 46.888
+        },
+        {
+          "word": "root",
+          "startSec": 46.888,
+          "endSec": 47.213
+        },
+        {
+          "word": "groove,",
+          "startSec": 47.213,
+          "endSec": 47.881
+        },
+        {
+          "word": "spool",
+          "startSec": 47.881,
+          "endSec": 48.289
+        },
+        {
+          "word": "to",
+          "startSec": 48.289,
+          "endSec": 48.452
+        },
+        {
+          "word": "100",
+          "startSec": 48.452,
+          "endSec": 48.696
+        },
+        {
+          "word": "percent",
+          "startSec": 48.696,
+          "endSec": 49.266
+        },
+        {
+          "word": "redline,",
+          "startSec": 49.266,
+          "endSec": 50.016
+        },
+        {
+          "word": "and",
+          "startSec": 50.016,
+          "endSec": 50.26
+        },
+        {
+          "word": "fire",
+          "startSec": 50.26,
+          "endSec": 50.708
+        },
+        {
+          "word": "hurling",
+          "startSec": 50.708,
+          "endSec": 51.156
+        },
+        {
+          "word": "the",
+          "startSec": 51.156,
+          "endSec": 51.401
+        },
+        {
+          "word": "loose",
+          "startSec": 51.401,
+          "endSec": 51.808
+        },
+        {
+          "word": "blade",
+          "startSec": 51.808,
+          "endSec": 52.215
+        },
+        {
+          "word": "straight",
+          "startSec": 52.215,
+          "endSec": 52.867
+        },
+        {
+          "word": "into",
+          "startSec": 52.867,
+          "endSec": 53.193
+        },
+        {
+          "word": "an",
+          "startSec": 53.193,
+          "endSec": 53.356
+        },
+        {
+          "word": "armored",
+          "startSec": 53.356,
+          "endSec": 53.926
+        },
+        {
+          "word": "containment",
+          "startSec": 53.926,
+          "endSec": 54.822
+        },
+        {
+          "word": "case.",
+          "startSec": 54.822,
+          "endSec": 55.49
+        },
+        {
+          "word": "Within",
+          "startSec": 55.94,
+          "endSec": 56.428
+        },
+        {
+          "word": "ten",
+          "startSec": 56.428,
+          "endSec": 56.672
+        },
+        {
+          "word": "milliseconds,",
+          "startSec": 56.672,
+          "endSec": 57.828
+        },
+        {
+          "word": "either",
+          "startSec": 57.828,
+          "endSec": 58.316
+        },
+        {
+          "word": "a",
+          "startSec": 58.316,
+          "endSec": 58.479
+        },
+        {
+          "word": "ribbed",
+          "startSec": 58.479,
+          "endSec": 58.967
+        },
+        {
+          "word": "titanium",
+          "startSec": 58.967,
+          "endSec": 59.618
+        },
+        {
+          "word": "barrel",
+          "startSec": 59.618,
+          "endSec": 60.107
+        },
+        {
+          "word": "or",
+          "startSec": 60.107,
+          "endSec": 60.269
+        },
+        {
+          "word": "a",
+          "startSec": 60.269,
+          "endSec": 60.432
+        },
+        {
+          "word": "braided",
+          "startSec": 60.432,
+          "endSec": 61.002
+        },
+        {
+          "word": "carbon-and-aramid",
+          "startSec": 61.002,
+          "endSec": 62.222
+        },
+        {
+          "word": "composite",
+          "startSec": 62.222,
+          "endSec": 62.955
+        },
+        {
+          "word": "ring",
+          "startSec": 62.955,
+          "endSec": 63.28
+        },
+        {
+          "word": "flexes",
+          "startSec": 63.28,
+          "endSec": 63.768
+        },
+        {
+          "word": "like",
+          "startSec": 63.768,
+          "endSec": 64.094
+        },
+        {
+          "word": "a",
+          "startSec": 64.094,
+          "endSec": 64.257
+        },
+        {
+          "word": "bulletproof",
+          "startSec": 64.257,
+          "endSec": 65.152
+        },
+        {
+          "word": "catcher's",
+          "startSec": 65.152,
+          "endSec": 65.803
+        },
+        {
+          "word": "mitt,",
+          "startSec": 65.803,
+          "endSec": 66.307
+        },
+        {
+          "word": "swallowing",
+          "startSec": 66.307,
+          "endSec": 67.121
+        },
+        {
+          "word": "razor-sharp",
+          "startSec": 67.121,
+          "endSec": 67.935
+        },
+        {
+          "word": "debris",
+          "startSec": 67.935,
+          "endSec": 68.423
+        },
+        {
+          "word": "inside",
+          "startSec": 68.423,
+          "endSec": 68.912
+        },
+        {
+          "word": "the",
+          "startSec": 68.912,
+          "endSec": 69.156
+        },
+        {
+          "word": "nacelle",
+          "startSec": 69.156,
+          "endSec": 69.725
+        },
+        {
+          "word": "so",
+          "startSec": 69.725,
+          "endSec": 69.888
+        },
+        {
+          "word": "not",
+          "startSec": 69.888,
+          "endSec": 70.132
+        },
+        {
+          "word": "a",
+          "startSec": 70.132,
+          "endSec": 70.295
+        },
+        {
+          "word": "single",
+          "startSec": 70.295,
+          "endSec": 70.783
+        },
+        {
+          "word": "fragment",
+          "startSec": 70.783,
+          "endSec": 71.434
+        },
+        {
+          "word": "can",
+          "startSec": 71.434,
+          "endSec": 71.678
+        },
+        {
+          "word": "ever",
+          "startSec": 71.678,
+          "endSec": 72.004
+        },
+        {
+          "word": "pierce",
+          "startSec": 72.004,
+          "endSec": 72.492
+        },
+        {
+          "word": "the",
+          "startSec": 72.492,
+          "endSec": 72.736
+        },
+        {
+          "word": "passenger",
+          "startSec": 72.736,
+          "endSec": 73.469
+        },
+        {
+          "word": "cabin",
+          "startSec": 73.469,
+          "endSec": 73.876
+        },
+        {
+          "word": "or",
+          "startSec": 73.876,
+          "endSec": 74.038
+        },
+        {
+          "word": "fuel",
+          "startSec": 74.038,
+          "endSec": 74.364
+        },
+        {
+          "word": "tanks.",
+          "startSec": 74.364,
+          "endSec": 75.112
+        },
+        {
+          "word": "Even",
+          "startSec": 75.112,
+          "endSec": 75.438
+        },
+        {
+          "word": "after",
+          "startSec": 75.438,
+          "endSec": 75.845
+        },
+        {
+          "word": "that",
+          "startSec": 75.845,
+          "endSec": 76.17
+        },
+        {
+          "word": "catastrophic",
+          "startSec": 76.17,
+          "endSec": 77.147
+        },
+        {
+          "word": "imbalance,",
+          "startSec": 77.147,
+          "endSec": 78.058
+        },
+        {
+          "word": "the",
+          "startSec": 78.058,
+          "endSec": 78.302
+        },
+        {
+          "word": "ruined",
+          "startSec": 78.302,
+          "endSec": 78.791
+        },
+        {
+          "word": "engine",
+          "startSec": 78.791,
+          "endSec": 79.279
+        },
+        {
+          "word": "must",
+          "startSec": 79.279,
+          "endSec": 79.604
+        },
+        {
+          "word": "survive",
+          "startSec": 79.604,
+          "endSec": 80.174
+        },
+        {
+          "word": "15",
+          "startSec": 80.174,
+          "endSec": 80.337
+        },
+        {
+          "word": "full",
+          "startSec": 80.337,
+          "endSec": 80.662
+        },
+        {
+          "word": "seconds",
+          "startSec": 80.662,
+          "endSec": 81.232
+        },
+        {
+          "word": "without",
+          "startSec": 81.232,
+          "endSec": 81.802
+        },
+        {
+          "word": "catching",
+          "startSec": 81.802,
+          "endSec": 82.453
+        },
+        {
+          "word": "fire",
+          "startSec": 82.453,
+          "endSec": 82.778
+        },
+        {
+          "word": "or",
+          "startSec": 82.778,
+          "endSec": 82.941
+        },
+        {
+          "word": "ripping",
+          "startSec": 82.941,
+          "endSec": 83.511
+        },
+        {
+          "word": "off",
+          "startSec": 83.511,
+          "endSec": 83.755
+        },
+        {
+          "word": "its",
+          "startSec": 83.755,
+          "endSec": 83.999
+        },
+        {
+          "word": "wing",
+          "startSec": 83.999,
+          "endSec": 84.324
+        },
+        {
+          "word": "mounts",
+          "startSec": 84.324,
+          "endSec": 84.691
+        },
+        {
+          "word": "and",
+          "startSec": 84.691,
+          "endSec": 85.057
+        },
+        {
+          "word": "those",
+          "startSec": 85.057,
+          "endSec": 85.464
+        },
+        {
+          "word": "same",
+          "startSec": 85.464,
+          "endSec": 85.789
+        },
+        {
+          "word": "lightweight",
+          "startSec": 85.789,
+          "endSec": 86.684
+        },
+        {
+          "word": "composites",
+          "startSec": 86.684,
+          "endSec": 87.498
+        },
+        {
+          "word": "and",
+          "startSec": 87.498,
+          "endSec": 87.742
+        },
+        {
+          "word": "ceramic",
+          "startSec": 87.742,
+          "endSec": 88.312
+        },
+        {
+          "word": "cores",
+          "startSec": 88.312,
+          "endSec": 88.719
+        },
+        {
+          "word": "are",
+          "startSec": 88.719,
+          "endSec": 88.963
+        },
+        {
+          "word": "now",
+          "startSec": 88.963,
+          "endSec": 89.207
+        },
+        {
+          "word": "powering",
+          "startSec": 89.207,
+          "endSec": 89.858
+        },
+        {
+          "word": "geared",
+          "startSec": 89.858,
+          "endSec": 90.346
+        },
+        {
+          "word": "and",
+          "startSec": 90.346,
+          "endSec": 90.59
+        },
+        {
+          "word": "open-fan",
+          "startSec": 90.59,
+          "endSec": 91.16
+        },
+        {
+          "word": "demonstrator",
+          "startSec": 91.16,
+          "endSec": 92.137
+        },
+        {
+          "word": "engines",
+          "startSec": 92.137,
+          "endSec": 92.706
+        },
+        {
+          "word": "targeting",
+          "startSec": 92.706,
+          "endSec": 93.439
+        },
+        {
+          "word": "another",
+          "startSec": 93.439,
+          "endSec": 94.008
+        },
+        {
+          "word": "20",
+          "startSec": 94.008,
+          "endSec": 94.171
+        },
+        {
+          "word": "percent",
+          "startSec": 94.171,
+          "endSec": 94.741
+        },
+        {
+          "word": "drop",
+          "startSec": 94.741,
+          "endSec": 95.066
+        },
+        {
+          "word": "in",
+          "startSec": 95.066,
+          "endSec": 95.229
+        },
+        {
+          "word": "fuel",
+          "startSec": 95.229,
+          "endSec": 95.554
+        },
+        {
+          "word": "burn",
+          "startSec": 95.554,
+          "endSec": 95.88
+        },
+        {
+          "word": "through",
+          "startSec": 95.88,
+          "endSec": 96.45
+        },
+        {
+          "word": "2030.",
+          "startSec": 96.45,
+          "endSec": 97.117
+        },
+        {
+          "word": "From",
+          "startSec": 97.117,
+          "endSec": 97.442
+        },
+        {
+          "word": "one",
+          "startSec": 97.442,
+          "endSec": 97.686
+        },
+        {
+          "word": "unbroken",
+          "startSec": 97.686,
+          "endSec": 98.337
+        },
+        {
+          "word": "crystal",
+          "startSec": 98.337,
+          "endSec": 98.907
+        },
+        {
+          "word": "grown",
+          "startSec": 98.907,
+          "endSec": 99.314
+        },
+        {
+          "word": "at",
+          "startSec": 99.314,
+          "endSec": 99.477
+        },
+        {
+          "word": "four",
+          "startSec": 99.477,
+          "endSec": 99.802
+        },
+        {
+          "word": "millimeters",
+          "startSec": 99.802,
+          "endSec": 100.697
+        },
+        {
+          "word": "a",
+          "startSec": 100.697,
+          "endSec": 100.86
+        },
+        {
+          "word": "minute",
+          "startSec": 100.86,
+          "endSec": 101.348
+        },
+        {
+          "word": "to",
+          "startSec": 101.348,
+          "endSec": 101.511
+        },
+        {
+          "word": "a",
+          "startSec": 101.511,
+          "endSec": 101.674
+        },
+        {
+          "word": "half-millimeter",
+          "startSec": 101.674,
+          "endSec": 102.813
+        },
+        {
+          "word": "shield",
+          "startSec": 102.813,
+          "endSec": 103.301
+        },
+        {
+          "word": "of",
+          "startSec": 103.301,
+          "endSec": 103.464
+        },
+        {
+          "word": "cool",
+          "startSec": 103.464,
+          "endSec": 103.79
+        },
+        {
+          "word": "air",
+          "startSec": 103.79,
+          "endSec": 104.034
+        },
+        {
+          "word": "inside",
+          "startSec": 104.034,
+          "endSec": 104.522
+        },
+        {
+          "word": "a",
+          "startSec": 104.522,
+          "endSec": 104.685
+        },
+        {
+          "word": "1,700-degree",
+          "startSec": 104.685,
+          "endSec": 105.499
+        },
+        {
+          "word": "fire,",
+          "startSec": 105.499,
+          "endSec": 106.003
+        },
+        {
+          "word": "the",
+          "startSec": 106.003,
+          "endSec": 106.247
+        },
+        {
+          "word": "modern",
+          "startSec": 106.247,
+          "endSec": 106.736
+        },
+        {
+          "word": "jet",
+          "startSec": 106.736,
+          "endSec": 106.98
+        },
+        {
+          "word": "engine",
+          "startSec": 106.98,
+          "endSec": 107.468
+        },
+        {
+          "word": "is",
+          "startSec": 107.468,
+          "endSec": 107.631
+        },
+        {
+          "word": "engineering",
+          "startSec": 107.631,
+          "endSec": 108.526
+        },
+        {
+          "word": "at",
+          "startSec": 108.526,
+          "endSec": 108.689
+        },
+        {
+          "word": "the",
+          "startSec": 108.689,
+          "endSec": 108.933
+        },
+        {
+          "word": "edge",
+          "startSec": 108.933,
+          "endSec": 109.258
+        },
+        {
+          "word": "of",
+          "startSec": 109.258,
+          "endSec": 109.421
+        },
+        {
+          "word": "physics",
+          "startSec": 109.421,
+          "endSec": 109.869
+        },
+        {
+          "word": "only",
+          "startSec": 109.869,
+          "endSec": 110.316
+        },
+        {
+          "word": "on",
+          "startSec": 110.316,
+          "endSec": 110.479
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 110.479,
+          "endSec": 111.211
+        },
+        {
+          "word": "Earth.",
+          "startSec": 111.211,
+          "endSec": 111.96
+        }
+      ]
+    }
+  ],
+  "teasers": {
+    "teaser1": {
+      "id": "teaser1",
+      "title": "300\u00b0C Above Melting \u2014 How Jet Engine Blades Don't Liquefy",
+      "narrationFile": "audio/ep11/teaser1_narration.mp3",
+      "bgmFile": "audio/ep11/teaser1_bgm.mp3",
+      "durationSec": 49.4,
+      "durationFrames": 1482,
+      "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+      "account": "acct_6",
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 285,
+          "durationFrames": 285
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 285,
+          "endFrame": 623,
+          "durationFrames": 338
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 623,
+          "endFrame": 871,
+          "durationFrames": 248
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 871,
+          "endFrame": 1134,
+          "durationFrames": 263
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1134,
+          "endFrame": 1319,
+          "durationFrames": 185
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 1319,
+          "endFrame": 1482,
+          "durationFrames": 163
+        }
+      ],
+      "words": [
+        {
+          "word": "Inside",
+          "startSec": 0.0,
+          "endSec": 0.455
+        },
+        {
+          "word": "a",
+          "startSec": 0.455,
+          "endSec": 0.607
+        },
+        {
+          "word": "modern",
+          "startSec": 0.607,
+          "endSec": 1.062
+        },
+        {
+          "word": "jet",
+          "startSec": 1.062,
+          "endSec": 1.29
+        },
+        {
+          "word": "engine,",
+          "startSec": 1.29,
+          "endSec": 1.912
+        },
+        {
+          "word": "fire",
+          "startSec": 1.912,
+          "endSec": 2.216
+        },
+        {
+          "word": "burns",
+          "startSec": 2.216,
+          "endSec": 2.595
+        },
+        {
+          "word": "at",
+          "startSec": 2.595,
+          "endSec": 2.747
+        },
+        {
+          "word": "1,700",
+          "startSec": 2.747,
+          "endSec": 3.051
+        },
+        {
+          "word": "degrees",
+          "startSec": 3.051,
+          "endSec": 3.582
+        },
+        {
+          "word": "Celsius",
+          "startSec": 3.582,
+          "endSec": 3.962
+        },
+        {
+          "word": "300",
+          "startSec": 3.962,
+          "endSec": 4.341
+        },
+        {
+          "word": "degrees",
+          "startSec": 4.341,
+          "endSec": 4.872
+        },
+        {
+          "word": "hotter",
+          "startSec": 4.872,
+          "endSec": 5.327
+        },
+        {
+          "word": "than",
+          "startSec": 5.327,
+          "endSec": 5.631
+        },
+        {
+          "word": "the",
+          "startSec": 5.631,
+          "endSec": 5.858
+        },
+        {
+          "word": "melting",
+          "startSec": 5.858,
+          "endSec": 6.389
+        },
+        {
+          "word": "point",
+          "startSec": 6.389,
+          "endSec": 6.769
+        },
+        {
+          "word": "of",
+          "startSec": 6.769,
+          "endSec": 6.921
+        },
+        {
+          "word": "the",
+          "startSec": 6.921,
+          "endSec": 7.148
+        },
+        {
+          "word": "metal",
+          "startSec": 7.148,
+          "endSec": 7.528
+        },
+        {
+          "word": "blades",
+          "startSec": 7.528,
+          "endSec": 7.983
+        },
+        {
+          "word": "spinning",
+          "startSec": 7.983,
+          "endSec": 8.59
+        },
+        {
+          "word": "inside",
+          "startSec": 8.59,
+          "endSec": 9.045
+        },
+        {
+          "word": "it.",
+          "startSec": 9.045,
+          "endSec": 9.516
+        },
+        {
+          "word": "Ordinary",
+          "startSec": 9.516,
+          "endSec": 10.123
+        },
+        {
+          "word": "steel",
+          "startSec": 10.123,
+          "endSec": 10.502
+        },
+        {
+          "word": "melts",
+          "startSec": 10.502,
+          "endSec": 10.882
+        },
+        {
+          "word": "in",
+          "startSec": 10.882,
+          "endSec": 11.033
+        },
+        {
+          "word": "seconds",
+          "startSec": 11.033,
+          "endSec": 11.565
+        },
+        {
+          "word": "while",
+          "startSec": 11.565,
+          "endSec": 11.944
+        },
+        {
+          "word": "each",
+          "startSec": 11.944,
+          "endSec": 12.248
+        },
+        {
+          "word": "palm-sized",
+          "startSec": 12.248,
+          "endSec": 12.93
+        },
+        {
+          "word": "blade",
+          "startSec": 12.93,
+          "endSec": 13.31
+        },
+        {
+          "word": "pulls",
+          "startSec": 13.31,
+          "endSec": 13.689
+        },
+        {
+          "word": "18",
+          "startSec": 13.689,
+          "endSec": 13.841
+        },
+        {
+          "word": "metric",
+          "startSec": 13.841,
+          "endSec": 14.296
+        },
+        {
+          "word": "tons",
+          "startSec": 14.296,
+          "endSec": 14.6
+        },
+        {
+          "word": "of",
+          "startSec": 14.6,
+          "endSec": 14.752
+        },
+        {
+          "word": "centrifugal",
+          "startSec": 14.752,
+          "endSec": 15.586
+        },
+        {
+          "word": "force",
+          "startSec": 15.586,
+          "endSec": 15.927
+        },
+        {
+          "word": "like",
+          "startSec": 15.927,
+          "endSec": 16.269
+        },
+        {
+          "word": "hanging",
+          "startSec": 16.269,
+          "endSec": 16.801
+        },
+        {
+          "word": "a",
+          "startSec": 16.801,
+          "endSec": 16.952
+        },
+        {
+          "word": "loaded",
+          "startSec": 16.952,
+          "endSec": 17.408
+        },
+        {
+          "word": "city",
+          "startSec": 17.408,
+          "endSec": 17.711
+        },
+        {
+          "word": "bus",
+          "startSec": 17.711,
+          "endSec": 17.939
+        },
+        {
+          "word": "from",
+          "startSec": 17.939,
+          "endSec": 18.242
+        },
+        {
+          "word": "a",
+          "startSec": 18.242,
+          "endSec": 18.394
+        },
+        {
+          "word": "butter",
+          "startSec": 18.394,
+          "endSec": 18.849
+        },
+        {
+          "word": "knife",
+          "startSec": 18.849,
+          "endSec": 19.229
+        },
+        {
+          "word": "in",
+          "startSec": 19.229,
+          "endSec": 19.381
+        },
+        {
+          "word": "a",
+          "startSec": 19.381,
+          "endSec": 19.532
+        },
+        {
+          "word": "blast",
+          "startSec": 19.532,
+          "endSec": 19.912
+        },
+        {
+          "word": "furnace.",
+          "startSec": 19.912,
+          "endSec": 20.762
+        },
+        {
+          "word": "So",
+          "startSec": 20.762,
+          "endSec": 20.913
+        },
+        {
+          "word": "engineers",
+          "startSec": 20.913,
+          "endSec": 21.596
+        },
+        {
+          "word": "grow",
+          "startSec": 21.596,
+          "endSec": 21.9
+        },
+        {
+          "word": "each",
+          "startSec": 21.9,
+          "endSec": 22.203
+        },
+        {
+          "word": "blade",
+          "startSec": 22.203,
+          "endSec": 22.583
+        },
+        {
+          "word": "through",
+          "startSec": 22.583,
+          "endSec": 23.114
+        },
+        {
+          "word": "a",
+          "startSec": 23.114,
+          "endSec": 23.266
+        },
+        {
+          "word": "corkscrew",
+          "startSec": 23.266,
+          "endSec": 23.949
+        },
+        {
+          "word": "mold",
+          "startSec": 23.949,
+          "endSec": 24.252
+        },
+        {
+          "word": "as",
+          "startSec": 24.252,
+          "endSec": 24.404
+        },
+        {
+          "word": "one",
+          "startSec": 24.404,
+          "endSec": 24.632
+        },
+        {
+          "word": "single",
+          "startSec": 24.632,
+          "endSec": 25.087
+        },
+        {
+          "word": "unbroken",
+          "startSec": 25.087,
+          "endSec": 25.694
+        },
+        {
+          "word": "nickel",
+          "startSec": 25.694,
+          "endSec": 26.149
+        },
+        {
+          "word": "crystal",
+          "startSec": 26.149,
+          "endSec": 26.68
+        },
+        {
+          "word": "with",
+          "startSec": 26.68,
+          "endSec": 26.984
+        },
+        {
+          "word": "zero",
+          "startSec": 26.984,
+          "endSec": 27.288
+        },
+        {
+          "word": "weak",
+          "startSec": 27.288,
+          "endSec": 27.591
+        },
+        {
+          "word": "grain",
+          "startSec": 27.591,
+          "endSec": 27.971
+        },
+        {
+          "word": "boundaries.",
+          "startSec": 27.971,
+          "endSec": 29.048
+        },
+        {
+          "word": "Then",
+          "startSec": 29.048,
+          "endSec": 29.352
+        },
+        {
+          "word": "they",
+          "startSec": 29.352,
+          "endSec": 29.655
+        },
+        {
+          "word": "blast",
+          "startSec": 29.655,
+          "endSec": 30.035
+        },
+        {
+          "word": "600-degree",
+          "startSec": 30.035,
+          "endSec": 30.717
+        },
+        {
+          "word": "compressor",
+          "startSec": 30.717,
+          "endSec": 31.476
+        },
+        {
+          "word": "air",
+          "startSec": 31.476,
+          "endSec": 31.704
+        },
+        {
+          "word": "out",
+          "startSec": 31.704,
+          "endSec": 31.932
+        },
+        {
+          "word": "of",
+          "startSec": 31.932,
+          "endSec": 32.083
+        },
+        {
+          "word": "400",
+          "startSec": 32.083,
+          "endSec": 32.311
+        },
+        {
+          "word": "laser-drilled",
+          "startSec": 32.311,
+          "endSec": 33.222
+        },
+        {
+          "word": "micro-holes,",
+          "startSec": 33.222,
+          "endSec": 34.147
+        },
+        {
+          "word": "wrapping",
+          "startSec": 34.147,
+          "endSec": 34.754
+        },
+        {
+          "word": "the",
+          "startSec": 34.754,
+          "endSec": 34.982
+        },
+        {
+          "word": "metal",
+          "startSec": 34.982,
+          "endSec": 35.362
+        },
+        {
+          "word": "in",
+          "startSec": 35.362,
+          "endSec": 35.513
+        },
+        {
+          "word": "a",
+          "startSec": 35.513,
+          "endSec": 35.665
+        },
+        {
+          "word": "half-millimeter",
+          "startSec": 35.665,
+          "endSec": 36.727
+        },
+        {
+          "word": "air",
+          "startSec": 36.727,
+          "endSec": 36.955
+        },
+        {
+          "word": "blanket.",
+          "startSec": 36.955,
+          "endSec": 37.805
+        },
+        {
+          "word": "Finished",
+          "startSec": 37.805,
+          "endSec": 38.412
+        },
+        {
+          "word": "with",
+          "startSec": 38.412,
+          "endSec": 38.716
+        },
+        {
+          "word": "a",
+          "startSec": 38.716,
+          "endSec": 38.867
+        },
+        {
+          "word": "200-micron",
+          "startSec": 38.867,
+          "endSec": 39.55
+        },
+        {
+          "word": "columnar",
+          "startSec": 39.55,
+          "endSec": 40.157
+        },
+        {
+          "word": "ceramic",
+          "startSec": 40.157,
+          "endSec": 40.689
+        },
+        {
+          "word": "shield,",
+          "startSec": 40.689,
+          "endSec": 41.311
+        },
+        {
+          "word": "the",
+          "startSec": 41.311,
+          "endSec": 41.538
+        },
+        {
+          "word": "alloy",
+          "startSec": 41.538,
+          "endSec": 41.918
+        },
+        {
+          "word": "stays",
+          "startSec": 41.918,
+          "endSec": 42.297
+        },
+        {
+          "word": "solid",
+          "startSec": 42.297,
+          "endSec": 42.677
+        },
+        {
+          "word": "at",
+          "startSec": 42.677,
+          "endSec": 42.828
+        },
+        {
+          "word": "1,100",
+          "startSec": 42.828,
+          "endSec": 43.132
+        },
+        {
+          "word": "degrees.",
+          "startSec": 43.132,
+          "endSec": 43.982
+        },
+        {
+          "word": "See",
+          "startSec": 43.982,
+          "endSec": 44.209
+        },
+        {
+          "word": "the",
+          "startSec": 44.209,
+          "endSec": 44.437
+        },
+        {
+          "word": "complete",
+          "startSec": 44.437,
+          "endSec": 45.044
+        },
+        {
+          "word": "jet-turbine",
+          "startSec": 45.044,
+          "endSec": 45.803
+        },
+        {
+          "word": "physics",
+          "startSec": 45.803,
+          "endSec": 46.334
+        },
+        {
+          "word": "breakdown",
+          "startSec": 46.334,
+          "endSec": 47.017
+        },
+        {
+          "word": "on",
+          "startSec": 47.017,
+          "endSec": 47.169
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 47.169,
+          "endSec": 47.852
+        },
+        {
+          "word": "Earth.",
+          "startSec": 47.852,
+          "endSec": 48.55
+        }
+      ]
+    },
+    "teaser2": {
+      "id": "teaser2",
+      "title": "Why Engineers Blow Up a 40-Million-Dollar Jet Engine on Purpose",
+      "narrationFile": "audio/ep11/teaser2_narration.mp3",
+      "bgmFile": "audio/ep11/teaser2_bgm.mp3",
+      "durationSec": 50.13,
+      "durationFrames": 1504,
+      "engine": "gemini:gemini-3.8-flash-tts:aistudio",
+      "account": "acct_7",
+      "beats": [
+        {
+          "id": "b01_paradox",
+          "role": "paradox",
+          "startFrame": 0,
+          "endFrame": 260,
+          "durationFrames": 260
+        },
+        {
+          "id": "b02_naive_fail",
+          "role": "naive_fail",
+          "startFrame": 260,
+          "endFrame": 578,
+          "durationFrames": 318
+        },
+        {
+          "id": "b03_mechanism_sim",
+          "role": "mechanism_sim",
+          "startFrame": 578,
+          "endFrame": 807,
+          "durationFrames": 229
+        },
+        {
+          "id": "b04_human_analogy",
+          "role": "human_analogy",
+          "startFrame": 807,
+          "endFrame": 1139,
+          "durationFrames": 332
+        },
+        {
+          "id": "b05_stakes",
+          "role": "stakes",
+          "startFrame": 1139,
+          "endFrame": 1319,
+          "durationFrames": 180
+        },
+        {
+          "id": "b06_bridge",
+          "role": "bridge",
+          "startFrame": 1319,
+          "endFrame": 1504,
+          "durationFrames": 185
+        }
+      ],
+      "words": [
+        {
+          "word": "Before",
+          "startSec": 0.0,
+          "endSec": 0.454
+        },
+        {
+          "word": "a",
+          "startSec": 0.454,
+          "endSec": 0.605
+        },
+        {
+          "word": "new",
+          "startSec": 0.605,
+          "endSec": 0.832
+        },
+        {
+          "word": "airliner",
+          "startSec": 0.832,
+          "endSec": 1.437
+        },
+        {
+          "word": "engine",
+          "startSec": 1.437,
+          "endSec": 1.891
+        },
+        {
+          "word": "can",
+          "startSec": 1.891,
+          "endSec": 2.118
+        },
+        {
+          "word": "carry",
+          "startSec": 2.118,
+          "endSec": 2.497
+        },
+        {
+          "word": "passengers,",
+          "startSec": 2.497,
+          "endSec": 3.419
+        },
+        {
+          "word": "aviation",
+          "startSec": 3.419,
+          "endSec": 4.025
+        },
+        {
+          "word": "law",
+          "startSec": 4.025,
+          "endSec": 4.252
+        },
+        {
+          "word": "forces",
+          "startSec": 4.252,
+          "endSec": 4.706
+        },
+        {
+          "word": "engineers",
+          "startSec": 4.706,
+          "endSec": 5.386
+        },
+        {
+          "word": "to",
+          "startSec": 5.386,
+          "endSec": 5.538
+        },
+        {
+          "word": "blow",
+          "startSec": 5.538,
+          "endSec": 5.84
+        },
+        {
+          "word": "up",
+          "startSec": 5.84,
+          "endSec": 5.992
+        },
+        {
+          "word": "a",
+          "startSec": 5.992,
+          "endSec": 6.143
+        },
+        {
+          "word": "fan",
+          "startSec": 6.143,
+          "endSec": 6.37
+        },
+        {
+          "word": "blade",
+          "startSec": 6.37,
+          "endSec": 6.748
+        },
+        {
+          "word": "at",
+          "startSec": 6.748,
+          "endSec": 6.9
+        },
+        {
+          "word": "maximum",
+          "startSec": 6.9,
+          "endSec": 7.429
+        },
+        {
+          "word": "takeoff",
+          "startSec": 7.429,
+          "endSec": 7.959
+        },
+        {
+          "word": "power.",
+          "startSec": 7.959,
+          "endSec": 8.655
+        },
+        {
+          "word": "At",
+          "startSec": 8.655,
+          "endSec": 8.806
+        },
+        {
+          "word": "2,500",
+          "startSec": 8.806,
+          "endSec": 9.109
+        },
+        {
+          "word": "revolutions",
+          "startSec": 9.109,
+          "endSec": 9.941
+        },
+        {
+          "word": "per",
+          "startSec": 9.941,
+          "endSec": 10.168
+        },
+        {
+          "word": "minute,",
+          "startSec": 10.168,
+          "endSec": 10.788
+        },
+        {
+          "word": "a",
+          "startSec": 10.788,
+          "endSec": 10.939
+        },
+        {
+          "word": "three-meter",
+          "startSec": 10.939,
+          "endSec": 11.696
+        },
+        {
+          "word": "fan",
+          "startSec": 11.696,
+          "endSec": 11.923
+        },
+        {
+          "word": "tip",
+          "startSec": 11.923,
+          "endSec": 12.15
+        },
+        {
+          "word": "breaks",
+          "startSec": 12.15,
+          "endSec": 12.604
+        },
+        {
+          "word": "the",
+          "startSec": 12.604,
+          "endSec": 12.831
+        },
+        {
+          "word": "sound",
+          "startSec": 12.831,
+          "endSec": 13.209
+        },
+        {
+          "word": "barrier",
+          "startSec": 13.209,
+          "endSec": 13.7
+        },
+        {
+          "word": "giving",
+          "startSec": 13.7,
+          "endSec": 14.192
+        },
+        {
+          "word": "a",
+          "startSec": 14.192,
+          "endSec": 14.344
+        },
+        {
+          "word": "snapped",
+          "startSec": 14.344,
+          "endSec": 14.873
+        },
+        {
+          "word": "blade",
+          "startSec": 14.873,
+          "endSec": 15.252
+        },
+        {
+          "word": "the",
+          "startSec": 15.252,
+          "endSec": 15.478
+        },
+        {
+          "word": "impact",
+          "startSec": 15.478,
+          "endSec": 15.932
+        },
+        {
+          "word": "energy",
+          "startSec": 15.932,
+          "endSec": 16.386
+        },
+        {
+          "word": "of",
+          "startSec": 16.386,
+          "endSec": 16.538
+        },
+        {
+          "word": "a",
+          "startSec": 16.538,
+          "endSec": 16.689
+        },
+        {
+          "word": "car",
+          "startSec": 16.689,
+          "endSec": 16.916
+        },
+        {
+          "word": "hitting",
+          "startSec": 16.916,
+          "endSec": 17.445
+        },
+        {
+          "word": "a",
+          "startSec": 17.445,
+          "endSec": 17.597
+        },
+        {
+          "word": "wall",
+          "startSec": 17.597,
+          "endSec": 17.899
+        },
+        {
+          "word": "at",
+          "startSec": 17.899,
+          "endSec": 18.051
+        },
+        {
+          "word": "highway",
+          "startSec": 18.051,
+          "endSec": 18.58
+        },
+        {
+          "word": "speed.",
+          "startSec": 18.58,
+          "endSec": 19.276
+        },
+        {
+          "word": "Technicians",
+          "startSec": 19.276,
+          "endSec": 20.108
+        },
+        {
+          "word": "wire",
+          "startSec": 20.108,
+          "endSec": 20.411
+        },
+        {
+          "word": "explosives",
+          "startSec": 20.411,
+          "endSec": 21.168
+        },
+        {
+          "word": "into",
+          "startSec": 21.168,
+          "endSec": 21.47
+        },
+        {
+          "word": "the",
+          "startSec": 21.47,
+          "endSec": 21.697
+        },
+        {
+          "word": "blade",
+          "startSec": 21.697,
+          "endSec": 22.075
+        },
+        {
+          "word": "root,",
+          "startSec": 22.075,
+          "endSec": 22.544
+        },
+        {
+          "word": "spool",
+          "startSec": 22.544,
+          "endSec": 22.923
+        },
+        {
+          "word": "the",
+          "startSec": 22.923,
+          "endSec": 23.15
+        },
+        {
+          "word": "60-to-1",
+          "startSec": 23.15,
+          "endSec": 23.528
+        },
+        {
+          "word": "pressure",
+          "startSec": 23.528,
+          "endSec": 24.133
+        },
+        {
+          "word": "core",
+          "startSec": 24.133,
+          "endSec": 24.436
+        },
+        {
+          "word": "to",
+          "startSec": 24.436,
+          "endSec": 24.587
+        },
+        {
+          "word": "redline,",
+          "startSec": 24.587,
+          "endSec": 25.283
+        },
+        {
+          "word": "and",
+          "startSec": 25.283,
+          "endSec": 25.51
+        },
+        {
+          "word": "detonate",
+          "startSec": 25.51,
+          "endSec": 26.115
+        },
+        {
+          "word": "it",
+          "startSec": 26.115,
+          "endSec": 26.267
+        },
+        {
+          "word": "live.",
+          "startSec": 26.267,
+          "endSec": 26.887
+        },
+        {
+          "word": "Inside",
+          "startSec": 26.887,
+          "endSec": 27.341
+        },
+        {
+          "word": "ten",
+          "startSec": 27.341,
+          "endSec": 27.568
+        },
+        {
+          "word": "milliseconds,",
+          "startSec": 27.568,
+          "endSec": 28.642
+        },
+        {
+          "word": "a",
+          "startSec": 28.642,
+          "endSec": 28.793
+        },
+        {
+          "word": "braided",
+          "startSec": 28.793,
+          "endSec": 29.323
+        },
+        {
+          "word": "composite",
+          "startSec": 29.323,
+          "endSec": 30.004
+        },
+        {
+          "word": "or",
+          "startSec": 30.004,
+          "endSec": 30.155
+        },
+        {
+          "word": "ribbed",
+          "startSec": 30.155,
+          "endSec": 30.609
+        },
+        {
+          "word": "titanium",
+          "startSec": 30.609,
+          "endSec": 31.214
+        },
+        {
+          "word": "containment",
+          "startSec": 31.214,
+          "endSec": 32.046
+        },
+        {
+          "word": "ring",
+          "startSec": 32.046,
+          "endSec": 32.349
+        },
+        {
+          "word": "flexes",
+          "startSec": 32.349,
+          "endSec": 32.803
+        },
+        {
+          "word": "like",
+          "startSec": 32.803,
+          "endSec": 33.106
+        },
+        {
+          "word": "a",
+          "startSec": 33.106,
+          "endSec": 33.257
+        },
+        {
+          "word": "bulletproof",
+          "startSec": 33.257,
+          "endSec": 34.089
+        },
+        {
+          "word": "catcher's",
+          "startSec": 34.089,
+          "endSec": 34.694
+        },
+        {
+          "word": "mitt,",
+          "startSec": 34.694,
+          "endSec": 35.163
+        },
+        {
+          "word": "trapping",
+          "startSec": 35.163,
+          "endSec": 35.768
+        },
+        {
+          "word": "every",
+          "startSec": 35.768,
+          "endSec": 36.147
+        },
+        {
+          "word": "shard",
+          "startSec": 36.147,
+          "endSec": 36.525
+        },
+        {
+          "word": "inside",
+          "startSec": 36.525,
+          "endSec": 36.979
+        },
+        {
+          "word": "the",
+          "startSec": 36.979,
+          "endSec": 37.206
+        },
+        {
+          "word": "casing.",
+          "startSec": 37.206,
+          "endSec": 37.978
+        },
+        {
+          "word": "The",
+          "startSec": 37.978,
+          "endSec": 38.204
+        },
+        {
+          "word": "violently",
+          "startSec": 38.204,
+          "endSec": 38.885
+        },
+        {
+          "word": "shaking",
+          "startSec": 38.885,
+          "endSec": 39.415
+        },
+        {
+          "word": "engine",
+          "startSec": 39.415,
+          "endSec": 39.869
+        },
+        {
+          "word": "must",
+          "startSec": 39.869,
+          "endSec": 40.171
+        },
+        {
+          "word": "endure",
+          "startSec": 40.171,
+          "endSec": 40.625
+        },
+        {
+          "word": "15",
+          "startSec": 40.625,
+          "endSec": 40.777
+        },
+        {
+          "word": "seconds",
+          "startSec": 40.777,
+          "endSec": 41.306
+        },
+        {
+          "word": "with",
+          "startSec": 41.306,
+          "endSec": 41.609
+        },
+        {
+          "word": "zero",
+          "startSec": 41.609,
+          "endSec": 41.911
+        },
+        {
+          "word": "fire",
+          "startSec": 41.911,
+          "endSec": 42.214
+        },
+        {
+          "word": "and",
+          "startSec": 42.214,
+          "endSec": 42.441
+        },
+        {
+          "word": "zero",
+          "startSec": 42.441,
+          "endSec": 42.744
+        },
+        {
+          "word": "mount",
+          "startSec": 42.744,
+          "endSec": 43.122
+        },
+        {
+          "word": "failure.",
+          "startSec": 43.122,
+          "endSec": 43.969
+        },
+        {
+          "word": "Explore",
+          "startSec": 43.969,
+          "endSec": 44.499
+        },
+        {
+          "word": "the",
+          "startSec": 44.499,
+          "endSec": 44.726
+        },
+        {
+          "word": "full",
+          "startSec": 44.726,
+          "endSec": 45.028
+        },
+        {
+          "word": "single-crystal",
+          "startSec": 45.028,
+          "endSec": 46.012
+        },
+        {
+          "word": "and",
+          "startSec": 46.012,
+          "endSec": 46.239
+        },
+        {
+          "word": "containment",
+          "startSec": 46.239,
+          "endSec": 47.071
+        },
+        {
+          "word": "blueprint",
+          "startSec": 47.071,
+          "endSec": 47.752
+        },
+        {
+          "word": "on",
+          "startSec": 47.752,
+          "endSec": 47.903
+        },
+        {
+          "word": "Blueprint",
+          "startSec": 47.903,
+          "endSec": 48.584
+        },
+        {
+          "word": "Earth.",
+          "startSec": 48.584,
+          "endSec": 49.28
+        }
+      ]
+    }
+  }
+}

@@ -15,6 +15,8 @@ export {
   PressureWaveTube,
   OrbitalIlluminationArc,
   VacuumRadiatorFinArray,
+  GrainBoundaryCreepSim,
+  BoundaryLayerCoolingFlow,
 } from "./MechanismSimKit";
 export type { StrataLayer } from "./MechanismSimKit";
 

@@ -256,7 +256,7 @@ export const MacroPortalZoom: React.FC<{
   );
 };
 
-/** Archetype 3: Architectural telemetry counter racing live toward the central paradox metric. */
+/** Archetype 3 (v7.5 Elevated): Architectural telemetry counter racing live toward the central paradox metric with live instrumentation gauge & SAFE_9X16 vertical layout. */
 export const TelemetryCountdownHook: React.FC<{
   videoSrc?: string;
   imageSrc: string;
@@ -264,35 +264,138 @@ export const TelemetryCountdownHook: React.FC<{
   targetValue: number;
   unit: string;
   label: string;
+  subline?: string;
+  thresholdBadge?: string;
   accent?: string;
   vertical?: boolean;
-}> = ({ videoSrc, imageSrc, startValue, targetValue, unit, label, accent = EDITORIAL.signalCrimson, vertical = false }) => {
+}> = ({
+  videoSrc,
+  imageSrc,
+  startValue,
+  targetValue,
+  unit,
+  label,
+  subline,
+  thresholdBadge,
+  accent = EDITORIAL.signalCrimson,
+  vertical = false,
+}) => {
   const frame = useCurrentFrame();
-  const current = Math.round(
-    interpolate(frame, [6, 52], [startValue, targetValue], { ...CLAMP, easing: Easing.out(Easing.cubic) }),
-  );
+  const { fps } = useVideoConfig();
+  const progress = interpolate(frame, [4, 52], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
+  const current = Math.round(interpolate(progress, [0, 1], [startValue, targetValue], CLAMP));
+  const pop = spring({ frame, fps, config: { damping: 20, stiffness: 180 } });
+  const textAccent = accent === EDITORIAL.signalCrimson ? EDITORIAL.crimsonText : accent;
 
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
-      <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-in" darken={0.44} lightBeam="none" particles={false} />
-      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 64px" }}>
-        <div style={{ fontFamily: FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: 4, color: accent, marginBottom: 8 }}>
+      <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-in" darken={0.38} lightBeam="bone" particles={false} />
+      {/* Directional editorial vignette guarantees crisp telemetry legibility and high Frame-0 luma spread */}
+      <AbsoluteFill
+        style={{
+          background: vertical
+            ? "linear-gradient(180deg, rgba(9,13,20,0.74) 0%, rgba(9,13,20,0.22) 44%, rgba(9,13,20,0.78) 100%)"
+            : "radial-gradient(ellipse at 50% 48%, rgba(9,13,20,0.26) 0%, rgba(9,13,20,0.78) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: vertical ? SAFE_9X16.left : 96,
+          right: vertical ? SAFE_9X16.right : 96,
+          top: vertical ? 205 : 0,
+          bottom: vertical ? undefined : 0,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: vertical ? "flex-start" : "center",
+          justifyContent: vertical ? "flex-start" : "center",
+          opacity: Math.max(0.92, pop),
+          transform: `translate3d(0, ${(1 - pop) * 16}px, 0)`,
+        }}
+      >
+        <div
+          style={{
+            display: "inline-block",
+            backgroundColor: "rgba(14, 42, 77, 0.94)",
+            borderLeft: `4px solid ${accent}`,
+            padding: "8px 16px",
+            fontFamily: FONTS.mono,
+            fontSize: vertical ? 15 : 16,
+            fontWeight: 700,
+            letterSpacing: 3,
+            color: EDITORIAL.boneWhite,
+            marginBottom: 14,
+          }}
+        >
           {label}
         </div>
         <div
           style={{
             fontFamily: FONTS.condensed,
-            fontSize: vertical ? 156 : 196,
+            fontSize: vertical ? 138 : 196,
             fontWeight: 700,
             lineHeight: 0.88,
             color: EDITORIAL.boneWhite,
             fontVariantNumeric: "tabular-nums",
-            textShadow: "0 14px 48px rgba(0,0,0,0.92)",
+            textShadow: "0 14px 48px rgba(0,0,0,0.96)",
+            whiteSpace: "nowrap",
           }}
         >
           {current.toLocaleString("en-US")}
-          <span style={{ fontSize: vertical ? 64 : 78, color: accent, marginLeft: 10 }}>{unit}</span>
+          <span style={{ fontSize: vertical ? 58 : 78, color: textAccent, marginLeft: 10 }}>{unit}</span>
         </div>
+
+        {/* Live telemetry thermal/load threshold bar */}
+        <div
+          style={{
+            width: vertical ? "100%" : 720,
+            maxWidth: "100%",
+            marginTop: 18,
+          }}
+        >
+          <div style={{ width: "100%", height: 10, backgroundColor: "rgba(244,241,234,0.16)", overflow: "hidden" }}>
+            <div style={{ width: `${Math.max(12, Math.round(progress * 100))}%`, height: "100%", backgroundColor: accent }} />
+          </div>
+          {thresholdBadge && (
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                marginTop: 8,
+                fontFamily: FONTS.mono,
+                fontSize: vertical ? 14 : 15,
+                fontWeight: 700,
+                letterSpacing: 1.8,
+                color: textAccent,
+                textShadow: "0 3px 12px rgba(0,0,0,0.95)",
+              }}
+            >
+              <span>{thresholdBadge}</span>
+              <span style={{ color: EDITORIAL.boneWhite }}>{Math.round(progress * 100)}% REDLINE</span>
+            </div>
+          )}
+        </div>
+
+        {subline && (
+          <div
+            style={{
+              display: "inline-block",
+              marginTop: 16,
+              padding: "8px 16px",
+              backgroundColor: "rgba(9, 13, 20, 0.84)",
+              borderLeft: `3px solid ${EDITORIAL.oxidizedBrass}`,
+              fontFamily: FONTS.mono,
+              fontSize: vertical ? 16 : 18,
+              fontWeight: 700,
+              letterSpacing: 1.8,
+              color: EDITORIAL.oxidizedBrass,
+              textAlign: vertical ? "left" : "center",
+            }}
+          >
+            {subline}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );

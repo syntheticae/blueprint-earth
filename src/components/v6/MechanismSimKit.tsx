@@ -1019,3 +1019,260 @@ export const VacuumRadiatorFinArray: React.FC<{
     </svg>
   );
 };
+
+/**
+ * v7.5 GrainBoundaryCreepSim: GPU-fast metallurgy crystal-lattice comparator showing why
+ * polycrystalline cast turbine blades crack along random grain boundaries under 18-ton
+ * centrifugal pull vs a Bridgman spiral-helix [001] single-crystal nickel superalloy.
+ */
+export const GrainBoundaryCreepSim: React.FC<{
+  width?: number;
+  height?: number;
+  centrifugalTons?: number;
+  accentColor?: string;
+}> = ({
+  width = 980,
+  height = 380,
+  centrifugalTons = 18,
+  accentColor = EDITORIAL.oxidizedBrass,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const progress = interpolate(frame, [6, Math.max(48, durationInFrames - 16)], [0, 1], CLAMP);
+  const compact = width < 860;
+  const gap = compact ? 18 : 26;
+  const panelW = Math.floor((width - 28 - gap) / 2);
+  const leftX = 14;
+  const rightX = leftX + panelW + gap;
+  const crackGap = interpolate(progress, [0.15, 0.85], [0, 9], CLAMP);
+  const growthY = interpolate(progress, [0.05, 0.9], [height - 70, 92], CLAMP);
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+      {/* LEFT PANEL: Polycrystalline cast alloy fracturing along horizontal grain boundaries */}
+      <g transform={`translate(${leftX}, 10)`}>
+        <rect width={panelW} height={height - 20} fill="rgba(24,10,14,0.92)" stroke={EDITORIAL.signalCrimson} strokeWidth={1.8} />
+        <text x={18} y={30} fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={compact ? 11 : 13} fontWeight={700} letterSpacing={1.4}>
+          POLYCRYSTALLINE CAST (FAILS)
+        </text>
+        <text x={18} y={54} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={compact ? 10 : 11.5}>
+          GRAIN BOUNDARIES SLIDE UNDER {centrifugalTons}T PULL
+        </text>
+
+        {/* Upper crystal grains pulling upward under centrifugal load */}
+        <g transform={`translate(0, ${(-crackGap * 0.5).toFixed(1)})`}>
+          <polygon
+            points={`42,84 ${panelW * 0.48},78 ${panelW * 0.56},148 34,158`}
+            fill="rgba(200,155,84,0.18)"
+            stroke="rgba(244,241,234,0.45)"
+            strokeWidth={1.8}
+          />
+          <polygon
+            points={`${panelW * 0.48},78 ${panelW - 38},88 ${panelW - 32},164 ${panelW * 0.56},148`}
+            fill="rgba(56,189,248,0.14)"
+            stroke="rgba(244,241,234,0.45)"
+            strokeWidth={1.8}
+          />
+        </g>
+
+        {/* Glowing crimson creep fracture opening between upper & lower grains */}
+        <path
+          d={`M 36 ${164 + crackGap * 0.1} L ${panelW * 0.34} ${156 - crackGap * 0.15} L ${panelW * 0.58} ${172 + crackGap * 0.25} L ${panelW - 34} ${166}`}
+          fill="none"
+          stroke={EDITORIAL.signalCrimson}
+          strokeWidth={2.5 + crackGap * 0.45}
+          strokeOpacity={0.92}
+        />
+
+        {/* Lower crystal grains */}
+        <g transform={`translate(0, ${(crackGap * 0.5).toFixed(1)})`}>
+          <polygon
+            points={`34,174 ${panelW * 0.52},178 ${panelW * 0.46},268 42,272`}
+            fill="rgba(148,163,184,0.16)"
+            stroke="rgba(244,241,234,0.42)"
+            strokeWidth={1.8}
+          />
+          <polygon
+            points={`${panelW * 0.52},178 ${panelW - 32},172 ${panelW - 40},274 ${panelW * 0.46},268`}
+            fill="rgba(200,155,84,0.14)"
+            stroke="rgba(244,241,234,0.42)"
+            strokeWidth={1.8}
+          />
+        </g>
+
+        <rect x={18} y={height - 76} width={panelW - 36} height={42} fill="rgba(42,10,16,0.94)" stroke={EDITORIAL.signalCrimson} strokeWidth={1.2} />
+        <text x={panelW / 2} y={height - 50} textAnchor="middle" fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={compact ? 11 : 12.5} fontWeight={700}>
+          INTERGRANULAR CREEP CRACK AT ~1,000°C
+        </text>
+      </g>
+
+      {/* RIGHT PANEL: Single-Crystal [001] Bridgman Spiral Selector (0 Grain Boundaries) */}
+      <g transform={`translate(${rightX}, 10)`}>
+        <rect width={panelW} height={height - 20} fill="rgba(9,16,28,0.94)" stroke={accentColor} strokeWidth={1.8} />
+        <text x={18} y={30} fill={accentColor} fontFamily={FONTS.mono} fontSize={compact ? 11 : 13} fontWeight={700} letterSpacing={1.4}>
+          SINGLE-CRYSTAL CMSX-4 [001]
+        </text>
+        <text x={18} y={54} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={compact ? 10 : 11.5}>
+          SPIRAL HELIX SELECTOR • 0 GRAIN BOUNDARIES
+        </text>
+
+        {/* Ordered gamma-prime Ni3Al cubic precipitate lattice */}
+        <rect x={36} y={78} width={panelW - 72} height={192} fill="rgba(14,42,77,0.52)" stroke="rgba(244,241,234,0.28)" strokeWidth={1.6} />
+        {[0, 1, 2, 3, 4, 5].map((col) =>
+          [0, 1, 2, 3].map((row) => {
+            const cellW = (panelW - 96) / 6;
+            const cellH = 42;
+            const gx = 48 + col * cellW;
+            const gy = 88 + row * cellH;
+            const solidified = gy + 16 >= growthY;
+            return (
+              <rect
+                key={`${col}-${row}`}
+                x={gx + 4}
+                y={gy + 4}
+                width={cellW - 10}
+                height={cellH - 10}
+                rx={3}
+                fill={solidified ? "rgba(200,155,84,0.34)" : "rgba(200,30,30,0.16)"}
+                stroke={solidified ? accentColor : "rgba(244,241,234,0.18)"}
+                strokeWidth={solidified ? 1.6 : 1}
+              />
+            );
+          }),
+        )}
+        {/* Climbing directional solidification thermal front */}
+        <line x1={32} y1={growthY} x2={panelW - 32} y2={growthY} stroke={EDITORIAL.boneWhite} strokeWidth={2.4} strokeDasharray="8 6" />
+        <text x={panelW - 40} y={Math.max(94, growthY - 8)} textAnchor="end" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={10.5} fontWeight={700}>
+          3–5 MM/MIN GROWTH FRONT
+        </text>
+
+        <rect x={18} y={height - 76} width={panelW - 36} height={42} fill="rgba(14,42,77,0.94)" stroke={accentColor} strokeWidth={1.2} />
+        <text x={panelW / 2} y={height - 50} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={compact ? 11 : 12.5} fontWeight={700}>
+          70% GAMMA-PRIME CUBES • 25,000+ HR LIFE
+        </text>
+      </g>
+    </svg>
+  );
+};
+
+/**
+ * v7.5 BoundaryLayerCoolingFlow: GPU-fast turbine airfoil cross-section simulator illustrating
+ * 600C internal serpentine bleed air erupting through laser-drilled 0.3mm film-cooling micro-holes
+ * to shield a 1,100C CMSX-4 single-crystal blade inside a 1,700C supersonic flame stream.
+ */
+export const BoundaryLayerCoolingFlow: React.FC<{
+  width?: number;
+  height?: number;
+  gasTempC?: number;
+  bleedTempC?: number;
+  metalTempC?: number;
+  accentColor?: string;
+}> = ({
+  width = 980,
+  height = 380,
+  gasTempC = 1700,
+  bleedTempC = 600,
+  metalTempC = 1100,
+  accentColor = EDITORIAL.oxidizedBrass,
+}) => {
+  const frame = useCurrentFrame();
+  const compact = width < 860;
+  const panelW = compact ? 276 : 316;
+  const panelX = width - panelW - 18;
+  const bladeLeft = compact ? 132 : 185;
+  const bladeRight = panelX - (compact ? 30 : 48);
+  const midY = height * 0.54;
+
+  // Smooth cambered turbine airfoil contour
+  const airfoilD = `M ${bladeLeft} ${midY + 6} C ${bladeLeft + 26} ${midY - 86}, ${bladeLeft + (bladeRight - bladeLeft) * 0.45} ${midY - 96}, ${bladeRight} ${midY + 18} C ${bladeLeft + (bladeRight - bladeLeft) * 0.52} ${midY + 54}, ${bladeLeft + 46} ${midY + 58}, ${bladeLeft} ${midY + 6} Z`;
+  const cavityD = `M ${bladeLeft + 36} ${midY + 2} C ${bladeLeft + 54} ${midY - 46}, ${bladeLeft + (bladeRight - bladeLeft) * 0.44} ${midY - 50}, ${bladeRight - 54} ${midY + 8} C ${bladeLeft + (bladeRight - bladeLeft) * 0.48} ${midY + 24}, ${bladeLeft + 62} ${midY + 28}, ${bladeLeft + 36} ${midY + 2} Z`;
+  const filmUpperD = `M ${bladeLeft - 8} ${midY + 2} C ${bladeLeft + 22} ${midY - 102}, ${bladeLeft + (bladeRight - bladeLeft) * 0.48} ${midY - 110}, ${bladeRight + 16} ${midY + 8}`;
+  const filmLowerD = `M ${bladeLeft - 4} ${midY + 16} C ${bladeLeft + 48} ${midY + 72}, ${bladeLeft + (bladeRight - bladeLeft) * 0.54} ${midY + 68}, ${bladeRight + 14} ${midY + 28}`;
+
+  const panelH = height - 48;
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+      <rect x={12} y={10} width={width - 24} height={height - 20} fill="rgba(9,13,20,0.92)" stroke="rgba(244,241,234,0.18)" strokeWidth={1.5} />
+
+      {/* 1,700C oncoming crimson supersonic combustor flame streamlines from left */}
+      {[-94, -52, 0, 56, 98].map((dy, idx) => (
+        <line
+          key={idx}
+          x1={24}
+          y1={midY + dy}
+          x2={bladeLeft - 24}
+          y2={midY + dy * 0.85}
+          stroke={EDITORIAL.signalCrimson}
+          strokeWidth={3.2}
+          strokeDasharray="18 12"
+          strokeDashoffset={-frame * 5.2}
+          strokeOpacity={0.86}
+        />
+      ))}
+      <text x={24} y={40} fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={compact ? 11 : 13} fontWeight={700} letterSpacing={1.4}>
+        {gasTempC.toLocaleString("en-US")}°C COMBUSTOR GAS (+300°C ABOVE MELTING)
+      </text>
+
+      {/* Protective 0.5mm cool laminar boundary-layer air film hugging upper & lower airfoil walls */}
+      <path d={filmUpperD} fill="none" stroke="#38BDF8" strokeWidth={10} strokeOpacity={0.28} />
+      <path d={filmUpperD} fill="none" stroke="#38BDF8" strokeWidth={3.2} strokeDasharray="16 10" strokeDashoffset={-frame * 4.2} />
+      <path d={filmLowerD} fill="none" stroke="#38BDF8" strokeWidth={8} strokeOpacity={0.24} />
+      <path d={filmLowerD} fill="none" stroke="#38BDF8" strokeWidth={2.6} strokeDasharray="14 10" strokeDashoffset={-frame * 3.8} />
+
+      {/* CMSX-4 single-crystal blade shell with YSZ ceramic TBC outer edge */}
+      <path d={airfoilD} fill="rgba(28,36,50,0.98)" stroke={accentColor} strokeWidth={4} />
+      {/* Internal hollow serpentine cooling cavity fed by 600C compressor bleed air */}
+      <path d={cavityD} fill="rgba(14,42,77,0.96)" stroke="#38BDF8" strokeWidth={2} />
+
+      {/* Micro-jets firing out of laser-drilled 0.3mm cooling holes */}
+      {[0.18, 0.34, 0.50, 0.66].map((t, i) => {
+        const hx = bladeLeft + (bladeRight - bladeLeft) * t;
+        const hy = midY - (i === 0 ? 44 : i === 1 ? 66 : i === 2 ? 62 : 40);
+        return (
+          <g key={i}>
+            <line x1={hx} y1={hy + 14} x2={hx + 6} y2={hy - 12} stroke="#38BDF8" strokeWidth={2.4} strokeDasharray="5 4" strokeDashoffset={-frame * 2.5} />
+            <circle cx={hx + 4} cy={hy - 4} r={3.2} fill={EDITORIAL.boneWhite} />
+          </g>
+        );
+      })}
+
+      <text x={(bladeLeft + bladeRight) * 0.48} y={midY + 6} textAnchor="middle" fill="#7DD3FC" fontFamily={FONTS.mono} fontSize={compact ? 10.5 : 12.5} fontWeight={700}>
+        {bleedTempC}°C BLEED AIR MAZE
+      </text>
+      <text x={(bladeLeft + bladeRight) * 0.48} y={height - 32} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={compact ? 10 : 12} fontWeight={700}>
+        {compact ? "300–400 MICRO-HOLES (0.3MM) + 200-MICRON YSZ" : "300–400 LASER MICRO-HOLES (0.3MM) + 200-MICRON YSZ CERAMIC COAT"}
+      </text>
+
+      {/* Right thermal drop telemetry panel — widened with crisp vertical rhythm & zero border overflow */}
+      <g transform={`translate(${panelX}, 24)`}>
+        <rect width={panelW} height={panelH} fill="rgba(11,17,28,0.96)" stroke={accentColor} strokeWidth={1.6} />
+        <text x={18} y={32} fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={11} fontWeight={700} letterSpacing={1.4}>
+          EXTERNAL FLAME GAS
+        </text>
+        <text x={18} y={72} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={compact ? 34 : 38} fontWeight={700}>
+          {gasTempC.toLocaleString("en-US")}°C
+        </text>
+        <line x1={18} y1={90} x2={panelW - 18} y2={90} stroke="rgba(244,241,234,0.16)" />
+
+        <text x={18} y={118} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={11} fontWeight={700} letterSpacing={1.4}>
+          FILM AIR + YSZ DROP
+        </text>
+        <text x={18} y={158} fill="#7DD3FC" fontFamily={FONTS.condensed} fontSize={compact ? 32 : 36} fontWeight={700}>
+          -{gasTempC - metalTempC}°C SHIELD
+        </text>
+        <line x1={18} y1={176} x2={panelW - 18} y2={176} stroke="rgba(244,241,234,0.16)" />
+
+        <text x={18} y={204} fill={accentColor} fontFamily={FONTS.mono} fontSize={11} fontWeight={700} letterSpacing={1.4}>
+          CMSX-4 ALLOY CORE
+        </text>
+        <text x={18} y={244} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={compact ? 34 : 38} fontWeight={700}>
+          {metalTempC.toLocaleString("en-US")}°C SAFE
+        </text>
+        <text x={18} y={276} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={10.5} fontWeight={700}>
+          BELOW 1,350°C MELTING POINT
+        </text>
+      </g>
+    </svg>
+  );
+};

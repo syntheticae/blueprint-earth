@@ -122,10 +122,10 @@ class TestBrollFetcher(unittest.TestCase):
                 dst.write_bytes(b"raw")
                 return dst
 
-            def fake_trim(src, dst, start_sec=0.0, duration_sec=4.5, vertical=False, crf=23, seamless_loop=False, slow_mo=1.0):
+            def fake_trim(src, dst, start_sec=0.0, duration_sec=4.5, vertical=False, crf=23, seamless_loop=False, slow_mo=1.0, crop_x=0.5):
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes(b"\0" * (2 * 1024 * 1024))
-                return {"file": dst.name, "startSec": start_sec, "durationSec": duration_sec, "vertical": vertical, "slowMo": slow_mo, "sizeBytes": dst.stat().st_size}
+                return {"file": dst.name, "startSec": start_sec, "durationSec": duration_sec, "vertical": vertical, "slowMo": slow_mo, "cropX": crop_x, "sizeBytes": dst.stat().st_size}
 
             with mock.patch.object(broll_fetcher, "ROOT_DIR", td_path), \
                  mock.patch.object(broll_fetcher, "_download_file", side_effect=fake_dl), \
@@ -230,9 +230,11 @@ class TestBrollFetcher(unittest.TestCase):
                 seamless_loop=True,
                 loop_fade_sec=0.5,
                 slow_mo=0.75,
+                crop_x=0.35,
             )
             self.assertTrue(meta["seamlessLoop"])
             self.assertEqual(meta["slowMo"], 0.75)
+            self.assertEqual(meta["cropX"], 0.35)
             self.assertTrue(dst.exists())
             dur = broll_fetcher._probe_video_duration(dst)
             self.assertIsNotNone(dur)

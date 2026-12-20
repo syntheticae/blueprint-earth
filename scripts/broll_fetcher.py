@@ -445,8 +445,9 @@ def trim_and_grade_clip(
     loop_fade_sec: float = 0.5,
     strict_hd: bool = True,
     slow_mo: float = 1.0,
+    crop_x: float = 0.5,
 ) -> dict[str, Any]:
-    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked editorial LUT, optional slow-mo & seamless loop."""
+    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked editorial LUT, focal cropX, optional slow-mo & seamless loop."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     src_info = _probe_video_stream(src)
     src_w, src_h = src_info["width"], src_info["height"]
@@ -468,9 +469,13 @@ def trim_and_grade_clip(
     safe_start = max(0.0, float(start_sec))
     fade = max(0.25, min(1.0, float(loop_fade_sec)))
     speed = max(0.25, min(1.0, float(slow_mo)))
+    cx = max(0.0, min(1.0, float(crop_x)))
     pts_filter = f"setpts={(1.0 / speed):.4f}*PTS," if speed < 0.999 else ""
     if vertical:
-        scale_crop = "scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,crop=1080:1920"
+        scale_crop = (
+            "scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920:(iw-1080)*{cx:.3f}:(ih-1920)/2"
+        )
     else:
         scale_crop = "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080"
     base_grade = (
@@ -544,11 +549,51 @@ def trim_and_grade_clip(
         "bitrateKbps": out_info["bitrateKbps"],
         "crf": crf,
         "slowMo": round(speed, 2),
+        "cropX": round(cx, 2),
         "seamlessLoop": use_seamless,
         "strobeFlashes": strobe["strobeFlashes"],
         "maxLumaJump": strobe["maxLumaJump"],
         "sizeBytes": dst.stat().st_size,
     }
+
+
+def _build_vertical_crop_qa(vertical_clips: list[Path], out_path: Path) -> Path | None:
+    """Extract 3 sample frames per vertical clip so 9:16 focal framing is visually verified before render."""
+    if not vertical_clips:
+        return None
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    tile_w, tile_h, label_h = 240, 426, 26
+    rows = len(vertical_clips)
+    canvas = Image.new("RGB", (3 * tile_w, rows * (tile_h + label_h)), (9, 13, 20))
+    draw = ImageDraw.Draw(canvas)
+    with tempfile.TemporaryDirectory(prefix="vqa_") as tmp:
+        tmp_dir = Path(tmp)
+        for r, clip in enumerate(vertical_clips):
+            dur = _probe_video_duration(clip) or 4.0
+            stamps = [round(dur * f, 2) for f in (0.15, 0.50, 0.85)]
+            for c, ts in enumerate(stamps):
+                frame_png = tmp_dir / f"r{r}_c{c}.jpg"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                        "-ss", f"{ts:.2f}", "-i", str(clip),
+                        "-frames:v", "1", "-vf", f"scale={tile_w}:{tile_h}", str(frame_png),
+                    ],
+                    check=False,
+                )
+                x = c * tile_w
+                y = r * (tile_h + label_h)
+                if frame_png.exists():
+                    im = Image.open(frame_png).convert("RGB")
+                    canvas.paste(im, (x, y))
+                draw.rectangle([x, y + tile_h, x + tile_w, y + tile_h + label_h], fill=(14, 42, 77))
+                draw.text((x + 6, y + tile_h + 6), f"{clip.stem[:20]} @{ts:.1f}s", fill=(242, 237, 228))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path, quality=90)
+    return out_path
 
 
 def _build_contact_sheet(candidates: list[dict[str, Any]], out_dir: Path) -> Path | None:
@@ -611,27 +656,47 @@ def run_trim_mode(
     max_mb: float = MAX_EPISODE_MB,
     default_seamless_loop: bool = False,
     default_slow_mo: float = 1.0,
+    default_crop_x: float = 0.5,
+    only_clips: set[str] | None = None,
 ) -> Path:
     selections = json.loads(selections_path.read_text(encoding="utf-8"))
     if isinstance(selections, dict):
         selections = selections.get("selections", [])
     raw_dir = ROOT_DIR / "out" / "broll_raw" / episode
     media_dir = ROOT_DIR / "public" / "media" / episode
+    manifest_path = media_dir / "broll_manifest.json"
+    prior_by_name: dict[str, dict[str, Any]] = {}
+    if only_clips and manifest_path.exists():
+        try:
+            prior_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for row in prior_data.get("clips", []):
+                prior_by_name[Path(row["file"]).name] = row
+        except Exception:
+            prior_by_name = {}
 
-    # Download all raw files keyed by URL hash first (zero stale-cache collisions)
-    prepared: list[tuple[dict[str, Any], str, Path]] = []
+    # Download raw files keyed by URL hash (skip download when incremental reuse applies)
+    prepared: list[tuple[dict[str, Any], str, Path | None, bool]] = []
     for idx, sel in enumerate(selections, start=1):
         out_name = sel.get("outName") or f"broll_{idx:02d}.mp4"
         if not out_name.endswith(".mp4"):
             out_name += ".mp4"
-        raw_path = build_raw_cache_path(raw_dir, idx, out_name, sel["videoUrl"])
-        if not raw_path.exists():
-            _download_file(sel["videoUrl"], raw_path)
-        prepared.append((sel, out_name, raw_path))
+        reused = bool(
+            only_clips
+            and out_name not in only_clips
+            and (media_dir / out_name).exists()
+            and out_name in prior_by_name
+        )
+        if reused:
+            prepared.append((sel, out_name, None, True))
+        else:
+            raw_path = build_raw_cache_path(raw_dir, idx, out_name, sel["videoUrl"])
+            if not raw_path.exists():
+                _download_file(sel["videoUrl"], raw_path)
+            prepared.append((sel, out_name, raw_path, False))
 
     existing_other = [
         p for p in (media_dir.glob("broll_*.mp4") if media_dir.exists() else [])
-        if p.name not in {out_name for _, out_name, _ in prepared}
+        if p.name not in {out_name for _, out_name, _, reused in prepared if not reused}
     ]
 
     # Stage trims atomically inside temp dir; retry once at higher CRF if total exceeds budget
@@ -643,7 +708,11 @@ def run_trim_mode(
         for attempt_crf_bump in (0, 2):
             staged_paths = []
             manifest_clips = []
-            for idx, (sel, out_name, raw_path) in enumerate(prepared, start=1):
+            for idx, (sel, out_name, raw_path, reused) in enumerate(prepared, start=1):
+                if reused:
+                    manifest_clips.append(prior_by_name[out_name])
+                    continue
+                assert raw_path is not None
                 dst_stage = stage_dir / out_name
                 crf = min(21, int(sel.get("crf", 18)) + attempt_crf_bump)
                 meta = trim_and_grade_clip(
@@ -655,6 +724,7 @@ def run_trim_mode(
                     crf=crf,
                     seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
                     slow_mo=float(sel.get("slowMo", default_slow_mo)),
+                    crop_x=float(sel.get("cropX", default_crop_x)),
                 )
                 staged_paths.append(dst_stage)
                 final_rel = f"public/media/{episode}/{out_name}"
@@ -682,18 +752,31 @@ def run_trim_mode(
             shutil.move(str(sp), str(target))
             final_paths.append(target)
 
-        total_mb = round(sum(p.stat().st_size for p in (existing_other + final_paths)) / (1024 * 1024), 2)
-        manifest_path = media_dir / "broll_manifest.json"
+        all_ep_clips = [media_dir / Path(c["file"]).name for c in manifest_clips]
+        vertical_clips = [media_dir / Path(c["file"]).name for c in manifest_clips if c.get("vertical")]
+        vqa_path = _build_vertical_crop_qa(vertical_clips, ROOT_DIR / "out" / "broll_candidates" / episode / "vertical_crop_qa.jpg")
+
+        total_mb = round(sum(p.stat().st_size for p in all_ep_clips if p.exists()) / (1024 * 1024), 2)
         manifest_path.write_text(
             json.dumps({"episode": episode, "totalMB": total_mb, "maxMB": max_mb, "clips": manifest_clips}, indent=2),
             encoding="utf-8",
         )
-        print(json.dumps({"manifest": str(manifest_path), "clipCount": len(manifest_clips), "totalMB": total_mb}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "manifest": str(manifest_path),
+                    "clipCount": len(manifest_clips),
+                    "totalMB": total_mb,
+                    "verticalCropQa": str(vqa_path) if vqa_path else None,
+                },
+                indent=2,
+            )
+        )
         return manifest_path
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Blueprint Earth v6 Free Autonomous B-Roll Fetcher")
+    ap = argparse.ArgumentParser(description="Blueprint Earth v7.5 Free Autonomous B-Roll Fetcher")
     ap.add_argument("--mode", choices=["search", "trim"], required=True)
     ap.add_argument("--episode", required=True)
     ap.add_argument("--queries", nargs="+", default=[])
@@ -702,6 +785,8 @@ def main() -> None:
     ap.add_argument("--max-mb", type=float, default=MAX_EPISODE_MB)
     ap.add_argument("--seamless-loop", action="store_true", help="Crossfade-wrap 0.5s tail onto head for zero-seam looping")
     ap.add_argument("--slow-mo", type=float, default=1.0, help="Optional slow-motion speed factor (0.25-1.0) to tame fast motion/strobe lamps")
+    ap.add_argument("--crop-x", type=float, default=0.5, help="Default horizontal focal crop offset (0.0 left .. 0.5 center .. 1.0 right) for vertical 9:16 trims")
+    ap.add_argument("--only-clip", default="", help="Comma-separated outName(s) to trim incrementally while reusing unchanged clips")
     args = ap.parse_args()
     if args.mode == "search":
         if not args.queries:
@@ -710,12 +795,15 @@ def main() -> None:
     else:
         if not args.selections:
             raise SystemExit("--selections required for --mode trim")
+        only_set = {c.strip() for c in args.only_clip.split(",") if c.strip()} or None
         run_trim_mode(
             args.episode,
             Path(args.selections),
             max_mb=args.max_mb,
             default_seamless_loop=args.seamless_loop,
             default_slow_mo=args.slow_mo,
+            default_crop_x=args.crop_x,
+            only_clips=only_set,
         )
 
 
