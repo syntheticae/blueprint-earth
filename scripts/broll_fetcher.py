@@ -426,12 +426,20 @@ def detect_strobe_flash_metrics(video_path: Path, jump_threshold: float = 14.0) 
         )
         vals = [float(m) for m in re.findall(r"lavfi\.signalstats\.YAVG=([0-9]+(?:\.[0-9]+)?)", proc.stderr or "")]
         if len(vals) < 2:
-            return {"strobeFlashes": 0, "maxLumaJump": 0.0}
+            return {"strobeFlashes": 0, "maxLumaJump": 0.0, "meanLuma": round(vals[0], 2) if vals else 0.0}
         diffs = [abs(vals[i] - vals[i - 1]) for i in range(1, len(vals))]
         flashes = sum(1 for d in diffs if d >= jump_threshold)
-        return {"strobeFlashes": int(flashes), "maxLumaJump": round(max(diffs), 2)}
+        mean_luma = sum(vals) / len(vals)
+        return {"strobeFlashes": int(flashes), "maxLumaJump": round(max(diffs), 2), "meanLuma": round(mean_luma, 2)}
     except Exception:
-        return {"strobeFlashes": 0, "maxLumaJump": 0.0}
+        return {"strobeFlashes": 0, "maxLumaJump": 0.0, "meanLuma": 0.0}
+
+
+GRADE_PRESETS: dict[str, str] = {
+    "daylight": "eq=contrast=1.04:brightness=0.03:saturation=0.96",
+    "balanced": "eq=contrast=1.06:brightness=0.015:saturation=0.90",
+    "moody": "eq=contrast=1.10:saturation=0.72",
+}
 
 
 def trim_and_grade_clip(
@@ -446,8 +454,9 @@ def trim_and_grade_clip(
     strict_hd: bool = True,
     slow_mo: float = 1.0,
     crop_x: float = 0.5,
+    grade: str = "balanced",
 ) -> dict[str, Any]:
-    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked editorial LUT, focal cropX, optional slow-mo & seamless loop."""
+    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked LUT (daylight/balanced/moody), focal cropX, slow-mo & seamless loop."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     src_info = _probe_video_stream(src)
     src_w, src_h = src_info["width"], src_info["height"]
@@ -470,6 +479,8 @@ def trim_and_grade_clip(
     fade = max(0.25, min(1.0, float(loop_fade_sec)))
     speed = max(0.25, min(1.0, float(slow_mo)))
     cx = max(0.0, min(1.0, float(crop_x)))
+    grade_key = grade if grade in GRADE_PRESETS else "balanced"
+    eq_filter = GRADE_PRESETS[grade_key]
     pts_filter = f"setpts={(1.0 / speed):.4f}*PTS," if speed < 0.999 else ""
     if vertical:
         scale_crop = (
@@ -480,7 +491,7 @@ def trim_and_grade_clip(
         scale_crop = "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080"
     base_grade = (
         f"{pts_filter}{scale_crop},unsharp=5:5:0.35:3:3:0.0,fps=30,"
-        "eq=contrast=1.10:saturation=0.72,format=yuv420p"
+        f"{eq_filter},format=yuv420p"
     )
     color_tags = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
 
@@ -548,11 +559,13 @@ def trim_and_grade_clip(
         "sourceHeight": src_h,
         "bitrateKbps": out_info["bitrateKbps"],
         "crf": crf,
+        "grade": grade_key,
         "slowMo": round(speed, 2),
         "cropX": round(cx, 2),
         "seamlessLoop": use_seamless,
         "strobeFlashes": strobe["strobeFlashes"],
         "maxLumaJump": strobe["maxLumaJump"],
+        "meanLuma": strobe.get("meanLuma", 0.0),
         "sizeBytes": dst.stat().st_size,
     }
 
@@ -659,6 +672,7 @@ def run_trim_mode(
     default_crop_x: float = 0.5,
     only_clips: set[str] | None = None,
     max_clip_mb: float = 6.5,
+    default_grade: str = "balanced",
 ) -> Path:
     selections = json.loads(selections_path.read_text(encoding="utf-8"))
     if isinstance(selections, dict):
@@ -717,6 +731,7 @@ def run_trim_mode(
                 dst_stage = stage_dir / out_name
                 base_crf = min(21, int(sel.get("crf", 18)) + attempt_crf_bump)
                 clip_cap = float(sel.get("maxClipMB", max_clip_mb))
+                clip_grade = str(sel.get("grade", default_grade))
                 meta = trim_and_grade_clip(
                     src=raw_path,
                     dst=dst_stage,
@@ -727,6 +742,7 @@ def run_trim_mode(
                     seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
                     slow_mo=float(sel.get("slowMo", default_slow_mo)),
                     crop_x=float(sel.get("cropX", default_crop_x)),
+                    grade=clip_grade,
                 )
                 # v8 per-clip budget guard: nudge ONLY an oversized high-entropy clip so sibling clips stay CRF 18!
                 if clip_cap > 0 and meta.get("sizeBytes", 0) / (1024 * 1024) > clip_cap and base_crf < 22:
@@ -740,6 +756,7 @@ def run_trim_mode(
                         seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
                         slow_mo=float(sel.get("slowMo", default_slow_mo)),
                         crop_x=float(sel.get("cropX", default_crop_x)),
+                        grade=clip_grade,
                     )
                 staged_paths.append(dst_stage)
                 final_rel = f"public/media/{episode}/{out_name}"
@@ -791,7 +808,7 @@ def run_trim_mode(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Blueprint Earth v8 Free Autonomous B-Roll Fetcher")
+    ap = argparse.ArgumentParser(description="Blueprint Earth v8.2 Free Autonomous B-Roll Fetcher")
     ap.add_argument("--mode", choices=["search", "trim"], required=True)
     ap.add_argument("--episode", required=True)
     ap.add_argument("--queries", nargs="+", default=[])
@@ -802,6 +819,7 @@ def main() -> None:
     ap.add_argument("--seamless-loop", action="store_true", help="Crossfade-wrap 0.5s tail onto head for zero-seam looping")
     ap.add_argument("--slow-mo", type=float, default=1.0, help="Optional slow-motion speed factor (0.25-1.0) to tame fast motion/strobe lamps")
     ap.add_argument("--crop-x", type=float, default=0.5, help="Default horizontal focal crop offset (0.0 left .. 0.5 center .. 1.0 right) for vertical 9:16 trims")
+    ap.add_argument("--grade", choices=["daylight", "balanced", "moody"], default="balanced", help="Pre-baked color LUT preset (daylight/balanced/moody)")
     ap.add_argument("--only-clip", default="", help="Comma-separated outName(s) to trim incrementally while reusing unchanged clips")
     args = ap.parse_args()
     if args.mode == "search":
@@ -821,6 +839,7 @@ def main() -> None:
             default_crop_x=args.crop_x,
             only_clips=only_set,
             max_clip_mb=args.max_clip_mb,
+            default_grade=args.grade,
         )
 
 

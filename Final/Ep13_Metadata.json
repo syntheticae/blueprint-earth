@@ -1,0 +1,27 @@
+{
+  "episodeCode": "EP13",
+  "pipelineVersion": "v8.2",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "primaryTitle": "How 600 km/h Maglev Trains Float Without Touching the Track",
+  "abTitles": [
+    "Why Japan's 603 km/h Maglev Uses ZERO Track Electricity to Float 10 cm in Mid-Air",
+    "The Insane Superconducting Physics Behind Japan's 600 km/h Floating Bullet Train"
+  ],
+  "durationSec": 499.05,
+  "youtubeDescription": "On April 21, 2015, Japan's L0 Series SCMaglev rocketed down the Yamanashi Test Track at 603 km/h\u2014floating 10 centimeters above solid concrete with zero wheels, zero rails, and zero physical friction.\n\nIn this Blueprint Earth v8.2 documentary, we open the full physics blueprint of superconducting rail: why conventional steel wheels hit an unforgiving physical wall past 350 km/h, how niobium-titanium alloy coils chilled with liquid helium to -269\u00b0C (4.2 Kelvin) hold permanent zero-resistance currents without burning battery power, how completely unpowered passive Figure-8 null-flux wall coils lift and center 400 metric tons automatically after rubber aircraft wheels retract at 150 km/h, how the guideway itself unrolls into a linear synchronous motor with a 10x wider seismic air gap than German EMS maglev, why the unmistakable 15-meter sculpted duckbill nose and vented concrete tunnel hoods defeat 120 dB micro-pressure tunnel sonic booms, and why an 8-kilometer minimum curve radius forces 86% of the $64 billion Tokyo\u2013Nagoya Chuo Shinkansen deep under Japan's Southern Alps.\n\nCHAPTERS:\n00:00 603 km/h With Zero Wheels\n01:22 Frozen to Minus 269 Degrees\n02:52 The Figure-Eight Levitation Miracle\n04:27 The Track Is the Motor\n05:47 Defeating the Tunnel Sonic Boom\n07:06 The 64-Billion-Dollar Alpine Corridor\n\n#BlueprintEarth #SCMaglev #ChuoShinkansen #Superconductors #RailwayEngineering #HighSpeedRail",
+  "youtubeTags": [
+    "how maglev trains work",
+    "Japan L0 Series SCMaglev 603 km/h",
+    "superconducting maglev null flux figure 8 coils",
+    "Chuo Shinkansen Tokyo Nagoya 40 minutes",
+    "maglev liquid helium minus 269 degrees",
+    "linear synchronous motor explained",
+    "Shinkansen tunnel sonic boom duckbill nose",
+    "maglev retractable landing gear 150 km/h",
+    "Blueprint Earth",
+    "engineering documentary"
+  ],
+  "facebookLongCaption": "603 KM/H WITH ZERO WHEELS! Japan's L0 Series SCMaglev floats 10 centimeters in mid-air without using a single watt of track electricity to levitate! Inside the -269\u00b0C liquid-helium superconducting magnets, unpowered Figure-8 self-centering wall coils, 15-meter sonic-boom-killing duckbill nose, and the 86%-underground alpine tunnel connecting Tokyo to Nagoya in 40 minutes on Blueprint Earth! #BlueprintEarth #SCMaglev #ChuoShinkansen #Engineering",
+  "facebookReelsCaption1": "603 KM/H WITH ZERO TRACK ELECTRICITY FOR LIFT! How Japan's -269\u00b0C superconducting magnets and passive Figure-8 wall coils levitate 400 tons 10 cm in mid-air once landing wheels tuck in at 150 km/h on Blueprint Earth! #BlueprintEarth #Maglev #Physics",
+  "facebookReelsCaption2": "WHY DOES A 600 KM/H MAGLEV NEED A 15-METER DUCKBILL NOSE? Without it, plunging into a mountain tunnel fires a 120 dB sonic pressure cannon blast out the far exit! Full superconducting blueprint live on Blueprint Earth. #BlueprintEarth #Aerodynamics #BulletTrain"
+}

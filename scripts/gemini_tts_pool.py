@@ -524,62 +524,285 @@ def build_beats_from_words(
     return beats
 
 
+_WHISPER_MODEL_CACHE: Any = None
+_WHISPER_LOAD_FAILED = False
+
+
+def _get_faster_whisper_model():
+    global _WHISPER_MODEL_CACHE, _WHISPER_LOAD_FAILED
+    if _WHISPER_MODEL_CACHE is not None:
+        return _WHISPER_MODEL_CACHE
+    if _WHISPER_LOAD_FAILED or os.getenv("DISABLE_FASTER_WHISPER", "0") == "1":
+        return None
+    try:
+        from faster_whisper import WhisperModel
+
+        model_name = os.getenv("FASTER_WHISPER_MODEL", "base.en")
+        _WHISPER_MODEL_CACHE = WhisperModel(model_name, device="cpu", compute_type="int8")
+        return _WHISPER_MODEL_CACHE
+    except Exception:
+        _WHISPER_LOAD_FAILED = True
+        return None
+
+
+def _norm_token(tok: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", tok.lower())
+
+
+def _token_weight(tok: str) -> float:
+    clean = re.sub(r"[^A-Za-z0-9]", "", tok)
+    w = max(2.0, float(len(clean)))
+    if tok.endswith((".", "!", "?")):
+        w += 4.2
+    elif tok.endswith((",", ";", ":", "—")):
+        w += 2.2
+    return w
+
+
+def _align_script_to_asr_words(
+    clean_text: str,
+    asr_words: list[tuple[str, float, float]],
+    total_dur_sec: float,
+) -> list[dict[str, Any]]:
+    """Map acoustic ASR word timings 1:1 onto exact verbatim script tokens monotonically."""
+    import difflib
+
+    tokens = [w for w in re.split(r"\s+", clean_text.strip()) if w]
+    if not tokens:
+        return []
+    if not asr_words:
+        return _weighted_word_timestamps(clean_text, total_dur_sec)
+
+    script_norms = [_norm_token(t) for t in tokens]
+    asr_norms = [_norm_token(w[0]) for w in asr_words]
+    matcher = difflib.SequenceMatcher(None, script_norms, asr_norms, autojunk=False)
+
+    anchors: list[tuple[float, float] | None] = [None] * len(tokens)
+    for block in matcher.get_matching_blocks():
+        for k in range(block.size):
+            si = block.a + k
+            ai = block.b + k
+            if si < len(tokens) and ai < len(asr_words):
+                s0 = max(0.0, min(total_dur_sec, float(asr_words[ai][1])))
+                e0 = max(s0 + 0.04, min(total_dur_sec, float(asr_words[ai][2])))
+                anchors[si] = (s0, e0)
+
+    matched_count = sum(1 for a in anchors if a is not None)
+    if matched_count < max(2, int(len(tokens) * 0.25)):
+        return []
+
+    # Fill unmatched gaps strictly between neighboring acoustic anchors
+    result: list[dict[str, Any]] = []
+    i = 0
+    n = len(tokens)
+    while i < n:
+        if anchors[i] is not None:
+            s0, e0 = anchors[i]  # type: ignore[misc]
+            result.append({"word": tokens[i], "startSec": round(s0, 3), "endSec": round(e0, 3)})
+            i += 1
+            continue
+        j = i
+        while j < n and anchors[j] is None:
+            j += 1
+        left_t = result[-1]["endSec"] if result else max(0.0, float(asr_words[0][1]) * 0.5)
+        right_t = anchors[j][0] if j < n and anchors[j] is not None else min(total_dur_sec, float(asr_words[-1][2]))
+        if right_t <= left_t + 0.04:
+            right_t = min(total_dur_sec, left_t + max(0.12, 0.16 * (j - i)))
+        span = max(0.05, right_t - left_t)
+        ws = [_token_weight(tokens[idx]) for idx in range(i, j)]
+        sum_w = sum(ws) or 1.0
+        cur = left_t
+        for idx, w in zip(range(i, j), ws):
+            seg = span * (w / sum_w)
+            nxt = min(total_dur_sec, cur + seg)
+            result.append({"word": tokens[idx], "startSec": round(cur, 3), "endSec": round(max(cur + 0.03, nxt), 3)})
+            cur = nxt
+        i = j
+
+    # Final monotonic guard
+    prev_s = 0.0
+    for row in result:
+        s = max(prev_s, min(total_dur_sec, float(row["startSec"])))
+        e = max(s + 0.03, min(total_dur_sec, float(row["endSec"])))
+        row["startSec"] = round(s, 3)
+        row["endSec"] = round(e, 3)
+        prev_s = s
+    return result
+
+
+def measure_audio_silence_gaps(wav_path: Path, frame_ms: int = 20) -> dict[str, Any]:
+    """Measure real active speech islands & max internal silence gap on a 48kHz PCM WAV."""
+    if not wav_path.exists():
+        return {"speechIslands": [], "maxInternalSilenceSec": 0.0}
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate()
+        ch = wf.getnchannels()
+        raw = wf.readframes(wf.getnframes())
+    if not raw:
+        return {"speechIslands": [], "maxInternalSilenceSec": 0.0}
+    arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32)
+    if ch > 1:
+        arr = arr.reshape(-1, ch).mean(axis=1)
+    win = max(1, int(sr * frame_ms / 1000))
+    n_frames = len(arr) // win
+    if n_frames <= 0:
+        return {"speechIslands": [], "maxInternalSilenceSec": 0.0}
+    rms = np.sqrt(np.mean(arr[: n_frames * win].reshape(n_frames, win) ** 2, axis=1))
+    peak = float(np.percentile(rms, 98)) if len(rms) else 0.0
+    thresh = max(peak * 0.045, 140.0)
+    voiced = rms >= thresh
+
+    # Merge short dips (< 180ms) inside words/syllables so only real pauses remain
+    min_silence_frames = max(1, int(round(180 / frame_ms)))
+    islands: list[tuple[float, float]] = []
+    in_seg = False
+    seg_start = 0
+    for idx, flag in enumerate(voiced):
+        if flag and not in_seg:
+            seg_start = idx
+            in_seg = True
+        elif not flag and in_seg:
+            islands.append((seg_start * frame_ms / 1000.0, idx * frame_ms / 1000.0))
+            in_seg = False
+    if in_seg:
+        islands.append((seg_start * frame_ms / 1000.0, n_frames * frame_ms / 1000.0))
+
+    merged: list[tuple[float, float]] = []
+    for s, e in islands:
+        if merged and (s - merged[-1][1]) < (min_silence_frames * frame_ms / 1000.0):
+            merged[-1] = (merged[-1][0], e)
+        else:
+            merged.append((s, e))
+
+    max_gap = 0.0
+    for k in range(1, len(merged)):
+        max_gap = max(max_gap, merged[k][0] - merged[k - 1][1])
+    return {"speechIslands": merged, "maxInternalSilenceSec": round(max_gap, 3)}
+
+
+def _vad_acoustic_word_timestamps(
+    wav_path: Path,
+    clean_text: str,
+    total_dur_sec: float,
+) -> list[dict[str, Any]]:
+    """Zero-dependency pure-NumPy acoustic speech-island word aligner (skips real silences!)."""
+    tokens = [w for w in re.split(r"\s+", clean_text.strip()) if w]
+    if not tokens:
+        return []
+    vad = measure_audio_silence_gaps(wav_path)
+    islands: list[tuple[float, float]] = vad["speechIslands"]
+    if not islands:
+        return _weighted_word_timestamps(clean_text, total_dur_sec)
+
+    total_speech = sum(max(0.02, e - s) for s, e in islands)
+    if total_speech <= 0.05:
+        return _weighted_word_timestamps(clean_text, total_dur_sec)
+
+    weights = [_token_weight(t) for t in tokens]
+    sum_w = sum(weights) or 1.0
+
+    # Map cumulative speech time monotonically across detected active speech islands
+    def _speech_time_to_wall(st: float) -> float:
+        rem = max(0.0, min(total_speech, st))
+        for s, e in islands:
+            seg_d = max(0.02, e - s)
+            if rem <= seg_d:
+                return s + rem
+            rem -= seg_d
+        return islands[-1][1]
+
+    out: list[dict[str, Any]] = []
+    cum = 0.0
+    for tok, w in zip(tokens, weights):
+        s_wall = _speech_time_to_wall(cum)
+        cum += total_speech * (w / sum_w)
+        e_wall = _speech_time_to_wall(cum)
+        out.append({"word": tok, "startSec": round(s_wall, 3), "endSec": round(max(s_wall + 0.04, e_wall), 3)})
+    return out
+
+
+def _load_wav_16k_float32(wav_path: Path) -> np.ndarray | None:
+    """Decode local PCM WAV directly into 16kHz mono float32 for faster-whisper (bypasses PyAV version mismatches)."""
+    try:
+        with wave.open(str(wav_path), "rb") as wf:
+            sr = wf.getframerate()
+            ch = wf.getnchannels()
+            raw = wf.readframes(wf.getnframes())
+        if not raw or sr <= 0:
+            return None
+        arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+        if ch > 1:
+            arr = arr.reshape(-1, ch).mean(axis=1)
+        if sr == 16000:
+            return arr.astype(np.float32, copy=False)
+        target_len = max(1, int(round(len(arr) * (16000.0 / float(sr)))))
+        x_old = np.linspace(0.0, 1.0, len(arr), dtype=np.float32)
+        x_new = np.linspace(0.0, 1.0, target_len, dtype=np.float32)
+        return np.interp(x_new, x_old, arr).astype(np.float32)
+    except Exception:
+        return None
+
+
+def align_words_acoustic(
+    wav_path: Path,
+    clean_text: str,
+    total_dur_sec: float,
+) -> tuple[list[dict[str, Any]], str, float]:
+    """v8.2 Acoustic Forced Aligner: faster-whisper (Tier 1) -> NumPy RMS VAD (Tier 2) -> weighted (Tier 3)."""
+    vad_info = measure_audio_silence_gaps(wav_path)
+    max_silence = float(vad_info.get("maxInternalSilenceSec", 0.0))
+
+    # Tier 1: Local CPU faster-whisper acoustic word timestamps mapped 1:1 onto exact script text
+    if wav_path.exists() and total_dur_sec > 0.2:
+        model = _get_faster_whisper_model()
+        audio_16k = _load_wav_16k_float32(wav_path) if model is not None else None
+        if model is not None and audio_16k is not None:
+            try:
+                segments, _ = model.transcribe(
+                    audio_16k,
+                    language="en",
+                    word_timestamps=True,
+                    vad_filter=True,
+                    beam_size=1,
+                )
+                asr_words: list[tuple[str, float, float]] = []
+                for seg in segments:
+                    for w in (getattr(seg, "words", None) or []):
+                        wt = str(getattr(w, "word", "") or "").strip()
+                        if wt:
+                            asr_words.append((wt, float(w.start), float(w.end)))
+                aligned = _align_script_to_asr_words(clean_text, asr_words, total_dur_sec)
+                if aligned:
+                    return aligned, "faster-whisper", max_silence
+            except Exception:
+                pass
+
+    # Tier 2: Pure-NumPy RMS Speech-Island VAD forced alignment (never drifts across pauses)
+    if wav_path.exists() and vad_info.get("speechIslands"):
+        vad_words = _vad_acoustic_word_timestamps(wav_path, clean_text, total_dur_sec)
+        if vad_words:
+            return vad_words, "acoustic-vad", max_silence
+
+    # Tier 3: Legacy deterministic fallback (only if wav unavailable)
+    return _weighted_word_timestamps(clean_text, total_dur_sec), "weighted", max_silence
+
+
 def align_words_with_transcribe(
     wav_path: Path,
     clean_text: str,
     total_dur_sec: float,
 ) -> list[dict[str, Any]]:
-    """Align words via GEMINI_TRANSCRIBE_MODEL when explicitly enabled, with deterministic fallback."""
-    if os.getenv("ENABLE_GEMINI_ALIGN", "0") == "1":
-        keys = _load_keys()
-        model = os.getenv("GEMINI_TRANSCRIBE_MODEL", "gemini-transcribe-1")
-        if keys and wav_path.exists():
-            try:
-                from google.genai import types
-
-                client = _build_client(keys[0], vertex_mode=False)
-                resp = client.models.generate_content(
-                    model=model,
-                    contents=[
-                        types.Part.from_bytes(data=wav_path.read_bytes(), mime_type="audio/wav"),
-                        "Return strict JSON list of {word, startSec, endSec} aligned to this transcript: " + clean_text,
-                    ],
-                )
-                raw = (getattr(resp, "text", "") or "").strip()
-                match = re.search(r"\[.*\]", raw, re.S)
-                if match:
-                    parsed = json.loads(match.group(0))
-                    if isinstance(parsed, list) and parsed:
-                        validated: list[dict[str, Any]] = []
-                        for row in parsed:
-                            if not isinstance(row, dict):
-                                raise ValueError("non-dict word entry")
-                            s_val = float(row["startSec"])
-                            e_val = float(row.get("endSec", s_val))
-                            w_str = str(row.get("word", "")).strip()
-                            if w_str and s_val >= 0.0 and e_val >= s_val:
-                                validated.append({"word": w_str, "startSec": round(s_val, 3), "endSec": round(e_val, 3)})
-                        if validated:
-                            return validated
-            except Exception:
-                pass
-    return _weighted_word_timestamps(clean_text, total_dur_sec)
+    """Backward-compatible wrapper returning acoustic forced-aligned words."""
+    words, _, _ = align_words_acoustic(wav_path, clean_text, total_dur_sec)
+    return words
 
 
 def _weighted_word_timestamps(text: str, total_dur_sec: float) -> list[dict[str, Any]]:
-    """Deterministic punctuation-weighted word timestamps when ASR timestamps are unavailable."""
+    """Deterministic punctuation-weighted word timestamps when audio waveform is unavailable."""
     tokens = [w for w in re.split(r"\s+", text.strip()) if w]
     if not tokens:
         return []
-    weights: list[float] = []
-    for tok in tokens:
-        clean = re.sub(r"[^A-Za-z0-9]", "", tok)
-        w = max(2.0, float(len(clean)))
-        if tok.endswith((".", "!", "?")):
-            w += 4.2
-        elif tok.endswith((",", ";", ":")):
-            w += 2.2
-        weights.append(w)
+    weights = [_token_weight(tok) for tok in tokens]
     total_w = sum(weights)
     cursor = 0.0
     out: list[dict[str, Any]] = []
@@ -645,11 +868,13 @@ def synthesize_segment(
                                 st.setdefault("fallbackCalls", {})[key_id] = int(st.get("fallbackCalls", {}).get(key_id, 0)) + 1
 
                         state = _update_quota_state(_record_success)
-                        words = align_words_with_transcribe(dst_wav, clean_text, dur)
+                        words, align_engine, max_silence = align_words_acoustic(dst_wav, clean_text, dur)
                         out_meta: dict[str, Any] = {
                             "engine": f"gemini:{model}:{'vertex' if vmode else 'aistudio'}",
                             "account": key_id,
                             "durationSec": round(dur, 3),
+                            "alignmentEngine": align_engine,
+                            "maxInternalSilenceSec": max_silence,
                             "words": words,
                         }
                         if beat_markers:

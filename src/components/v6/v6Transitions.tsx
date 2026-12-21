@@ -233,3 +233,71 @@ export function directionalMaskSweep(
 ): TransitionPresentation<DirectionalMaskSweepProps> {
   return { component: DirectionalMaskSweepPresentation, props };
 }
+
+export type WhipPanSlideProps = {
+  direction?: "left" | "right" | "up" | "down";
+};
+
+const WhipPanSlidePresentation: React.FC<
+  TransitionPresentationComponentProps<WhipPanSlideProps>
+> = ({ children, presentationProgress: p, presentationDirection, passedProps }) => {
+  const { direction = "left" } = passedProps;
+  const entering = presentationDirection === "entering";
+  // Exponential whip acceleration in the middle with snappy landing (zero CSS blur!)
+  const eased = interpolate(p, [0, 1], [0, 1], { ...CLAMP, easing: Easing.bezier(0.85, 0, 0.15, 1) });
+  const horiz = direction === "left" || direction === "right";
+  const sign = direction === "left" || direction === "up" ? -1 : 1;
+  const offsetPct = entering ? (1 - eased) * -100 * sign : eased * 100 * sign;
+  const stretch = 1 + Math.sin(eased * Math.PI) * 0.04;
+
+  return (
+    <AbsoluteFill
+      style={{
+        transform: horiz
+          ? `translate3d(${offsetPct}%, 0, 0) scaleX(${stretch.toFixed(4)})`
+          : `translate3d(0, ${offsetPct}%, 0) scaleY(${stretch.toFixed(4)})`,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+export function whipPanSlide(
+  props: WhipPanSlideProps = {},
+): TransitionPresentation<WhipPanSlideProps> {
+  return { component: WhipPanSlidePresentation, props };
+}
+
+export type SplitShutterRevealProps = {
+  axis?: "horizontal" | "vertical";
+};
+
+const SplitShutterRevealPresentation: React.FC<
+  TransitionPresentationComponentProps<SplitShutterRevealProps>
+> = ({ children, presentationProgress: p, presentationDirection, passedProps }) => {
+  const { axis = "horizontal" } = passedProps;
+  const entering = presentationDirection === "entering";
+  const eased = interpolate(p, [0, 1], [0, 1], { ...CLAMP, easing: Easing.bezier(0.76, 0, 0.24, 1) });
+
+  if (!entering) {
+    return (
+      <AbsoluteFill style={{ transform: `scale(${interpolate(eased, [0, 1], [1, 1.03], CLAMP)})` }}>
+        {children}
+      </AbsoluteFill>
+    );
+  }
+  const insetPct = interpolate(eased, [0, 1], [50, 0], CLAMP);
+  const clipPath =
+    axis === "horizontal"
+      ? `inset(0% ${insetPct.toFixed(2)}% 0% ${insetPct.toFixed(2)}%)`
+      : `inset(${insetPct.toFixed(2)}% 0% ${insetPct.toFixed(2)}% 0%)`;
+  return <AbsoluteFill style={{ clipPath }}>{children}</AbsoluteFill>;
+};
+
+export function splitShutterReveal(
+  props: SplitShutterRevealProps = {},
+): TransitionPresentation<SplitShutterRevealProps> {
+  return { component: SplitShutterRevealPresentation, props };
+}
+

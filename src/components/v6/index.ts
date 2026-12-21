@@ -19,6 +19,8 @@ export {
   BoundaryLayerCoolingFlow,
   AeroelasticFlutterSim,
   CatenaryTensionLoadSim,
+  NullFluxLevitationSim,
+  LinearSyncMotorSim,
 } from "./MechanismSimKit";
 export type { StrataLayer } from "./MechanismSimKit";
 
@@ -39,6 +41,8 @@ export {
   hardBeatFlashCut,
   blueprintFoldReveal,
   directionalMaskSweep,
+  whipPanSlide,
+  splitShutterReveal,
 } from "./v6Transitions";
 
 export {
@@ -47,6 +51,15 @@ export {
   GuidedCameraTour,
   VisualMetaphorStage,
   AnnotatedCutawayOverlay,
+  MultiAngleShotDirector,
+  SplitScreenEvidence,
+  KineticMatchCutCard,
 } from "../v8";
-export type { MontageClipSpec, CameraTourStop, MetaphorObjectSpec } from "../v8";
+export type {
+  MontageClipSpec,
+  CameraTourStop,
+  MetaphorObjectSpec,
+  DirectedShotSpec,
+} from "../v8";
+
 

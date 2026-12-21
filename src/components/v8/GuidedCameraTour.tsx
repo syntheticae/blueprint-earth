@@ -37,13 +37,15 @@ export const GuidedCameraTour: React.FC<{
   worldWidth?: number;
   worldHeight?: number;
   darken?: number;
+  lightingMode?: "daylight" | "balanced" | "moody";
   vertical?: boolean;
 }> = ({
   imageSrc,
   stops,
   worldWidth = 1920,
   worldHeight = 1080,
-  darken = 0.28,
+  darken,
+  lightingMode = "moody",
   vertical = false,
 }) => {
   const frame = useCurrentFrame();
@@ -82,10 +84,14 @@ export const GuidedCameraTour: React.FC<{
   const px = active ? (active.pointerX ?? active.focusX) : worldWidth / 2;
   const py = active ? (active.pointerY ?? active.focusY) : worldHeight / 2;
   const accent = active?.accent ?? EDITORIAL.oxidizedBrass;
-  const textAccent = accent === EDITORIAL.signalCrimson ? EDITORIAL.crimsonText : accent;
+
+  const effDarken = darken ?? (lightingMode === "daylight" ? 0.06 : lightingMode === "balanced" ? 0.14 : 0.28);
+  const radialAlpha = lightingMode === "daylight" ? 0.22 : lightingMode === "balanced" ? 0.36 : 0.78;
+  const topGrad = lightingMode === "daylight" ? 0.14 : lightingMode === "balanced" ? 0.22 : 0.42;
+  const botGrad = lightingMode === "daylight" ? 0.62 : lightingMode === "balanced" ? 0.74 : 0.88;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: lightingMode === "daylight" ? "#162436" : EDITORIAL.obsidian, overflow: "hidden" }}>
       {/* Unified moving camera world (plate + hardware-pinned reticle move together in 1 GPU transform) */}
       <div
         style={{
@@ -130,9 +136,9 @@ export const GuidedCameraTour: React.FC<{
           position: "absolute",
           inset: 0,
           backgroundImage: [
-            `linear-gradient(rgba(6, 10, 18, ${darken}), rgba(6, 10, 18, ${darken}))`,
-            "radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(5, 8, 14, 0.78) 100%)",
-            "linear-gradient(180deg, rgba(6,10,18,0.42) 0%, transparent 24%, transparent 66%, rgba(6,10,18,0.88) 100%)",
+            `linear-gradient(rgba(6, 12, 22, ${effDarken}), rgba(6, 12, 22, ${effDarken}))`,
+            `radial-gradient(ellipse at 50% 48%, transparent 44%, rgba(5, 10, 18, ${radialAlpha}) 100%)`,
+            `linear-gradient(180deg, rgba(6,12,22,${topGrad}) 0%, transparent 22%, transparent 68%, rgba(6,12,22,${botGrad}) 100%)`,
           ].join(", "),
           pointerEvents: "none",
         }}
@@ -151,17 +157,25 @@ export const GuidedCameraTour: React.FC<{
             pointerEvents: "none",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 12,
+              marginBottom: 8,
+              backgroundColor: "rgba(14, 42, 77, 0.94)",
+              borderLeft: `4px solid ${accent}`,
+              padding: "6px 16px",
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.45)",
+            }}
+          >
             <span
               style={{
-                backgroundColor: "rgba(14, 42, 77, 0.94)",
-                borderLeft: `3.5px solid ${accent}`,
-                padding: "4px 10px",
                 fontFamily: FONTS.mono,
                 fontSize: 13.5,
                 fontWeight: 700,
                 letterSpacing: 2.2,
-                color: EDITORIAL.boneWhite,
+                color: EDITORIAL.oxidizedBrass,
               }}
             >
               {`0${activeIdx + 1} / 0${stops.length}`}
@@ -169,11 +183,10 @@ export const GuidedCameraTour: React.FC<{
             <span
               style={{
                 fontFamily: FONTS.mono,
-                fontSize: 15,
+                fontSize: 14.5,
                 fontWeight: 700,
-                letterSpacing: 2.6,
-                color: textAccent,
-                textShadow: "0 3px 14px rgba(0,0,0,0.96)",
+                letterSpacing: 2.4,
+                color: EDITORIAL.boneWhite,
               }}
             >
               {active.eyebrow}

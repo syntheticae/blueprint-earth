@@ -10,6 +10,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { EDITORIAL, FONTS } from "../design/tokens";
+import type { LightingMode } from "./CinemaCameraRig";
 
 const CLAMP = {
   extrapolateLeft: "clamp" as const,
@@ -40,6 +41,10 @@ export const DepthLayeredHero: React.FC<{
   topRightPx?: number;
   topHeadlineFontSize?: number;
   topEyebrowFontSize?: number;
+  /** v8.2 vertical safe-zone axis symmetry: centers top lockup, giant text, and cutout cleanly on one shared axis inside SAFE_9X16 */
+  vertical?: boolean;
+  /** v8.2 daylight-balanced background lighting */
+  lightingMode?: LightingMode;
   fgWidthPx?: number;
   fgBottomPx?: number;
   fgLeftPx?: number;
@@ -64,12 +69,14 @@ export const DepthLayeredHero: React.FC<{
   topRightPx = 0,
   topHeadlineFontSize = 72,
   topEyebrowFontSize = 32,
+  vertical = false,
+  lightingMode = "moody",
   fgWidthPx = 1280,
   fgBottomPx = -20,
   fgLeftPx,
   fgRightPx,
-  fgFilter = "contrast(1.08) saturate(0.88)",
-  bgDarken = 0.36,
+  fgFilter = "contrast(1.06) saturate(0.95)",
+  bgDarken,
   cameraDirection = "push-in",
   staticFrame = false,
 }) => {
@@ -103,23 +110,37 @@ export const DepthLayeredHero: React.FC<{
     ? 1
     : spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 20, stiffness: 130 } });
 
+  // Shared vertical axis inside SAFE_9X16 (68..905 => center = 486.5) when vertical=true
+  const effTopOffset = vertical && topOffsetPx === 46 ? 182 : topOffsetPx;
+  const effTopLeft = vertical && topLeftPx === 0 ? 68 : topLeftPx;
+  const effTopRight = vertical && topRightPx === 0 ? 175 : topRightPx;
+  const vAxisCenterPx = Math.round((68 + (1080 - 175)) / 2); // 487px
+
   const fgAlignStyle: React.CSSProperties =
     fgLeftPx !== undefined
       ? { left: fgLeftPx }
       : fgRightPx !== undefined
         ? { right: fgRightPx }
-        : { left: "50%", marginLeft: -fgWidthPx / 2 };
+        : vertical
+          ? { left: vAxisCenterPx - fgWidthPx / 2 }
+          : { left: "50%", marginLeft: -fgWidthPx / 2 };
+
+  const effBgDarken = bgDarken ?? (lightingMode === "daylight" ? 0.10 : lightingMode === "balanced" ? 0.20 : 0.36);
+  const vignetteAlpha = lightingMode === "daylight" ? 0.24 : lightingMode === "balanced" ? 0.42 : 0.84;
+  const topScrimAlpha = lightingMode === "daylight" ? 0.18 : lightingMode === "balanced" ? 0.28 : 0.48;
+  const botScrimAlpha = lightingMode === "daylight" ? 0.56 : lightingMode === "balanced" ? 0.72 : 0.88;
+  const plateFilter = lightingMode === "daylight" ? "saturate(0.96) contrast(1.04)" : lightingMode === "balanced" ? "saturate(0.88) contrast(1.07)" : "saturate(0.72) contrast(1.12)";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
-      {/* LAYER 1: Atmospheric Moody Background Plate */}
+    <AbsoluteFill style={{ backgroundColor: lightingMode === "daylight" ? "#1C324B" : EDITORIAL.obsidian, overflow: "hidden" }}>
+      {/* LAYER 1: Atmospheric Background Plate */}
       <div
         style={{
           position: "absolute",
           inset: -24,
           transform: `scale(${bgScale})`,
           transformOrigin: "50% 50%",
-          filter: "saturate(0.72) contrast(1.12)",
+          filter: plateFilter,
         }}
       >
         <Img
@@ -134,8 +155,8 @@ export const DepthLayeredHero: React.FC<{
           position: "absolute",
           inset: 0,
           backgroundImage: [
-            `linear-gradient(rgba(9, 13, 20, ${bgDarken}), rgba(9, 13, 20, ${bgDarken}))`,
-            "radial-gradient(ellipse at 50% 42%, transparent 32%, rgba(5, 8, 14, 0.84) 100%)",
+            `linear-gradient(rgba(9, 15, 26, ${effBgDarken}), rgba(9, 15, 26, ${effBgDarken}))`,
+            `radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(5, 10, 20, ${vignetteAlpha}) 100%)`,
           ].join(", "),
           pointerEvents: "none",
         }}
@@ -145,8 +166,8 @@ export const DepthLayeredHero: React.FC<{
       <div
         style={{
           position: "absolute",
-          left: 0,
-          right: 0,
+          left: vertical ? effTopLeft : 0,
+          right: vertical ? effTopRight : 0,
           top: giantTopPx,
           display: "flex",
           justifyContent: "center",
@@ -192,7 +213,7 @@ export const DepthLayeredHero: React.FC<{
             width: "100%",
             height: "auto",
             display: "block",
-            filter: `${fgFilter} drop-shadow(0 28px 46px rgba(0, 0, 0, 0.86))`,
+            filter: `${fgFilter} drop-shadow(0 28px 46px rgba(0, 0, 0, 0.72))`,
           }}
         />
       </div>
@@ -203,7 +224,7 @@ export const DepthLayeredHero: React.FC<{
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "linear-gradient(180deg, rgba(6,9,14,0.48) 0%, transparent 22%, transparent 72%, rgba(6,9,14,0.88) 100%)",
+            `linear-gradient(180deg, rgba(6,11,20,${topScrimAlpha}) 0%, transparent 22%, transparent 74%, rgba(6,11,20,${botScrimAlpha}) 100%)`,
           pointerEvents: "none",
         }}
       />
@@ -213,9 +234,9 @@ export const DepthLayeredHero: React.FC<{
         <div
           style={{
             position: "absolute",
-            top: topOffsetPx,
-            left: topLeftPx,
-            right: topRightPx,
+            top: effTopOffset,
+            left: effTopLeft,
+            right: effTopRight,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -225,41 +246,55 @@ export const DepthLayeredHero: React.FC<{
             pointerEvents: "none",
           }}
         >
-          {topHeadline && (
-            <div
-              style={{
-                fontFamily: FONTS.condensed,
-                fontSize: topHeadlineFontSize,
-                fontWeight: 700,
-                letterSpacing: 3,
-                lineHeight: 0.96,
-                color:
-                  topAccentColor.toUpperCase() === "#C81E1E" || topAccentColor.toUpperCase() === "#D91E36"
-                    ? "#F05252"
-                    : topAccentColor,
-                textTransform: "uppercase",
-                textShadow: "0 6px 26px rgba(0,0,0,0.88)",
-              }}
-            >
-              {topHeadline}
-            </div>
-          )}
-          {topEyebrow && (
-            <div
-              style={{
-                marginTop: 6,
-                fontFamily: FONTS.condensed,
-                fontSize: topEyebrowFontSize,
-                fontWeight: 600,
-                letterSpacing: 5,
-                color: EDITORIAL.boneWhite,
-                textTransform: "uppercase",
-                textShadow: "0 4px 18px rgba(0,0,0,0.92)",
-              }}
-            >
-              {topEyebrow}
-            </div>
-          )}
+          <div
+            style={{
+              display: "inline-flex",
+              flexDirection: "column",
+              alignItems: "center",
+              backgroundColor: lightingMode === "moody" ? "transparent" : "rgba(14, 42, 77, 0.90)",
+              borderTop: lightingMode === "moody" ? "none" : `3.5px solid ${topAccentColor}`,
+              padding: lightingMode === "moody" ? 0 : "10px 26px",
+              boxShadow: lightingMode === "moody" ? "none" : "0 12px 32px rgba(6, 12, 24, 0.45)",
+            }}
+          >
+            {topHeadline && (
+              <div
+                style={{
+                  fontFamily: FONTS.condensed,
+                  fontSize: topHeadlineFontSize,
+                  fontWeight: 700,
+                  letterSpacing: 2.8,
+                  lineHeight: 0.96,
+                  color:
+                    lightingMode !== "moody"
+                      ? EDITORIAL.boneWhite
+                      : topAccentColor.toUpperCase() === "#C81E1E" || topAccentColor.toUpperCase() === "#D91E36"
+                        ? "#F05252"
+                        : topAccentColor,
+                  textTransform: "uppercase",
+                  textShadow: "0 4px 18px rgba(0,0,0,0.85)",
+                }}
+              >
+                {topHeadline}
+              </div>
+            )}
+            {topEyebrow && (
+              <div
+                style={{
+                  marginTop: 5,
+                  fontFamily: FONTS.mono,
+                  fontSize: lightingMode === "moody" ? topEyebrowFontSize : Math.min(20, Math.max(15, Math.round(topEyebrowFontSize * 0.65))),
+                  fontWeight: 700,
+                  letterSpacing: 3.4,
+                  color: lightingMode === "moody" ? EDITORIAL.boneWhite : EDITORIAL.oxidizedBrass,
+                  textTransform: "uppercase",
+                  textShadow: "0 3px 12px rgba(0,0,0,0.88)",
+                }}
+              >
+                {topEyebrow}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </AbsoluteFill>

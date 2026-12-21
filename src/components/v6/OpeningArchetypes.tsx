@@ -513,6 +513,7 @@ export const BlueprintUnfoldStage: React.FC<{
   subline?: string;
   accent?: string;
   vertical?: boolean;
+  lightingMode?: "daylight" | "balanced" | "moody";
 }> = ({
   videoSrc,
   imageSrc,
@@ -523,6 +524,7 @@ export const BlueprintUnfoldStage: React.FC<{
   subline,
   accent = EDITORIAL.oxidizedBrass,
   vertical = false,
+  lightingMode = "moody",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -533,7 +535,10 @@ export const BlueprintUnfoldStage: React.FC<{
   // Frame 0 ALREADY shows living 4K B-roll under blueprint tint (0.64 -> 0.94) for instant scroll-stop retention & high luma spread (>= 6)
   const unfold = interpolate(frame, [0, 44], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
   const footageOpacity = interpolate(unfold, [0, 1], [0.64, 0.94], CLAMP);
-  const blueprintTintOpacity = interpolate(unfold, [0, 0.65, 1], [0.42, 0.24, 0.10], CLAMP);
+  const blueprintTintOpacity =
+    lightingMode === "daylight"
+      ? interpolate(unfold, [0, 0.65, 1], [0.28, 0.14, 0.04], CLAMP)
+      : interpolate(unfold, [0, 0.65, 1], [0.42, 0.24, 0.10], CLAMP);
   const scanX = interpolate(frame, [4, 42], [-6, 106], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
   const strokeOff = interpolate(frame, [0, 34], [1400, 0], { ...CLAMP, easing: Easing.out(Easing.cubic) });
   const titlePop = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 18, stiffness: 190 } });
@@ -541,7 +546,16 @@ export const BlueprintUnfoldStage: React.FC<{
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.blueprintNavy, overflow: "hidden" }}>
       <AbsoluteFill style={{ opacity: footageOpacity }}>
-        <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-in" darken={0.34} lightBeam="none" particles={false} />
+        <CinemaMediaPlate
+          imageSrc={imageSrc}
+          videoSrc={videoSrc}
+          preset="dolly-in"
+          lightingMode={lightingMode}
+          darken={lightingMode === "daylight" ? 0.10 : lightingMode === "balanced" ? 0.18 : 0.34}
+          leftScrim={lightingMode !== "moody"}
+          lightBeam="none"
+          particles={false}
+        />
       </AbsoluteFill>
       {/* Blueprint cyanotype drafting veil that pulls back smoothly as the schematic unfolds */}
       <AbsoluteFill
@@ -641,15 +655,15 @@ export const BlueprintUnfoldStage: React.FC<{
             style={{
               display: "inline-block",
               marginTop: 14,
-              padding: "5px 12px",
-              backgroundColor: "rgba(9, 13, 20, 0.72)",
-              borderLeft: `3px solid ${accent}`,
+              padding: "6px 14px",
+              backgroundColor: "rgba(14, 42, 77, 0.90)",
+              borderLeft: `4px solid ${accent}`,
               fontFamily: FONTS.mono,
               fontSize: vertical ? 18 : 19,
               fontWeight: 700,
               letterSpacing: 1.6,
-              color: accent,
-              textShadow: "0 2px 12px rgba(0,0,0,0.95)",
+              color: EDITORIAL.boneWhite,
+              textShadow: "0 2px 10px rgba(0,0,0,0.85)",
             }}
           >
             {subline}

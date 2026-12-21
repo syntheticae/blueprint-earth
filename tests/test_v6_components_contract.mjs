@@ -141,4 +141,59 @@ test("v8 visual-first cinema kit exports BrollMontageReel, KineticPhraseSlam, Gu
   }
 });
 
+test("v8.2 advanced editing kit exports MultiAngleShotDirector, SplitScreenEvidence, KineticMatchCutCard, daylight lightingMode & zero-lag subtitles", () => {
+  const v8Dir = path.join(ROOT, "src", "components", "v8");
+  const idxV8 = fs.readFileSync(path.join(v8Dir, "index.ts"), "utf-8");
+  const idxV6 = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "index.ts"), "utf-8");
+  for (const name of ["MultiAngleShotDirector", "SplitScreenEvidence", "KineticMatchCutCard"]) {
+    const compPath = path.join(v8Dir, `${name}.tsx`);
+    assert.ok(fs.existsSync(compPath), `Missing v8.2 component: ${compPath}`);
+    const src = fs.readFileSync(compPath, "utf-8");
+    assert.ok(src.includes(`export const ${name}`), `Missing export ${name}`);
+    assert.equal(/filter:\s*.*blur\(/i.test(src), false, `${name} MUST NOT use per-frame CSS blur()`);
+    assert.ok(idxV8.includes(name) && idxV6.includes(name), `${name} must be exported from v8/index.ts and v6/index.ts`);
+  }
+
+  const transSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "v6Transitions.tsx"), "utf-8");
+  assert.ok(transSrc.includes("export function whipPanSlide"), "Missing whipPanSlide v8.2 transition");
+  assert.ok(transSrc.includes("export function splitShutterReveal"), "Missing splitShutterReveal v8.2 transition");
+  assert.ok(idxV6.includes("whipPanSlide") && idxV6.includes("splitShutterReveal"), "v6/index.ts must export v8.2 transitions");
+
+  const rigSrc = fs.readFileSync(path.join(ROOT, "src", "components", "CinemaCameraRig.tsx"), "utf-8");
+  assert.ok(rigSrc.includes('export type LightingMode = "daylight" | "balanced" | "moody"'), "CinemaCameraRig must export LightingMode");
+  assert.ok(rigSrc.includes("lightingMode?: LightingMode"), "CinemaMediaPlate must accept lightingMode prop");
+
+  const dlhSrc = fs.readFileSync(path.join(ROOT, "src", "components", "DepthLayeredHero.tsx"), "utf-8");
+  assert.ok(dlhSrc.includes("vertical?: boolean") && dlhSrc.includes("lightingMode?: LightingMode"), "DepthLayeredHero must support vertical shared axis and lightingMode");
+
+  const vmsSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v8", "VisualMetaphorStage.tsx"), "utf-8");
+  assert.ok(vmsSrc.includes("phase2Frame?: number") && vmsSrc.includes("scale(${stageScale.toFixed(4)})"), "VisualMetaphorStage must wire phase2Frame camera zoom");
+
+  const acoSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v8", "AnnotatedCutawayOverlay.tsx"), "utf-8");
+  assert.ok(acoSrc.includes("diagramBackdrop?: boolean"), "AnnotatedCutawayOverlay must support localized diagramBackdrop over daylight plates");
+
+  const bpSrc = fs.readFileSync(path.join(ROOT, "src", "components", "BlueprintPrimitives.tsx"), "utf-8");
+  assert.equal(bpSrc.includes("nowSec <= w.endSec + 0.18"), false, "DocumentarySubtitles must not use +0.18s lagged highlight window");
+  assert.ok(bpSrc.includes("nowSec >= w.startSec && nowSec < effectiveEnd"), "DocumentarySubtitles must use zero-lag exact active word highlight");
+
+  const kitSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "MechanismSimKit.tsx"), "utf-8");
+  assert.ok(
+    kitSrc.includes("export const NullFluxLevitationSim") &&
+      kitSrc.includes("export const LinearSyncMotorSim") &&
+      idxV6.includes("NullFluxLevitationSim") &&
+      idxV6.includes("LinearSyncMotorSim"),
+    "v8.2 Maglev physics simulators must be exported from MechanismSimKit and v6/index.ts",
+  );
+
+  for (let i = 1; i <= 6; i++) {
+    const chSrc = fs.readFileSync(path.join(ROOT, "src", "episodes", "ep13", `Ep13Chapter0${i}.tsx`), "utf-8");
+    const transitions = (chSrc.match(/<TransitionSeries\.Transition/g) || []).length;
+    assert.ok(transitions >= 4, `Ep13Chapter0${i} must have >= 4 distinct zero-blur transitions (got ${transitions})`);
+    assert.ok(chSrc.includes("MultiAngleShotDirector"), `Ep13Chapter0${i} must use MultiAngleShotDirector`);
+    assert.ok(chSrc.includes('lightingMode="daylight"'), `Ep13Chapter0${i} must use daylight-balanced lighting`);
+  }
+});
+
+
+
 

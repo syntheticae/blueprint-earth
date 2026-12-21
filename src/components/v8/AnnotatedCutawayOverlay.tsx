@@ -1,22 +1,25 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { EDITORIAL, FONTS, SAFE_9X16 } from "../../design/tokens";
-import { CinemaMediaPlate, type CameraMotionPreset } from "../CinemaCameraRig";
+import { CinemaMediaPlate, type CameraMotionPreset, type LightingMode } from "../CinemaCameraRig";
 
 const CLAMP = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 
 /**
- * Blueprint Earth v8 — Full-Bleed Annotated Physics Cutaway Overlay.
+ * Blueprint Earth v8.2 — Full-Bleed Annotated Physics Cutaway Overlay.
  *
- * Renders live animated physics graphics (FlowStream, ForceVectorOverlay, ThermalGradientTube,
- * custom cutaway vectors) DIRECTLY over full-bleed photoreal hardware photography — eliminating
- * rigid dark SCADA boxes, redundant HUD bars, and bottom 3-card clutter.
+ * Keeps background photography vivid and daylight-balanced (`lightingMode="daylight"|"balanced"`)
+ * while optionally framing live physics simulators inside a crisp translucent Blueprint Navy
+ * drafting backdrop rather than dimming the entire 1920x1080 screen to murky black.
  */
 export const AnnotatedCutawayOverlay: React.FC<{
   imageSrc: string;
   videoSrc?: string;
   preset?: CameraMotionPreset;
   darken?: number;
+  lightingMode?: LightingMode;
+  /** Places a clean localized slate-navy drafting glass panel behind the cutaway children over bright plates */
+  diagramBackdrop?: boolean;
   eyebrow?: string;
   headline: string;
   metricBadge?: string;
@@ -27,7 +30,9 @@ export const AnnotatedCutawayOverlay: React.FC<{
   imageSrc,
   videoSrc,
   preset = "slow-dolly",
-  darken = 0.42,
+  darken,
+  lightingMode = "moody",
+  diagramBackdrop = false,
   eyebrow,
   headline,
   metricBadge,
@@ -38,21 +43,47 @@ export const AnnotatedCutawayOverlay: React.FC<{
   const frame = useCurrentFrame();
   const titleOp = interpolate(frame, [4, 16], [0, 1], CLAMP);
   const textAccent = accent === EDITORIAL.signalCrimson ? EDITORIAL.crimsonText : accent;
+  const effDarken = darken ?? (lightingMode === "daylight" ? 0.16 : lightingMode === "balanced" ? 0.26 : 0.42);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: lightingMode === "daylight" ? "#162436" : EDITORIAL.obsidian, overflow: "hidden" }}>
       <CinemaMediaPlate
         imageSrc={imageSrc}
         videoSrc={videoSrc}
         preset={preset}
-        darken={darken}
+        lightingMode={lightingMode}
+        darken={effDarken}
         lightBeam="none"
         particles={false}
         seed="v8-cutaway-overlay"
       />
 
-      {/* Full-bleed direct-on-hardware SVG / physics overlay layer */}
-      <AbsoluteFill style={{ pointerEvents: "none" }}>{children}</AbsoluteFill>
+      {/* Optional localized slate-navy drafting backdrop so bright daylight backgrounds stay luminous around the edges */}
+      {diagramBackdrop ? (
+        <div
+          style={{
+            position: "absolute",
+            left: vertical ? SAFE_9X16.left - 10 : 84,
+            right: vertical ? SAFE_9X16.right - 10 : 84,
+            top: vertical ? 540 : 210,
+            ...(vertical ? { height: 410 } : { bottom: 148 }),
+            backgroundColor: "rgba(11, 24, 44, 0.90)",
+            border: `1.5px solid rgba(244, 241, 234, 0.24)`,
+            borderTop: `3.5px solid ${accent}`,
+            boxShadow: "0 24px 60px rgba(4, 10, 22, 0.50)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: vertical ? 14 : 22,
+            overflow: "hidden",
+            pointerEvents: "none",
+          }}
+        >
+          {children}
+        </div>
+      ) : (
+        <AbsoluteFill style={{ pointerEvents: "none" }}>{children}</AbsoluteFill>
+      )}
 
       {/* Clean Corner Editorial Title (NO heavy HUD bars, NO bottom card tray!) */}
       <div
@@ -72,13 +103,17 @@ export const AnnotatedCutawayOverlay: React.FC<{
           {eyebrow && (
             <div
               style={{
+                display: "inline-block",
+                backgroundColor: lightingMode === "moody" ? "transparent" : "rgba(14, 42, 77, 0.92)",
+                borderLeft: lightingMode === "moody" ? "none" : `3.5px solid ${accent}`,
+                padding: lightingMode === "moody" ? 0 : "4px 12px",
                 fontFamily: FONTS.mono,
                 fontSize: 15,
                 fontWeight: 700,
                 letterSpacing: 3.0,
-                color: textAccent,
+                color: lightingMode === "moody" ? textAccent : EDITORIAL.boneWhite,
                 textTransform: "uppercase",
-                textShadow: "0 3px 14px rgba(0,0,0,0.96)",
+                textShadow: lightingMode === "moody" ? "0 3px 14px rgba(0,0,0,0.96)" : "none",
               }}
             >
               {eyebrow}
@@ -92,8 +127,8 @@ export const AnnotatedCutawayOverlay: React.FC<{
               lineHeight: 0.94,
               color: EDITORIAL.boneWhite,
               textTransform: "uppercase",
-              marginTop: 4,
-              textShadow: "0 10px 34px rgba(0,0,0,0.96)",
+              marginTop: 6,
+              textShadow: "0 10px 34px rgba(0,0,0,0.94), 0 2px 12px rgba(0,0,0,0.88)",
             }}
           >
             {headline}
@@ -103,7 +138,7 @@ export const AnnotatedCutawayOverlay: React.FC<{
         {metricBadge && !vertical && (
           <div
             style={{
-              backgroundColor: "rgba(14, 42, 77, 0.92)",
+              backgroundColor: "rgba(14, 42, 77, 0.94)",
               borderLeft: `4px solid ${accent}`,
               padding: "10px 18px",
               fontFamily: FONTS.condensed,
@@ -112,6 +147,7 @@ export const AnnotatedCutawayOverlay: React.FC<{
               color: EDITORIAL.boneWhite,
               letterSpacing: 0.6,
               fontVariantNumeric: "tabular-nums",
+              boxShadow: "0 12px 28px rgba(0,0,0,0.45)",
             }}
           >
             {metricBadge}

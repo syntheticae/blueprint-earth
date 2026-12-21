@@ -10,3 +10,11 @@ export { VisualMetaphorStage } from "./VisualMetaphorStage";
 export type { MetaphorObjectSpec } from "./VisualMetaphorStage";
 
 export { AnnotatedCutawayOverlay } from "./AnnotatedCutawayOverlay";
+
+export { MultiAngleShotDirector } from "./MultiAngleShotDirector";
+export type { DirectedShotSpec } from "./MultiAngleShotDirector";
+
+export { SplitScreenEvidence } from "./SplitScreenEvidence";
+
+export { KineticMatchCutCard } from "./KineticMatchCutCard";
+

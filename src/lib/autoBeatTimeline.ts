@@ -243,18 +243,45 @@ export function findWordFrame(
   beatStartSec: number,
   fps = 30,
   fallbackFrame = 18,
+  maxSec?: number,
 ): number {
-  const needle = keyword.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (!needle || !words || words.length === 0) {
+  const norm = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const parts = keyword
+    .trim()
+    .split(/\s+/)
+    .map(norm)
+    .filter(Boolean);
+  if (parts.length === 0 || !words || words.length === 0) {
     return fallbackFrame;
   }
-  for (const w of words) {
+
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
     if (w.endSec < beatStartSec) {
       continue;
     }
-    const clean = w.word.toLowerCase().replace(/[^a-z0-9]/g, "");
-    if (clean === needle || (needle.length >= 4 && clean.includes(needle))) {
-      return Math.max(0, Math.round((w.startSec - beatStartSec) * fps));
+    if (maxSec !== undefined && w.startSec > maxSec) {
+      break;
+    }
+    if (parts.length === 1) {
+      const clean = norm(w.word);
+      const needle = parts[0];
+      if (clean === needle || (needle.length >= 4 && clean.includes(needle))) {
+        return Math.max(0, Math.round((w.startSec - beatStartSec) * fps));
+      }
+    } else if (i + parts.length <= words.length) {
+      let allMatch = true;
+      for (let k = 0; k < parts.length; k++) {
+        const clean = norm(words[i + k].word);
+        const needle = parts[k];
+        if (!(clean === needle || (needle.length >= 4 && clean.includes(needle)))) {
+          allMatch = false;
+          break;
+        }
+      }
+      if (allMatch) {
+        return Math.max(0, Math.round((w.startSec - beatStartSec) * fps));
+      }
     }
   }
   return fallbackFrame;

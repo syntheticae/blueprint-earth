@@ -1695,3 +1695,348 @@ export const CatenaryTensionLoadSim: React.FC<{
   );
 };
 
+/**
+ * v8.2 NullFluxLevitationSim: Passive Figure-8 null-flux levitation cross-section simulator.
+ * Shows how a -269°C NbTi superconducting magnet induces opposing & attracting poles inside
+ * completely UNPOWERED Figure-8 guideway coils whenever gravity dips the train below center,
+ * self-centering 400 tons with a massive 10 cm air gap and zero track electricity for lift.
+ */
+export const NullFluxLevitationSim: React.FC<{
+  width?: number;
+  height?: number;
+  accentColor?: string;
+  mode?: "cycle" | "equilibrium" | "restoring";
+}> = ({
+  width = 980,
+  height = 420,
+  accentColor = EDITORIAL.oxidizedBrass,
+  mode = "cycle",
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  // Canonical 1040x440 coordinate space scaled cleanly to any 16:9 or 9:16 container -> zero text clipping or overlap!
+  const vbW = 1040;
+  const vbH = 440;
+
+  // Smooth dip-and-restore cycle showing null-flux equilibrium vs downward drop restoring lift
+  const p = interpolate(frame, [0, Math.max(45, durationInFrames - 12)], [0, 1], CLAMP);
+  const dip =
+    mode === "equilibrium"
+      ? 0
+      : mode === "restoring"
+        ? 0.85 + Math.sin(frame * 0.14) * 0.12
+        : p < 0.28
+          ? 0
+          : p < 0.72
+            ? Math.sin(((p - 0.28) / 0.44) * Math.PI) * 0.95
+            : 0.42 + Math.sin(frame * 0.16) * 0.22;
+
+  const wallX = 200;
+  const bogieX = 468;
+  const centerY = Math.round(vbH * 0.50);
+  const bogieOffsetY = Math.round(dip * 24);
+  const activeRestoring = dip > 0.15;
+  const panelX = 656;
+  const panelW = vbW - panelX - 24;
+
+  // Figure-8 loop center positions with generous interior padding for stacked pole labels
+  const loopR = 46;
+  const upperLoopY = centerY - loopR - 8;
+  const lowerLoopY = centerY + loopR + 8;
+
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${vbW} ${vbH}`}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ display: "block", width: "100%", height: "auto", maxHeight: "100%" }}
+    >
+      <rect x={10} y={10} width={vbW - 20} height={vbH - 20} fill="rgba(10, 22, 38, 0.94)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.5} />
+
+      {/* Top status bar */}
+      <text x={28} y={38} fill={activeRestoring ? accentColor : "#38BDF8"} fontFamily={FONTS.mono} fontSize={14} fontWeight={700} letterSpacing={1.4}>
+        {activeRestoring
+          ? "GRAVITY DIP DETECTED → AUTO-RESTORING LIFT (ZERO TRACK POWER)"
+          : "CENTERLINE NULL-FLUX EQUILIBRIUM • NET COIL CURRENT = 0 A"}
+      </text>
+
+      {/* Center equilibrium datum line */}
+      <line x1={32} y1={centerY} x2={panelX - 24} y2={centerY} stroke="rgba(244,241,234,0.28)" strokeWidth={1.5} strokeDasharray="8 6" />
+      <text x={34} y={centerY - 8} fill="rgba(244,241,234,0.65)" fontFamily={FONTS.mono} fontSize={10.5} fontWeight={700}>
+        NULL AXIS
+      </text>
+
+      {/* Concrete Guideway Wall (Left) */}
+      <rect x={wallX - 68} y={56} width={68} height={vbH - 104} fill="rgba(244,241,234,0.12)" stroke="rgba(244,241,234,0.38)" strokeWidth={2} />
+      <text x={wallX - 34} y={vbH - 62} textAnchor="middle" fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={10} fontWeight={700}>
+        WALL
+      </text>
+
+      {/* Passive Aluminum Figure-8 Coil mounted on guideway wall */}
+      <g>
+        <circle
+          cx={wallX + 26}
+          cy={upperLoopY}
+          r={loopR}
+          fill={activeRestoring ? "rgba(56,189,248,0.16)" : "rgba(244,241,234,0.05)"}
+          stroke={activeRestoring ? "#38BDF8" : "rgba(244,241,234,0.68)"}
+          strokeWidth={activeRestoring ? 5 : 3.5}
+        />
+        <circle
+          cx={wallX + 26}
+          cy={lowerLoopY}
+          r={loopR}
+          fill={activeRestoring ? "rgba(200,30,30,0.22)" : "rgba(244,241,234,0.05)"}
+          stroke={activeRestoring ? EDITORIAL.signalCrimson : "rgba(244,241,234,0.68)"}
+          strokeWidth={activeRestoring ? 5 : 3.5}
+        />
+        <line x1={wallX + 12} y1={upperLoopY + loopR - 6} x2={wallX + 40} y2={lowerLoopY - loopR + 6} stroke={accentColor} strokeWidth={4} />
+        <line x1={wallX + 40} y1={upperLoopY + loopR - 6} x2={wallX + 12} y2={lowerLoopY - loopR + 6} stroke={accentColor} strokeWidth={4} />
+
+        {/* Cleanly stacked two-line induced pole readouts strictly inside circle diameter */}
+        <text x={wallX + 26} y={upperLoopY - 2} textAnchor="middle" fill={activeRestoring ? "#38BDF8" : "rgba(244,241,234,0.72)"} fontFamily={FONTS.condensed} fontSize={26} fontWeight={700}>
+          {activeRestoring ? "S" : "0 A"}
+        </text>
+        {activeRestoring && (
+          <text x={wallX + 26} y={upperLoopY + 17} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+            PULL ↑
+          </text>
+        )}
+        <text x={wallX + 26} y={lowerLoopY - 2} textAnchor="middle" fill={activeRestoring ? EDITORIAL.crimsonText : "rgba(244,241,234,0.72)"} fontFamily={FONTS.condensed} fontSize={26} fontWeight={700}>
+          {activeRestoring ? "N" : "0 A"}
+        </text>
+        {activeRestoring && (
+          <text x={wallX + 26} y={lowerLoopY + 17} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+            PUSH ↑
+          </text>
+        )}
+      </g>
+
+      {/* 10 CM Air Gap Dimension Caliper */}
+      <g>
+        <line x1={wallX + loopR + 34} y1={centerY - 82} x2={bogieX - 88} y2={centerY - 82} stroke={accentColor} strokeWidth={2.2} />
+        <line x1={wallX + loopR + 34} y1={centerY - 90} x2={wallX + loopR + 34} y2={centerY - 74} stroke={accentColor} strokeWidth={2.2} />
+        <line x1={bogieX - 88} y1={centerY - 90} x2={bogieX - 88} y2={centerY - 74} stroke={accentColor} strokeWidth={2.2} />
+        <text x={(wallX + loopR + 34 + bogieX - 88) / 2} y={centerY - 94} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+          10 CM GAP
+        </text>
+      </g>
+
+      {/* Magnetic Flux Coupling Arcs + Upward Lift Force Vectors */}
+      {activeRestoring && (
+        <g>
+          <path
+            d={`M ${wallX + 26 + loopR} ${upperLoopY} Q ${(wallX + bogieX) / 2} ${upperLoopY - 10} ${bogieX - 86} ${centerY + bogieOffsetY - 18}`}
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth={3.5}
+            strokeDasharray="10 6"
+            strokeDashoffset={-frame * 2.8}
+          />
+          <path
+            d={`M ${wallX + 26 + loopR} ${lowerLoopY} Q ${(wallX + bogieX) / 2} ${lowerLoopY + 12} ${bogieX - 86} ${centerY + bogieOffsetY + 20}`}
+            fill="none"
+            stroke={EDITORIAL.signalCrimson}
+            strokeWidth={3.5}
+            strokeDasharray="10 6"
+            strokeDashoffset={-frame * 2.8}
+          />
+          <line x1={bogieX} y1={centerY + bogieOffsetY - 46} x2={bogieX} y2={centerY + bogieOffsetY - 102} stroke={accentColor} strokeWidth={5} />
+          <polygon
+            points={`${bogieX},${centerY + bogieOffsetY - 114} ${bogieX - 11},${centerY + bogieOffsetY - 94} ${bogieX + 11},${centerY + bogieOffsetY - 94}`}
+            fill={accentColor}
+          />
+          <text x={bogieX} y={centerY + bogieOffsetY - 122} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+            NET LIFT ↑
+          </text>
+        </g>
+      )}
+
+      {/* Widened -269°C NbTi Superconducting Train Magnet Box (zero edge crowding!) */}
+      <g transform={`translate(${bogieX}, ${centerY + bogieOffsetY})`}>
+        <rect x={-84} y={-40} width={168} height={80} rx={6} fill={EDITORIAL.blueprintNavy} stroke="#38BDF8" strokeWidth={3} />
+        <text x={0} y={-8} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={23} fontWeight={700}>
+          SC MAGNET (N)
+        </text>
+        <text x={0} y={18} textAnchor="middle" fill="#38BDF8" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+          -269°C • 4.2 K
+        </text>
+      </g>
+
+      {/* Right Engineering Telemetry Panel (360px wide -> zero clipping!) */}
+      <g transform={`translate(${panelX}, 66)`}>
+        <rect x={0} y={0} width={panelW} height={vbH - 118} fill="rgba(14,42,77,0.78)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.5} />
+        <text x={18} y={32} fill={accentColor} fontFamily={FONTS.mono} fontSize={12} fontWeight={700} letterSpacing={1.4}>
+          FARADAY + LENZ STABILITY
+        </text>
+        <line x1={18} y1={46} x2={panelW - 18} y2={46} stroke="rgba(244,241,234,0.18)" />
+        <text x={18} y={78} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          TRACK LIFT POWER: 0 W
+        </text>
+        <text x={18} y={108} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          AIR GAP: 100 MM (10 CM)
+        </text>
+        <text x={18} y={138} fill={activeRestoring ? EDITORIAL.crimsonText : "rgba(244,241,234,0.78)"} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          VERTICAL OFFSET: {(dip * -12.4).toFixed(1)} MM
+        </text>
+        <text x={18} y={168} fill={accentColor} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          LIFT FORCE: {activeRestoring ? "+400 TONS" : "BALANCED"}
+        </text>
+        <line x1={18} y1={190} x2={panelW - 18} y2={190} stroke="rgba(244,241,234,0.18)" />
+        <text x={18} y={224} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={26} fontWeight={700}>
+          PASSIVE SELF-CENTERING
+        </text>
+        <text x={18} y={250} fill="rgba(244,241,234,0.76)" fontFamily={FONTS.mono} fontSize={11}>
+          NO ACTIVE COMPUTER REQUIRED
+        </text>
+      </g>
+
+      <text x={28} y={vbH - 22} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        PASSIVE ALUMINUM FIGURE-8 COILS • CROSS-WIRED UNDER FLOOR FOR LATERAL SEISMIC STABILITY
+      </text>
+    </svg>
+  );
+};
+
+/**
+ * v8.2 LinearSyncMotorSim: Unrolled trackside linear synchronous motor traveling magnetic wave
+ * + 150 km/h retractable aircraft landing wheel lift-off simulator.
+ */
+export const LinearSyncMotorSim: React.FC<{
+  width?: number;
+  height?: number;
+  accentColor?: string;
+  showTakeoff?: boolean;
+}> = ({
+  width = 980,
+  height = 410,
+  accentColor = EDITORIAL.oxidizedBrass,
+  showTakeoff = true,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const compact = width < 820;
+
+  const p = interpolate(frame, [0, Math.max(60, durationInFrames - 12)], [0, 1], CLAMP);
+  const speedKmh = showTakeoff ? Math.round(interpolate(p, [0, 0.48, 1], [65, 165, 603], CLAMP)) : 505;
+  const airborne = speedKmh >= 150;
+  const liftProg = showTakeoff ? interpolate(speedKmh, [140, 175], [0, 1], CLAMP) : 1;
+  const wheelRetract = liftProg;
+
+  const floorY = height - 86;
+  const trainBaseY = floorY - 28 - liftProg * 36;
+  const trainW = compact ? 310 : 410;
+  const trainX = Math.round((width - trainW) / 2);
+  const coilCount = compact ? 8 : 10;
+  const coilSpacing = (width - 96) / coilCount;
+  const waveShift = frame * 0.14;
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto" }}>
+      <rect x={10} y={10} width={width - 20} height={height - 20} fill="rgba(10, 22, 38, 0.94)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.5} />
+
+      {/* Top Telemetry Bar */}
+      <text x={28} y={38} fill={airborne ? accentColor : "#38BDF8"} fontFamily={FONTS.mono} fontSize={compact ? 12 : 14} fontWeight={700} letterSpacing={1.5}>
+        {airborne
+          ? `AIRBORNE • ${speedKmh} KM/H • LANDING GEAR RETRACTED • 10 CM GAP`
+          : `RUNWAY ROLLOUT • ${speedKmh} KM/H • RUBBER WHEELS ACTIVE (< 150 KM/H)`}
+      </text>
+      <text x={width - 28} y={38} textAnchor="end" fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={compact ? 24 : 30} fontWeight={700}>
+        {speedKmh} KM/H
+      </text>
+
+      {/* Strictly alternating N / S / N / S powered trackside propulsion stator coils matching train pole pitch */}
+      {Array.from({ length: coilCount }).map((_, idx) => {
+        const cx = 56 + idx * coilSpacing + coilSpacing * 0.5;
+        const phaseWave = Math.cos(idx * Math.PI - waveShift);
+        const isNorth = phaseWave >= 0;
+        const mag = 0.35 + Math.abs(phaseWave) * 0.65;
+        return (
+          <g key={idx}>
+            <rect
+              x={cx - 26}
+              y={74}
+              width={52}
+              height={46}
+              rx={4}
+              fill={isNorth ? `rgba(200,30,30,${0.25 + mag * 0.50})` : `rgba(56,189,248,${0.22 + mag * 0.50})`}
+              stroke={isNorth ? EDITORIAL.signalCrimson : "#38BDF8"}
+              strokeWidth={2.2}
+            />
+            <text x={cx} y={104} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={24} fontWeight={700}>
+              {isNorth ? "N" : "S"}
+            </text>
+          </g>
+        );
+      })}
+      <text x={28} y={142} fill="rgba(244,241,234,0.74)" fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+        GUIDEWAY PROPULSION STATOR • ALTERNATING N / S TRAVELING MAGNETIC WAVE → → →
+      </text>
+
+      {/* Pull-Ahead & Push-Behind Force Arrows */}
+      <g>
+        <line x1={trainX + trainW + 14} y1={trainBaseY - 46} x2={trainX + trainW + 86} y2={trainBaseY - 46} stroke="#38BDF8" strokeWidth={4.5} />
+        <polygon points={`${trainX + trainW + 96},${trainBaseY - 46} ${trainX + trainW + 78},${trainBaseY - 56} ${trainX + trainW + 78},${trainBaseY - 36}`} fill="#38BDF8" />
+        <text x={trainX + trainW + 52} y={trainBaseY - 60} textAnchor="middle" fill="#38BDF8" fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+          PULL
+        </text>
+
+        <line x1={trainX - 88} y1={trainBaseY - 46} x2={trainX - 18} y2={trainBaseY - 46} stroke={EDITORIAL.signalCrimson} strokeWidth={4.5} />
+        <polygon points={`${trainX - 8},${trainBaseY - 46} ${trainX - 26},${trainBaseY - 56} ${trainX - 26},${trainBaseY - 36}`} fill={EDITORIAL.signalCrimson} />
+        <text x={trainX - 52} y={trainBaseY - 60} textAnchor="middle" fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+          PUSH
+        </text>
+      </g>
+
+      {/* L0 Series Streamlined Duckbill Train Body + Fixed Superconducting Magnets */}
+      <g transform={`translate(${trainX}, ${trainBaseY})`}>
+        {/* Retractable Rubber Aircraft Wheels — fully vanishes (opacity=0) once stowed */}
+        {wheelRetract < 0.72 &&
+          [64, trainW - 118].map((wx, wi) => {
+            const dropY = (1 - wheelRetract) * 26;
+            const wheelOp = Math.max(0, 1 - wheelRetract * 1.45);
+            return (
+              <g key={wi} opacity={wheelOp}>
+                <line x1={wx} y1={-4} x2={wx} y2={dropY} stroke="#CBD5E1" strokeWidth={5} />
+                <circle cx={wx} cy={dropY + 2} r={13} fill="#1E293B" stroke="#E2E8F0" strokeWidth={3} />
+              </g>
+            );
+          })}
+
+        {/* Aerodynamic White Hull Silhouette with 15m Duckbill Nose */}
+        <path
+          d={`M 0 -10 L 0 -78 L ${trainW - 135} -78 C ${trainW - 70} -78, ${trainW - 35} -40, ${trainW} -18 C ${trainW + 6} -12, ${trainW - 8} -6, ${trainW - 30} -6 L 0 -6 Z`}
+          fill="#F4F1EA"
+          stroke={EDITORIAL.blueprintNavy}
+          strokeWidth={2.5}
+        />
+        <line x1={4} y1={-32} x2={trainW - 22} y2={-22} stroke="#1D4ED8" strokeWidth={5} />
+
+        {/* Fixed Onboard Superconducting Poles matching alternating guideway pitch */}
+        {[58, 146, 234].map((mx, mi) => (
+          <g key={mi} transform={`translate(${mx}, -58)`}>
+            <rect x={-26} y={0} width={52} height={24} rx={3} fill={mi % 2 === 0 ? EDITORIAL.blueprintNavy : EDITORIAL.signalCrimson} />
+            <text x={0} y={17} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+              {mi % 2 === 0 ? "SC-S" : "SC-N"}
+            </text>
+          </g>
+        ))}
+      </g>
+
+      {/* Concrete Guideway Floor */}
+      <rect x={28} y={floorY} width={width - 56} height={14} fill="rgba(244,241,234,0.28)" />
+      {airborne && (
+        <text x={width * 0.5} y={floorY - 12} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700}>
+          ↕ 10.0 CM FRICTIONLESS AIR GAP (10× WIDER THAN GERMAN EMS)
+        </text>
+      )}
+
+      <text x={28} y={height - 26} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        TRACKSIDE SUBSTATIONS ENERGIZE ONLY THE ACTIVE BLOCK • ZERO ONBOARD PROPULSION ENGINE
+      </text>
+    </svg>
+  );
+};
+
+

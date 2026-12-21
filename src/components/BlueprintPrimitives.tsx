@@ -494,12 +494,45 @@ export const DocumentarySubtitles: React.FC<{
 
   if (!words.length) return null;
 
-  const chunkSize = mode === "karaoke9x16" ? 3 : 8;
-  let activeIdx = words.findIndex((w) => nowSec >= w.startSec && nowSec <= w.endSec + 0.18);
+  // Split overlong hyphenated compounds (e.g. "six-hundred-kilometer-per-hour") into crisp wrap-safe tokens
+  const srcWords: WordCue[] = [];
+  for (const w of words) {
+    if (w.word.length > 14 && w.word.includes("-")) {
+      const parts = w.word.split("-").filter(Boolean);
+      const totalChars = Math.max(1, parts.reduce((acc, p) => acc + p.length, 0));
+      const span = Math.max(0.06, w.endSec - w.startSec);
+      let cur = w.startSec;
+      for (const part of parts) {
+        const seg = span * (part.length / totalChars);
+        srcWords.push({
+          word: part,
+          startSec: Number(cur.toFixed(3)),
+          endSec: Number((cur + seg).toFixed(3)),
+        });
+        cur += seg;
+      }
+    } else {
+      srcWords.push(w);
+    }
+  }
+
+  const maxChunk = mode === "karaoke9x16" ? 3 : 7;
+
+  // v8.2 Zero-lag exact active-word lookup: switches on exact spoken startSec without +0.18s bleed
+  let activeIdx = -1;
+  for (let i = 0; i < srcWords.length; i++) {
+    const w = srcWords[i];
+    const nextStart = i + 1 < srcWords.length ? srcWords[i + 1].startSec : w.endSec + 0.35;
+    const effectiveEnd = Math.min(w.endSec + 0.08, nextStart);
+    if (nowSec >= w.startSec && nowSec < effectiveEnd) {
+      activeIdx = i;
+      break;
+    }
+  }
   if (activeIdx === -1) {
-    // Check if between words cleanly
-    for (let i = words.length - 1; i >= 0; i--) {
-      if (nowSec >= words[i].startSec && nowSec - words[i].endSec < 0.45) {
+    // Bridge brief natural gaps (< 0.35s) strictly between spoken words without trailing into silence
+    for (let i = srcWords.length - 1; i >= 0; i--) {
+      if (nowSec >= srcWords[i].startSec && nowSec - srcWords[i].endSec < 0.32) {
         activeIdx = i;
         break;
       }
@@ -507,8 +540,26 @@ export const DocumentarySubtitles: React.FC<{
   }
   if (activeIdx === -1) return null;
 
-  const groupStart = Math.floor(activeIdx / chunkSize) * chunkSize;
-  const slice = words.slice(groupStart, groupStart + chunkSize);
+  // Punctuation & pause-aware phrase grouping (never joins end of sentence A with start of sentence B!)
+  const groups: Array<{ start: number; end: number }> = [];
+  let gStart = 0;
+  for (let i = 0; i < srcWords.length; i++) {
+    const len = i - gStart + 1;
+    const wTxt = srcWords[i].word.trim();
+    const endsSentence = /[.!?—]$/.test(wTxt);
+    const nextGap = i + 1 < srcWords.length ? srcWords[i + 1].startSec - srcWords[i].endSec : 0;
+    const hitPause = nextGap >= 0.36;
+    if (len >= maxChunk || endsSentence || hitPause || i === srcWords.length - 1) {
+      groups.push({ start: gStart, end: i + 1 });
+      gStart = i + 1;
+    }
+  }
+  const activeGroup = groups.find((g) => activeIdx >= g.start && activeIdx < g.end) ?? {
+    start: Math.floor(activeIdx / maxChunk) * maxChunk,
+    end: Math.min(srcWords.length, Math.floor(activeIdx / maxChunk) * maxChunk + maxChunk),
+  };
+  const groupStart = activeGroup.start;
+  const slice = srcWords.slice(activeGroup.start, activeGroup.end);
 
   if (mode === "karaoke9x16") {
     return (
@@ -517,36 +568,48 @@ export const DocumentarySubtitles: React.FC<{
           position: "absolute",
           bottom: 455,
           left: 60,
-          right: 170,
+          right: 175,
           display: "flex",
           justifyContent: "center",
-          flexWrap: "wrap",
-          gap: "10px 24px",
-          textAlign: "center",
           pointerEvents: "none",
         }}
       >
-        {slice.map((w, idx) => {
-          const isCurrent = groupStart + idx === activeIdx;
-          return (
-            <span
-              key={`${groupStart + idx}-${w.word}`}
-              style={{
-                fontFamily: FONTS.condensed,
-                fontSize: 60,
-                fontWeight: 700,
-                letterSpacing: 0.8,
-                textTransform: "uppercase",
-                textAlign: "center",
-                color: isCurrent ? "#E6C17A" : EDITORIAL.boneWhite,
-                textShadow: "0 4px 18px rgba(0,0,0,0.96), 0 0 12px rgba(0,0,0,0.92)",
-                transform: isCurrent ? "scale(1.04)" : "scale(1)",
-              }}
-            >
-              {w.word}
-            </span>
-          );
-        })}
+        <div
+          style={{
+            backgroundColor: "rgba(9, 15, 26, 0.78)",
+            border: "1px solid rgba(244, 241, 234, 0.16)",
+            borderRadius: 10,
+            padding: "10px 24px",
+            display: "inline-flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: "8px 20px",
+            textAlign: "center",
+            boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
+          }}
+        >
+          {slice.map((w, idx) => {
+            const isCurrent = groupStart + idx === activeIdx;
+            return (
+              <span
+                key={`${groupStart + idx}-${w.word}`}
+                style={{
+                  fontFamily: FONTS.condensed,
+                  fontSize: 56,
+                  fontWeight: 700,
+                  letterSpacing: 0.8,
+                  textTransform: "uppercase",
+                  textAlign: "center",
+                  color: isCurrent ? "#E6C17A" : EDITORIAL.boneWhite,
+                  textShadow: "0 3px 12px rgba(0,0,0,0.92)",
+                  transform: isCurrent ? "scale(1.04)" : "scale(1)",
+                }}
+              >
+                {w.word}
+              </span>
+            );
+          })}
+        </div>
       </div>
     );
   }

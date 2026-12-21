@@ -25,6 +25,8 @@ export type CameraMotionPreset =
   | "rise-up"
   | "tension-push";
 
+export type LightingMode = "daylight" | "balanced" | "moody";
+
 export type CinemaMediaPlateProps = {
   /** Path relative to public/, e.g. "media/ep01/shot01_abyss_cable.png" */
   imageSrc: string;
@@ -33,6 +35,8 @@ export type CinemaMediaPlateProps = {
   preset?: CameraMotionPreset;
   /** Slight dark cinematic scrim over plate so editorial typography pops cleanly (0..0.75) */
   darken?: number;
+  /** v8.2 lighting balance preset: 'daylight' (bright luminous), 'balanced' (vivid editorial), 'moody' (legacy deep obsidian) */
+  lightingMode?: LightingMode;
   /** Subtle atmospheric volumetric spotlight beam sweeping across frame */
   lightBeam?: "cyan" | "amber" | "crimson" | "bone" | "brass" | "none";
   /** Floating 2-layer abyssal marine snow / ambient dust particles */
@@ -113,7 +117,8 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
   imageSrc,
   videoSrc,
   preset = "dolly-in",
-  darken = 0.24,
+  darken,
+  lightingMode = "moody",
   lightBeam = "cyan",
   particles = true,
   filmGrain = true,
@@ -195,8 +200,18 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
   // 12fps subtle film grain cadence
   const grainSeed = Math.floor(frame / 3) % 12;
 
+  // v8.2 daylight-balanced scrim presets (keeps skies, concrete, cleanrooms & steel vivid instead of dark mud!)
+  const effDarken = darken ?? (lightingMode === "daylight" ? 0.08 : lightingMode === "balanced" ? 0.16 : 0.24);
+  const radialAlpha = lightingMode === "daylight" ? 0.20 : lightingMode === "balanced" ? 0.34 : 0.72;
+  const topGradAlpha = lightingMode === "daylight" ? 0.14 : lightingMode === "balanced" ? 0.22 : 0.50;
+  const botGradAlpha = lightingMode === "daylight" ? 0.56 : lightingMode === "balanced" ? 0.68 : 0.88;
+  const leftScrimGrad =
+    lightingMode === "moody"
+      ? "linear-gradient(90deg, rgba(6, 10, 18, 0.84) 0%, rgba(6, 10, 18, 0.44) 48%, rgba(6, 10, 18, 0.08) 100%)"
+      : "linear-gradient(90deg, rgba(8, 16, 30, 0.66) 0%, rgba(8, 16, 30, 0.28) 40%, rgba(8, 16, 30, 0.0) 72%)";
+
   return (
-    <AbsoluteFill style={{ backgroundColor: "#040812", overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: lightingMode === "daylight" ? "#162436" : "#040812", overflow: "hidden" }}>
       <div
         style={{
           position: "absolute",
@@ -212,8 +227,12 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
             muted
             loop
             style={{
+              position: "absolute",
+              inset: 0,
               width: "100%",
               height: "100%",
+              minWidth: "100%",
+              minHeight: "100%",
               objectFit: "cover",
               objectPosition,
             }}
@@ -222,8 +241,12 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
           <Img
             src={staticFile(imageSrc)}
             style={{
+              position: "absolute",
+              inset: 0,
               width: "100%",
               height: "100%",
+              minWidth: "100%",
+              minHeight: "100%",
               objectFit: "cover",
               objectPosition,
             }}
@@ -250,12 +273,10 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
           position: "absolute",
           inset: 0,
           backgroundImage: [
-            `linear-gradient(rgba(5, 10, 20, ${darken}), rgba(5, 10, 20, ${darken}))`,
-            ...(leftScrim
-              ? ["linear-gradient(90deg, rgba(6, 10, 18, 0.84) 0%, rgba(6, 10, 18, 0.44) 48%, rgba(6, 10, 18, 0.08) 100%)"]
-              : []),
-            `radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(3, 7, 15, 0.72) 100%)`,
-            `linear-gradient(180deg, rgba(4, 9, 18, 0.50) 0%, transparent 20%, transparent 72%, rgba(4, 9, 18, 0.88) 100%)`,
+            `linear-gradient(rgba(8, 15, 28, ${effDarken}), rgba(8, 15, 28, ${effDarken}))`,
+            ...(leftScrim ? [leftScrimGrad] : []),
+            `radial-gradient(ellipse at 50% 45%, transparent 48%, rgba(5, 10, 20, ${radialAlpha}) 100%)`,
+            `linear-gradient(180deg, rgba(6, 12, 24, ${topGradAlpha}) 0%, transparent 18%, transparent 76%, rgba(6, 12, 24, ${botGradAlpha}) 100%)`,
           ].join(", "),
           pointerEvents: "none",
         }}

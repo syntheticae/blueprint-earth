@@ -107,3 +107,21 @@ test("v8 findWordFrame and computeMicroSfxFrames schedule word-synced and 4s mic
     assert.ok(cue.volume > 0 && cue.volume <= 0.5);
   }
 });
+
+test("v8.2 findWordFrame matches multi-word phrases and respects maxSec window", () => {
+  const words = [
+    { word: "At", startSec: 1.0, endSec: 1.2 },
+    { word: "six", startSec: 1.2, endSec: 1.5 },
+    { word: "hundred", startSec: 1.5, endSec: 2.0 },
+    { word: "kilometers", startSec: 2.0, endSec: 2.6 },
+    { word: "later,", startSec: 12.0, endSec: 12.5 },
+    { word: "exact", startSec: 12.5, endSec: 13.0 },
+    { word: "zero", startSec: 13.0, endSec: 13.5 },
+  ];
+  // Multi-word phrase match relative to beatStartSec=1.0 -> 1.2 - 1.0 = 0.2s = 6f
+  assert.equal(findWordFrame(words, "six hundred", 1.0, 30, 99, 10.0), 6);
+  // Phrase past maxSec returns fallback instead of stealing later beat timestamp
+  assert.equal(findWordFrame(words, "exact zero", 1.0, 30, 77, 10.0), 77);
+  // Phrase inside beat window [11.0, 15.0] matches cleanly -> (12.5 - 11.0) * 30 = 45f
+  assert.equal(findWordFrame(words, "exact zero", 11.0, 30, 77, 15.0), 45);
+});
