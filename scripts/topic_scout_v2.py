@@ -97,6 +97,7 @@ DISTINCTIVE_ENTITIES = {
     "lunar", "shackleton", "regolith", "kilopower", "cislunar",
     "turbofan", "ge9x", "cmsx-4", "superalloy", "trent", "blade-off",
     "canakkale", "akashi", "kaikyo", "tacoma", "flutter", "suspension", "messina", "catenary", "dardanelles",
+    "maglev", "shinkansen", "scmaglev", "superconducting", "null-flux", "chuo", "levitation", "duckbill",
 }
 
 

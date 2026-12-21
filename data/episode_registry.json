@@ -195,6 +195,23 @@
         "11x Zero-Upscale Multi-Source 4K/NASA-Langley PD B-Roll (39.28 MB <= 45 MB, 10x Pixabay 4K + 1x text-free Wikimedia/NASA Langley 14x22 Wind Tunnel 1080p, 11/11 seamlessLoop, 0 strobeFlashes, vertical_crop_qa.jpg verified)"
       ],
       "completedUtc": "2026-12-20T18:10:00Z"
+    },
+    {
+      "id": "ep13",
+      "title": "How 600 km/h Maglev Trains Float Without Touching the Track — The Impossible Physics of Superconducting Rail",
+      "status": "completed",
+      "pipelineVersion": "v8.2",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "signatureTechniques": [
+        "v8.2 BlueprintUnfoldStage Daylight Cold Open (603 km/h Yamanashi L0 Series Maglev, completing 2nd full 5-archetype cycle, 0x TiltShiftNewspaperSpread, Frame-0 Spread 62.2/76.8/74.5)",
+        "v8.2 Daylight-Balanced Anti-Murk Engine (lightingMode='daylight'|'balanced', avgMeanLuma=125.61 >= 65, 0 murky tiles, vivid --grade balanced 4K B-roll, localized frosted Navy/Paper panels)",
+        "v8.2 Exact Acoustic VO-to-Text Sync (8/8 units aligned via local faster-whisper 16kHz float32 NumPy loader bypassing PyAV, 0 weighted fallback, maxInternalSilenceSec 0.66s-1.02s, zero-lag DocumentarySubtitles + multi-word beat-windowed findWordFrame)",
+        "v8.2 Hard <7.5s Multi-Angle Editing Kit (MultiAngleShotDirector + clampShotStarts enforcing 16:9 3.17s-6.27s & 9:16 3.43s-4.20s across all 38 beats, full-bleed SplitScreenEvidence, KineticMatchCutCard, VisualMetaphorStage Phase-2 camera punch, DepthLayeredHero vertical axis symmetry)",
+        "4 Bespoke Canonical-ViewBox Animated Physics Simulators (CryoSuperconductorLoopSim -269C 0.000 Ohm vs 1,085C copper melt, NullFluxLevitationSim passive Figure-8 Faraday+Lenz self-centering 10 cm gap, LinearSyncMotorSim strictly alternating N/S/N/S wave + 150 km/h retractable wheel liftoff, TunnelSonicBoomSim 1,225 km/h Mach 1.0 piston boom vs 15m duckbill + perforated concrete hood <70 dB)",
+        "11x Zero-Upscale 4K Daylight Seamless-Loop B-Roll (41.6 MB <= 44.5 MB, 6/11 preserved at native CRF 18, 11/11 seamlessLoop, 0 strobeFlashes, meanLuma 91.8-196.6) + 15x 1080p daylight plates + 8x zero-halo studio cutouts",
+        "Bespoke 3-Color Daylight Mount Fuji Thumbnail (ZERO WHEELS • ZERO TRACK POWER / FLOATING AT 600 KM/H + 10 CM AIR GAP hover caliper, 100% clear of 320px 8:19 YouTube pill)"
+      ],
+      "completedUtc": "2026-12-21T15:52:00Z"
     }
   ]
 }
