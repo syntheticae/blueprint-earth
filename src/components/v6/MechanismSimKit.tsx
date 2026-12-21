@@ -2039,4 +2039,600 @@ export const LinearSyncMotorSim: React.FC<{
   );
 };
 
+/**
+ * v8.3 MillimeterWaveWaveguideSim: 1-Megawatt 170 GHz Fusion Gyrotron Millimeter-Wave Drilling Simulator.
+ * Supports BOTH canonical 16:9 (`1120x460`) and native stacked `vertical` (`820x580`) mobile layouts
+ * so 9:16 viewers see 2x larger crisp engineering telemetry without squinting or clipping.
+ */
+export const MillimeterWaveWaveguideSim: React.FC<{
+  width?: number;
+  height?: number;
+  vertical?: boolean;
+  mode?: "wavelength" | "sublimation";
+  accentColor?: string;
+}> = ({ width = 1120, height = 460, vertical = false, mode = "sublimation", accentColor = EDITORIAL.oxidizedBrass }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const p = interpolate(frame, [0, Math.max(48, durationInFrames - 10)], [0, 1], CLAMP);
+  const drillDepthKm = (4.0 + p * 16.0).toFixed(1);
+  const rockTempC = Math.round(1450 + Math.sin(frame * 0.22) * 180 + p * 1250);
+
+  if (vertical) {
+    const vbW = 820;
+    const vbH = 580;
+    const shaftCx = 250;
+    const rockFaceY = Math.round(335 + p * 75);
+    return (
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${vbW} ${vbH}`}
+        preserveAspectRatio="xMidYMid meet"
+        style={{ display: "block", width: "100%", height: "auto", maxHeight: "100%" }}
+      >
+        <rect x={8} y={8} width={vbW - 16} height={vbH - 16} fill="rgba(10, 22, 38, 0.95)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.6} />
+        <text x={28} y={40} fill={accentColor} fontFamily={FONTS.mono} fontSize={16} fontWeight={700} letterSpacing={1.4}>
+          1 MW GYROTRON • 170 GHZ NON-CONTACT BEAM
+        </text>
+
+        {/* TOP VISUAL STAGE: Vertical Gyrotron -> Corrugated Waveguide -> Granite Vaporization */}
+        {/* Granite strata background */}
+        <rect x={36} y={136} width={428} height={310} fill="rgba(200,155,84,0.10)" stroke="rgba(244,241,234,0.24)" strokeWidth={1.6} />
+        <text x={52} y={168} fill="rgba(244,241,234,0.68)" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          BASEMENT
+        </text>
+        <text x={52} y={188} fill="rgba(244,241,234,0.68)" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          GRANITE
+        </text>
+        <text x={332} y={168} fill="rgba(244,241,234,0.68)" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          500°C
+        </text>
+        <text x={332} y={188} fill="rgba(244,241,234,0.68)" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          CRUST
+        </text>
+        {/* Vitrified glass borehole wall */}
+        <rect x={shaftCx - 58} y={136} width={116} height={rockFaceY - 136} fill="#0B172A" stroke="#38BDF8" strokeWidth={3.5} />
+        {/* Surface Gyrotron Tube */}
+        <rect x={shaftCx - 110} y={58} width={220} height={68} rx={6} fill={EDITORIAL.blueprintNavy} stroke={accentColor} strokeWidth={2.8} />
+        <text x={shaftCx} y={88} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={24} fontWeight={700}>
+          1 MW GYROTRON
+        </text>
+        <text x={shaftCx} y={110} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700}>
+          170 GHZ • NO DRILL BIT
+        </text>
+
+        {/* Hollow Corrugated Waveguide Pipe */}
+        <rect x={shaftCx - 22} y={126} width={44} height={rockFaceY - 156} fill="rgba(244,241,234,0.12)" stroke="rgba(244,241,234,0.62)" strokeWidth={2} />
+        {/* Pulsing Millimeter-Wave Beam */}
+        <line
+          x1={shaftCx}
+          y1={126}
+          x2={shaftCx}
+          y2={rockFaceY}
+          stroke={EDITORIAL.signalCrimson}
+          strokeWidth={11}
+          strokeOpacity={0.34}
+        />
+        <line
+          x1={shaftCx}
+          y1={126}
+          x2={shaftCx}
+          y2={rockFaceY}
+          stroke="#FDE68A"
+          strokeWidth={4.5}
+          strokeDasharray="16 10"
+          strokeDashoffset={-frame * 5.2}
+        />
+
+        {/* Vaporized Granite Plasma Crater */}
+        <ellipse cx={shaftCx} cy={rockFaceY + 6} rx={52} ry={16} fill="rgba(200,30,30,0.68)" stroke="#FDE68A" strokeWidth={2.5} />
+        {/* Upward Purge Gas Ash Plumes along Annulus */}
+        {[-38, 38].map((dx, i) => (
+          <line
+            key={i}
+            x1={shaftCx + dx}
+            y1={rockFaceY - 12}
+            x2={shaftCx + dx}
+            y2={148}
+            stroke="#38BDF8"
+            strokeWidth={3}
+            strokeDasharray="10 10"
+            strokeDashoffset={frame * 3.8}
+          />
+        ))}
+        <text x={shaftCx} y={428} textAnchor="middle" fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={14} fontWeight={700}>
+          VAPORIZATION ZONE: {rockTempC.toLocaleString("en-US")}°C
+        </text>
+
+        {/* RIGHT SIDE STACKED TELEMETRY (Large Mobile Readouts!) */}
+        <g transform="translate(490, 58)">
+          <rect x={0} y={0} width={302} height={388} fill="rgba(14,42,77,0.82)" stroke="rgba(244,241,234,0.24)" strokeWidth={1.6} />
+          <text x={20} y={36} fill={accentColor} fontFamily={FONTS.mono} fontSize={14} fontWeight={700} letterSpacing={1.4}>
+            BEAM TELEMETRY
+          </text>
+          <line x1={20} y1={52} x2={282} y2={52} stroke="rgba(244,241,234,0.2)" />
+          <text x={20} y={96} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={44} fontWeight={700}>
+            {drillDepthKm} KM
+          </text>
+          <text x={20} y={120} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+            TARGET DEPTH: 20.0 KM
+          </text>
+          <text x={20} y={176} fill="#38BDF8" fontFamily={FONTS.condensed} fontSize={40} fontWeight={700}>
+            0 BITS WORN
+          </text>
+          <text x={20} y={200} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+            ZERO MECHANICAL CONTACT
+          </text>
+          <line x1={20} y1={226} x2={282} y2={226} stroke="rgba(244,241,234,0.2)" />
+          <text x={20} y={266} fill={accentColor} fontFamily={FONTS.condensed} fontSize={32} fontWeight={700}>
+            DUST-IMMUNE WAVE
+          </text>
+          <text x={20} y={294} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={13}>
+            λ = 1.8 MM PENETRATES
+          </text>
+          <text x={20} y={316} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={13}>
+            ROCK VAPOR PLUMES
+          </text>
+          <text x={20} y={360} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={13.5} fontWeight={700}>
+            N₂ PURGE LIFTS ASH ↑
+          </text>
+        </g>
+
+        {/* BOTTOM FULL-WIDTH SUMMARY BAR */}
+        <rect x={28} y={468} width={vbW - 56} height={82} fill="rgba(14,42,77,0.9)" stroke={accentColor} strokeWidth={1.6} />
+        <text x={vbW / 2} y={504} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={30} fontWeight={700}>
+          FUSION PLASMA HEATER → GRANITE VAPORIZER
+        </text>
+        <text x={vbW / 2} y={532} textAnchor="middle" fill="#38BDF8" fontFamily={FONTS.mono} fontSize={14} fontWeight={700}>
+          CORRUGATED WAVEGUIDE + SELF-VITRIFIED GLASS SHAFT
+        </text>
+      </svg>
+    );
+  }
+
+  // Distinct 16:9 Wavelength Comparison mode: 1 micron Optical Laser (Blocked by Dust) vs 1.8 mm 170 GHz Wave (Penetrates!)
+  if (mode === "wavelength") {
+    const vbW = 1120;
+    const vbH = 460;
+    const dustX = 520;
+    return (
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${vbW} ${vbH}`}
+        preserveAspectRatio="xMidYMid meet"
+        style={{ display: "block", width: "100%", height: "auto", maxHeight: "100%" }}
+      >
+        <rect x={10} y={10} width={vbW - 20} height={vbH - 20} fill="rgba(10, 22, 38, 0.95)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.5} />
+        <text x={28} y={40} fill={accentColor} fontFamily={FONTS.mono} fontSize={13.5} fontWeight={700} letterSpacing={1.5}>
+          WAVELENGTH PENETRATION TEST • 1 MICRON LASER VS 1.8 MM MILLIMETER WAVE
+        </text>
+
+        {/* TOP LANE: Optical Laser Blocked & Scattered by Vaporized Rock Dust */}
+        <rect x={28} y={62} width={1064} height={164} rx={6} fill="rgba(24,10,14,0.72)" stroke="rgba(200,30,30,0.55)" strokeWidth={1.8} />
+        <text x={48} y={92} fill="#FCA5A5" fontFamily={FONTS.condensed} fontSize={26} fontWeight={700}>
+          INDUSTRIAL OPTICAL LASER (λ = 0.001 MM) — BLOCKED BY PLASMA DUST
+        </text>
+        <rect x={48} y={114} width={140} height={86} rx={4} fill="#1E293B" stroke="#FCA5A5" strokeWidth={1.8} />
+        <text x={118} y={162} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700}>
+          OPTICAL LASER
+        </text>
+        <line x1={188} y1={157} x2={dustX - 18} y2={157} stroke={EDITORIAL.signalCrimson} strokeWidth={5} strokeDasharray="10 6" strokeDashoffset={-frame * 5} />
+        {/* Dust cloud wall scattering laser rays */}
+        <ellipse cx={dustX} cy={157} rx={52} ry={58} fill="rgba(148,163,184,0.34)" stroke="rgba(244,241,234,0.45)" strokeDasharray="6 4" />
+        <text x={dustX} y={162} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+          ROCK DUST
+        </text>
+        {/* Scattered dead rays */}
+        {[-38, -18, 22, 42].map((dy, idx) => (
+          <line key={idx} x1={dustX - 18} y1={157} x2={dustX - 74} y2={157 + dy} stroke={EDITORIAL.signalCrimson} strokeWidth={2.5} strokeDasharray="5 5" opacity={0.8} />
+        ))}
+        <rect x={636} y={112} width={430} height={90} rx={4} fill="rgba(200,30,30,0.16)" stroke="rgba(200,30,30,0.5)" />
+        <text x={656} y={146} fill="#FCA5A5" fontFamily={FONTS.condensed} fontSize={30} fontWeight={700}>
+          0% BEAM REACHES GRANITE
+        </text>
+        <text x={656} y={176} fill="rgba(244,241,234,0.82)" fontFamily={FONTS.mono} fontSize={12.5}>
+          MICROSCOPIC PHOTONS BOUNCE OFF VAPOR ASH
+        </text>
+
+        {/* BOTTOM LANE: 170 GHz Millimeter Wave Piercing Effortlessly Through Dust */}
+        <rect x={28} y={246} width={1064} height={184} rx={6} fill="rgba(14,42,77,0.84)" stroke={accentColor} strokeWidth={2} />
+        <text x={48} y={278} fill={accentColor} fontFamily={FONTS.condensed} fontSize={26} fontWeight={700}>
+          170 GHZ GYROTRON BEAM (λ = 1.8 MM • 1,000× WIDER) — PASSES STRAIGHT THROUGH
+        </text>
+        <rect x={48} y={302} width={140} height={102} rx={4} fill={EDITORIAL.blueprintNavy} stroke={accentColor} strokeWidth={2} />
+        <text x={118} y={348} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={23} fontWeight={700}>
+          1 MW BEAM
+        </text>
+        <text x={118} y={372} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+          170 GHZ
+        </text>
+        {/* Dust cloud penetrated cleanly by wide sine wave */}
+        <ellipse cx={dustX} cy={353} rx={52} ry={58} fill="rgba(148,163,184,0.24)" stroke="rgba(56,189,248,0.45)" strokeDasharray="6 4" />
+        <path
+          d={`M 188 353 ${Array.from({ length: 24 }, (_, idx) => {
+            const x = 188 + idx * 23;
+            const y = 353 + Math.sin(idx * 0.9 - frame * 0.45) * 18;
+            return `L ${x} ${y.toFixed(1)}`;
+          }).join(" ")}`}
+          fill="none"
+          stroke="#FDE68A"
+          strokeWidth={4.5}
+        />
+        {/* Granite target face glowing on right */}
+        <rect x={732} y={298} width={334} height={110} rx={4} fill="rgba(10,22,40,0.84)" stroke="#38BDF8" strokeWidth={2} />
+        <text x={752} y={334} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={30} fontWeight={700}>
+          &lt; 1% LOSS PER KM
+        </text>
+        <text x={752} y={362} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700}>
+          SUBLIMATES GRANITE AT 2,500°C
+        </text>
+        <text x={752} y={388} fill={accentColor} fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+          CORRUGATED WAVEGUIDE • ZERO SCATTER
+        </text>
+      </svg>
+    );
+  }
+
+  // Canonical 16:9 wide layout (`1120x460`, sublimation mode)
+  const vbW = 1120;
+  const vbH = 460;
+  const rockFaceX = Math.round(545 + p * 145);
+  const beamY = 235;
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${vbW} ${vbH}`}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ display: "block", width: "100%", height: "auto", maxHeight: "100%" }}
+    >
+      <rect x={10} y={10} width={vbW - 20} height={vbH - 20} fill="rgba(10, 22, 38, 0.94)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.5} />
+      <text x={28} y={40} fill={accentColor} fontFamily={FONTS.mono} fontSize={13.5} fontWeight={700} letterSpacing={1.5}>
+        1 MW GYROTRON MILLIMETER-WAVE DRILLING • 95–170 GHZ NON-CONTACT ROCK VAPORIZATION
+      </text>
+
+      {/* Surface Gyrotron Vacuum Cavity (Left) */}
+      <rect x={30} y={145} width={186} height={180} rx={6} fill={EDITORIAL.blueprintNavy} stroke={accentColor} strokeWidth={2.6} />
+      <text x={123} y={180} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={26} fontWeight={700}>
+        1 MW GYROTRON
+      </text>
+      <text x={123} y={204} textAnchor="middle" fill="#38BDF8" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        SUPERCONDUCTING COIL
+      </text>
+      {/* Helical electron beam icon */}
+      <path
+        d={`M 54 ${beamY} Q 80 ${beamY - 26} 104 ${beamY} T 154 ${beamY} T 196 ${beamY}`}
+        fill="none"
+        stroke="#38BDF8"
+        strokeWidth={3.2}
+        strokeDasharray="10 6"
+        strokeDashoffset={-frame * 3.5}
+      />
+      <text x={123} y={300} textAnchor="middle" fill={accentColor} fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        170 GHZ • λ = 1.8 MM
+      </text>
+
+      {/* Deep Crustal Granite Block */}
+      <rect x={250} y={84} width={492} height={302} fill="rgba(200,155,84,0.10)" stroke="rgba(244,241,234,0.28)" strokeWidth={1.8} />
+      <text x={726} y={110} textAnchor="end" fill="rgba(244,241,234,0.68)" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        BASEMENT GRANITE (500°C)
+      </text>
+
+      {/* Borehole Shaft Lined with Vitrified Glass */}
+      <rect x={250} y={beamY - 62} width={rockFaceX - 250} height={124} fill="#081322" stroke="#38BDF8" strokeWidth={3.5} />
+      <text x={266} y={beamY - 72} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+        VITRIFIED GLASS WALL (SELF-CASED)
+      </text>
+
+      {/* Hollow Corrugated Waveguide Pipe */}
+      <rect x={216} y={beamY - 22} width={rockFaceX - 246} height={44} fill="rgba(244,241,234,0.12)" stroke="rgba(244,241,234,0.62)" strokeWidth={2} />
+      {/* Millimeter-Wave Beam */}
+      <line x1={216} y1={beamY} x2={rockFaceX} y2={beamY} stroke={EDITORIAL.signalCrimson} strokeWidth={12} strokeOpacity={0.38} />
+      <line
+        x1={216}
+        y1={beamY}
+        x2={rockFaceX}
+        y2={beamY}
+        stroke="#FDE68A"
+        strokeWidth={4.5}
+        strokeDasharray="18 10"
+        strokeDashoffset={-frame * 5.6}
+      />
+
+      {/* Plasma Vaporization Front */}
+      <ellipse cx={rockFaceX + 4} cy={beamY} rx={18} ry={56} fill="rgba(200,30,30,0.72)" stroke="#FDE68A" strokeWidth={2.5} />
+
+      {/* Pressurized Purge Gas Sweeping Vaporized Rock Ash Back Out */}
+      {[-42, 42].map((dy, i) => (
+        <line
+          key={i}
+          x1={rockFaceX - 18}
+          y1={beamY + dy}
+          x2={258}
+          y2={beamY + dy}
+          stroke="#38BDF8"
+          strokeWidth={2.8}
+          strokeDasharray="10 10"
+          strokeDashoffset={-frame * 4.2}
+        />
+      ))}
+      <text x={266} y={beamY + 82} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={11} fontWeight={700}>
+        ← PRESSURIZED N₂/Ar PURGE GAS EVACUATES ROCK VAPOR
+      </text>
+
+      {/* Right Engineering Telemetry Panel */}
+      <g transform="translate(766, 72)">
+        <rect x={0} y={0} width={324} height={334} fill="rgba(14,42,77,0.82)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.5} />
+        <text x={20} y={32} fill={accentColor} fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700} letterSpacing={1.4}>
+          GYROTRON BORE TELEMETRY
+        </text>
+        <line x1={20} y1={46} x2={304} y2={46} stroke="rgba(244,241,234,0.2)" />
+        <text x={20} y={80} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          DEPTH REACHED: {drillDepthKm} KM
+        </text>
+        <text x={20} y={110} fill={EDITORIAL.crimsonText} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          ROCK FACE: {rockTempC.toLocaleString("en-US")}°C
+        </text>
+        <text x={20} y={140} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          WAVEGUIDE LOSS: &lt; 1% / KM
+        </text>
+        <text x={20} y={170} fill={accentColor} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          MECHANICAL BIT WEAR: 0.0 MM
+        </text>
+        <line x1={20} y1={194} x2={304} y2={194} stroke="rgba(244,241,234,0.2)" />
+        <text x={20} y={230} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={27} fontWeight={700}>
+          BEATS LASERS IN DUST
+        </text>
+        <text x={20} y={256} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={11.5}>
+          1.8 MM WAVELENGTH PUNCHES
+        </text>
+        <text x={20} y={276} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={11.5}>
+          STRAIGHT THROUGH VAPOR ASH
+        </text>
+        <text x={20} y={310} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+          ZERO PIPE TRIPS • 20 KM TARGET
+        </text>
+      </g>
+
+      <text x={28} y={vbH - 22} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        REPURPOSED FUSION TOKAMAK HEATING HARDWARE • ZERO MOVING PARTS DOWNHOLE
+      </text>
+    </svg>
+  );
+};
+
+/**
+ * v8.3 SupercriticalEnthalpySim: Animated Water Phase Diagram crossing Critical Point (374°C / 221 bar)
+ * into Supercritical Fluid (500°C / 400 bar) with live 10x single-well megawatt power-density jump.
+ * Supports BOTH canonical 16:9 (`1120x460`) and native stacked `vertical` (`820x580`) mobile layouts.
+ */
+export const SupercriticalEnthalpySim: React.FC<{
+  width?: number;
+  height?: number;
+  vertical?: boolean;
+  mode?: "phase_shift" | "output_jump";
+  accentColor?: string;
+}> = ({ width = 1120, height = 460, vertical = false, mode = "phase_shift", accentColor = EDITORIAL.oxidizedBrass }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const p = interpolate(frame, [0, Math.max(52, durationInFrames - 10)], [0, 1], CLAMP);
+
+  const tempC = Math.round(mode === "output_jump" ? 360 + p * 140 : 180 + p * 320); // 180->500 or 360->500°C
+  const pressBar = Math.round(mode === "output_jump" ? 210 + p * 190 : 30 + p * 370);
+  const isSupercritical = tempC >= 374 && pressBar >= 221;
+  const mwPerWell = isSupercritical ? Math.round(mode === "output_jump" ? 18 + p * 32 : 5 + interpolate(p, [0.58, 1], [0, 45], CLAMP)) : 4;
+
+  if (vertical) {
+    const vbW = 820;
+    const vbH = 580;
+    const gx = 72;
+    const gy = 84;
+    const gw = 696;
+    const gh = 228;
+    const critX = gx + gw * 0.62;
+    const critY = gy + gh * 0.48;
+    const dotX = gx + 60 + p * (gw - 120);
+    const dotY = gy + gh - 34 - p * (gh - 72);
+    return (
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${vbW} ${vbH}`}
+        preserveAspectRatio="xMidYMid meet"
+        style={{ display: "block", width: "100%", height: "auto", maxHeight: "100%" }}
+      >
+        <rect x={8} y={8} width={vbW - 16} height={vbH - 16} fill="rgba(10, 22, 38, 0.95)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.6} />
+        <text x={28} y={42} fill={isSupercritical ? accentColor : "#38BDF8"} fontFamily={FONTS.mono} fontSize={16} fontWeight={700} letterSpacing={1.4}>
+          {isSupercritical
+            ? "SUPERCRITICAL THRESHOLD CROSSED → 10× ENERGY DENSITY"
+            : "HEATING DEEP WATER TOWARD 374°C / 221 BAR CRITICAL POINT"}
+        </text>
+
+        {/* TOP: Large P-T Phase Diagram */}
+        <rect x={gx} y={gy} width={gw} height={gh} fill="rgba(14,42,77,0.52)" stroke="rgba(244,241,234,0.34)" strokeWidth={1.8} />
+        {/* Supercritical Zone Box (Upper-Right) */}
+        <rect
+          x={critX}
+          y={gy}
+          width={gx + gw - critX}
+          height={critY - gy}
+          fill={isSupercritical ? "rgba(200,155,84,0.28)" : "rgba(200,155,84,0.12)"}
+          stroke={accentColor}
+          strokeWidth={2}
+          strokeDasharray="8 6"
+        />
+        <text x={critX + (gx + gw - critX) / 2} y={gy + 34} textAnchor="middle" fill={accentColor} fontFamily={FONTS.condensed} fontSize={26} fontWeight={700}>
+          SUPERCRITICAL FLUID
+        </text>
+        <text x={critX + (gx + gw - critX) / 2} y={gy + 58} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          &gt; 374°C • &gt; 221 BAR
+        </text>
+
+        {/* Liquid / Steam boundary curve terminating at Critical Point */}
+        <path d={`M ${gx + 26} ${gy + gh - 18} Q ${gx + gw * 0.36} ${gy + gh * 0.78} ${critX} ${critY}`} fill="none" stroke="#38BDF8" strokeWidth={3.5} />
+        <circle cx={critX} cy={critY} r={8} fill={accentColor} stroke={EDITORIAL.boneWhite} strokeWidth={2.5} />
+        <text x={gx + 96} y={gy + 52} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={14} fontWeight={700}>
+          LIQUID WATER
+        </text>
+        <text x={gx + 210} y={gy + gh - 24} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={14} fontWeight={700}>
+          CONVENTIONAL STEAM
+        </text>
+
+        {/* Live Animated Operating State Marker */}
+        <circle cx={dotX} cy={dotY} r={13} fill={isSupercritical ? EDITORIAL.signalCrimson : "#38BDF8"} stroke={EDITORIAL.boneWhite} strokeWidth={3} />
+        <text x={gx + gw / 2} y={gy + gh + 28} textAnchor="middle" fill="rgba(244,241,234,0.76)" fontFamily={FONTS.mono} fontSize={13.5} fontWeight={700}>
+          TEMPERATURE ({tempC}°C)  •  PRESSURE ({pressBar} BAR)
+        </text>
+
+        {/* BOTTOM: Stacked Single-Well Power Output Comparison (Massive Mobile Font!) */}
+        <g transform="translate(36, 368)">
+          <rect x={0} y={0} width={748} height={180} fill="rgba(14,42,77,0.82)" stroke="rgba(244,241,234,0.24)" strokeWidth={1.6} />
+          <text x={24} y={36} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={14} fontWeight={700}>
+            SHALLOW GEOTHERMAL (200°C): 4 MW / WELL
+          </text>
+          <rect x={24} y={48} width={68} height={24} fill="#38BDF8" />
+
+          <text x={24} y={110} fill={accentColor} fontFamily={FONTS.mono} fontSize={15} fontWeight={700}>
+            20 KM SUPERCRITICAL WELL ({tempC}°C): {mwPerWell} MW / WELL
+          </text>
+          <rect
+            x={24}
+            y={124}
+            width={Math.max(68, Math.round((mwPerWell / 50) * 692))}
+            height={32}
+            fill={isSupercritical ? accentColor : "#38BDF8"}
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  // Canonical 16:9 wide layout (`1120x460`)
+  const vbW = 1120;
+  const vbH = 460;
+  const gx = 78;
+  const gy = 78;
+  const gw = 560;
+  const gh = 310;
+  const critX = gx + gw * 0.62;
+  const critY = gy + gh * 0.48;
+  const dotX = gx + 54 + p * (gw - 108);
+  const dotY = gy + gh - 34 - p * (gh - 82);
+
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${vbW} ${vbH}`}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ display: "block", width: "100%", height: "auto", maxHeight: "100%" }}
+    >
+      <rect x={10} y={10} width={vbW - 20} height={vbH - 20} fill="rgba(10, 22, 38, 0.94)" stroke="rgba(244,241,234,0.22)" strokeWidth={1.5} />
+      <text x={28} y={40} fill={isSupercritical ? accentColor : "#38BDF8"} fontFamily={FONTS.mono} fontSize={13.5} fontWeight={700} letterSpacing={1.5}>
+        {isSupercritical
+          ? "SUPERCRITICAL FLUID PHASE (500°C / 400 BAR) → 10× ENTHALPY PER KILOGRAM"
+          : "PRESSURIZED WATER PHASE DIAGRAM → APPROACHING 374°C / 221 BAR CRITICAL POINT"}
+      </text>
+
+      {/* LEFT: Pressure-Temperature Phase Diagram */}
+      <rect x={gx} y={gy} width={gw} height={gh} fill="rgba(14,42,77,0.48)" stroke="rgba(244,241,234,0.34)" strokeWidth={1.8} />
+      <rect
+        x={critX}
+        y={gy}
+        width={gx + gw - critX}
+        height={critY - gy}
+        fill={isSupercritical ? "rgba(200,155,84,0.28)" : "rgba(200,155,84,0.12)"}
+        stroke={accentColor}
+        strokeWidth={2}
+        strokeDasharray="8 6"
+      />
+      <text x={critX + (gx + gw - critX) / 2} y={gy + 34} textAnchor="middle" fill={accentColor} fontFamily={FONTS.condensed} fontSize={19.5} fontWeight={700}>
+        SUPERCRITICAL ZONE
+      </text>
+      <text x={critX + (gx + gw - critX) / 2} y={gy + 56} textAnchor="middle" fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        &gt; 374°C • &gt; 221 BAR
+      </text>
+
+      <path d={`M ${gx + 22} ${gy + gh - 20} Q ${gx + gw * 0.36} ${gy + gh * 0.78} ${critX} ${critY}`} fill="none" stroke="#38BDF8" strokeWidth={3.5} />
+      <circle cx={critX} cy={critY} r={8} fill={accentColor} stroke={EDITORIAL.boneWhite} strokeWidth={2.5} />
+      <text x={gx + 82} y={gy + 66} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+        LIQUID WATER
+      </text>
+      <text x={gx + 220} y={gy + gh - 26} fill="rgba(244,241,234,0.72)" fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+        ORDINARY STEAM (WET)
+      </text>
+
+      {/* Operating State Trajectory + Live Marker */}
+      <line x1={gx + 54} y1={gy + gh - 34} x2={dotX} y2={dotY} stroke={accentColor} strokeWidth={2.5} strokeDasharray="6 5" />
+      <circle cx={dotX} cy={dotY} r={12} fill={isSupercritical ? EDITORIAL.signalCrimson : "#38BDF8"} stroke={EDITORIAL.boneWhite} strokeWidth={3} />
+
+      <text x={gx + gw / 2} y={gy + gh + 28} textAnchor="middle" fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+        TEMPERATURE (°C) →
+      </text>
+      <text
+        x={38}
+        y={gy + gh / 2}
+        textAnchor="middle"
+        fill="rgba(244,241,234,0.78)"
+        fontFamily={FONTS.mono}
+        fontSize={12}
+        fontWeight={700}
+        transform={`rotate(-90 38 ${gy + gh / 2})`}
+      >
+        PRESSURE (BAR) →
+      </text>
+
+      {/* RIGHT: Single-Borehole Turbine Output Comparison */}
+      <g transform="translate(672, 78)">
+        <rect
+          x={0}
+          y={0}
+          width={416}
+          height={310}
+          fill={mode === "output_jump" ? "rgba(14,42,77,0.96)" : "rgba(14,42,77,0.82)"}
+          stroke={mode === "output_jump" ? accentColor : "rgba(244,241,234,0.22)"}
+          strokeWidth={mode === "output_jump" ? 2.6 : 1.5}
+        />
+        <text x={22} y={34} fill={accentColor} fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700} letterSpacing={1.4}>
+          {mode === "output_jump" ? "10× POWER-DENSITY JUMP PER WELL" : "SINGLE-WELL TURBINE OUTPUT"}
+        </text>
+        <line x1={22} y1={48} x2={394} y2={48} stroke="rgba(244,241,234,0.2)" />
+
+        <text x={22} y={84} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={13} fontWeight={700}>
+          FLUID TEMP: {tempC}°C  |  {pressBar} BAR
+        </text>
+        <text x={22} y={114} fill="#38BDF8" fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700}>
+          ENTHALPY: {isSupercritical ? "3,200+ KJ/KG (SUPERCRITICAL)" : "900 KJ/KG (SHALLOW)"}
+        </text>
+
+        <text x={22} y={158} fill="rgba(244,241,234,0.76)" fontFamily={FONTS.mono} fontSize={12} fontWeight={700}>
+          CONVENTIONAL GEOTHERMAL WELL: 4 MW
+        </text>
+        <rect x={22} y={168} width={36} height={22} fill="#38BDF8" />
+
+        <text x={22} y={222} fill={accentColor} fontFamily={FONTS.mono} fontSize={12.5} fontWeight={700}>
+          20 KM SUPERCRITICAL WELL: {mwPerWell} MW
+        </text>
+        <rect
+          x={22}
+          y={234}
+          width={Math.max(36, Math.round((mwPerWell / 50) * 368))}
+          height={28}
+          fill={isSupercritical ? accentColor : "#38BDF8"}
+        />
+
+        <text x={22} y={292} fill={EDITORIAL.boneWhite} fontFamily={FONTS.condensed} fontSize={24} fontWeight={700}>
+          PLUGS INTO RETIRED COAL TURBINES
+        </text>
+      </g>
+
+      <text x={28} y={vbH - 22} fill="rgba(244,241,234,0.78)" fontFamily={FONTS.mono} fontSize={11.5} fontWeight={700}>
+        DENSE AS LIQUID • FLOWS LIKE GAS • 10× POWER PER DRILLED SHAFT
+      </text>
+    </svg>
+  );
+};
+
+
 

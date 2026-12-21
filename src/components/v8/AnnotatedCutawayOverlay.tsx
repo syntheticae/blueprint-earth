@@ -25,6 +25,8 @@ export const AnnotatedCutawayOverlay: React.FC<{
   metricBadge?: string;
   accent?: string;
   vertical?: boolean;
+  /** v8.3: enables taller backdrop box (top 430, height 630) for native stacked vertical 9:16 simulators */
+  tallDiagram?: boolean;
   children: React.ReactNode;
 }> = ({
   imageSrc,
@@ -38,6 +40,7 @@ export const AnnotatedCutawayOverlay: React.FC<{
   metricBadge,
   accent = EDITORIAL.oxidizedBrass,
   vertical = false,
+  tallDiagram = false,
   children,
 }) => {
   const frame = useCurrentFrame();
@@ -65,8 +68,8 @@ export const AnnotatedCutawayOverlay: React.FC<{
             position: "absolute",
             left: vertical ? SAFE_9X16.left - 10 : 84,
             right: vertical ? SAFE_9X16.right - 10 : 84,
-            top: vertical ? 540 : 210,
-            ...(vertical ? { height: 410 } : { bottom: 148 }),
+            top: vertical ? (tallDiagram ? 430 : 540) : 210,
+            ...(vertical ? { height: tallDiagram ? 630 : 410 } : { bottom: 148 }),
             backgroundColor: "rgba(11, 24, 44, 0.90)",
             border: `1.5px solid rgba(244, 241, 234, 0.24)`,
             borderTop: `3.5px solid ${accent}`,

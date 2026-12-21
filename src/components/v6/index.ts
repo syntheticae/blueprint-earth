@@ -21,6 +21,8 @@ export {
   CatenaryTensionLoadSim,
   NullFluxLevitationSim,
   LinearSyncMotorSim,
+  MillimeterWaveWaveguideSim,
+  SupercriticalEnthalpySim,
 } from "./MechanismSimKit";
 export type { StrataLayer } from "./MechanismSimKit";
 

@@ -194,6 +194,39 @@ test("v8.2 advanced editing kit exports MultiAngleShotDirector, SplitScreenEvide
   }
 });
 
+test("v8.3 upgrades CinemaMediaPlate 9:16 auto-cover guard, tallDiagram backdrop, and stacked vertical physics simulators", () => {
+  const rigSrc = fs.readFileSync(path.join(ROOT, "src", "components", "CinemaCameraRig.tsx"), "utf-8");
+  assert.ok(
+    rigSrc.includes("videoAspect?:") && rigSrc.includes("needsLandscapeInPortraitCover"),
+    "v8.3 CinemaMediaPlate must auto-cover landscape clips in 9:16 portrait canvases",
+  );
+
+  const acoSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v8", "AnnotatedCutawayOverlay.tsx"), "utf-8");
+  assert.ok(acoSrc.includes("tallDiagram?: boolean"), "v8.3 AnnotatedCutawayOverlay must support tallDiagram for stacked vertical sims");
+
+  const kitSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "MechanismSimKit.tsx"), "utf-8");
+  const idxV6 = fs.readFileSync(path.join(ROOT, "src", "components", "v6", "index.ts"), "utf-8");
+  for (const sym of ["MillimeterWaveWaveguideSim", "SupercriticalEnthalpySim"]) {
+    assert.ok(kitSrc.includes(`export const ${sym}`) && idxV6.includes(sym), `Missing v8.3 simulator export: ${sym}`);
+  }
+
+  for (let i = 1; i <= 6; i++) {
+    const chSrc = fs.readFileSync(path.join(ROOT, "src", "episodes", "ep14", `Ep14Chapter0${i}.tsx`), "utf-8");
+    const transitions = (chSrc.match(/<TransitionSeries\.Transition/g) || []).length;
+    assert.ok(transitions >= 4, `Ep14Chapter0${i} must have >= 4 distinct zero-blur transitions (got ${transitions})`);
+    assert.ok(chSrc.includes("MultiAngleShotDirector"), `Ep14Chapter0${i} must use MultiAngleShotDirector`);
+    assert.ok(chSrc.includes('lightingMode="daylight"'), `Ep14Chapter0${i} must use daylight-balanced lighting`);
+    assert.equal(chSrc.includes("TiltShiftNewspaperSpread"), false, `Ep14Chapter0${i} must not use cream broadsheets`);
+  }
+  for (const tf of ["Ep14Teaser1Vertical.tsx", "Ep14Teaser2Vertical.tsx"]) {
+    const tSrc = fs.readFileSync(path.join(ROOT, "src", "episodes", "ep14", tf), "utf-8");
+    assert.ok(tSrc.includes("LiveFootageKineticSlam"), `${tf} must open with LiveFootageKineticSlam`);
+    assert.ok(tSrc.includes("tallDiagram"), `${tf} must mount v8.3 tallDiagram stacked vertical simulator`);
+  }
+});
+
+
+
 
 
 

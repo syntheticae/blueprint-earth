@@ -53,6 +53,8 @@ export type CinemaMediaPlateProps = {
   objectPosition?: string;
   /** Optional directional left contrast scrim for crisp typography over bright daytime B-roll */
   leftScrim?: boolean;
+  /** v8.3 intrinsic video aspect guard: prevents 16:9 Remotion <Video> letterboxing inside 9:16 vertical compositions */
+  videoAspect?: "16:9" | "9:16" | "auto";
 };
 
 const CLAMP = {
@@ -127,6 +129,7 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
   seed = "plate",
   objectPosition = "center center",
   leftScrim = false,
+  videoAspect = "auto",
 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, width, height } = useVideoConfig();
@@ -210,6 +213,14 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
       ? "linear-gradient(90deg, rgba(6, 10, 18, 0.84) 0%, rgba(6, 10, 18, 0.44) 48%, rgba(6, 10, 18, 0.08) 100%)"
       : "linear-gradient(90deg, rgba(8, 16, 30, 0.66) 0%, rgba(8, 16, 30, 0.28) 40%, rgba(8, 16, 30, 0.0) 72%)";
 
+  // v8.3 auto-cover guard: prevents 16:9 <Video> top/bottom letterboxing inside portrait 9:16 compositions
+  const isPortraitCanvas = height > width;
+  const looksVerticalFile = videoSrc ? /(vertical|_v\d|_9x16|_v\.mp4)/i.test(videoSrc) : false;
+  const needsLandscapeInPortraitCover =
+    Boolean(videoSrc) && isPortraitCanvas && (videoAspect === "16:9" || (videoAspect === "auto" && !looksVerticalFile));
+  const coverW = Math.ceil((height + 64) * (16 / 9));
+  const coverH = height + 64;
+
   return (
     <AbsoluteFill style={{ backgroundColor: lightingMode === "daylight" ? "#162436" : "#040812", overflow: "hidden" }}>
       <div
@@ -222,21 +233,46 @@ export const CinemaMediaPlate: React.FC<CinemaMediaPlateProps> = ({
         }}
       >
         {videoSrc && !stillFallback ? (
-          <Video
-            src={staticFile(videoSrc)}
-            muted
-            loop
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              minWidth: "100%",
-              minHeight: "100%",
-              objectFit: "cover",
-              objectPosition,
-            }}
-          />
+          needsLandscapeInPortraitCover ? (
+            <div
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                width: coverW,
+                height: coverH,
+                transform: "translate(-50%, -50%)",
+              }}
+            >
+              <Video
+                src={staticFile(videoSrc)}
+                muted
+                loop
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition,
+                }}
+              />
+            </div>
+          ) : (
+            <Video
+              src={staticFile(videoSrc)}
+              muted
+              loop
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                minWidth: "100%",
+                minHeight: "100%",
+                objectFit: "cover",
+                objectPosition,
+              }}
+            />
+          )
         ) : (
           <Img
             src={staticFile(imageSrc)}

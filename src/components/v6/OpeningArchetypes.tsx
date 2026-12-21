@@ -9,7 +9,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { EDITORIAL, FONTS, SAFE_9X16 } from "../../design/tokens";
-import { CinemaMediaPlate } from "../CinemaCameraRig";
+import { CinemaMediaPlate, type LightingMode } from "../CinemaCameraRig";
 
 const CLAMP = {
   extrapolateLeft: "clamp" as const,
@@ -35,20 +35,43 @@ export const LiveFootageKineticSlam: React.FC<{
   subline?: string;
   accent?: string;
   vertical?: boolean;
-}> = ({ videoSrc, imageSrc, eyebrow, lines, subline, accent = EDITORIAL.oxidizedBrass, vertical = false }) => {
+  lightingMode?: LightingMode;
+}> = ({
+  videoSrc,
+  imageSrc,
+  eyebrow,
+  lines,
+  subline,
+  accent = EDITORIAL.oxidizedBrass,
+  vertical = false,
+  lightingMode,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ruleGrow = interpolate(frame, [0, 20], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
+  const isDaylight = lightingMode === "daylight";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
-      <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="tension-push" darken={0.32} lightBeam="none" particles={false} />
+    <AbsoluteFill style={{ backgroundColor: isDaylight ? "#163456" : EDITORIAL.obsidian, overflow: "hidden" }}>
+      <CinemaMediaPlate
+        imageSrc={imageSrc}
+        videoSrc={videoSrc}
+        preset="tension-push"
+        lightingMode={lightingMode}
+        darken={isDaylight ? 0.1 : 0.32}
+        lightBeam="none"
+        particles={false}
+      />
       {/* Directional contrast gradient guarantees high Frame-0 luma spread and razor-sharp text legibility without washing out 4K footage */}
       <AbsoluteFill
         style={{
-          background: vertical
-            ? "linear-gradient(180deg, rgba(9,13,20,0.68) 0%, rgba(9,13,20,0.18) 46%, rgba(9,13,20,0.74) 100%)"
-            : "linear-gradient(90deg, rgba(9,13,20,0.74) 0%, rgba(9,13,20,0.22) 58%, rgba(9,13,20,0.34) 100%)",
+          background: isDaylight
+            ? vertical
+              ? "linear-gradient(180deg, rgba(14,34,62,0.52) 0%, rgba(14,34,62,0.06) 44%, rgba(14,34,62,0.44) 100%)"
+              : "linear-gradient(90deg, rgba(14,34,62,0.58) 0%, rgba(14,34,62,0.16) 52%, rgba(14,34,62,0.04) 100%)"
+            : vertical
+              ? "linear-gradient(180deg, rgba(9,13,20,0.68) 0%, rgba(9,13,20,0.18) 46%, rgba(9,13,20,0.74) 100%)"
+              : "linear-gradient(90deg, rgba(9,13,20,0.74) 0%, rgba(9,13,20,0.22) 58%, rgba(9,13,20,0.34) 100%)",
           pointerEvents: "none",
         }}
       />
