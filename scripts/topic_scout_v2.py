@@ -98,6 +98,7 @@ DISTINCTIVE_ENTITIES = {
     "turbofan", "ge9x", "cmsx-4", "superalloy", "trent", "blade-off",
     "canakkale", "akashi", "kaikyo", "tacoma", "flutter", "suspension", "messina", "catenary", "dardanelles",
     "maglev", "shinkansen", "scmaglev", "superconducting", "null-flux", "chuo", "levitation", "duckbill",
+    "geothermal", "gyrotron", "kola", "quaise", "millimeter-wave", "supercritical", "vitrified", "granite",
 }
 
 
