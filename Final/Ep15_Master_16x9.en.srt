@@ -1,0 +1,811 @@
+1
+00:00:00,300 --> 00:00:05,460
+A two-hundred-meter concrete mega-dam
+looks indestructible—millions of tons of
+
+2
+00:00:05,480 --> 00:00:09,580
+poured stone wedged into solid canyon
+walls to hold back an entire river.
+
+3
+00:00:10,360 --> 00:00:11,580
+Yet in June 1983,
+
+4
+00:00:12,320 --> 00:00:17,100
+a flaw smaller than a stack of three coins
+nearly tore one of America's largest dams
+
+5
+00:00:17,120 --> 00:00:18,260
+open from the inside.
+
+6
+00:00:19,440 --> 00:00:22,580
+After a freak winter buried the
+Rocky Mountains in record snowpack,
+
+7
+00:00:22,900 --> 00:00:27,320
+a sudden May heatwave sent a historic
+flood roaring into Lake Powell behind
+
+8
+00:00:27,340 --> 00:00:30,220
+Arizona's two-hundred-sixteen-meter
+Glen Canyon Dam.
+
+9
+00:00:30,860 --> 00:00:34,660
+With reservoir inflows surging past
+three thousand cubic meters per second,
+
+10
+00:00:35,040 --> 00:00:36,040
+operators had no choice:
+
+11
+00:00:36,420 --> 00:00:40,880
+they cracked open the two colossal
+twelve-point-five-meter concrete spillway tunnels
+
+12
+00:00:40,900 --> 00:00:43,160
+bored straight through the
+sandstone canyon walls.
+
+13
+00:00:43,850 --> 00:00:46,770
+For seventy-two hours, the
+tunnels thundered normally.
+
+14
+00:00:47,190 --> 00:00:50,310
+Then on the morning of June
+6, operators heard a deep,
+
+15
+00:00:50,330 --> 00:00:55,170
+rhythmic banging vibrating straight
+through the mountain—and red sandstone
+
+16
+00:00:55,190 --> 00:00:59,970
+boulders plus football-sized chunks of
+steel-reinforced concrete began shooting
+
+17
+00:00:59,990 --> 00:01:01,170
+out of the tunnel portal.
+
+18
+00:01:02,110 --> 00:01:05,950
+When crews finally shut the radial gates
+and crawled inside with flashlights,
+
+19
+00:01:06,330 --> 00:01:09,310
+they stared into an
+impossible subterranean wound:
+
+20
+00:01:09,830 --> 00:01:13,190
+a jagged cavern ten meters
+deep, fifteen meters wide,
+
+21
+00:01:13,210 --> 00:01:18,330
+and forty-one meters long chewed
+completely through one meter of reinforced concrete
+
+22
+00:01:18,350 --> 00:01:21,750
+lining, twisting thick steel
+rebar like wet spaghetti.
+
+23
+00:01:22,910 --> 00:01:26,890
+Bureau of Reclamation investigators
+traced the entire multi-million-dollar
+
+24
+00:01:26,910 --> 00:01:31,943
+catastrophe back to a single rough
+calcite mineral deposit barely six point
+
+25
+00:01:31,963 --> 00:01:34,470
+five millimeters high
+sitting near the elbow bend.
+
+26
+00:01:35,270 --> 00:01:40,410
+How can soft, cold river water turn a
+bump the thickness of three coins into
+
+27
+00:01:40,430 --> 00:01:44,410
+an explosive jackhammer—and how
+do modern mega-dams survive it?
+
+28
+00:01:45,170 --> 00:01:46,170
+Let us open the blueprint.
+
+29
+00:01:47,660 --> 00:01:52,040
+At first glance, it is tempting to blame
+grit and sand—assuming fast river water
+
+30
+00:01:52,060 --> 00:01:54,440
+simply sandblasted the
+concrete tunnel floor away.
+
+31
+00:01:55,000 --> 00:01:57,400
+Wait a second: Lake Powell is a gigantic,
+
+32
+00:01:57,420 --> 00:02:01,560
+crystal-clear settling basin stretching
+nearly three hundred kilometers upstream.
+
+33
+00:02:02,660 --> 00:02:06,520
+By the time water reaches the dam gates,
+almost all heavy sand has already sunk to
+
+34
+00:02:06,540 --> 00:02:08,040
+the lake bed miles behind the wall.
+
+35
+00:02:08,700 --> 00:02:12,920
+The real weapon is pure fluid physics
+governed by Daniel Bernoulli's principle.
+
+36
+00:02:13,700 --> 00:02:17,800
+As floodwater plunges more than one
+hundred fifty meters down a steep inclined
+
+37
+00:02:17,820 --> 00:02:22,120
+spillway chute, gravity accelerates the
+sheet past one hundred sixty kilometers per
+
+38
+00:02:22,140 --> 00:02:23,020
+hour.
+
+39
+00:02:23,040 --> 00:02:26,340
+When that ferocious flow slams across
+a six-millimeter concrete bump,
+
+40
+00:02:26,640 --> 00:02:31,240
+the water separates slightly from the
+floor and whips faster over the crest—forcing
+
+41
+00:02:31,260 --> 00:02:32,640
+local static pressure to plummet.
+
+42
+00:02:33,260 --> 00:02:36,680
+Everyone knows water boils at one
+hundred degrees Celsius at sea level.
+
+43
+00:02:37,180 --> 00:02:40,200
+Drop its pressure below zero
+point zero two three bar,
+
+44
+00:02:40,220 --> 00:02:45,180
+however, and freezing river water
+instantly flashes into microscopic vapor
+
+45
+00:02:45,200 --> 00:02:47,720
+bubbles without adding
+a single degree of heat.
+
+46
+00:02:48,420 --> 00:02:53,020
+Those empty vapor cavities drift
+downstream for just a few milliseconds until normal
+
+47
+00:02:53,040 --> 00:02:57,140
+water pressure slams back—and
+then they do not pop gently.
+
+48
+00:02:57,880 --> 00:02:58,880
+They implode.
+
+49
+00:02:59,400 --> 00:03:02,740
+Because a rigid concrete wall blocks
+water from rushing in from below,
+
+50
+00:03:03,320 --> 00:03:08,475
+each bubble collapses asymmetrically into
+a microscopic liquid needle firing at five
+
+51
+00:03:08,495 --> 00:03:13,380
+hundred meters per second—hammering the
+concrete with localized shockwaves exceeding
+
+52
+00:03:13,400 --> 00:03:17,500
+ten thousand bar and brief
+five-thousand-degree flash spikes.
+
+53
+00:03:18,340 --> 00:03:23,000
+Billions of microscopic implosions shred
+bronze and steel turbine blades into Swiss
+
+54
+00:03:23,020 --> 00:03:26,980
+cheese and turn every tiny
+concrete pit into a deeper bump,
+
+55
+00:03:27,320 --> 00:03:29,460
+creating a runaway chain reaction.
+
+56
+00:03:30,940 --> 00:03:33,100
+During the 1983 Glen Canyon emergency,
+
+57
+00:03:34,200 --> 00:03:36,240
+engineers faced a
+terrifying hydraulic trap:
+
+58
+00:03:36,840 --> 00:03:40,360
+keep the spillways open and cavitation
+would eat straight through the sandstone
+
+59
+00:03:40,380 --> 00:03:44,500
+abutment; close them and rising
+snowmelt would overtop the dam.
+
+60
+00:03:45,320 --> 00:03:49,640
+In a desperate twenty-four-hour sprint,
+crews actually bolted one-point-two-meter
+
+61
+00:03:49,660 --> 00:03:54,480
+plywood sheets—and later
+two-point-four-meter reinforced steel extensions—straight
+
+62
+00:03:54,500 --> 00:03:59,220
+onto the tops of the radial floodgates
+to trap over a million extra acre-feet of
+
+63
+00:03:59,240 --> 00:03:59,500
+water.
+
+64
+00:03:59,520 --> 00:04:04,460
+Lake Powell finally peaked on July 14
+just two meters below the structural
+
+65
+00:04:04,480 --> 00:04:05,480
+crest of the dam,
+
+66
+00:04:06,020 --> 00:04:09,580
+narrowly averting a catastrophic flood
+wave down the Colorado River toward Hoover
+
+67
+00:04:09,600 --> 00:04:10,600
+Dam.
+
+68
+00:04:10,900 --> 00:04:15,180
+Afterward, civil engineers realized
+polishing concrete smoother like glass would
+
+69
+00:04:15,200 --> 00:04:20,080
+never survive—a single hairline expansion
+crack or winter mineral crust would
+
+70
+00:04:20,100 --> 00:04:21,720
+always restart cavitation.
+
+71
+00:04:22,370 --> 00:04:26,710
+The permanent thirty-million-dollar cure
+turned out to be wildly counterintuitive:
+
+72
+00:04:27,510 --> 00:04:29,910
+if microscopic bubbles
+are destroying your dam,
+
+73
+00:04:30,870 --> 00:04:32,710
+inject millions more bubbles on purpose.
+
+74
+00:04:33,650 --> 00:04:38,030
+Building on classic 1953 hydraulic lab
+experiments by Bureau of Reclamation
+
+75
+00:04:38,050 --> 00:04:42,830
+researcher Alvin Peterka, crews
+sliced a stepped wedge ramp and deep
+
+76
+00:04:42,850 --> 00:04:47,410
+circumferential air-intake slot directly
+across Glen Canyon's tunnel floor upstream
+
+77
+00:04:47,430 --> 00:04:48,370
+of the elbow bend.
+
+78
+00:04:48,390 --> 00:04:51,410
+When floodwater hits that
+ramp at highway speed,
+
+79
+00:04:51,930 --> 00:04:56,610
+the entire river leaps cleanly off the
+concrete—sucking outside air underneath the
+
+80
+00:04:56,630 --> 00:05:00,370
+sheet until the bottom boundary reaches
+six to eight percent air concentration.
+
+81
+00:05:01,570 --> 00:05:03,830
+Unlike pure incompressible water,
+
+82
+00:05:04,350 --> 00:05:08,450
+an airy whitewater cushion acts like
+millions of microscopic rubber springs,
+
+83
+00:05:08,910 --> 00:05:12,710
+slowing acoustic shockwaves and cutting
+concrete erosion by more than ninety-five
+
+84
+00:05:12,730 --> 00:05:13,730
+percent.
+
+85
+00:05:14,210 --> 00:05:18,990
+When Glen Canyon ran a full-power test
+in August 1984 at fourteen hundred cubic
+
+86
+00:05:19,010 --> 00:05:20,010
+meters per second,
+
+87
+00:05:20,430 --> 00:05:23,730
+inspectors crawled inside and
+found zero cavitation damage.
+
+88
+00:05:25,270 --> 00:05:28,030
+Protecting the spillway floor
+solves only half the violence.
+
+89
+00:05:28,710 --> 00:05:33,670
+Consider the sheer raw energy a mega-dam
+must safely throw away during a century
+
+90
+00:05:33,690 --> 00:05:34,870
+monsoon flood.
+
+91
+00:05:35,470 --> 00:05:39,470
+When a colossal barrier like China's
+Three Gorges opens its deep floodgates,
+
+92
+00:05:39,730 --> 00:05:44,550
+up to fifty thousand cubic meters
+of water blast past every single
+
+93
+00:05:44,570 --> 00:05:48,830
+second—the equivalent of twenty Olympic
+swimming pools emptying every heartbeat.
+
+94
+00:05:49,630 --> 00:05:51,710
+Dropping more than one
+hundred meters down the face,
+
+95
+00:05:51,730 --> 00:05:56,470
+that single flood torrent packs roughly
+seventy-five gigawatts of destructive
+
+96
+00:05:56,490 --> 00:06:01,630
+kinetic power—more than triple the
+electrical output of the dam's entire fleet of
+
+97
+00:06:01,650 --> 00:06:03,790
+thirty-two giant Francis
+turbines combined.
+
+98
+00:06:04,650 --> 00:06:08,770
+Dump all that kinetic energy quietly at
+the foot of the dam and the river will drill
+
+99
+00:06:08,790 --> 00:06:11,710
+a deep chasm right underneath
+the concrete foundation.
+
+100
+00:06:12,280 --> 00:06:17,240
+Even ordinary open concrete chutes can
+tear apart if high-speed water sneaks
+
+101
+00:06:17,260 --> 00:06:18,260
+underneath them.
+
+102
+00:06:18,520 --> 00:06:23,700
+On February 7, 2017, at California's
+two-hundred-thirty-five-meter Oroville Dam,
+
+103
+00:06:24,160 --> 00:06:28,820
+racing spillway water forced its way down
+hairline slab cracks—creating immense
+
+104
+00:06:28,840 --> 00:06:33,580
+hydraulic jacking pressure that pried
+thick concrete slabs straight off weathered
+
+105
+00:06:33,600 --> 00:06:37,360
+bedrock and forced one hundred
+eighty-eight thousand residents to evacuate
+
+106
+00:06:37,380 --> 00:06:37,860
+downstream.
+
+107
+00:06:37,880 --> 00:06:42,820
+That is why the world's tallest canyon
+dams curve their spillways sharply
+
+108
+00:06:42,840 --> 00:06:47,640
+upward at the bottom into massive
+reinforced flip buckets—literal concrete
+
+109
+00:06:47,660 --> 00:06:49,480
+ski jumps for entire rivers.
+
+110
+00:06:50,120 --> 00:06:53,580
+By hurling the roaring torrent eighty
+to one hundred meters across the sky,
+
+111
+00:06:54,040 --> 00:06:58,340
+aerodynamic drag shreds the solid water
+beam into billions of misty droplets,
+
+112
+00:06:58,760 --> 00:07:03,460
+dumping the leftover impact safely inside
+a deep sacrificial plunge pool far away
+
+113
+00:07:03,480 --> 00:07:04,480
+from the dam's toe.
+
+114
+00:07:05,630 --> 00:07:08,670
+Yet long before a mega-dam
+ever faces its first flood,
+
+115
+00:07:09,030 --> 00:07:13,750
+engineers must disarm a slow chemical
+bomb ticking inside the concrete itself.
+
+116
+00:07:14,570 --> 00:07:18,330
+Most people assume wet concrete
+hardens simply by drying out like clay.
+
+117
+00:07:18,950 --> 00:07:23,270
+In reality, mixing cement with water
+triggers an exothermic chemical reaction called
+
+118
+00:07:23,290 --> 00:07:28,290
+hydration that locks water molecules into
+crystal chains—and releases tremendous
+
+119
+00:07:28,310 --> 00:07:29,310
+heat.
+
+120
+00:07:29,650 --> 00:07:32,730
+On a backyard sidewalk, that
+heat escapes harmlessly in hours.
+
+121
+00:07:33,790 --> 00:07:36,310
+Inside Hoover Dam's
+two-hundred-meter-thick concrete base,
+
+122
+00:07:36,530 --> 00:07:39,910
+containing two point four eight
+million cubic meters of concrete,
+
+123
+00:07:40,370 --> 00:07:43,310
+trapped heat would push the core
+past seventy degrees Celsius.
+
+124
+00:07:44,150 --> 00:07:48,090
+Bureau of Reclamation engineers calculated
+that if they poured Hoover Dam as one
+
+125
+00:07:48,110 --> 00:07:52,090
+single block, it would take one
+hundred twenty-five years to cool down.
+
+126
+00:07:52,650 --> 00:07:56,410
+Waiting a century wasn't just
+slow—it was structurally fatal.
+
+127
+00:07:57,310 --> 00:08:02,210
+As the outer concrete shell cooled and
+shrank while the deep core stayed swollen and
+
+128
+00:08:02,230 --> 00:08:07,330
+hot, internal tension would crack the
+entire dam into leaking pieces before
+
+129
+00:08:07,350 --> 00:08:08,610
+Lake Mead ever filled.
+
+130
+00:08:09,350 --> 00:08:10,350
+So in 1933,
+
+131
+00:08:10,830 --> 00:08:13,650
+Hoover Dam's builders invented
+an astonishing workaround:
+
+132
+00:08:14,290 --> 00:08:19,170
+they cast the wall as two hundred fifteen
+separate interlocking concrete columns
+
+133
+00:08:19,190 --> 00:08:23,790
+and buried nine hundred thirty-seven
+kilometers of thin-walled one-inch steel
+
+134
+00:08:23,810 --> 00:08:26,190
+cooling pipe inside the pours.
+
+135
+00:08:26,210 --> 00:08:27,330
+First cool river water,
+
+136
+00:08:27,790 --> 00:08:32,730
+then ice-cold brine from a canyon-side
+ammonia refrigeration plant circulated
+
+137
+00:08:32,750 --> 00:08:37,170
+nonstop through those buried loops—pulling
+out a century of chemical heat in just
+
+138
+00:08:37,190 --> 00:08:38,190
+twenty-two months.
+
+139
+00:08:38,770 --> 00:08:41,490
+Once every cooled block
+shrank to its final size,
+
+140
+00:08:41,750 --> 00:08:45,530
+crews pumped pressurized liquid cement
+grout into the tiny gaps between
+
+141
+00:08:45,550 --> 00:08:49,250
+columns—welding two hundred
+fifteen pieces into one solid,
+
+142
+00:08:49,270 --> 00:08:50,590
+crack-free mountain.
+
+143
+00:08:52,190 --> 00:08:56,870
+Step inside the cool, echoing inspection
+tunnels two hundred meters below the crest
+
+144
+00:08:56,890 --> 00:09:01,530
+of a mega-dam, and you are standing
+directly against one of the heaviest static
+
+145
+00:09:01,550 --> 00:09:03,150
+loads on Earth.
+
+146
+00:09:04,010 --> 00:09:07,970
+Hydrostatic pressure rises relentlessly
+with depth—climbing to twenty-two
+
+147
+00:09:07,990 --> 00:09:12,010
+atmospheres at the bottom of a
+two-hundred-twenty-meter reservoir and shoving
+
+148
+00:09:12,030 --> 00:09:16,690
+horizontally against the upstream face
+with more than forty million tons of
+
+149
+00:09:16,710 --> 00:09:17,710
+relentless force.
+
+150
+00:09:18,090 --> 00:09:22,930
+That is why canyon mega-dams curve
+gracefully upstream like a giant Roman arch
+
+151
+00:09:22,950 --> 00:09:23,950
+tipped on its side.
+
+152
+00:09:24,490 --> 00:09:27,470
+Because concrete is extraordinarily
+strong under compression,
+
+153
+00:09:27,930 --> 00:09:32,510
+the horizontal arch funnels millions
+of tons of reservoir push sideways
+
+154
+00:09:33,030 --> 00:09:36,930
+straight into solid basalt and granite
+canyon walls—meaning the fuller the lake
+
+155
+00:09:36,950 --> 00:09:40,190
+gets, the tighter the concrete
+arch squeezes itself together.
+
+156
+00:09:40,870 --> 00:09:46,010
+Even that six-point-six-million-ton
+concrete wedge hides a sneaky vertical enemy
+
+157
+00:09:46,030 --> 00:09:47,690
+called hydrostatic uplift.
+
+158
+00:09:48,310 --> 00:09:52,530
+Under twenty-two bar of head pressure,
+lake water inevitably seeps through
+
+159
+00:09:52,550 --> 00:09:57,590
+microscopic bedrock fractures beneath
+the dam and pushes straight upward—acting
+
+160
+00:09:57,610 --> 00:10:00,370
+like a hidden hydraulic jack
+trying to lighten the structure,
+
+161
+00:10:00,850 --> 00:10:02,730
+break its friction grip,
+and slide it downstream.
+
+162
+00:10:03,630 --> 00:10:05,030
+To defeat uplift forever,
+
+163
+00:10:05,570 --> 00:10:09,930
+engineers drill a deep underground
+concrete grout curtain into the canyon bedrock,
+
+164
+00:10:09,950 --> 00:10:14,750
+then bore hundreds of vertical relief
+wells rising directly into hollow internal
+
+165
+00:10:14,770 --> 00:10:19,530
+drainage galleries running across the
+dam's base—catching seeping groundwater and
+
+166
+00:10:19,550 --> 00:10:24,210
+bleeding upward pressure harmlessly toward
+zero before it can float a single stone.
+
+167
+00:10:25,090 --> 00:10:29,703
+From six-millimeter cavitation bubbles and
+eight-percent air shields to nine hundred
+
+168
+00:10:29,723 --> 00:10:32,790
+kilometers of frozen pipes
+and curved granite arches,
+
+169
+00:10:33,330 --> 00:10:37,930
+a mega-dam never conquers a river by brute
+strength alone—it survives by turning
+
+170
+00:10:37,950 --> 00:10:41,090
+every violent law of fluid
+physics to work in its favor.

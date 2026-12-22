@@ -253,6 +253,7 @@ export const PrimarySourceProofCard: React.FC<PrimarySourceProofCardProps> = ({
           >
             <svg width={44} height={58} style={{ overflow: "visible" }}>
               <path d={pointerCurve} fill="none" stroke={EDITORIAL.oxidizedBrass} strokeWidth={3} strokeLinecap="round" {...pointerEvol} />
+              <polygon points="36,2 24,4 32,14" fill={EDITORIAL.oxidizedBrass} opacity={arrowDraw} />
             </svg>
             <div
               style={{

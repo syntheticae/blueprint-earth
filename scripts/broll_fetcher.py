@@ -818,20 +818,21 @@ def run_trim_mode(
                     auto_cropdetect=auto_cropdetect,
                 )
                 # v8 per-clip budget guard: nudge ONLY an oversized high-entropy clip so sibling clips stay CRF 18!
-                if clip_cap > 0 and meta.get("sizeBytes", 0) / (1024 * 1024) > clip_cap and base_crf < 22:
-                    meta = trim_and_grade_clip(
-                        src=raw_path,
-                        dst=dst_stage,
-                        start_sec=float(sel.get("startSec", 0.0)),
-                        duration_sec=float(sel.get("durationSec", 4.5)),
-                        vertical=bool(sel.get("vertical", False)),
-                        crf=min(23, base_crf + 2),
-                        seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
-                        slow_mo=float(sel.get("slowMo", default_slow_mo)),
-                        crop_x=float(sel.get("cropX", default_crop_x)),
-                        grade=clip_grade,
-                        auto_cropdetect=auto_cropdetect,
-                    )
+                for fallback_crf in (min(23, base_crf + 2), 25):
+                    if clip_cap > 0 and meta.get("sizeBytes", 0) / (1024 * 1024) > clip_cap and meta.get("crf", base_crf) < fallback_crf:
+                        meta = trim_and_grade_clip(
+                            src=raw_path,
+                            dst=dst_stage,
+                            start_sec=float(sel.get("startSec", 0.0)),
+                            duration_sec=float(sel.get("durationSec", 4.5)),
+                            vertical=bool(sel.get("vertical", False)),
+                            crf=fallback_crf,
+                            seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
+                            slow_mo=float(sel.get("slowMo", default_slow_mo)),
+                            crop_x=float(sel.get("cropX", default_crop_x)),
+                            grade=clip_grade,
+                            auto_cropdetect=auto_cropdetect,
+                        )
                 staged_paths.append(dst_stage)
                 final_rel = f"public/media/{episode}/{out_name}"
                 manifest_clips.append({

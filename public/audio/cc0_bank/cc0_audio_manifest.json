@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "totalBytes": 1205535,
+  "maxBytes": 8388608,
+  "clips": [
+    {
+      "id": "amb_wind_room",
+      "file": "audio/cc0_bank/amb_wind_room.mp3",
+      "kind": "ambience",
+      "source": "wikimedia_commons",
+      "license": "Public domain",
+      "title": "File:NASA's Perseverance Records a Martian Dust Devil.oga",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/NASA%27s_Perseverance_Records_a_Martian_Dust_Devil.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "bytes": 241005,
+      "sha256": "63abe69408fd3435ee3a34cb81dbc7680ca4aded71eb8f1e84636b0fc2b5071a"
+    },
+    {
+      "id": "amb_waterfall_roar",
+      "file": "audio/cc0_bank/amb_waterfall_roar.mp3",
+      "kind": "ambience",
+      "source": "internet_archive",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "title": "Zakopane, Poland, Siklawica waterfall",
+      "sourceUrl": "https://archive.org/download/aporee_70170_81768/wodospadsiklavica11041630.mp3",
+      "bytes": 241089,
+      "sha256": "d0af087c1ac012dfdb4196f15d07656e5ab50aaf9586fabe496d29f26281fca3"
+    },
+    {
+      "id": "amb_river_flow",
+      "file": "audio/cc0_bank/amb_river_flow.mp3",
+      "kind": "ambience",
+      "source": "internet_archive",
+      "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "title": "Towson, MD, USA - Over the Water",
+      "sourceUrl": "https://archive.org/download/aporee_34331_39463/OverTheWater.mp3",
+      "bytes": 241068,
+      "sha256": "dcf8d4765b2a09a80fbb03cc26607a290783c12b28e56a9bb3828987cb484bec"
+    },
+    {
+      "id": "amb_hydro_hum",
+      "file": "audio/cc0_bank/amb_hydro_hum.mp3",
+      "kind": "ambience",
+      "source": "internet_archive",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "title": "Localit\u00e0 Configli\u00e8, Pont Canavese, Piemonte, Italia - Canavesound: Hydroelectric power plant turbine / Turbina della centrale idroelettrica",
+      "sourceUrl": "https://archive.org/download/aporee_70268_81873/PontTurbinacentraleidroeletttrica101121.mp3",
+      "bytes": 241088,
+      "sha256": "a8fb4855154d9109be391b970b63641a57b69e3696c67e505e0a944f9bb4d7d3"
+    },
+    {
+      "id": "amb_industrial_hum",
+      "file": "audio/cc0_bank/amb_industrial_hum.mp3",
+      "kind": "ambience",
+      "source": "internet_archive",
+      "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "title": "Svalbard, Svalbard and Jan Mayen - Mine 7, Longyearbyen",
+      "sourceUrl": "https://archive.org/download/aporee_13326_15563/mine73.mp3",
+      "bytes": 241285,
+      "sha256": "b9293821115c788fad445b87f1bb6cc0673823752e8d35be3c7fa369b729060b"
+    }
+  ]
+}

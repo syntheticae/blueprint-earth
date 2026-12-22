@@ -53,7 +53,7 @@ def is_cc0_or_pd_license(license_name: str) -> bool:
         return False
     if "cc0" in low or "zero" in low and "creative commons" in low:
         return True
-    if "public domain" in low or low in ("pd", "pd-usgov", "pdm"):
+    if "public domain" in low or "publicdomain" in low or low in ("pd", "pd-usgov", "pdm"):
         return True
     if re.search(r"\bpd[-_]", low):
         return True
@@ -213,19 +213,51 @@ def _download_bytes(url: str, dst: Path) -> Path:
     return dst
 
 
+def resolve_internet_archive_audio_url(identifier: str) -> str | None:
+    """Resolve a direct downloadable audio file URL from an Internet Archive item identifier."""
+    meta_url = f"https://archive.org/metadata/{urllib.parse.quote(identifier)}"
+    try:
+        meta = _fetch_json(meta_url, timeout=20)
+    except Exception:
+        return None
+    files = meta.get("files") or []
+    preferred_exts = (".mp3", ".ogg", ".oga", ".wav", ".flac")
+    best: tuple[int, int, str] | None = None
+    for f in files:
+        name = str(f.get("name") or "")
+        low = name.lower()
+        if not any(low.endswith(ext) for ext in preferred_exts):
+            continue
+        if low.endswith("_vbr.mp3") and any(str(x.get("name") or "").lower().endswith(".mp3") for x in files):
+            pass
+        size = int(f.get("size") or 0)
+        if size <= 1024 or size > MAX_RAW_DOWNLOAD_BYTES:
+            continue
+        ext_rank = next((i for i, e in enumerate(preferred_exts) if low.endswith(e)), 99)
+        cand_tuple = (ext_rank, size, name)
+        if best is None or cand_tuple < best:
+            best = cand_tuple
+    if not best:
+        return None
+    encoded_name = urllib.parse.quote(best[2])
+    return f"https://archive.org/download/{urllib.parse.quote(identifier)}/{encoded_name}"
+
+
 def normalize_cc0_clip(
     src_path: Path,
     dst_mp3: Path,
     max_sec: float = 12.0,
     kind: str = "ambience",
 ) -> dict[str, Any]:
-    """Trim & normalize CC0 audio to compact 48kHz stereo 192kbps MP3 (gentle fades, -18 LUFS)."""
+    """Trim & normalize CC0 audio to compact 48kHz stereo 160kbps MP3 (gentle fades, -18 LUFS)."""
     dst_mp3.parent.mkdir(parents=True, exist_ok=True)
     fade_out = 0.6 if kind == "ambience" else 0.12
+    # Convert to s16 PCM via aformat before libmp3lame to avoid Ubuntu 24.04 psymodel NaN assertions
     af = (
         f"atrim=0:{max_sec:.2f},asetpts=PTS-STARTPTS,"
         f"highpass=f=45,afade=t=in:st=0:d=0.05,afade=t=out:st={max(0.05, max_sec - fade_out):.2f}:d={fade_out:.2f},"
-        "loudnorm=I=-18:TP=-2.0:LRA=11"
+        "loudnorm=I=-18:TP=-2.0:LRA=11,"
+        "aformat=sample_fmts=s16:sample_rates=48000:channel_layouts=stereo"
     )
     cmd = [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
@@ -237,7 +269,23 @@ def normalize_cc0_clip(
     ]
     res = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if res.returncode != 0:
-        raise RuntimeError(f"FFmpeg CC0 audio normalize failed: {res.stderr[-500:]}")
+        # Safe fallback using dynaudnorm if loudnorm fails on very short/quiet input
+        af_fb = (
+            f"atrim=0:{max_sec:.2f},asetpts=PTS-STARTPTS,"
+            f"highpass=f=45,afade=t=in:st=0:d=0.05,afade=t=out:st={max(0.05, max_sec - fade_out):.2f}:d={fade_out:.2f},"
+            "dynaudnorm,aformat=sample_fmts=s16:sample_rates=48000:channel_layouts=stereo"
+        )
+        cmd_fb = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(src_path),
+            "-af", af_fb,
+            "-ar", "48000", "-ac", "2",
+            "-c:a", "libmp3lame", "-b:a", "160k",
+            str(dst_mp3),
+        ]
+        res = subprocess.run(cmd_fb, capture_output=True, text=True, check=False)
+        if res.returncode != 0:
+            raise RuntimeError(f"FFmpeg CC0 audio normalize failed: {res.stderr[-500:]}")
     raw_bytes = dst_mp3.read_bytes()
     return {
         "bytes": len(raw_bytes),
@@ -274,15 +322,32 @@ def fetch_preset_bank(
         if cid in known_ids:
             skipped.append(f"{cid}:already_cached")
             continue
-        cands = [c for c in search_all_cc0(str(p["query"]), limit=6) if c["source"] != "internet_archive"]
+        cands = search_all_cc0(str(p["query"]), limit=6)
         if not cands:
             skipped.append(f"{cid}:no_cc0_match")
             continue
-        cand = cands[0]
+        chosen_cand: dict[str, Any] | None = None
+        dl_url: str | None = None
+        for cand in cands:
+            if cand["source"] == "internet_archive":
+                ident = str(cand.get("identifier") or "")
+                resolved = resolve_internet_archive_audio_url(ident) if ident else None
+                if resolved:
+                    chosen_cand = cand
+                    dl_url = resolved
+                    break
+            else:
+                chosen_cand = cand
+                dl_url = str(cand.get("audioUrl") or "")
+                if dl_url:
+                    break
+        if not chosen_cand or not dl_url:
+            skipped.append(f"{cid}:no_downloadable_audio")
+            continue
         raw_path = tmp_dir / f"{cid}.raw"
         dst_mp3 = bank_dir / f"{cid}.mp3"
         try:
-            _download_bytes(str(cand["audioUrl"]), raw_path)
+            _download_bytes(dl_url, raw_path)
             meta = normalize_cc0_clip(raw_path, dst_mp3, max_sec=float(p.get("maxSec", 10.0)), kind=str(p.get("kind", "ambience")))
             if total_bytes + meta["bytes"] > MAX_BANK_BYTES:
                 dst_mp3.unlink(missing_ok=True)
@@ -293,16 +358,17 @@ def fetch_preset_bank(
                 "id": cid,
                 "file": f"audio/cc0_bank/{dst_mp3.name}",
                 "kind": str(p.get("kind", "ambience")),
-                "source": cand["source"],
-                "license": cand["license"],
-                "title": cand["title"],
-                "sourceUrl": cand.get("sourceUrl") or cand["audioUrl"],
+                "source": chosen_cand["source"],
+                "license": chosen_cand["license"],
+                "title": chosen_cand["title"],
+                "sourceUrl": chosen_cand.get("sourceUrl") or dl_url,
                 "bytes": meta["bytes"],
                 "sha256": meta["sha256"],
             })
             known_ids.add(cid)
             fetched.append(cid)
         except Exception as exc:
+            dst_mp3.unlink(missing_ok=True)
             skipped.append(f"{cid}:error:{exc}")
         finally:
             raw_path.unlink(missing_ok=True)

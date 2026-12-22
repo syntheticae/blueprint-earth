@@ -71,21 +71,40 @@ export const CircularMagnifierLoupe: React.FC<{
           strokeWidth={4}
           opacity={pop}
         />
-        {label && (
-          <text
-            x={lx}
-            y={ly + loupeRadius + 34}
-            fill={accent}
-            fontFamily={FONTS.mono}
-            fontSize={16}
-            fontWeight={700}
-            letterSpacing={2.2}
-            textAnchor="middle"
-            opacity={pop}
-          >
-            {label}
-          </text>
-        )}
+        {label &&
+          (() => {
+            const labelAbove = ty > ly;
+            const pillW = Math.max(220, label.length * 12.2 + 34);
+            const pillH = 34;
+            const pillY = labelAbove ? ly - loupeRadius - 48 : ly + loupeRadius + 16;
+            const textY = pillY + 23;
+            return (
+              <g opacity={pop}>
+                <rect
+                  x={Math.max(24, Math.min(width - pillW - 24, lx - pillW / 2))}
+                  y={pillY}
+                  width={pillW}
+                  height={pillH}
+                  rx={4}
+                  fill="rgba(14, 42, 77, 0.92)"
+                  stroke={accent}
+                  strokeWidth={1.8}
+                />
+                <text
+                  x={Math.max(24 + pillW / 2, Math.min(width - 24 - pillW / 2, lx))}
+                  y={textY}
+                  fill={EDITORIAL.boneWhite}
+                  fontFamily={FONTS.mono}
+                  fontSize={16}
+                  fontWeight={700}
+                  letterSpacing={2.0}
+                  textAnchor="middle"
+                >
+                  {label}
+                </text>
+              </g>
+            );
+          })()}
       </svg>
     </AbsoluteFill>
   );
@@ -235,7 +254,7 @@ export const CleanSpectrumChart: React.FC<{
         >
           {peakLabel}
         </text>
-        <text x={peakX} y={height - 34} fill={accent} fontFamily={FONTS.mono} fontSize={16} fontWeight={700} textAnchor="middle">
+        <text x={width / 2} y={height - 34} fill={accent} fontFamily={FONTS.mono} fontSize={16} fontWeight={700} textAnchor="middle">
           {axisLabel}
         </text>
       </g>
@@ -251,6 +270,7 @@ export const LogScaleRuler: React.FC<{
   markers: Array<{ value: number; label: string }>;
   activeValue: number;
   accent?: string;
+  theme?: "dark" | "light";
   vertical?: boolean;
 }> = ({
   title,
@@ -259,38 +279,44 @@ export const LogScaleRuler: React.FC<{
   markers,
   activeValue,
   accent = EDITORIAL.oxidizedBrass,
+  theme = "dark",
   vertical = false,
 }) => {
   const frame = useCurrentFrame();
   const grow = interpolate(frame, [6, 48], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
-  const h = vertical ? 640 : 720;
-  const w = vertical ? 720 : 540;
+  const isLight = theme === "light";
+  const ink = isLight ? EDITORIAL.blueprintNavy : EDITORIAL.boneWhite;
+  const railStroke = isLight ? "rgba(14,42,77,0.28)" : "rgba(244,241,234,0.28)";
+  const tickStroke = isLight ? "rgba(14,42,77,0.58)" : "rgba(244,241,234,0.55)";
+  const labelInk = isLight ? EDITORIAL.paperInk : "rgba(244,241,234,0.88)";
+  const h = vertical ? 640 : 700;
+  const w = vertical ? 720 : 760;
   const safeMin = Math.max(1e-6, domainMin);
   const safeMax = Math.max(safeMin * 10, domainMax);
-  const logY = useMemo(() => scaleLog().domain([safeMin, safeMax]).range([h - 60, 88]), [safeMin, safeMax, h]);
-  const axisX = vertical ? 150 : 210;
+  const logY = useMemo(() => scaleLog().domain([safeMin, safeMax]).range([h - 56, 86]), [safeMin, safeMax, h]);
+  const axisX = vertical ? 150 : 190;
   const activeY = logY(Math.max(safeMin, Math.min(safeMax, activeValue)));
-  const curY = interpolate(grow, [0, 1], [h - 60, activeY], CLAMP);
+  const curY = interpolate(grow, [0, 1], [h - 56, activeY], CLAMP);
 
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ display: "block", maxWidth: "100%", height: "auto" }}>
-      <text x={axisX} y={42} fill={EDITORIAL.boneWhite} fontFamily={FONTS.mono} fontSize={15} fontWeight={700} letterSpacing={2.2} textAnchor="middle">
+      <text x={axisX} y={42} fill={ink} fontFamily={FONTS.mono} fontSize={16} fontWeight={700} letterSpacing={2.2} textAnchor="middle">
         {title}
       </text>
-      <line x1={axisX} y1={88} x2={axisX} y2={h - 60} stroke="rgba(244,241,234,0.28)" strokeWidth={2.5} />
-      <line x1={axisX} y1={h - 60} x2={axisX} y2={curY} stroke={accent} strokeWidth={5} />
+      <line x1={axisX} y1={86} x2={axisX} y2={h - 56} stroke={railStroke} strokeWidth={3} />
+      <line x1={axisX} y1={h - 56} x2={axisX} y2={curY} stroke={accent} strokeWidth={6} />
       {markers.map((m) => {
         const y = logY(Math.max(safeMin, Math.min(safeMax, m.value)));
         return (
           <g key={m.label}>
-            <line x1={axisX - 10} y1={y} x2={axisX + 10} y2={y} stroke="rgba(244,241,234,0.55)" strokeWidth={2} />
-            <text x={axisX + 24} y={y + 6} fill="rgba(244,241,234,0.88)" fontFamily={FONTS.mono} fontSize={15} fontWeight={600}>
+            <line x1={axisX - 12} y1={y} x2={axisX + 12} y2={y} stroke={tickStroke} strokeWidth={2.5} />
+            <text x={axisX + 26} y={y + 6} fill={labelInk} fontFamily={FONTS.mono} fontSize={17} fontWeight={700}>
               {m.label}
             </text>
           </g>
         );
       })}
-      <circle cx={axisX} cy={curY} r={10} fill={accent} stroke={EDITORIAL.boneWhite} strokeWidth={2.5} />
+      <circle cx={axisX} cy={curY} r={11} fill={accent} stroke={ink} strokeWidth={2.5} />
     </svg>
   );
 };

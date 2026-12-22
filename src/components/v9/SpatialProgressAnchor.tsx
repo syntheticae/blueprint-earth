@@ -290,9 +290,9 @@ export const SpatialProgressAnchor: React.FC<SpatialProgressAnchorProps> = ({
           style={{
             position: "absolute",
             ...(vertical
-              ? { left: SAFE_9X16.left, right: SAFE_9X16.right, bottom: 455 }
+              ? { left: SAFE_9X16.left, right: SAFE_9X16.right, bottom: 605 }
               : isVertAxis
-                ? { left: "58%", right: 110, top: "40%" }
+                ? { left: "60%", right: 100, top: "40%" }
                 : { left: 92, right: 92, bottom: 110, textAlign: "center" }),
             opacity: activePop,
             transform: `translate3d(0, ${(1 - activePop) * 18}px, 0)`,

@@ -28,6 +28,7 @@ import { Ep11Compositions } from "./episodes/ep11/compositions";
 import { Ep12Compositions } from "./episodes/ep12/compositions";
 import { Ep13Compositions } from "./episodes/ep13/compositions";
 import { Ep14Compositions } from "./episodes/ep14/compositions";
+import { Ep15Compositions } from "./episodes/ep15/compositions";
 import {
   BlueprintBannerFacebook,
   BlueprintBannerYouTube,
@@ -186,6 +187,7 @@ export const RemotionRoot: React.FC = () => {
       <Ep12Compositions />
       <Ep13Compositions />
       <Ep14Compositions />
+      <Ep15Compositions />
       <Folder name="BlueprintEarth-Brand">
         <Composition
           id="BlueprintLogo1x1"

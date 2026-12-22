@@ -26,13 +26,13 @@ const CameraOrbit: React.FC<{ progress: number; vertical: boolean }> = ({ progre
   const { camera } = useThree();
   const yaw = interpolate(progress, [0, 1], [-0.42, 0.36], CLAMP);
   const pitch = vertical ? 0.56 : interpolate(progress, [0, 1], [0.48, 0.36], CLAMP);
-  const dist = vertical ? 11.4 : interpolate(progress, [0, 1], [8.6, 7.2], CLAMP);
+  const dist = vertical ? 11.4 : interpolate(progress, [0, 1], [8.6, 7.4], CLAMP);
   camera.position.set(
     Math.sin(yaw) * Math.cos(pitch) * dist,
     Math.sin(pitch) * dist + 0.6,
     Math.cos(yaw) * Math.cos(pitch) * dist,
   );
-  camera.lookAt(0, -0.35, 0);
+  camera.lookAt(0, vertical ? -0.45 : 0.28, 0);
   return null;
 };
 
@@ -114,10 +114,10 @@ const DeformableFieldMesh: React.FC<{
     mode === "gravity-well"
       ? 0.28 + Math.sin(t * 2.2) * 0.1
       : mode === "wave-interference"
-        ? 0.95 + Math.sin(t * 2.6) * 0.25
+        ? 0.34 + Math.sin(t * 2.6) * 0.14
         : mode === "magnetic-flux"
-          ? 0.65
-          : 0.45 + Math.sin(t * 1.8) * 0.12;
+          ? 0.52
+          : 0.42 + Math.sin(t * 1.8) * 0.12;
 
   return (
     <group>
@@ -241,9 +241,10 @@ export const Blueprint3DFieldStage: React.FC<Blueprint3DFieldStageProps> = ({
           style={{
             position: "absolute",
             left: vertical ? SAFE_9X16.left : 92,
-            bottom: vertical ? 465 : 78,
+            bottom: vertical ? 610 : 74,
+            backgroundColor: "rgba(6, 11, 21, 0.84)",
             borderLeft: `4px solid ${accent}`,
-            paddingLeft: 16,
+            padding: "8px 18px",
             fontFamily: FONTS.mono,
             fontSize: vertical ? 18 : 20,
             fontWeight: 700,

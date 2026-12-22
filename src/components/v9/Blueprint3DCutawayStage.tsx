@@ -28,14 +28,14 @@ export type Blueprint3DCutawayStageProps = {
 const CutawayCamera: React.FC<{ progress: number; vertical: boolean }> = ({ progress, vertical }) => {
   const { camera } = useThree();
   const yaw = interpolate(progress, [0, 1], [-0.55, 0.45], CLAMP);
-  const pitch = vertical ? 0.36 : 0.30;
-  const dist = vertical ? 11.8 : interpolate(progress, [0, 1], [9.4, 8.2], CLAMP);
+  const pitch = vertical ? 0.34 : 0.30;
+  const dist = vertical ? 14.8 : interpolate(progress, [0, 1], [9.4, 8.2], CLAMP);
   camera.position.set(
     Math.sin(yaw) * Math.cos(pitch) * dist,
     Math.sin(pitch) * dist,
     Math.cos(yaw) * Math.cos(pitch) * dist,
   );
-  camera.lookAt(0, 0, 0);
+  camera.lookAt(0, vertical ? -0.82 : 0, 0);
   return null;
 };
 
@@ -57,7 +57,7 @@ const CadCutawayAssembly: React.FC<{
       <group>
         <mesh>
           <torusGeometry args={[1.65, 0.56, 16, 42]} />
-          <meshBasicMaterial color="#0D223E" transparent opacity={0.76} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
+          <meshBasicMaterial color="#0D223E" transparent opacity={0.76} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
           <Edges threshold={12} color={EDITORIAL.boneWhite} />
         </mesh>
         <mesh>
@@ -74,7 +74,7 @@ const CadCutawayAssembly: React.FC<{
       <group rotation={[0, 0, 0]}>
         <mesh>
           <boxGeometry args={[4.4, 0.72, 2.2]} />
-          <meshBasicMaterial color="#0E2A4D" transparent opacity={0.8} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
+          <meshBasicMaterial color="#0E2A4D" transparent opacity={0.8} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
           <Edges threshold={15} color={EDITORIAL.boneWhite} />
         </mesh>
         {[-0.8, 0, 0.8].map((zOff) => (
@@ -93,12 +93,12 @@ const CadCutawayAssembly: React.FC<{
       <group rotation={[0, 0, Math.PI / 2]}>
         <mesh>
           <cylinderGeometry args={[1.75, 1.75, 2.6, 28]} />
-          <meshBasicMaterial color="#0E2A4D" transparent opacity={0.62} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
+          <meshBasicMaterial color="#0E2A4D" transparent opacity={0.62} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
           <Edges threshold={12} color={EDITORIAL.boneWhite} />
         </mesh>
         <mesh>
           <cylinderGeometry args={[1.05, 1.05, 2.9, 20]} />
-          <meshBasicMaterial color="#183254" transparent opacity={0.88} />
+          <meshBasicMaterial color="#183254" transparent opacity={0.88} depthWrite={false} />
           <Edges threshold={14} color={accent} />
         </mesh>
         <mesh>
@@ -116,12 +116,12 @@ const CadCutawayAssembly: React.FC<{
     <group>
       <mesh>
         <cylinderGeometry args={[1.55, 1.55, outerH, 24]} />
-        <meshBasicMaterial color="#0D2038" transparent opacity={0.62} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
+        <meshBasicMaterial color="#0D2038" transparent opacity={0.62} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
         <Edges threshold={12} color={EDITORIAL.boneWhite} />
       </mesh>
       <mesh>
         <cylinderGeometry args={[0.92, 0.92, outerH + 0.14, 20]} />
-        <meshBasicMaterial color="#14365D" transparent opacity={0.82} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
+        <meshBasicMaterial color="#14365D" transparent opacity={0.82} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
         <Edges threshold={14} color="#38BDF8" />
       </mesh>
       <mesh>
@@ -213,7 +213,14 @@ export const Blueprint3DCutawayStage: React.FC<Blueprint3DCutawayStageProps> = (
           style={{
             position: "absolute",
             ...(vertical
-              ? { left: SAFE_9X16.left, right: SAFE_9X16.right, bottom: 465 }
+              ? {
+                  left: SAFE_9X16.left,
+                  right: SAFE_9X16.right,
+                  bottom: 655,
+                  backgroundColor: "rgba(8, 18, 34, 0.86)",
+                  borderLeft: `3px solid ${accent}`,
+                  padding: "10px 16px",
+                }
               : { right: 92, bottom: 110 }),
             display: "flex",
             flexDirection: "column",

@@ -168,7 +168,7 @@ export const VisualMultiplicationStage: React.FC<VisualMultiplicationStageProps>
             position: "absolute",
             left: vertical ? SAFE_9X16.left : 120,
             right: vertical ? SAFE_9X16.right : 120,
-            bottom: vertical ? 470 : 128,
+            bottom: vertical ? 610 : 128,
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
@@ -217,12 +217,12 @@ export const VisualMultiplicationStage: React.FC<VisualMultiplicationStageProps>
       <div
         style={{
           position: "absolute",
-          top: vertical ? 440 : 285,
+          top: vertical ? 410 : 285,
           left: vertical ? SAFE_9X16.left : 140,
           right: vertical ? SAFE_9X16.right : 140,
           display: "flex",
           flexDirection: "column",
-          gap: vertical ? 56 : 72,
+          gap: vertical ? 44 : 72,
           alignItems: "flex-start",
         }}
       >
@@ -271,7 +271,7 @@ export const VisualMultiplicationStage: React.FC<VisualMultiplicationStageProps>
           position: "absolute",
           left: vertical ? SAFE_9X16.left : 110,
           right: vertical ? SAFE_9X16.right : 110,
-          bottom: vertical ? 470 : 108,
+          bottom: vertical ? 610 : 108,
           textAlign: "center",
           fontFamily: FONTS.condensed,
           fontSize: vertical ? 92 : 128,

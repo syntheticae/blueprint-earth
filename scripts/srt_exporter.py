@@ -213,9 +213,9 @@ def render_srt(cues: list[dict[str, Any]]) -> str:
     return "\n\n".join(blocks) + ("\n" if blocks else "")
 
 
-def _load_gemini_key(explicit_key: str | None = None) -> str | None:
+def _load_gemini_keys(explicit_key: str | None = None) -> list[str]:
     if explicit_key and explicit_key.strip():
-        return explicit_key.strip()
+        return [explicit_key.strip()]
     env_path = ROOT_DIR / ".env"
     if env_path.exists():
         for raw in env_path.read_text(encoding="utf-8").splitlines():
@@ -228,10 +228,12 @@ def _load_gemini_key(explicit_key: str | None = None) -> str | None:
             if k and k not in os.environ:
                 os.environ[k] = v
     raw_keys = os.getenv("GEMINI_API_KEYS", "") or os.getenv("GEMINI_API_KEY", "")
-    for tok in raw_keys.split(","):
-        if tok.strip():
-            return tok.strip()
-    return None
+    return [tok.strip() for tok in raw_keys.split(",") if tok.strip()]
+
+
+def _load_gemini_key(explicit_key: str | None = None) -> str | None:
+    keys = _load_gemini_keys(explicit_key)
+    return keys[0] if keys else None
 
 
 def _call_gemini_translate_batch(items: list[dict[str, Any]], api_key: str, model: str) -> dict[int, str]:
@@ -269,19 +271,24 @@ def translate_cues_to_indonesian(
     batch_size: int = 35,
 ) -> list[dict[str, Any]]:
     """Translate cues to natural Indonesian via Gemini Flash API, preserving exact timing & indices."""
-    key = _load_gemini_key(api_key)
-    if not key:
+    keys = _load_gemini_keys(api_key)
+    if not keys:
         raise RuntimeError("No GEMINI_API_KEYS / GEMINI_API_KEY configured for Indonesian SRT translation.")
 
+    models = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-3.1-flash-lite")
     translated: list[dict[str, Any]] = []
+    key_idx = 0
     for start in range(0, len(cues), batch_size):
         batch = cues[start : start + batch_size]
         req_items = [{"id": c["index"], "text": c["text"].replace("\n", " ")} for c in batch]
         mapping: dict[int, str] | None = None
         last_err: Exception | None = None
-        for model in DEFAULT_GEMINI_MODELS:
+        for attempt in range(len(keys) * len(models)):
+            k = keys[(key_idx + attempt) % len(keys)]
+            model = models[attempt % len(models)]
             try:
-                mapping = _call_gemini_translate_batch(req_items, key, model)
+                mapping = _call_gemini_translate_batch(req_items, k, model)
+                key_idx = (key_idx + attempt + 1) % len(keys)
                 break
             except (urllib.error.URLError, KeyError, ValueError, TimeoutError) as exc:
                 last_err = exc
