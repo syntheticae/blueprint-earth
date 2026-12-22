@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { encryptFile, decryptFile, sha256File } = require("../scripts/artifact-crypto.js");
 const { checkPathViolations, scanFiles } = require("../scripts/preflight-public-repo.js");
 const { isLockStale, checkQueueCap, reconcileLockQueue, syncEpisodeSidecars } = require("../scripts/sync-to-laptop.js");
-const { computeNextRotation } = require("../scripts/sync-sheet-episode.js");
+const { computeNextRotation, buildEpisodeSheetCluster } = require("../scripts/sync-sheet-episode.js");
 const { buildNextPrompt } = require("../scripts/next-remote-prompt.js");
 
 test("artifact-crypto AES-256-GCM streaming round-trip, wrong passphrase & tamper rejection", async () => {
@@ -183,6 +183,53 @@ test("syncEpisodeSidecars mirrors metadata and dual SRT files idempotently witho
       runSrtFallback: false,
     });
     assert.deepEqual(res2.copied, []);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("buildEpisodeSheetCluster keeps legacy 3-row cluster for Ep14 and builds 4-row cluster for v9.1 Ep15", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "be-sheet-cluster-"));
+  try {
+    const legacy = buildEpisodeSheetCluster({
+      epCode: "EP14",
+      epCap: "Ep14",
+      lastNo: 39,
+      meta: { pipelineVersion: "v8.3", primaryTitle: "Deep Geothermal", openingArchetype: "LiveFootageKineticSlam" },
+      regEntry: {},
+      finalDir: tmpDir,
+    });
+    assert.equal(legacy.isV91Shorts, false);
+    assert.equal(legacy.rows.length, 3);
+    assert.deepEqual(legacy.rows.map((r) => r[1]), ["EP14", "EP14-T1", "EP14-T2"]);
+    assert.equal(legacy.dashboardVerticalSummary, "2 Reels/Shorts");
+
+    const v91 = buildEpisodeSheetCluster({
+      epCode: "EP15",
+      epCap: "Ep15",
+      lastNo: 42,
+      meta: {
+        pipelineVersion: "v9.1",
+        primaryTitle: "Why Ships Have A Giant Bulb Under The Front",
+        openingArchetype: "MacroPortalZoom",
+        short1Title: "How One Underwater Bulb Cuts Fuel 15%",
+        short1Caption: "Standalone explainer 1",
+        short2Title: "Why Freighters Cancel Their Own Waves",
+        short2Caption: "Standalone explainer 2",
+      },
+      regEntry: {},
+      finalDir: tmpDir,
+    });
+    assert.equal(v91.isV91Shorts, true);
+    assert.equal(v91.rows.length, 4);
+    assert.deepEqual(v91.rows.map((r) => r[1]), ["EP15", "EP15-T1", "EP15-S1", "EP15-S2"]);
+    assert.deepEqual(v91.rows.map((r) => r[3]), [
+      "16:9 Long-Form",
+      "9:16 Funnel Teaser",
+      "9:16 Explainer Short",
+      "9:16 Explainer Short",
+    ]);
+    assert.equal(v91.dashboardVerticalSummary, "1 Teaser + 2 Shorts");
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

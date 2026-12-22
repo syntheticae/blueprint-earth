@@ -26,11 +26,33 @@ from PIL import Image
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
+PROMO_OUTRO_RX = re.compile(
+    r"\b(watch the full|full episode|see the full|subscribe to blueprint earth|check out our channel)\b",
+    re.IGNORECASE,
+)
+
+
+def _iter_vertical_units(timeline: dict[str, Any]) -> list[tuple[str, dict[str, Any], str]]:
+    """Return `(unit_id, unit_data, kind)` for both `teasers` and `shorts` (dict or list)."""
+    out: list[tuple[str, dict[str, Any], str]] = []
+    for field, kind in (("teasers", "teaser"), ("shorts", "short")):
+        raw = timeline.get(field)
+        if isinstance(raw, dict):
+            for uid, udata in raw.items():
+                if isinstance(udata, dict):
+                    out.append((str(uid), udata, kind))
+        elif isinstance(raw, list):
+            for idx, udata in enumerate(raw, start=1):
+                if isinstance(udata, dict):
+                    out.append((str(udata.get("id") or f"{kind}{idx}"), udata, kind))
+    return out
+
+
 def audit_timeline_sync(timeline: dict[str, Any], max_silence_sec: float = 1.6) -> list[str]:
     errors: list[str] = []
     units: list[tuple[str, dict[str, Any]]] = [(c["id"], c) for c in timeline.get("chapters", [])]
-    for tid, tdata in (timeline.get("teasers") or {}).items():
-        units.append((tid, tdata))
+    for uid, udata, _kind in _iter_vertical_units(timeline):
+        units.append((uid, udata))
 
     for uid, unit in units:
         eng = unit.get("alignmentEngine")
@@ -123,7 +145,7 @@ def audit_shot_holds(
             "usesMultiAngleDirector": uses_director,
         }
 
-    for tid, tdata in (timeline.get("teasers") or {}).items():
+    for tid, tdata, _kind in _iter_vertical_units(timeline):
         dur_sec = float(tdata.get("durationSec") or (tdata.get("durationFrames", 0) / fps))
         for b in tdata.get("beats", []):
             for sb in b.get("subBeats") or []:
@@ -221,6 +243,7 @@ def audit_v9_craft(
 
     ch_files = sorted(episode_dir.glob("*Chapter0[1-6].tsx"))
     ts_files = sorted(episode_dir.glob("*Teaser*Vertical.tsx"))
+    short_files = sorted(episode_dir.glob("*Short*Vertical.tsx"))
     thumb_files = sorted(episode_dir.glob("*Thumbnail*.tsx"))
 
     all_ch_src = "\n".join(p.read_text(encoding="utf-8") for p in ch_files)
@@ -278,22 +301,57 @@ def audit_v9_craft(
             f"v9 Ch01 hook velocity too slow: only ~{ch01_opening_shots} visual cues in opening 30s (need >= {min_hook_cuts_30s})"
         )
 
-    # 4. Shorts / 9:16 Teaser blank-card guard in first 15s (BEAT 01 / BEAT 02)
-    teaser_stats: dict[str, Any] = {}
-    for ts_path in ts_files:
-        ts_src = ts_path.read_text(encoding="utf-8")
-        mc_total = len(re.findall(r"<KineticMatchCutCard\b", ts_src))
-        # Split before BEAT 03 (approx first 15s of a 35-55s Short)
-        early = ts_src.split("BEAT 03")[0] if "BEAT 03" in ts_src else ts_src[: len(ts_src) // 2]
+    # 4. v9.1 Vertical suite guard: 1x Funnel Teaser + 2x Standalone Explainer Shorts (0 blank cards in opening 15s, 0 promo outro)
+    if ch_files:
+        if len(ts_files) < 1:
+            errors.append("v9.1 vertical suite violation: missing *Teaser*Vertical.tsx (need >= 1 Launch Funnel Teaser)")
+        if len(short_files) < 2:
+            errors.append(f"v9.1 vertical suite violation: only {len(short_files)} *Short*Vertical.tsx (need >= 2 Standalone Explainer Shorts)")
+
+    def _audit_vertical_tsx(v_path: Path, is_short: bool) -> dict[str, Any]:
+        v_src = v_path.read_text(encoding="utf-8")
+        mc_total = len(re.findall(r"<KineticMatchCutCard\b", v_src))
+        # Split before BEAT 03 (approx first 15s of a 32-68s vertical)
+        early = v_src.split("BEAT 03")[0] if "BEAT 03" in v_src else v_src[: len(v_src) // 2]
         mc_early = len(re.findall(r"<KineticMatchCutCard\b", early))
         early_shots = len(re.findall(r"\brender\s*:\s*\(\)", early))
         if mc_early > 0:
-            errors.append(f"{ts_path.name}: {mc_early} blank <KineticMatchCutCard> in opening 15s of Short (must be 0)")
+            errors.append(f"{v_path.name}: {mc_early} blank <KineticMatchCutCard> in opening 15s of Short (must be 0)")
         if mc_total > 1:
-            errors.append(f"{ts_path.name}: {mc_total} <KineticMatchCutCard> in Short (cap <= 1)")
+            errors.append(f"{v_path.name}: {mc_total} <KineticMatchCutCard> in Short (cap <= 1)")
         if early_shots < 4:
-            errors.append(f"{ts_path.name}: only {early_shots} visual shots in opening 12-15s of Short (need >= 4)")
-        teaser_stats[ts_path.name] = {"matchCutEarly": mc_early, "matchCutTotal": mc_total, "earlyShots": early_shots}
+            errors.append(f"{v_path.name}: only {early_shots} visual shots in opening 12-15s of Short (need >= 4)")
+        promo_hit = None
+        if is_short:
+            tail_src = v_src.split("BEAT 04")[-1] if "BEAT 04" in v_src else v_src[int(len(v_src) * 0.7):]
+            m_promo = PROMO_OUTRO_RX.search(tail_src)
+            if m_promo:
+                promo_hit = m_promo.group(0)
+                errors.append(f"{v_path.name}: forbidden dead-stop promo outro '{promo_hit}' in Standalone Explainer Short (use seamless loop)")
+        info: dict[str, Any] = {"matchCutEarly": mc_early, "matchCutTotal": mc_total, "earlyShots": early_shots}
+        if is_short:
+            info["promoOutroHit"] = promo_hit
+        return info
+
+    teaser_stats: dict[str, Any] = {p.name: _audit_vertical_tsx(p, is_short=False) for p in ts_files}
+    short_stats: dict[str, Any] = {p.name: _audit_vertical_tsx(p, is_short=True) for p in short_files}
+
+    # Check timeline `shorts` duration window (42-75s) and final 25% spoken words for dead-stop promo outro
+    fps = float(timeline.get("fps", 30))
+    for sid, sdata, kind in _iter_vertical_units(timeline):
+        if kind != "short":
+            continue
+        dur_sec = float(sdata.get("durationSec") or (float(sdata.get("durationFrames", 0)) / fps))
+        if dur_sec > 0 and not (42.0 <= dur_sec <= 75.0):
+            errors.append(f"v9.1 Short duration out of range: {sid}={dur_sec:.1f}s (target 50-68s, allowed 42-75s)")
+        words = sdata.get("words") or []
+        if words:
+            tail_start = int(len(words) * 0.75)
+            tail_text = " ".join(str(w.get("word", "")).strip() for w in words[tail_start:])
+            m_promo = PROMO_OUTRO_RX.search(tail_text)
+            if m_promo:
+                errors.append(f"{sid}: forbidden spoken dead-stop promo outro '{m_promo.group(0)}' in final 25% of Short")
+        short_stats.setdefault(sid, {})["durationSec"] = round(dur_sec, 2)
 
     # 5. Mandatory v9 visual storytelling & 3D CAD diversity across the episode
     has_anchor = "SpatialProgressAnchor" in all_ch_src
@@ -345,6 +403,7 @@ def audit_v9_craft(
         "brollReuseCounts": broll_counts,
         "ch01OpeningShotCues": ch01_opening_shots,
         "teasers": teaser_stats,
+        "shorts": short_stats,
         "diversity": {
             "spatialProgressAnchor": has_anchor,
             "blueprint3DStage": has_3d,

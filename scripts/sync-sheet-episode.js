@@ -58,6 +58,91 @@ function computeNextRotation(archetypes, currentArchetype) {
   return [0, 1, 2].map((o) => pool[(start + o) % pool.length]).join("  →  ");
 }
 
+function buildEpisodeSheetCluster({ epCode, epCap, lastNo, meta = {}, regEntry = {}, finalDir }) {
+  const safeFinalDir = finalDir || path.join(ROOT, "Final");
+  const masterMin = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Master_16x9.mp4`), Number(meta.durationSec || 600));
+  const hasShortFiles =
+    fs.existsSync(path.join(safeFinalDir, `${epCap}_Short1_9x16.mp4`)) ||
+    fs.existsSync(path.join(safeFinalDir, `${epCap}_Short2_9x16.mp4`));
+  const hasShortMeta = Boolean(meta.short1Title || meta.short1Caption || meta.short2Title || meta.short2Caption);
+  const isV91Shorts = hasShortFiles || hasShortMeta;
+
+  const pipelineVer = meta.pipelineVersion || regEntry.pipelineVersion || (isV91Shorts ? "v9.1" : "v7.4");
+  const opening = meta.openingArchetype || regEntry.openingArchetype || "MacroPortalZoom";
+  const title = meta.primaryTitle || regEntry.title || `${epCode} Documentary`;
+  const thumbFile = `${epCap}_Thumbnail_A_EditorialCollage.png`;
+  const notes = `${pipelineVer} Encrypted Relay Flagship (${opening}, Critic >= 90/100, synced via VPS Parking Relay + SHA-256 & ffprobe verified).`;
+
+  if (isV91Shorts) {
+    const t1Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Teaser1_9x16.mp4`), 38);
+    const short1Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Short1_9x16.mp4`), 60);
+    const short2Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Short2_9x16.mp4`), 60);
+    const rows = [
+      [
+        lastNo + 1, epCode, `${epCap}_Master_16x9.mp4`, "16:9 Long-Form", masterMin,
+        "YouTube & FB Video", title, meta.facebookLongCaption || meta.youtubeDescription || "",
+        thumbFile, "Siap Upload", "Siap Upload", "", notes,
+      ],
+      [
+        lastNo + 2, `${epCode}-T1`, `${epCap}_Teaser1_9x16.mp4`, "9:16 Funnel Teaser", t1Min,
+        "YT Shorts, IG & FB Reels", `${title} — Launch Teaser`, meta.facebookReelsCaption1 || "",
+        thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Launch Funnel Teaser (link Related Video to Master).`,
+      ],
+      [
+        lastNo + 3, `${epCode}-S1`, `${epCap}_Short1_9x16.mp4`, "9:16 Explainer Short", short1Min,
+        "YT Shorts, IG & FB Reels", meta.short1Title || `${title} — Short 1`, meta.short1Caption || "",
+        thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Standalone Explainer Short 1 (seamless loop, 0 promo outro).`,
+      ],
+      [
+        lastNo + 4, `${epCode}-S2`, `${epCap}_Short2_9x16.mp4`, "9:16 Explainer Short", short2Min,
+        "YT Shorts, IG & FB Reels", meta.short2Title || `${title} — Short 2`, meta.short2Caption || "",
+        thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Standalone Explainer Short 2 (seamless loop, 0 promo outro).`,
+      ],
+    ];
+    return {
+      rows,
+      isV91Shorts: true,
+      pipelineVer,
+      opening,
+      dashboardVerticalSummary: "1 Teaser + 2 Shorts",
+      masterMin,
+      t1Min,
+      short1Min,
+      short2Min,
+    };
+  }
+
+  const t1Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Teaser1_9x16.mp4`), 54);
+  const t2Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Teaser2_9x16.mp4`), 54);
+  const rows = [
+    [
+      lastNo + 1, epCode, `${epCap}_Master_16x9.mp4`, "16:9 Long-Form", masterMin,
+      "YouTube & FB Video", title, meta.facebookLongCaption || meta.youtubeDescription || "",
+      thumbFile, "Siap Upload", "Siap Upload", "", notes,
+    ],
+    [
+      lastNo + 2, `${epCode}-T1`, `${epCap}_Teaser1_9x16.mp4`, "9:16 Teaser", t1Min,
+      "YT Shorts, IG & FB Reels", `${title} — Teaser 1`, meta.facebookReelsCaption1 || "",
+      thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Full-HD Teaser 1 (VPS Relay verified).`,
+    ],
+    [
+      lastNo + 3, `${epCode}-T2`, `${epCap}_Teaser2_9x16.mp4`, "9:16 Teaser", t2Min,
+      "YT Shorts, IG & FB Reels", `${title} — Teaser 2`, meta.facebookReelsCaption2 || "",
+      thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Full-HD Teaser 2 (VPS Relay verified).`,
+    ],
+  ];
+  return {
+    rows,
+    isV91Shorts: false,
+    pipelineVer,
+    opening,
+    dashboardVerticalSummary: "2 Reels/Shorts",
+    masterMin,
+    t1Min,
+    t2Min,
+  };
+}
+
 function syncEpisodeToSheet(episodeId, options = {}) {
   const dryRun = Boolean(options.dryRun);
   const envCopy = { ...process.env };
@@ -93,45 +178,31 @@ function syncEpisodeToSheet(episodeId, options = {}) {
     return { synced: false, reason: "already_exists", episode: epCode };
   }
 
-  // Find last populated row in Content Library
+  // Find last populated row & master/vertical style template indices in Content Library
   let lastRow = 3;
   let lastNo = 0;
+  let lastMasterRowIdx = 3;
   for (let i = 3; i < libRaw.length; i += 1) {
-    const code = String(libRaw[i]?.[1] || "").trim();
+    const code = String(libRaw[i]?.[1] || "").trim().toUpperCase();
     if (code) {
       lastRow = i + 1; // 1-indexed
+      if (/^EP\d+$/.test(code)) lastMasterRowIdx = i; // 0-indexed
       const n = Number(libRaw[i]?.[0]);
       if (Number.isFinite(n) && n > lastNo) lastNo = n;
     }
   }
+  const lastVerticalRowIdx = Math.max(3, lastRow - 1); // 0-indexed
   const startRow = lastRow + 1;
-  const masterMin = ffprobeDurationMin(path.join(ROOT, "Final", `${epCap}_Master_16x9.mp4`), Number(meta.durationSec || 600));
-  const t1Min = ffprobeDurationMin(path.join(ROOT, "Final", `${epCap}_Teaser1_9x16.mp4`), 54);
-  const t2Min = ffprobeDurationMin(path.join(ROOT, "Final", `${epCap}_Teaser2_9x16.mp4`), 54);
-
-  const pipelineVer = meta.pipelineVersion || regEntry.pipelineVersion || "v7.4";
-  const opening = meta.openingArchetype || regEntry.openingArchetype || "MacroPortalZoom";
-  const title = meta.primaryTitle || regEntry.title || `${epCode} Documentary`;
-  const thumbFile = `${epCap}_Thumbnail_A_EditorialCollage.png`;
-  const notes = `${pipelineVer} Encrypted Relay Flagship (${opening}, Critic >= 90/100, synced via VPS Parking Relay + SHA-256 & ffprobe verified).`;
-
-  const rows = [
-    [
-      lastNo + 1, epCode, `${epCap}_Master_16x9.mp4`, "16:9 Long-Form", masterMin,
-      "YouTube & FB Video", title, meta.facebookLongCaption || meta.youtubeDescription || "",
-      thumbFile, "Siap Upload", "Siap Upload", "", notes,
-    ],
-    [
-      lastNo + 2, `${epCode}-T1`, `${epCap}_Teaser1_9x16.mp4`, "9:16 Teaser", t1Min,
-      "YT Shorts, IG & FB Reels", `${title} — Teaser 1`, meta.facebookReelsCaption1 || "",
-      thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Full-HD Teaser 1 (VPS Relay verified).`,
-    ],
-    [
-      lastNo + 3, `${epCode}-T2`, `${epCap}_Teaser2_9x16.mp4`, "9:16 Teaser", t2Min,
-      "YT Shorts, IG & FB Reels", `${title} — Teaser 2`, meta.facebookReelsCaption2 || "",
-      thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Full-HD Teaser 2 (VPS Relay verified).`,
-    ],
-  ];
+  const cluster = buildEpisodeSheetCluster({
+    epCode,
+    epCap,
+    lastNo,
+    meta,
+    regEntry,
+    finalDir: path.join(ROOT, "Final"),
+  });
+  const { rows, pipelineVer, opening, dashboardVerticalSummary } = cluster;
+  const endRow = startRow + rows.length - 1;
 
   // Inspect Dashboard dynamically to find last EP catalog row + Next Rotation row
   const dashRaw = JSON.parse(runGsheets(["readonly", "read", sid, "Dashboard!A1:J40", "--value-render-option", "FORMULA", "--json"]));
@@ -163,8 +234,9 @@ function syncEpisodeToSheet(episodeId, options = {}) {
         {
           dryRun: true,
           episode: epCode,
-          contentLibraryRange: `'Content Library'!A${startRow}:M${startRow + 2}`,
+          contentLibraryRange: `'Content Library'!A${startRow}:M${endRow}`,
           dashboardInsertRow: newDashRowNum,
+          dashboardVerticalSummary,
           nextRotation: computeNextRotation(reg.openingArchetypes, opening),
           topicPipelineRow: pipeMatchRow,
         },
@@ -185,15 +257,29 @@ function syncEpisodeToSheet(episodeId, options = {}) {
       },
       {
         copyPaste: {
-          source: { sheetId: 0, startRowIndex: Math.max(3, lastRow - 3), endRowIndex: lastRow, startColumnIndex: 0, endColumnIndex: 13 },
-          destination: { sheetId: 0, startRowIndex: startRow - 1, endRowIndex: startRow + 2, startColumnIndex: 0, endColumnIndex: 13 },
+          source: { sheetId: 0, startRowIndex: lastMasterRowIdx, endRowIndex: lastMasterRowIdx + 1, startColumnIndex: 0, endColumnIndex: 13 },
+          destination: { sheetId: 0, startRowIndex: startRow - 1, endRowIndex: startRow, startColumnIndex: 0, endColumnIndex: 13 },
           pasteType: "PASTE_FORMAT",
         },
       },
       {
         copyPaste: {
-          source: { sheetId: 0, startRowIndex: Math.max(3, lastRow - 3), endRowIndex: lastRow, startColumnIndex: 0, endColumnIndex: 13 },
-          destination: { sheetId: 0, startRowIndex: startRow - 1, endRowIndex: startRow + 2, startColumnIndex: 0, endColumnIndex: 13 },
+          source: { sheetId: 0, startRowIndex: lastMasterRowIdx, endRowIndex: lastMasterRowIdx + 1, startColumnIndex: 0, endColumnIndex: 13 },
+          destination: { sheetId: 0, startRowIndex: startRow - 1, endRowIndex: startRow, startColumnIndex: 0, endColumnIndex: 13 },
+          pasteType: "PASTE_DATA_VALIDATION",
+        },
+      },
+      {
+        copyPaste: {
+          source: { sheetId: 0, startRowIndex: lastVerticalRowIdx, endRowIndex: lastVerticalRowIdx + 1, startColumnIndex: 0, endColumnIndex: 13 },
+          destination: { sheetId: 0, startRowIndex: startRow, endRowIndex: endRow, startColumnIndex: 0, endColumnIndex: 13 },
+          pasteType: "PASTE_FORMAT",
+        },
+      },
+      {
+        copyPaste: {
+          source: { sheetId: 0, startRowIndex: lastVerticalRowIdx, endRowIndex: lastVerticalRowIdx + 1, startColumnIndex: 0, endColumnIndex: 13 },
+          destination: { sheetId: 0, startRowIndex: startRow, endRowIndex: endRow, startColumnIndex: 0, endColumnIndex: 13 },
           pasteType: "PASTE_DATA_VALIDATION",
         },
       },
@@ -201,7 +287,7 @@ function syncEpisodeToSheet(episodeId, options = {}) {
   };
 
   const batchOps = [
-    { op: "write", range: `'Content Library'!A${startRow}:M${startRow + 2}`, data: rows },
+    { op: "write", range: `'Content Library'!A${startRow}:M${endRow}`, data: rows },
     { op: "write", range: "Dashboard!H5:H5", data: [[`${pipelineVer} Encrypted Relay`]] },
     {
       op: "write",
@@ -214,7 +300,7 @@ function syncEpisodeToSheet(episodeId, options = {}) {
         `='Content Library'!E${startRow}`,
         `='Content Library'!J${startRow}`,
         `='Content Library'!K${startRow}`,
-        "2 Reels/Shorts",
+        dashboardVerticalSummary,
       ]],
     },
   ];
@@ -241,7 +327,7 @@ function syncEpisodeToSheet(episodeId, options = {}) {
     fs.writeFileSync(batchFile, JSON.stringify(batchOps, null, 2), "utf8");
     runGsheets(["mutate", "raw-batch", sid, "-f", rawFile]);
     runGsheets(["mutate", "batch", sid, "-f", batchFile]);
-    console.log(`[sync-sheet] Synced ${epCode} -> Content Library rows ${startRow}-${startRow + 2}, Dashboard row ${newDashRowNum}.`);
+    console.log(`[sync-sheet] Synced ${epCode} -> Content Library rows ${startRow}-${endRow}, Dashboard row ${newDashRowNum}.`);
     return { synced: true, episode: epCode, startRow, dashboardRow: newDashRowNum };
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -266,4 +352,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { syncEpisodeToSheet, computeNextRotation };
+module.exports = { syncEpisodeToSheet, computeNextRotation, buildEpisodeSheetCluster };

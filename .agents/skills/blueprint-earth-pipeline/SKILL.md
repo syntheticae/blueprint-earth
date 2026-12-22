@@ -20,11 +20,11 @@ description: Production playbook for Blueprint Earth v9.0 Flagship Cinema Craft 
 
 ### Step 0 — Lesson Inheritance, Quota Check & Outlier/Packaging Topic Pick
 1. **Inherit Prior Lessons First:** Read the latest row in [references/evolution-log.md](./references/evolution-log.md) and `data/episode_registry.json`. Fix **100% of logged defects from Episode `N-1`** and ship **>= 1 measurable craft upgrade** in Episode `N`.
-2. **Check Gemini TTS Quota:** `C:\Users\afa\AppData\Local\Python\bin\python.exe scripts/gemini_tts_pool.py --quota` (14–15 calls/episode; resets `15:00 WIB`).
+2. **Check Gemini TTS Quota:** `C:\Users\afa\AppData\Local\Python\bin\python.exe scripts/gemini_tts_pool.py --quota` (15 calls/episode in v9.1; resets `15:00 WIB`).
 3. **Market-First Outlier Pick & Curiosity Packaging:** Run `scripts/topic_scout_v2.py --out out/topic_queue.json` (plus optional `--mine-hooks` when `yt-dlp` is installed). Target **`50–65` char concrete curiosity-gap titles** (no `— The Impossible ___ Physics` suffix, zero jargon wall). Assign the next non-repeating `openingArchetype` (`LiveFootageKineticSlam`, `MacroPortalZoom`, `TelemetryCountdownHook`, `SplitCompareReveal`, `BlueprintUnfoldStage`). Never open teasers (Frame 0) or `Ch01` (first 25s) on cream newsprint.
 
 ### Step 1 — Micro-Beat Script, Exact Acoustic Alignment, Dual `.srt` & CC0 Breathing Audio
-- Author **~1,450–1,650 spoken words (`9m 30s–11m 00s`)**, **2 continuous TTS segments/chapter** with `[[BEAT:role]]` markers + intentional `[[PAUSE:0.8]]` breaths before major reveals. For 9:16 Shorts (~100–115 words), open **`0–3s` on a concrete real-world object + shocking visual paradox**.
+- Author **~1,450–1,650 spoken words (`9m 30s–11m 00s`)**, **2 continuous TTS segments/chapter** (`12` calls) with `[[BEAT:role]]` markers + intentional `[[PAUSE:0.8]]` breaths. For **v9.1 3-verticals (`3` calls -> `15` total)**: `1×` **Launch Funnel Teaser** (`32–42s`, object-paradox hook + Related Video CTA) + `2×` **Standalone Explainer Shorts** (`50–68s`, *NOT* Part 1/2, seamless loop, **0 dead-stop promo outro**; see [references/v9-cinema-standards.md](./references/v9-cinema-standards.md)).
 - `gemini_tts_pool.py` aligns words via `faster-whisper` (`±40ms` → RMS VAD fallback; never blind weighted drift!) into `src/data/<ep>_timeline.json`.
 - **Export Clean 16:9 Sidecars:** Run `scripts/srt_exporter.py --episode <ep>` → `Final/EpXX_Master_16x9.en.srt` & `.id.srt` (broadcast `<= 42` chars/line, max 2 lines, zero overlap).
 - **Dynamic CC0 Audio (`LRA >= 3.4 LU`):** Cache CC0/PD foley & ambience via `scripts/audio_cc0_fetcher.py --mode fetch --preset documentary-starter` (`public/audio/cc0_bank/`, `<= 8 MB`). Score chapters with `sound_design_engine.build_chapter_ambient_bgm(..., pause_windows_sec=..., cc0_ambience_wav=...)` carving genuine `-22 dB` breath dips around `[[PAUSE:...]]` moments.
@@ -42,14 +42,14 @@ description: Production playbook for Blueprint Earth v9.0 Flagship Cinema Craft 
   - Cap `KineticPhraseSlam` to **`<= 35%` of directed shots**; cap every `broll_*.mp4` reuse to **`<= 2×/episode`**.
 - **Mandatory v9 Storytelling Diversity (combine all 4 every episode!):**
   - `SpatialProgressAnchor` (recurring depth/altitude/scale spine across chapters)
-  - `Blueprint3DFieldStage` or `Blueprint3DCutawayStage` (`@react-three/drei` `<Wireframe />`/`<Edges />`/`clippingPlanes`, `dpr={1}`, NO `ContactShadows`/bloom/HDRI!)
+  - `Blueprint3DFieldStage` or `Blueprint3DCutawayStage` (`@react-three/drei` `<Edges />`/`clippingPlanes`, `dpr={1}`, NO `ContactShadows`/bloom/HDRI!)
   - `StudioLightCanvas` / `VisualMultiplicationStage` (bright `#F7F6F2` studio canvas + animated unit-march / clean silhouette scale)
   - `PrimarySourceProofCard` (`roughjs` highlighter) or `ScientificEvidenceOverlay` (`CircularMagnifierLoupe`, `PeriodicElementTile`, `CleanSpectrumChart`, `LogScaleRuler`)
 - **Subtitles & Audio Bed:** **ZERO burned-in subtitles on `Ep15+` 16:9** (`mode="none"` or omitted); keep `karaoke9x16` strictly on 9:16 Shorts. Mount `CinemaAudioBedV9` with `pauseWindowsSec` & sparse `>= 6s` SFX. Mix `>= 4` zero-blur `v6Transitions`/ch + `>= 2` `MechanismSimKit` sims + wire `src/episodes/<ep>/entry.ts` & `src/Root.tsx`.
 
 ### Step 4 — `BespokeThumbnailV2`, Automated `audit_v82_pacing.py --v9` & `>= 90/100` Critic Gate
 - Build `1280×720` thumbnails via `BespokeThumbnailV2` (**`0–4` words max**, zero boxed stickers, rotating `VisualParadoxSplit` / `XRayGlowCutaway` / `ImpossibleScaleArrow`, bottom-right `320px` clear).
-- Run **`scripts/audit_v82_pacing.py --episode <ep> --v9 --check-audio`** (`0` errors: sync, holds, `luma >= 65`, anti-slideshow, clean 16:9 + `.en.srt`/`.id.srt`, B-roll reuse, diversity, `BGM LRA >= 3.4 LU`). Inspect stills + thumbnail via `read_file`, then pass fresh-context **Adversarial Art Director Critic Gate `>= 90/100`**.
+- Run **`scripts/audit_v82_pacing.py --episode <ep> --v9 --check-audio`** (`0` errors: sync, holds, `luma >= 65`, anti-slideshow, clean 16:9 + `.en.srt`/`.id.srt`, B-roll reuse, diversity, `BGM LRA >= 3.4 LU`, v9.1 1 Teaser + 2 Standalone Shorts with 0 promo outro). Inspect stills + thumbnail via `read_file`, then pass fresh-context **Adversarial Art Director Critic Gate `>= 90/100`**.
 
 ### Step 5 — Encrypted Unlimited Cloud Render, VPS Parking Relay & Local Auto-Sync
 - Pass `node scripts/preflight-public-repo.js` (`0 leaks`) before every push; operational state stays in gitignored `studio-brain/` (`syntheticae/blueprint-earth-brain`).

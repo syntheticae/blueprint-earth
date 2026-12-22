@@ -62,6 +62,8 @@ class TestCloudPipelineContracts(unittest.TestCase):
         self.assertIn('"loudnessLra"', wf)
         self.assertIn('"loudnessLufs"', wf)
         self.assertIn('"loudnessTruePeak"', wf)
+        self.assertIn("Short(\\d+)", wf)
+        self.assertIn("_Short{m_short.group(1)}_9x16.mp4", wf)
 
     def test_pull_cloud_artifacts_supports_proof_only_and_keep_cloud(self) -> None:
         src = (ROOT / "scripts" / "pull_cloud_artifacts.py").read_text(encoding="utf-8")

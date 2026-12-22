@@ -12,7 +12,7 @@ on:
         required: true
         default: "Ep10Ch01"
       teasers:
-        description: "Optional comma-separated 9:16 teaser comp IDs (e.g. Ep10Teaser1Vertical,Ep10Teaser2Vertical)"
+        description: "Optional comma-separated 9:16 vertical comp IDs (e.g. Ep15Teaser1Vertical,Ep15Short1Vertical,Ep15Short2Vertical)"
         required: false
         default: ""
 
@@ -360,9 +360,14 @@ jobs:
           for idx, t in enumerate(ts, start=1):
               t_file = chunks / f"{t}_raw.mp4"
               out_name = f"{t}_9x16.mp4"
-              m = re.search(r"Teaser(\d+)", t, re.IGNORECASE)
-              t_num = m.group(1) if m else str(idx)
-              canonical_name = f"{ep_cap}_Teaser{t_num}_9x16.mp4"
+              m_short = re.search(r"Short(\d+)", t, re.IGNORECASE)
+              m_teaser = re.search(r"Teaser(\d+)", t, re.IGNORECASE)
+              if m_short:
+                  canonical_name = f"{ep_cap}_Short{m_short.group(1)}_9x16.mp4"
+              elif m_teaser:
+                  canonical_name = f"{ep_cap}_Teaser{m_teaser.group(1)}_9x16.mp4"
+              else:
+                  canonical_name = f"{ep_cap}_Teaser{idx}_9x16.mp4"
               out_mp4 = work_dir / out_name
               master_out = subprocess.check_output([
                   sys.executable, "scripts/master_v5_singlepass.py",
