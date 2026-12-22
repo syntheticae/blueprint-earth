@@ -228,6 +228,23 @@
         "Bespoke 3-Color Daylight Geothermal Rig Thumbnail (NO DRILL BITS • 1 MW BEAM / VAPORIZING 20 KM OF ROCK + basalt-horizon-anchored 20 KM ↓ 500°C GRANITE depth caliper, 100% clear of 320px 7:51 pill)"
       ],
       "completedUtc": "2026-12-21T17:58:00Z"
+    },
+    {
+      "id": "ep15",
+      "title": "Why Tiny Water Bubbles Can Break a 200-Meter Mega-Dam",
+      "status": "completed",
+      "pipelineVersion": "v9.1",
+      "openingArchetype": "MacroPortalZoom",
+      "signatureTechniques": [
+        "v9.1 MacroPortalZoom Daylight Cold Open (Cycle-3 Step 2 over sunlit 4K mega-dam aerial broll_03 + 7 rapid cuts / 10 opening cues in 0-30s, 0x TiltShiftNewspaperSpread, Frame-0 mean luma 60.56 / spread 94.04)",
+        "v9.1 Clean 16:9 Cinema + Dual Synced SRT Sidecars (0 burned-in subtitles across Ep15Ch01-Ch06; 170-cue faster-whisper synchronized Ep15_Master_16x9.en.srt & Ep15_Master_16x9.id.srt via active Gemini 2.5 Flash translator)",
+        "v9.1 3-Vertical Value-First Funnel (15/15 TTS calls: 12 chapter segments + 1x Launch Funnel Teaser 41.2s + 2x independent Standalone Seamless-Loop Explainer Shorts 64.0s & 59.8s with ZERO dead-stop promo outro, 0px letterboxing, 0x vertical KineticMatchCutCard)",
+        "v9.1 Full Visual Diversity + Single-Pass Drei 3D CAD Wireframes (SpatialProgressAnchor 220m dam anatomy, 2x Blueprint3DFieldStage wave-interference & stress-bend, 2x Blueprint3DCutawayStage turbine-ring & pressure-vessel with depthWrite=false, StudioLightCanvas + PeriodicElementTile H/O, VisualMultiplicationStage 20x/1,600x/68x, PrimarySourceProofCard USBR 1983 & Oroville 2018 with roughjs highlight + arrowhead, CircularMagnifierLoupe navy pill, CleanSpectrumChart Peterka 1953 decay, light-theme LogScaleRuler 0.023->10,000 bar)",
+        "4 Dual-Mode Museum-Paper & Cyanotype Hydraulic Simulators (CavitationImplosionSim 160 km/h Bernoulli drop & 500 m/s 10,000-bar microjet, AeratorFlipBucketSim 8% air cushion & 75 GW flip-bucket ski jump, HydrationCoolingPipeSim 125-yr 74C heat trap vs 215 columns + 937 km ammonia-brine pipes, ArchGravityUpliftSim 40M-ton canyon granite compression & live dynamic uplift relief drain)",
+        "Verified $0 PD/CC0 Field Audio Bank (1.20 MB <= 8 MB: 5 real NASA JPL & IA PDM hydro/waterfall/river recordings + CinemaAudioBedV9 pause breath dips achieving 8.24 LU BGM LRA) + 14-Clip Multi-Source Seamless Full-HD B-Roll (39.9 MB <= 44.5 MB, 14/14 seamlessLoop, 0 strobeFlashes, auto cropdetect & AI-slop exclusion)",
+        "BespokeThumbnailV2 ImpossibleScaleArrow Archetype (strictly 4 words: IT EATS CONCRETE + 6.5MM, zero boxed stickers, curved oxidized-brass arrow onto roaring spillway foam, 100% clear of 320px 10:42 pill; 53-char curiosity-gap title scoring 100/100)"
+      ],
+      "completedUtc": "2026-12-22T05:52:27Z"
     }
   ]
 }

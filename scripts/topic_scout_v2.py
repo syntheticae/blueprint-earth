@@ -181,6 +181,7 @@ DISTINCTIVE_ENTITIES = {
     "canakkale", "akashi", "kaikyo", "tacoma", "flutter", "suspension", "messina", "catenary", "dardanelles",
     "maglev", "shinkansen", "scmaglev", "superconducting", "null-flux", "chuo", "levitation", "duckbill",
     "geothermal", "gyrotron", "kola", "quaise", "millimeter-wave", "supercritical", "vitrified", "granite",
+    "cavitation", "spillway", "hoover", "glen", "oroville", "aerator", "flip-bucket", "peterka", "uplift", "mega-dam", "megadam",
 }
 
 
