@@ -417,12 +417,224 @@ def audit_v9_craft(
     }
 
 
+# v9.2 Pre-Still Static Quality Gate (<2s before rendering stills / invoking Critic)
+
+DEV_JARGON_RX = re.compile(
+    r"\b(SINGLE[- ]PASS\s+3D|dpr\s*=\s*\{?\s*1\s*\}?|swangle|MultiAngleShotDirector|KineticMatchCutCard|ThreeCanvas|Remotion)\b",
+    re.IGNORECASE,
+)
+
+UI_STRING_PROP_RX = re.compile(
+    r"\b(?:eyebrow|title|headline|subTag|label|formula|metricTag|pointerLabel|caption|phrase)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{\s*\"([^\"]*)\"\s*\}|\{\s*'([^']*)'\s*\})"
+)
+
+RAW_SUBSCRIPT_RX = re.compile(r"\b[A-Za-z]{1,4}_[A-Za-z0-9]{1,5}\b")
+
+DARK_SIM_BG_RX = re.compile(
+    r"backgroundColor\s*:\s*['\"]#(0[0-9A-Fa-f]{5}|1[0-1][0-9A-Fa-f]{4})['\"]"
+)
+LIGHT_OR_CYAN_SIM_BG_RX = re.compile(
+    r"backgroundColor\s*:\s*['\"]#([Ff][0-9A-Fa-f]{5}|[Ee][0-9A-Fa-f]{5}|163[Cc]6[Bb]|1[4-9][3-9][0-9A-Fa-f]{3}|0[Ee]2[Aa]4[Dd])['\"]"
+)
+
+
+def _count_editorial_words(text: str) -> int:
+    tokens = [t for t in re.split(r"[\s•·—–|/]+", (text or "").strip()) if re.search(r"[A-Za-z0-9]", t)]
+    return len(tokens)
+
+
+def _split_beat_blocks(tsx_src: str) -> dict[int, str]:
+    """Extract `{beat_index_0based: source_slice}` from `{/* BEAT 01... */}` or `// BEAT 01` comments."""
+    matches = list(re.finditer(r"(?:/\*|//)\s*BEAT\s+0?(\d+)\b", tsx_src, re.IGNORECASE))
+    if not matches:
+        return {}
+    blocks: dict[int, str] = {}
+    for i, m in enumerate(matches):
+        b_idx = int(m.group(1)) - 1
+        start = m.start()
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(tsx_src)
+        blocks[b_idx] = tsx_src[start:end]
+    return blocks
+
+
+def _count_block_shots(block_src: str) -> int:
+    """Count distinct visual shots inside one beat slice (MultiAngleShotDirector + BrollMontageReel clips)."""
+    renders = len(re.findall(r"\brender\s*:\s*\(\)", block_src))
+    montage_blocks = re.findall(r"<BrollMontageReel\b[\s\S]*?/>", block_src)
+    extra_montage = 0
+    for mb in montage_blocks:
+        clips_n = len(re.findall(r"\b(?:videoSrc|src)\s*:\s*['\"][^'\"]+['\"]", mb))
+        if clips_n > 1:
+            extra_montage += clips_n - 1
+    if renders > 0:
+        return renders + extra_montage
+    montage_clips = len(re.findall(r"\b(?:videoSrc|src)\s*:\s*['\"][^'\"]+['\"]", block_src))
+    if montage_clips > 0:
+        return montage_clips
+    return 1
+
+
+def audit_pre_still_static(
+    timeline: dict[str, Any],
+    episode_dir: Path,
+    *,
+    allow_dark: bool = False,
+    max_thumb_words: int = 4,
+    max_hold_16x9: float = 7.5,
+    max_hold_9x16: float = 5.0,
+    min_hook_cuts_30s: int = 7,
+    min_reveal_pauses_v92: int = 6,
+) -> tuple[list[str], dict[str, Any]]:
+    """Fast (<2s) static pre-still audit catching mechanical visual/pacing/copy defects before rendering stills."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    fps = float(timeline.get("fps", 30))
+    ep_code = str(timeline.get("episodeCode", "")).upper()
+    ep_num = parse_episode_number(ep_code or episode_dir.name)
+
+    # 1. Thumbnail <= 4 words check (`BespokeThumbnailV2` headline + subTag)
+    thumb_word_counts: dict[str, int] = {}
+    for tp in sorted(episode_dir.glob("*Thumbnail*.tsx")):
+        src = tp.read_text(encoding="utf-8")
+        if "BespokeThumbnailV2" not in src:
+            continue
+        hl_m = re.search(r"\bheadline\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", src)
+        st_m = re.search(r"\bsubTag\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", src)
+        hl = (hl_m.group(1) or hl_m.group(2)) if hl_m else ""
+        st = (st_m.group(1) or st_m.group(2)) if st_m else ""
+        words_n = _count_editorial_words(hl) + _count_editorial_words(st)
+        thumb_word_counts[tp.name] = words_n
+        if words_n > max_thumb_words:
+            errors.append(
+                f"{tp.name}: BespokeThumbnailV2 has {words_n} words ('{hl}' + '{st}') > {max_thumb_words}-word cap"
+            )
+
+    # 2. Forbidden developer jargon & raw underscore subscripts in viewer-facing UI props
+    dev_leaks: list[str] = []
+    subscript_leaks: list[str] = []
+    for tsx in sorted(episode_dir.glob("*.tsx")):
+        src = tsx.read_text(encoding="utf-8")
+        for m in UI_STRING_PROP_RX.finditer(src):
+            val = next((g for g in m.groups() if g is not None), "")
+            if not val:
+                continue
+            j_hit = DEV_JARGON_RX.search(val)
+            if j_hit:
+                dev_leaks.append(f"{tsx.name}: '{j_hit.group(0)}' in \"{val[:60]}\"")
+            sub_hit = RAW_SUBSCRIPT_RX.search(val)
+            if sub_hit and not val.lower().startswith(("media/", "audio/", "http")):
+                subscript_leaks.append(f"{tsx.name}: raw subscript '{sub_hit.group(0)}' in \"{val[:60]}\"")
+    for leak in dev_leaks:
+        errors.append(f"v9.2 dev-jargon leak in viewer UI: {leak}")
+    for leak in subscript_leaks:
+        errors.append(f"v9.2 raw formula subscript in viewer UI (use Unicode subscript/plain label): {leak}")
+
+    # 3. Per-beat exact shot hold ceiling + Ch01 0-30s actual shot velocity
+    per_beat_breaches: list[str] = []
+    ch01_30s_shots = 0
+    for ch in timeline.get("chapters", []):
+        cid = ch["id"]
+        num = cid.replace("ch", "")
+        matches = sorted(episode_dir.glob(f"*Chapter{num}.tsx"))
+        if not matches:
+            continue
+        ch_src = matches[0].read_text(encoding="utf-8")
+        blocks = _split_beat_blocks(ch_src)
+        for b_idx, beat in enumerate(ch.get("beats", [])):
+            if b_idx not in blocks:
+                continue
+            b_dur = float(beat.get("durationFrames", 0)) / fps
+            shots_n = _count_block_shots(blocks[b_idx])
+            avg_shot = b_dur / max(1, shots_n)
+            if avg_shot > max_hold_16x9 + 0.05:
+                per_beat_breaches.append(
+                    f"{cid}.b{b_idx + 1:02d}: {b_dur:.1f}s / {shots_n} shot(s) = {avg_shot:.2f}s > {max_hold_16x9}s"
+                )
+            if cid == "ch01":
+                b_start_sec = float(beat.get("startFrame", 0)) / fps
+                b_end_sec = b_start_sec + b_dur
+                if b_start_sec < 30.0:
+                    overlap = min(30.0, b_end_sec) - b_start_sec
+                    frac = min(1.0, max(0.0, overlap / max(0.1, b_dur)))
+                    ch01_30s_shots += max(1, int(round(shots_n * frac)))
+
+    for uid, udata, kind in _iter_vertical_units(timeline):
+        cap_name = uid[:1].upper() + uid[1:]
+        v_matches = sorted(episode_dir.glob(f"*{cap_name}Vertical.tsx"))
+        if not v_matches:
+            continue
+        v_src = v_matches[0].read_text(encoding="utf-8")
+        blocks = _split_beat_blocks(v_src)
+        for b_idx, beat in enumerate(udata.get("beats", [])):
+            if b_idx not in blocks:
+                continue
+            b_dur = float(beat.get("durationFrames", 0)) / fps
+            shots_n = _count_block_shots(blocks[b_idx])
+            avg_shot = b_dur / max(1, shots_n)
+            if avg_shot > max_hold_9x16 + 0.05:
+                per_beat_breaches.append(
+                    f"{uid}.b{b_idx + 1:02d}: {b_dur:.1f}s / {shots_n} shot(s) = {avg_shot:.2f}s > {max_hold_9x16}s"
+                )
+
+    for breach in per_beat_breaches:
+        errors.append(f"v9.2 per-beat shot hold ceiling exceeded: {breach}")
+    if timeline.get("chapters") and ch01_30s_shots > 0 and ch01_30s_shots < min_hook_cuts_30s:
+        errors.append(
+            f"v9.2 Ch01 0-30s opening shot velocity too slow: ~{ch01_30s_shots} cuts in first 30s (need >= {min_hook_cuts_30s})"
+        )
+
+    # 4. Daylight-first custom simulator ratio guard (prevents murky first-pass dark-navy sims)
+    sim_dark_hits = 0
+    sim_bright_hits = 0
+    for sim_file in sorted(episode_dir.glob("*Sim*.tsx")):
+        s_src = sim_file.read_text(encoding="utf-8")
+        sim_dark_hits += len(DARK_SIM_BG_RX.findall(s_src))
+        sim_bright_hits += len(LIGHT_OR_CYAN_SIM_BG_RX.findall(s_src))
+    total_sim_bgs = sim_dark_hits + sim_bright_hits
+    if not allow_dark and total_sim_bgs > 0 and (sim_dark_hits / total_sim_bgs) > 0.50:
+        errors.append(
+            f"v9.2 dark-sim dominance: {sim_dark_hits}/{total_sim_bgs} custom sim canvases use dark background "
+            f"(default to Museum Paper #F4F1EA/#F7F6F2 or bright Cyanotype #163C6B)"
+        )
+
+    # 5. Dramatic reveal breathing pauses (>= 1.6s) for true EBU R128 3-sec window LRA >= 4.0 LU
+    reveal_pauses = 0
+    for ch in timeline.get("chapters", []):
+        for p in ch.get("pauses") or []:
+            if float(p.get("durationSec", 0.0)) >= 1.55:
+                reveal_pauses += 1
+        for win in ch.get("pauseWindowsSec") or []:
+            if isinstance(win, (list, tuple)) and len(win) == 2 and (float(win[1]) - float(win[0])) >= 1.8:
+                reveal_pauses += 1
+    if timeline.get("chapters") and reveal_pauses < min_reveal_pauses_v92:
+        msg = (
+            f"v9.2 dynamic audio breath check: only {reveal_pauses} reveal pause window(s) >= 1.6s across chapters "
+            f"(need >= {min_reveal_pauses_v92} [[PAUSE:1.8..2.2]] holds for mixed-master LRA >= 4.0 LU)"
+        )
+        if ep_num >= 16:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
+
+    return errors, {
+        "thumbnailWordCounts": thumb_word_counts,
+        "devJargonLeaks": dev_leaks,
+        "rawSubscriptLeaks": subscript_leaks,
+        "perBeatBreaches": per_beat_breaches,
+        "ch01First30sCuts": ch01_30s_shots,
+        "simBackgrounds": {"dark": sim_dark_hits, "brightOrCyan": sim_bright_hits},
+        "revealPauseWindows": reveal_pauses,
+        "warnings": warnings,
+    }
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Blueprint Earth v8.2 / v9.0 Automated Pacing, Sync & Craft Audit")
+    ap = argparse.ArgumentParser(description="Blueprint Earth v8.2 / v9.0 / v9.2 Automated Pacing, Sync & Craft Audit")
     ap.add_argument("--episode", required=True, help="Episode id, e.g. ep15")
     ap.add_argument("--allow-dark", action="store_true", help="Relax daylight brightness floor for literal night/space topics")
     ap.add_argument("--skip-stills", action="store_true", help="Skip still brightness check before stills are rendered")
-    ap.add_argument("--v9", action="store_true", help="Force Blueprint Earth v9.0 strict anti-slideshow/3D/SRT checks")
+    ap.add_argument("--pre-still", action="store_true", help="Run fast (<2s) v9.2 pre-still static gate before rendering stills or invoking Critic")
+    ap.add_argument("--v9", action="store_true", help="Force Blueprint Earth v9.0/v9.2 strict anti-slideshow/3D/SRT checks")
     ap.add_argument("--legacy-v82", action="store_true", help="Force legacy v8.2 mode even on ep15+")
     ap.add_argument("--check-audio", action="store_true", help="Verify chapter BGM/audio dynamic range LRA >= 3.4 LU")
     ap.add_argument("--allow-missing-id-srt", action="store_true", help="Downgrade missing .id.srt to warning (offline mode)")
@@ -430,7 +642,7 @@ def main() -> None:
 
     ep = args.episode.strip().lower()
     ep_num = parse_episode_number(ep)
-    use_v9 = (args.v9 or ep_num >= 15) and not args.legacy_v82
+    use_v9 = (args.v9 or args.pre_still or ep_num >= 15) and not args.legacy_v82
     timeline_path = ROOT_DIR / "src" / "data" / f"{ep}_timeline.json"
     ep_dir = ROOT_DIR / "src" / "episodes" / ep
     stills_dir = ROOT_DIR / "out" / f"stills_{ep}"
@@ -443,7 +655,7 @@ def main() -> None:
     timeline = json.loads(timeline_path.read_text(encoding="utf-8"))
     sync_errs = audit_timeline_sync(timeline)
     hold_errs, pacing_stats = audit_shot_holds(timeline, ep_dir)
-    if args.skip_stills:
+    if args.skip_stills or args.pre_still:
         luma_errs, luma_stats = [], {"skipped": True}
     else:
         min_luma = 42.0 if args.allow_dark else 65.0
@@ -451,6 +663,8 @@ def main() -> None:
 
     v9_errs: list[str] = []
     v9_stats: dict[str, Any] = {"enabled": False}
+    pre_still_errs: list[str] = []
+    pre_still_stats: dict[str, Any] = {"enabled": False}
     if use_v9:
         v9_errs, v9_stats = audit_v9_craft(
             timeline,
@@ -459,6 +673,12 @@ def main() -> None:
             allow_missing_id_srt=args.allow_missing_id_srt,
         )
         v9_stats["enabled"] = True
+        pre_still_errs, pre_still_stats = audit_pre_still_static(
+            timeline,
+            ep_dir,
+            allow_dark=args.allow_dark,
+        )
+        pre_still_stats["enabled"] = True
 
     audio_errs: list[str] = []
     audio_stats: dict[str, Any] = {"checked": False}
@@ -472,16 +692,17 @@ def main() -> None:
             if avg_lra < 3.4:
                 audio_errs.append(f"v9 audio dynamic range too flat: avg BGM LRA = {avg_lra} LU (< 3.4 LU)")
 
-    all_errors = sync_errs + hold_errs + luma_errs + v9_errs + audio_errs
+    all_errors = sync_errs + hold_errs + luma_errs + v9_errs + pre_still_errs + audio_errs
     report = {
         "episode": ep,
-        "mode": "v9" if use_v9 else "v8.2",
+        "mode": "v9.2-pre-still" if args.pre_still else ("v9.2" if use_v9 else "v8.2"),
         "pass": len(all_errors) == 0,
         "errorCount": len(all_errors),
         "errors": all_errors,
         "pacing": pacing_stats,
         "brightness": luma_stats,
         "v9Craft": v9_stats,
+        "preStillStatic": pre_still_stats,
         "audioLra": audio_stats,
     }
     print(json.dumps(report, indent=2))

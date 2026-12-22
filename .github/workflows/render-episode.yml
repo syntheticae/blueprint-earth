@@ -233,12 +233,15 @@ jobs:
               "--inputs", *ch_files,
               "--output", str(out_mp4),
               "--preset", "youtube",
-              "--x264-preset", "faster",
+              "--x264-preset", "veryfast",
           ], text=True)
           print(master_out, end="" if master_out.endswith("\n") else "\n")
           ln = {}
+          out_ln = {}
           try:
-              ln = json.loads(master_out).get("loudnormMeasured") or {}
+              parsed_master = json.loads(master_out)
+              ln = parsed_master.get("loudnormMeasured") or {}
+              out_ln = parsed_master.get("loudnormOutput") or {}
           except Exception:
               pass
 
@@ -289,9 +292,12 @@ jobs:
                   "pixFmt": v_stream.get("pix_fmt"),
                   "colorPrimaries": v_stream.get("color_primaries"),
                   "audioCodec": a_stream.get("codec_name"),
-                  "loudnessLufs": ln.get("input_i"),
-                  "loudnessTruePeak": ln.get("input_tp"),
-                  "loudnessLra": ln.get("input_lra"),
+                  "loudnessLufs": out_ln.get("output_i") or ln.get("output_i") or ln.get("input_i"),
+                  "loudnessTruePeak": out_ln.get("output_tp") or ln.get("output_tp") or ln.get("input_tp"),
+                  "loudnessLra": out_ln.get("output_lra") or ln.get("output_lra") or ln.get("input_lra"),
+                  "inputLoudnessLufs": ln.get("input_i"),
+                  "inputLoudnessTruePeak": ln.get("input_tp"),
+                  "inputLoudnessLra": ln.get("input_lra"),
               }],
           }
           for target_dir in (enc_dir, proof_dir):
@@ -378,8 +384,11 @@ jobs:
               ], text=True)
               print(master_out, end="" if master_out.endswith("\n") else "\n")
               ln = {}
+              out_ln = {}
               try:
-                  ln = json.loads(master_out).get("loudnormMeasured") or {}
+                  parsed_master = json.loads(master_out)
+                  ln = parsed_master.get("loudnormMeasured") or {}
+                  out_ln = parsed_master.get("loudnormOutput") or {}
               except Exception:
                   pass
 
@@ -423,9 +432,12 @@ jobs:
                   "pixFmt": v_stream.get("pix_fmt"),
                   "colorPrimaries": v_stream.get("color_primaries"),
                   "audioCodec": a_stream.get("codec_name"),
-                  "loudnessLufs": ln.get("input_i"),
-                  "loudnessTruePeak": ln.get("input_tp"),
-                  "loudnessLra": ln.get("input_lra"),
+                  "loudnessLufs": out_ln.get("output_i") or ln.get("output_i") or ln.get("input_i"),
+                  "loudnessTruePeak": out_ln.get("output_tp") or ln.get("output_tp") or ln.get("input_tp"),
+                  "loudnessLra": out_ln.get("output_lra") or ln.get("output_lra") or ln.get("input_lra"),
+                  "inputLoudnessLufs": ln.get("input_i"),
+                  "inputLoudnessTruePeak": ln.get("input_tp"),
+                  "inputLoudnessLra": ln.get("input_lra"),
               })
 
           manifest = {

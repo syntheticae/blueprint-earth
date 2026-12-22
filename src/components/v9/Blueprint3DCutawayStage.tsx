@@ -92,13 +92,13 @@ const CadCutawayAssembly: React.FC<{
     return (
       <group rotation={[0, 0, Math.PI / 2]}>
         <mesh>
-          <cylinderGeometry args={[1.75, 1.75, 2.6, 28]} />
+          <cylinderGeometry args={[1.75, 1.75, 2.6, 28, 1, true]} />
           <meshBasicMaterial color="#0E2A4D" transparent opacity={0.62} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
           <Edges threshold={12} color={EDITORIAL.boneWhite} />
         </mesh>
         <mesh>
-          <cylinderGeometry args={[1.05, 1.05, 2.9, 20]} />
-          <meshBasicMaterial color="#183254" transparent opacity={0.88} depthWrite={false} />
+          <cylinderGeometry args={[1.05, 1.05, 2.9, 20, 1, true]} />
+          <meshBasicMaterial color="#183254" transparent opacity={0.88} depthWrite={false} side={THREE.DoubleSide} />
           <Edges threshold={14} color={accent} />
         </mesh>
         <mesh>
@@ -110,17 +110,17 @@ const CadCutawayAssembly: React.FC<{
     );
   }
 
-  // `borehole-strata` & `pressure-vessel` architectural cutaway stack (crisp monochrome CAD Edges)
+  // `borehole-strata` & `pressure-vessel` architectural cutaway stack (crisp monochrome open-ended CAD Edges)
   const outerH = preset === "borehole-strata" ? 3.4 : 2.5;
   return (
     <group>
       <mesh>
-        <cylinderGeometry args={[1.55, 1.55, outerH, 24]} />
+        <cylinderGeometry args={[1.55, 1.55, outerH, 24, 1, true]} />
         <meshBasicMaterial color="#0D2038" transparent opacity={0.62} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
         <Edges threshold={12} color={EDITORIAL.boneWhite} />
       </mesh>
       <mesh>
-        <cylinderGeometry args={[0.92, 0.92, outerH + 0.14, 20]} />
+        <cylinderGeometry args={[0.92, 0.92, outerH + 0.14, 20, 1, true]} />
         <meshBasicMaterial color="#14365D" transparent opacity={0.82} depthWrite={false} side={THREE.DoubleSide} clippingPlanes={[clipPlane]} />
         <Edges threshold={14} color="#38BDF8" />
       </mesh>

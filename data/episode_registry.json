@@ -159,7 +159,22 @@
         "2-Phase Mid-Beat Visual Evolution + Right-Rail-Safe ContinuousCameraStage on All >8s 9:16 Teaser Beats",
         "10x Zero-Upscale Multi-Source 4K/NASA/IA B-Roll at Native CRF 18 (27.25 MB <= 45 MB, 3x NASA PD + 1x IA NASA SVS + 6x Pixabay 4K, 100% seamlessLoop, 0 strobeFlashes via v7.4 detect_strobe_flash_metrics)"
       ],
-      "completedUtc": "2026-12-20T14:06:00Z"
+      "completedUtc": "2026-12-20T14:06:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-20T12:28:05Z",
+        "dispatchedUtc": "2026-12-20T13:46:37Z",
+        "completedUtc": "2026-12-20T14:08:52Z",
+        "totalCycleMinutes": 100.8,
+        "preProdMinutes": 78.5,
+        "cloudRenderMinutes": 18.5,
+        "proofQaMinutes": 3.8,
+        "criticRound1Score": null,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "v7.4 remote autopilot baseline",
+        "deltaVsPrevMinutes": null
+      }
     },
     {
       "id": "ep11",
@@ -177,7 +192,22 @@
         "v7.5 broll_fetcher.py Focal-Point --crop-x Vertical Reframing + Automatic 3-Frame vertical_crop_qa.jpg + Incremental --only-clip Re-Trim",
         "10x Zero-Upscale Multi-Source 4K/NASA-Glenn PD B-Roll (39.12 MB <= 45 MB, 9x Pixabay 4K + 1x Wikimedia NASA Glenn Test-Stand Plume 1080p, 100% seamlessLoop, 0 strobeFlashes)"
       ],
-      "completedUtc": "2026-12-20T15:54:00Z"
+      "completedUtc": "2026-12-20T15:54:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-20T14:22:37Z",
+        "dispatchedUtc": "2026-12-20T15:35:00Z",
+        "completedUtc": "2026-12-20T15:58:17Z",
+        "totalCycleMinutes": 95.7,
+        "preProdMinutes": 72.4,
+        "cloudRenderMinutes": 19.5,
+        "proofQaMinutes": 3.8,
+        "criticRound1Score": null,
+        "criticFinalScore": 95,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "vertical crop focal polish",
+        "deltaVsPrevMinutes": -5.1
+      }
     },
     {
       "id": "ep12",
@@ -194,7 +224,22 @@
         "v8 Multi-Section 5-Arc Dynamic BGM (beat_boundaries_sec pre-climax breath/surge) + 6 Tactile 48kHz Micro-SFX Layer",
         "11x Zero-Upscale Multi-Source 4K/NASA-Langley PD B-Roll (39.28 MB <= 45 MB, 10x Pixabay 4K + 1x text-free Wikimedia/NASA Langley 14x22 Wind Tunnel 1080p, 11/11 seamlessLoop, 0 strobeFlashes, vertical_crop_qa.jpg verified)"
       ],
-      "completedUtc": "2026-12-20T18:10:00Z"
+      "completedUtc": "2026-12-20T18:10:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-20T16:32:38Z",
+        "dispatchedUtc": "2026-12-20T17:51:48Z",
+        "completedUtc": "2026-12-20T18:12:54Z",
+        "totalCycleMinutes": 100.3,
+        "preProdMinutes": 79.2,
+        "cloudRenderMinutes": 18.0,
+        "proofQaMinutes": 3.1,
+        "criticRound1Score": null,
+        "criticFinalScore": 96,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "v8 multi-angle pacing engine debut",
+        "deltaVsPrevMinutes": 4.6
+      }
     },
     {
       "id": "ep13",
@@ -211,7 +256,22 @@
         "11x Zero-Upscale 4K Daylight Seamless-Loop B-Roll (41.6 MB <= 44.5 MB, 6/11 preserved at native CRF 18, 11/11 seamlessLoop, 0 strobeFlashes, meanLuma 91.8-196.6) + 15x 1080p daylight plates + 8x zero-halo studio cutouts",
         "Bespoke 3-Color Daylight Mount Fuji Thumbnail (ZERO WHEELS • ZERO TRACK POWER / FLOATING AT 600 KM/H + 10 CM AIR GAP hover caliper, 100% clear of 320px 8:19 YouTube pill)"
       ],
-      "completedUtc": "2026-12-21T15:52:00Z"
+      "completedUtc": "2026-12-21T15:52:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-21T13:26:23Z",
+        "dispatchedUtc": "2026-12-21T15:35:20Z",
+        "completedUtc": "2026-12-21T15:54:38Z",
+        "totalCycleMinutes": 148.3,
+        "preProdMinutes": 129.0,
+        "cloudRenderMinutes": 16.9,
+        "proofQaMinutes": 2.4,
+        "criticRound1Score": 71,
+        "criticFinalScore": 97,
+        "polishRounds": 2,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "v8.2 daylight+whisper engine debut + 2 polish rounds",
+        "deltaVsPrevMinutes": 48.0
+      }
     },
     {
       "id": "ep14",
@@ -227,7 +287,22 @@
         "Exact Acoustic VO Sync & <6.5s Multi-Angle Pacing (8/8 faster-whisper, maxInternalSilenceSec 0.70-0.82s, 16:9 3.20-6.20s & 9:16 2.47-4.43s, avgMeanLuma 109.25, 0 murky tiles, 0 prose paragraphs)",
         "Bespoke 3-Color Daylight Geothermal Rig Thumbnail (NO DRILL BITS • 1 MW BEAM / VAPORIZING 20 KM OF ROCK + basalt-horizon-anchored 20 KM ↓ 500°C GRANITE depth caliper, 100% clear of 320px 7:51 pill)"
       ],
-      "completedUtc": "2026-12-21T17:58:00Z"
+      "completedUtc": "2026-12-21T17:58:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-21T16:35:45Z",
+        "dispatchedUtc": "2026-12-21T17:43:16Z",
+        "completedUtc": "2026-12-21T18:02:46Z",
+        "totalCycleMinutes": 87.0,
+        "preProdMinutes": 67.5,
+        "cloudRenderMinutes": 15.9,
+        "proofQaMinutes": 3.6,
+        "criticRound1Score": 89,
+        "criticFinalScore": 98,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "mature v8.3 baseline (fastest full cycle + record 98/100)",
+        "deltaVsPrevMinutes": -61.3
+      }
     },
     {
       "id": "ep15",
@@ -244,7 +319,31 @@
         "Verified $0 PD/CC0 Field Audio Bank (1.20 MB <= 8 MB: 5 real NASA JPL & IA PDM hydro/waterfall/river recordings + CinemaAudioBedV9 pause breath dips achieving 8.24 LU BGM LRA) + 14-Clip Multi-Source Seamless Full-HD B-Roll (39.9 MB <= 44.5 MB, 14/14 seamlessLoop, 0 strobeFlashes, auto cropdetect & AI-slop exclusion)",
         "BespokeThumbnailV2 ImpossibleScaleArrow Archetype (strictly 4 words: IT EATS CONCRETE + 6.5MM, zero boxed stickers, curved oxidized-brass arrow onto roaring spillway foam, 100% clear of 320px 10:42 pill; 53-char curiosity-gap title scoring 100/100)"
       ],
-      "completedUtc": "2026-12-22T05:52:27Z"
+      "completedUtc": "2026-12-22T05:52:27Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-22T03:18:57Z",
+        "dispatchedUtc": "2026-12-22T05:31:49Z",
+        "completedUtc": "2026-12-22T06:04:41Z",
+        "totalCycleMinutes": 165.7,
+        "preProdMinutes": 132.9,
+        "cloudRenderMinutes": 20.6,
+        "proofQaMinutes": 12.2,
+        "criticRound1Score": 80,
+        "criticFinalScore": 97,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {
+          "bootstrapAndCc0": 6.6,
+          "imagesAndScript": 9.0,
+          "ttsWhisperSrt": 17.6,
+          "brollFetchAndTrim": 30.4,
+          "tsxAndSims": 43.5,
+          "stillsAndCritic": 25.8,
+          "cloudRender": 20.6,
+          "proofQaAndHandoff": 12.2
+        },
+        "topBottleneck": "brollFetchAndTrim 4x retry (30.4m) + dark-to-light sim refactor (43.5m) + 11 R1 Critic fixes (25.8m) + 9.9m single-node master-16x9",
+        "deltaVsPrevMinutes": 78.7
+      }
     }
   ]
 }

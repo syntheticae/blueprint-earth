@@ -71,7 +71,19 @@ function buildEpisodeSheetCluster({ epCode, epCap, lastNo, meta = {}, regEntry =
   const opening = meta.openingArchetype || regEntry.openingArchetype || "MacroPortalZoom";
   const title = meta.primaryTitle || regEntry.title || `${epCode} Documentary`;
   const thumbFile = `${epCap}_Thumbnail_A_EditorialCollage.png`;
-  const notes = `${pipelineVer} Encrypted Relay Flagship (${opening}, Critic >= 90/100, synced via VPS Parking Relay + SHA-256 & ffprobe verified).`;
+  const timing = meta.productionTiming || regEntry.productionTiming || null;
+  const timingParts = [];
+  if (timing && Number.isFinite(Number(timing.totalCycleMinutes))) {
+    const cloudBit = Number.isFinite(Number(timing.cloudRenderMinutes))
+      ? ` | Cloud ${Number(timing.cloudRenderMinutes).toFixed(1)}m`
+      : "";
+    timingParts.push(`Prod: ${Number(timing.totalCycleMinutes).toFixed(1)}m${cloudBit}`);
+  }
+  if (timing && Number.isFinite(Number(timing.criticFinalScore))) {
+    timingParts.push(`Critic ${timing.criticFinalScore}/100`);
+  }
+  const timingSuffix = timingParts.length > 0 ? ` [${timingParts.join(" · ")}]` : "";
+  const notes = `${pipelineVer} Encrypted Relay Flagship (${opening}, Critic >= 90/100, synced via VPS Parking Relay + SHA-256 & ffprobe verified).${timingSuffix}`;
 
   if (isV91Shorts) {
     const t1Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Teaser1_9x16.mp4`), 38);

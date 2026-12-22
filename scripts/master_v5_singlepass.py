@@ -51,6 +51,27 @@ def measure_loudnorm(inputs: list[Path], target_i: float = -14.0, target_tp: flo
     return json.loads(matches[-1])
 
 
+def measure_output_ebur128(output_path: Path) -> dict[str, str | None]:
+    """Measure TRUE post-loudnorm/post-limiter/post-AAC broadcast LUFS, True Peak, and LRA (~2s audio-only)."""
+    proc = run_capture([
+        "ffmpeg", "-hide_banner", "-nostats",
+        "-i", str(output_path),
+        "-vn",
+        "-af", "ebur128=peak=true:framelog=quiet",
+        "-f", "null", "NUL" if sys.platform == "win32" else "/dev/null",
+    ])
+    stderr = proc.stderr or ""
+    summary = stderr.split("Summary:")[-1] if "Summary:" in stderr else stderr
+    i_m = re.search(r"Integrated loudness:[\s\S]*?\bI:\s*([-+]?[0-9]+(?:\.[0-9]+)?)\s*LUFS", summary)
+    tp_m = re.search(r"True peak:[\s\S]*?\bPeak:\s*([-+]?[0-9]+(?:\.[0-9]+)?)\s*dBFS", summary)
+    lra_m = re.search(r"Loudness range:[\s\S]*?\bLRA:\s*([-+]?[0-9]+(?:\.[0-9]+)?)\s*LU", summary)
+    return {
+        "output_i": f"{float(i_m.group(1)):.2f}" if i_m else None,
+        "output_tp": f"{float(tp_m.group(1)):.2f}" if tp_m else None,
+        "output_lra": f"{float(lra_m.group(1)):.2f}" if lra_m else None,
+    }
+
+
 def single_pass_encode(
     inputs: list[Path],
     output: Path,
@@ -63,7 +84,7 @@ def single_pass_encode(
 ) -> float:
     output.parent.mkdir(parents=True, exist_ok=True)
     n = len(inputs)
-    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-threads", "0"]
     for p in inputs:
         cmd.extend(["-i", str(p)])
 
@@ -123,6 +144,7 @@ def single_pass_encode(
         "-b:a", "192k",
         "-ar", "48000",
         "-ac", "2",
+        "-threads", "0",
         "-movflags", "+faststart",
         str(output),
     ])
@@ -210,6 +232,7 @@ def main() -> None:
         preset=args.preset,
         x264_preset=args.x264_preset,
     )
+    output_ln = measure_output_ebur128(output)
     qa = run_qa_if_available(output, args.preset, qa_sheet)
     total_sec = round(time.perf_counter() - t_start, 2)
 
@@ -222,7 +245,9 @@ def main() -> None:
             "input_i": measured_ln["input_i"],
             "input_tp": measured_ln["input_tp"],
             "input_lra": measured_ln.get("input_lra"),
+            **output_ln,
         },
+        "loudnormOutput": output_ln,
         "qa": qa,
     }, indent=2))
 

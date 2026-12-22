@@ -29,6 +29,7 @@ import sys
 import tempfile
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -509,6 +510,52 @@ def detect_letterbox_crop(
         return None
 
 
+def validate_and_clamp_clip_window(
+    src: Path,
+    start_sec: float,
+    duration_sec: float,
+    slow_mo: float = 1.0,
+    seamless_loop: bool = False,
+    loop_fade_sec: float = 0.5,
+) -> tuple[float, float, bool]:
+    """Fail fast on corrupt/unreadable raw clips and clamp startSec safely inside actual duration."""
+    info = _probe_video_stream(src)
+    src_dur = _probe_video_duration(src)
+    if info["width"] <= 0 or info["height"] <= 0 or src_dur is None or src_dur < 1.2:
+        raise ValueError(
+            f"Corrupt or unreadable raw video {src.name} "
+            f"(dims={info['width']}x{info['height']}, duration={src_dur})"
+        )
+
+    clamped_dur = max(2.5, min(6.0, float(duration_sec)))
+    safe_start = max(0.0, float(start_sec))
+    fade = max(0.25, min(1.0, float(loop_fade_sec)))
+    speed = max(0.25, min(1.0, float(slow_mo)))
+
+    needed_plain = clamped_dur * speed
+    if src_dur < needed_plain + 0.05:
+        max_possible = round((src_dur - 0.1) / speed, 2)
+        if max_possible < 1.5:
+            raise ValueError(f"Source clip {src.name} too short ({src_dur:.2f}s) for trim")
+        clamped_dur = max(1.5, min(clamped_dur, max_possible))
+        needed_plain = clamped_dur * speed
+
+    needed_loop = (clamped_dur + fade) * speed
+    can_loop = bool(seamless_loop and clamped_dur > fade * 2.5 and src_dur >= needed_loop + 0.05)
+    needed = needed_loop if can_loop else needed_plain
+
+    if safe_start + needed + 0.05 > src_dur:
+        clamped_start = max(0.0, round(src_dur - needed - 0.12, 2))
+        print(
+            f"[broll_fetcher] clamped startSec for {src.name}: {safe_start:.2f}s -> {clamped_start:.2f}s "
+            f"(source duration={src_dur:.2f}s, needed={needed:.2f}s)",
+            file=sys.stderr,
+        )
+        safe_start = clamped_start
+
+    return safe_start, clamped_dur, can_loop
+
+
 def trim_and_grade_clip(
     src: Path,
     dst: Path,
@@ -523,8 +570,9 @@ def trim_and_grade_clip(
     crop_x: float = 0.5,
     grade: str = "balanced",
     auto_cropdetect: bool = True,
+    maxrate: str = "10M",
 ) -> dict[str, Any]:
-    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked LUT (daylight/balanced/moody), focal cropX, slow-mo, cropdetect & seamless loop."""
+    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked LUT (daylight/balanced/moody), focal cropX, slow-mo, cropdetect, pre-trim ffprobe validation & seamless loop."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     src_info = _probe_video_stream(src)
     src_w, src_h = src_info["width"], src_info["height"]
@@ -542,11 +590,17 @@ def trim_and_grade_clip(
                     f"need >= {MIN_SOURCE_WIDTH_LANDSCAPE}x{MIN_SOURCE_HEIGHT_LANDSCAPE}, prefer 1920x1080+)."
                 )
 
-    clamped_dur = max(2.5, min(6.0, float(duration_sec)))
-    safe_start = max(0.0, float(start_sec))
     fade = max(0.25, min(1.0, float(loop_fade_sec)))
     speed = max(0.25, min(1.0, float(slow_mo)))
     cx = max(0.0, min(1.0, float(crop_x)))
+    safe_start, clamped_dur, use_seamless = validate_and_clamp_clip_window(
+        src,
+        start_sec=start_sec,
+        duration_sec=duration_sec,
+        slow_mo=speed,
+        seamless_loop=seamless_loop,
+        loop_fade_sec=fade,
+    )
     grade_key = grade if grade in GRADE_PRESETS else "balanced"
     eq_filter = GRADE_PRESETS[grade_key]
     pts_filter = f"setpts={(1.0 / speed):.4f}*PTS," if speed < 0.999 else ""
@@ -564,13 +618,7 @@ def trim_and_grade_clip(
         f"{eq_filter},format=yuv420p"
     )
     color_tags = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
-
-    use_seamless = False
-    needed_src_dur = (clamped_dur + fade) * speed
-    if seamless_loop and clamped_dur > fade * 2.5:
-        src_dur = _probe_video_duration(src)
-        if src_dur is None or src_dur >= safe_start + needed_src_dur + 0.05:
-            use_seamless = True
+    rate_flags = ["-maxrate", maxrate, "-bufsize", "20M"] if maxrate else []
 
     if use_seamless:
         # Crossfade-wrap [0..fade] onto [clamped_dur..clamped_dur+fade] so frame(D) === frame(0)
@@ -594,6 +642,7 @@ def trim_and_grade_clip(
             "-map", "[outv]",
             "-t", f"{clamped_dur:.2f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+            *rate_flags,
             "-profile:v", "high", "-pix_fmt", "yuv420p",
             "-r", "30", "-fps_mode", "cfr",
             "-movflags", "+faststart",
@@ -610,6 +659,7 @@ def trim_and_grade_clip(
             "-vf", vf,
             "-t", f"{clamped_dur:.2f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+            *rate_flags,
             "-profile:v", "high", "-pix_fmt", "yuv420p",
             "-r", "30", "-fps_mode", "cfr",
             "-movflags", "+faststart",
@@ -745,6 +795,7 @@ def run_trim_mode(
     max_clip_mb: float = 6.5,
     default_grade: str = "balanced",
     auto_cropdetect: bool = True,
+    workers: int = 1,
 ) -> Path:
     selections = json.loads(selections_path.read_text(encoding="utf-8"))
     if isinstance(selections, dict):
@@ -761,29 +812,27 @@ def run_trim_mode(
         except Exception:
             prior_by_name = {}
 
-    # Download raw files keyed by URL hash (skip download when incremental reuse applies)
-    prepared: list[tuple[dict[str, Any], str, Path | None, bool]] = []
+    # Strict --only-clip: NEVER download or trim clips outside `only_clips`!
+    prepared: list[tuple[int, dict[str, Any], str, Path | None, str]] = []
     for idx, sel in enumerate(selections, start=1):
         out_name = sel.get("outName") or f"broll_{idx:02d}.mp4"
         if not out_name.endswith(".mp4"):
             out_name += ".mp4"
-        reused = bool(
-            only_clips
-            and out_name not in only_clips
-            and (media_dir / out_name).exists()
-            and out_name in prior_by_name
-        )
-        if reused:
-            prepared.append((sel, out_name, None, True))
-        else:
-            raw_path = build_raw_cache_path(raw_dir, idx, out_name, sel["videoUrl"])
-            if not raw_path.exists():
-                _download_file(sel["videoUrl"], raw_path)
-            prepared.append((sel, out_name, raw_path, False))
+        if only_clips and out_name not in only_clips:
+            if (media_dir / out_name).exists() and out_name in prior_by_name:
+                prepared.append((idx, sel, out_name, None, "reuse"))
+            else:
+                prepared.append((idx, sel, out_name, None, "skip"))
+            continue
+        raw_path = build_raw_cache_path(raw_dir, idx, out_name, sel["videoUrl"])
+        if not raw_path.exists():
+            _download_file(sel["videoUrl"], raw_path)
+        prepared.append((idx, sel, out_name, raw_path, "trim"))
 
+    trimmed_names = {out_name for _, _, out_name, _, mode in prepared if mode == "trim"}
     existing_other = [
         p for p in (media_dir.glob("broll_*.mp4") if media_dir.exists() else [])
-        if p.name not in {out_name for _, out_name, _, reused in prepared if not reused}
+        if p.name not in trimmed_names
     ]
 
     # Stage trims atomically inside temp dir; cap oversized individual clips before bumping sibling CRFs
@@ -792,58 +841,81 @@ def run_trim_mode(
         staged_paths: list[Path] = []
         manifest_clips: list[dict[str, Any]] = []
 
+        def _process_one(item: tuple[int, dict[str, Any], str, Path | None, str], attempt_crf_bump: int) -> tuple[Path | None, dict[str, Any] | None]:
+            idx, sel, out_name, raw_path, mode = item
+            if mode == "skip":
+                return None, None
+            if mode == "reuse":
+                return None, prior_by_name[out_name]
+            assert raw_path is not None
+            dst_stage = stage_dir / out_name
+            base_crf = min(21, int(sel.get("crf", 18)) + attempt_crf_bump)
+            clip_cap = float(sel.get("maxClipMB", max_clip_mb))
+            clip_grade = str(sel.get("grade", default_grade))
+            meta = trim_and_grade_clip(
+                src=raw_path,
+                dst=dst_stage,
+                start_sec=float(sel.get("startSec", 0.0)),
+                duration_sec=float(sel.get("durationSec", 4.5)),
+                vertical=bool(sel.get("vertical", False)),
+                crf=base_crf,
+                seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
+                slow_mo=float(sel.get("slowMo", default_slow_mo)),
+                crop_x=float(sel.get("cropX", default_crop_x)),
+                grade=clip_grade,
+                auto_cropdetect=auto_cropdetect,
+            )
+            # v9.2 smooth per-clip budget guard: step gently (+2, +4, 24) so sibling clips stay CRF 18!
+            for fallback_crf in (min(22, base_crf + 2), min(24, base_crf + 4), 24):
+                if clip_cap > 0 and meta.get("sizeBytes", 0) / (1024 * 1024) > clip_cap and meta.get("crf", base_crf) < fallback_crf:
+                    meta = trim_and_grade_clip(
+                        src=raw_path,
+                        dst=dst_stage,
+                        start_sec=float(sel.get("startSec", 0.0)),
+                        duration_sec=float(sel.get("durationSec", 4.5)),
+                        vertical=bool(sel.get("vertical", False)),
+                        crf=fallback_crf,
+                        seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
+                        slow_mo=float(sel.get("slowMo", default_slow_mo)),
+                        crop_x=float(sel.get("cropX", default_crop_x)),
+                        grade=clip_grade,
+                        auto_cropdetect=auto_cropdetect,
+                    )
+            final_rel = f"public/media/{episode}/{out_name}"
+            row = {
+                **meta,
+                "file": final_rel,
+                "id": sel.get("id", f"clip_{idx:02d}"),
+                "source": sel.get("source", "unknown"),
+                "license": sel.get("license", "Free Commercial / Public Domain"),
+                "sourceUrl": sel.get("sourceUrl", ""),
+                "query": sel.get("query", ""),
+            }
+            return dst_stage, row
+
+        max_workers = max(1, int(workers))
         for attempt_crf_bump in (0, 2):
             staged_paths = []
             manifest_clips = []
-            for idx, (sel, out_name, raw_path, reused) in enumerate(prepared, start=1):
-                if reused:
-                    manifest_clips.append(prior_by_name[out_name])
-                    continue
-                assert raw_path is not None
-                dst_stage = stage_dir / out_name
-                base_crf = min(21, int(sel.get("crf", 18)) + attempt_crf_bump)
-                clip_cap = float(sel.get("maxClipMB", max_clip_mb))
-                clip_grade = str(sel.get("grade", default_grade))
-                meta = trim_and_grade_clip(
-                    src=raw_path,
-                    dst=dst_stage,
-                    start_sec=float(sel.get("startSec", 0.0)),
-                    duration_sec=float(sel.get("durationSec", 4.5)),
-                    vertical=bool(sel.get("vertical", False)),
-                    crf=base_crf,
-                    seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
-                    slow_mo=float(sel.get("slowMo", default_slow_mo)),
-                    crop_x=float(sel.get("cropX", default_crop_x)),
-                    grade=clip_grade,
-                    auto_cropdetect=auto_cropdetect,
-                )
-                # v8 per-clip budget guard: nudge ONLY an oversized high-entropy clip so sibling clips stay CRF 18!
-                for fallback_crf in (min(23, base_crf + 2), 25):
-                    if clip_cap > 0 and meta.get("sizeBytes", 0) / (1024 * 1024) > clip_cap and meta.get("crf", base_crf) < fallback_crf:
-                        meta = trim_and_grade_clip(
-                            src=raw_path,
-                            dst=dst_stage,
-                            start_sec=float(sel.get("startSec", 0.0)),
-                            duration_sec=float(sel.get("durationSec", 4.5)),
-                            vertical=bool(sel.get("vertical", False)),
-                            crf=fallback_crf,
-                            seamless_loop=bool(sel.get("seamlessLoop", default_seamless_loop)),
-                            slow_mo=float(sel.get("slowMo", default_slow_mo)),
-                            crop_x=float(sel.get("cropX", default_crop_x)),
-                            grade=clip_grade,
-                            auto_cropdetect=auto_cropdetect,
-                        )
-                staged_paths.append(dst_stage)
-                final_rel = f"public/media/{episode}/{out_name}"
-                manifest_clips.append({
-                    **meta,
-                    "file": final_rel,
-                    "id": sel.get("id", f"clip_{idx:02d}"),
-                    "source": sel.get("source", "unknown"),
-                    "license": sel.get("license", "Free Commercial / Public Domain"),
-                    "sourceUrl": sel.get("sourceUrl", ""),
-                    "query": sel.get("query", ""),
-                })
+            if max_workers > 1 and len(trimmed_names) > 1:
+                with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                    results = list(pool.map(lambda it: _process_one(it, attempt_crf_bump), prepared))
+            else:
+                results = [_process_one(it, attempt_crf_bump) for it in prepared]
+
+            for st_path, row in results:
+                if st_path is not None:
+                    staged_paths.append(st_path)
+                if row is not None:
+                    manifest_clips.append(row)
+
+            # Preserve any existing prior manifest rows not in current selections when running strict --only-clip
+            if only_clips and prior_by_name:
+                included_names = {Path(c["file"]).name for c in manifest_clips}
+                for pname, prow in prior_by_name.items():
+                    if pname not in included_names and (media_dir / pname).exists():
+                        manifest_clips.append(prow)
+
             try:
                 enforce_episode_budget(existing_other + staged_paths, max_mb=max_mb)
                 break
@@ -853,11 +925,9 @@ def run_trim_mode(
 
         # Only promote staged clips + manifest once entire combined episode budget passes
         media_dir.mkdir(parents=True, exist_ok=True)
-        final_paths: list[Path] = []
         for sp in staged_paths:
             target = media_dir / sp.name
             shutil.move(str(sp), str(target))
-            final_paths.append(target)
 
         all_ep_clips = [media_dir / Path(c["file"]).name for c in manifest_clips]
         vertical_clips = [media_dir / Path(c["file"]).name for c in manifest_clips if c.get("vertical")]
@@ -883,7 +953,7 @@ def run_trim_mode(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Blueprint Earth v8.2 Free Autonomous B-Roll Fetcher")
+    ap = argparse.ArgumentParser(description="Blueprint Earth v9.2 Free Autonomous B-Roll Fetcher")
     ap.add_argument("--mode", choices=["search", "trim"], required=True)
     ap.add_argument("--episode", required=True)
     ap.add_argument("--queries", nargs="+", default=[])
@@ -897,6 +967,7 @@ def main() -> None:
     ap.add_argument("--grade", choices=["daylight", "balanced", "moody"], default="balanced", help="Pre-baked color LUT preset (daylight/balanced/moody)")
     ap.add_argument("--only-clip", default="", help="Comma-separated outName(s) to trim incrementally while reusing unchanged clips")
     ap.add_argument("--no-cropdetect", action="store_true", help="Disable automatic ffmpeg cropdetect letterbox stripping")
+    ap.add_argument("--workers", type=int, default=3, help="Parallel FFmpeg trim workers (default 3)")
     args = ap.parse_args()
     if args.mode == "search":
         if not args.queries:
@@ -917,6 +988,7 @@ def main() -> None:
             max_clip_mb=args.max_clip_mb,
             default_grade=args.grade,
             auto_cropdetect=not args.no_cropdetect,
+            workers=args.workers,
         )
 
 

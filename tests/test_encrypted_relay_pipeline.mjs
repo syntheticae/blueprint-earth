@@ -216,6 +216,11 @@ test("buildEpisodeSheetCluster keeps legacy 3-row cluster for Ep14 and builds 4-
         short1Caption: "Standalone explainer 1",
         short2Title: "Why Freighters Cancel Their Own Waves",
         short2Caption: "Standalone explainer 2",
+        productionTiming: {
+          totalCycleMinutes: 165.7,
+          cloudRenderMinutes: 20.6,
+          criticFinalScore: 97,
+        },
       },
       regEntry: {},
       finalDir: tmpDir,
@@ -230,6 +235,7 @@ test("buildEpisodeSheetCluster keeps legacy 3-row cluster for Ep14 and builds 4-
       "9:16 Explainer Short",
     ]);
     assert.equal(v91.dashboardVerticalSummary, "1 Teaser + 2 Shorts");
+    assert.ok(String(v91.rows[0][12]).includes("Prod: 165.7m | Cloud 20.6m · Critic 97/100"));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

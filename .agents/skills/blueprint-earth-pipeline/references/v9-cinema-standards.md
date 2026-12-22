@@ -59,3 +59,23 @@ Re-exported from both `src/components/v9` and `src/components/v6`. Every compone
 - **Recommended 3-Day Posting Cadence:** **Day 0:** Master 16:9 + `Teaser1` (Related Video → Master); **Day +2:** `Short1` (Related Video → Master); **Day +4:** `Short2` (Related Video → Master). Always upload clean unwatermarked MP4s natively to YouTube Shorts, IG Reels, and FB Reels.
 - **Metadata Fields (`EpXX_Metadata.json` -> dynamic 4-row Sheet cluster via `sync-sheet-episode.js`):**
   `short1Title`, `short1Caption`, `short2Title`, `short2Caption` (maps automatically to `EPXX`, `EPXX-T1`, `EPXX-S1`, `EPXX-S2` and Dashboard `"1 Teaser + 2 Shorts"`, while `Ep01–Ep14` stay 3-row!).
+
+## 7. v9.2 Efficiency, Pre-Still Static Gate, True Output LRA & Production-Duration Telemetry (`Ep16+`)
+1. **Mandatory Production-Duration Telemetry (`scripts/episode_timer.py`):**
+   - Start immediately after claiming `activeSession`: `python3 scripts/episode_timer.py start --episode <ep>`.
+   - Mark phase boundaries: `episode_timer.py mark --episode <ep> --phase <assets|audio|broll|tsx|stills_critic|cloud_dispatch|cloud_done>`.
+   - Finalize & persist: `episode_timer.py finish --episode <ep> --critic-r1 <R1> --critic-final <RF> --polish-rounds <P> --cloud-sec <S> --apply` → automatically populates structured `productionTiming` (`totalCycleMinutes`, `preProdMinutes`, `cloudRenderMinutes`, `proofQaMinutes`, `phaseBreakdownMinutes`, `topBottleneck`, `deltaVsPrevMinutes`) in `data/episode_registry.json`, `Final/EpXX_Metadata.json`, `studio-brain/episodes/EpXX_Metadata.json`, and `studio-brain/state/pending_runs.json` (and enriches Master `Notes` in `sync-sheet-episode.js`).
+2. **Zero-Waste Pre-TTS Script Lint (`scripts/episode_audio_builder.py --lint-only`):**
+   - Validates `<= 15` TTS calls, `1,450–1,650` master words, `>= 6` dramatic reveal holds (`[[PAUSE:1.8..2.2]]`), `0` dead-stop promo outros / `Part 1/2` tags in Shorts, and clean spoken text BEFORE spending a single Gemini TTS call.
+3. **`< 2s` Pre-Still Static Gate (`scripts/audit_v82_pacing.py --episode <ep> --v9 --pre-still`):**
+   - Must PASS before calling `scripts/render_episode_stills.py --episode <ep>` or spawning Critic:
+     1. `BespokeThumbnailV2` combined `headline + subTag <= 4` words.
+     2. Zero leaked dev jargon (`SINGLE-PASS 3D`, `dpr={1}`, `swangle`, etc.) or raw underscore math (`P_v`, `T_max`) in viewer UI props.
+     3. Per-beat shot hold ceiling (`beatDurationSec / beatShots <= 7.5s` in 16:9; `<= 5.0s` in 9:16).
+     4. True `Ch01 0–30s >= 7` visual cuts.
+     5. Daylight-first custom sims (`<= 50%` dark canvases; default to Museum Paper `#F4F1EA/#F7F6F2` or bright Cyanotype `#163C6B`).
+     6. `>= 6` reveal pause windows (`>= 1.6s`) across chapters so EBU R128's 3-second sliding window registers true mixed-master `LRA 4.0–5.2 LU`.
+4. **True Post-Mastered Audio Verification (`master_v5_singlepass.py` + `render-episode.yml`):**
+   - `master_v5_singlepass.py` runs an audio-only `ebur128=peak=true` verification pass (`~2s`) on the final mastered MP4 and outputs `loudnormOutput` (`output_i`, `output_tp`, `output_lra`) so `manifest_16x9.json` and `manifest_teasers.json` report true broadcast levels (`~ -14.0 LUFS`, `<= -1.5 dBTP`, `LRA >= 3.4 LU`) alongside `inputLoudness*` diagnostics.
+   - `master-16x9` runs `--x264-preset veryfast` at `CRF 18` (`-maxrate 18M`, `bt709 tv`, `-threads 0`) to cut single-node cloud mastering from `~10 min` to `~4.5 min` with visually transparent YouTube quality.
+
