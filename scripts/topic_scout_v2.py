@@ -34,6 +34,14 @@ DEFAULT_YT_CHANNELS: list[dict[str, str]] = [
     {"name": "Mustard", "channelId": "UC1ZBQ-F-yktYD4m5AzM6pww"},
     {"name": "Cleo Abram", "channelId": "UC415bOPUcGSktuz4MgBhNZA"},
     {"name": "Wendover Productions", "channelId": "UC9RM-iSvTu1uPJb8X5yp3EQ"},
+    {"name": "Fern", "channelId": "UCODHrzPMGbNv67e84WDZhQQ"},
+    {"name": "Primal Space", "channelId": "UClZbmi9JzfnB2CEb0fG8iew"},
+    {"name": "Real Science", "channelId": "UC176GAQozKKjhz62H8u9vQQ"},
+    {"name": "Not What You Think", "channelId": "UC4pNDofN0Xh-z2bhh62g8Ow"},
+    {"name": "Animagraffs", "channelId": "UCnZeeKO8qVdtkrA4-uKhtTw"},
+    {"name": "Sabin Civil Engineering", "channelId": "UCqZQJ4600a9wIfMPbYc60OQ"},
+    {"name": "Paper Skies", "channelId": "UCnmEz-Q8w4meSGoQdd-cQBw"},
+    {"name": "Interesting Engineering", "channelId": "UCFjm8oRGQ1UdoMNC91yxu8w"},
 ]
 
 SUBREDDITS = ["engineering", "megaprojects", "energy", "InfrastructurePorn"]
@@ -71,6 +79,80 @@ def score_candidate(market_velocity: float, rpm_tier: float, visual_physics: flo
     """Weighted Blueprint Earth v6 score: 40% Market Velocity + 30% RPM + 30% Visual Physics."""
     raw = 0.40 * float(market_velocity) + 0.30 * float(rpm_tier) + 0.30 * float(visual_physics)
     return round(max(0.0, min(100.0, raw)), 2)
+
+
+def score_title_packaging(title: str) -> dict[str, Any]:
+    """Score title packaging quality (0-100) against Blueprint Earth v9 CTR benchmarks.
+
+    Rewards 42-65 char concrete curiosity-gap titles; penalizes >72 char mobile truncation,
+    repetitive '— The Impossible ___ Physics' suffixes, and stacked jargon terms.
+    """
+    clean = (title or "").strip()
+    length = len(clean)
+    score = 68.0
+    notes: list[str] = []
+
+    if 42 <= length <= 65:
+        score += 18.0
+        notes.append("sweet_spot_length")
+    elif 34 <= length <= 72:
+        score += 6.0
+    elif length > 72:
+        score -= min(28.0, (length - 72) * 1.1)
+        notes.append("mobile_truncation_risk")
+    elif length < 24:
+        score -= 10.0
+
+    low = clean.lower()
+    if re.search(r"^(why|how|this|what|inside|when)\b", low):
+        score += 10.0
+        notes.append("curiosity_hook_opener")
+    if re.search(r"\b(can't|never|won't|without|zero|no |only|stops?|breaks?)\b", low):
+        score += 8.0
+        notes.append("paradox_contrast")
+    if re.search(r"the impossible\s+\w+\s+physics", low):
+        score -= 22.0
+        notes.append("banned_formula_suffix")
+    if re.search(r"\b(supercritical|enthalpy|millimeter-wave|electrohydrodynamic|aeroelastic)\b", low):
+        score -= 12.0
+        notes.append("jargon_heavy")
+
+    clamped = round(max(0.0, min(100.0, score)), 1)
+    return {"packagingScore": clamped, "length": length, "notes": notes}
+
+
+def suggest_curiosity_titles(topic: str) -> list[str]:
+    """Generate 3 concise (50-65 char) curiosity-gap title variants from a raw topic seed."""
+    core = re.sub(r"\s*[—–-]\s*The Impossible.*$", "", (topic or "").strip(), flags=re.I)
+    core = re.sub(r"\s+", " ", core).strip()[:48].rstrip(":,- ")
+    return [
+        f"Why {core} Shouldn't Actually Work"[:65],
+        f"How Engineers Actually Pull Off {core}"[:65],
+        f"The Hidden Problem Behind {core}"[:65],
+    ]
+
+
+def extract_hook_insights(video_url_or_id: str, hook_sec: float = 30.0) -> dict[str, Any] | None:
+    """Optionally extract opening 0-30s hook transcript using youtube_transcript_api/yt_dlp (zero-crash fallback)."""
+    m = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", video_url_or_id or "")
+    vid = m.group(1) if m else (video_url_or_id if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_url_or_id or "") else "")
+    if not vid:
+        return None
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi  # type: ignore
+
+        rows = YouTubeTranscriptApi.get_transcript(vid, languages=["en"])
+        snippet = " ".join(str(r.get("text", "")).strip() for r in rows if float(r.get("start", 0)) <= hook_sec).strip()
+        words = snippet.split()
+        return {
+            "videoId": vid,
+            "hookSec": hook_sec,
+            "wordCount": len(words),
+            "wordsPerMin": round(len(words) * (60.0 / max(1.0, hook_sec)), 1),
+            "snippet": snippet[:400],
+        }
+    except Exception:
+        return None
 
 
 def _has_keyword(text_lower: str, keywords: set[str]) -> list[str]:
@@ -323,6 +405,8 @@ def run_scout(
         idx = len(filtered)
         filtered.append({
             **row,
+            "packagingScore": score_title_packaging(row["title"])["packagingScore"],
+            "curiosityTitleIdeas": suggest_curiosity_titles(row["title"]),
             "suggestedOpeningArchetype": eligible_archetypes[idx % len(eligible_archetypes)],
             "brollQueries": _extract_broll_queries(row["title"]),
         })
@@ -384,12 +468,20 @@ def main() -> None:
         if scout_dir and scout_dir.exists()
         else (default_root / "out" / "topic_queue.json")
     )
-    ap = argparse.ArgumentParser(description="Blueprint Earth v6 Live Market Topic Scout")
+    ap = argparse.ArgumentParser(description="Blueprint Earth v9 Live Market Outlier & Packaging Scout")
     ap.add_argument("--registry", type=Path, default=default_reg)
     ap.add_argument("--out", type=Path, default=default_out)
+    ap.add_argument("--mine-hooks", action="store_true", help="Optionally fetch opening 0-30s transcripts of top 3 YT outliers")
     args = ap.parse_args()
 
     payload = run_scout(registry_path=args.registry, out_path=args.out)
+    if args.mine_hooks:
+        for cand in payload["rankedCandidates"][:5]:
+            if str(cand.get("source", "")).startswith("youtube:") and cand.get("sourceUrl"):
+                hook = extract_hook_insights(str(cand["sourceUrl"]))
+                if hook:
+                    cand["hookInsights"] = hook
+        args.out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     top5 = [
         {
             "score": c["totalScore"],

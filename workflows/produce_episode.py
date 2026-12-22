@@ -82,8 +82,8 @@ phase("1A. Script, Compact 14-Call Audio, Free 4K+PD Seamless B-Roll, Plates & C
 
 media_builder = agent(
     prompt=(
-        f"You are the Blueprint Earth v7.3 Pre-Production & Media Producer for {ep_id.upper()} ('{title}').\n"
-        "Strictly follow AGENTS.md and .agents/skills/blueprint-earth-pipeline/SKILL.md.\n"
+        f"You are the Blueprint Earth v9.0 Pre-Production & Media Producer for {ep_id.upper()} ('{title}').\n"
+        "Strictly follow AGENTS.md, .agents/skills/blueprint-earth-pipeline/SKILL.md, and .agents/skills/blueprint-earth-pipeline/references/v9-cinema-standards.md.\n"
         "ENVIRONMENT & PUBLIC-REPO HYGIENE:\n"
         "- On Linux/Remote sandboxes invoke `python3`; on Windows invoke `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe`.\n"
         "- Work strictly inside this repository; NEVER commit `.env`, API keys, private spreadsheet IDs, VPS hostnames, or `Final/*.mp4`.\n\n"
@@ -92,15 +92,15 @@ media_builder = agent(
         f"- This episode's mandatory flagship upgrade: {new_tech}\n"
         + (f"- Editorial angle brief: {angle_brief}\n" if angle_brief else "")
         + "\nYOUR EXACT PHASE 1A SCOPE (ONLY scripts, audio, B-roll, plates, cutouts — TSX is handled by Phase 1B!):\n"
-        "1) SCRIPT & AUDIO (14 TTS CALLS MAX — fits comfortably in daily quota!):\n"
-        "   - Write `scripts/" + ep_id + "_script_and_audio.py`: 6 high-retention chapters targeting **9.5–11.5 min total** with **2 continuous TTS segments per chapter** "
-        "(each embedding 3 `[[BEAT:role]]` markers -> 6 curiosity micro-beats per chapter) + **2 native 9:16 teasers** with **1 tight continuous segment each (~100–115 words -> 50–58s sweet spot for Reels/Shorts completion!)** = **14 TTS calls total**.\n"
-        "   - Caption & Unit Hygiene: ALWAYS write 4-digit years (`1990`, `1994`, `2025`) directly, NEVER use raw Greek `μ` (spell out `micron`/`micro` so uppercase captions never render `MM`), and avoid `.title()` apostrophe bugs.\n"
-        "   - Run `scripts/" + ep_id + "_script_and_audio.py` to generate 256kbps `.mp3` narration + continuous ambient BGM in `public/audio/" + ep_id + "/`, `src/data/" + ep_id + "_timeline.json`, and `Final/" + ep_id.capitalize() + "_Metadata.json`.\n"
-        "2) 100% FREE 4K/FULL-HD ANTI-BURIQ SEAMLESS B-ROLL (`scripts/broll_fetcher.py`):\n"
-        "   - Search & visually inspect candidates via `read_file`. Mix **1–2 NASA/Wikimedia/IA Public Domain HD clips alongside 7–8 native 4K Pixabay clips** "
-        "(8–10 focused clips total, `3.5–4.5s` each, including 2–3 native portrait 9:16 HD/4K-cropped clips for teasers) so ALL clips stay at **native `CRF 18` inside `<= 45 MB` total (ZERO CRF bump, ZERO 720p upscales, NEVER Unsplash video)**.\n"
-        "   - Run `--mode trim --seamless-loop` so 100% of clips have `seamlessLoop: true` in `public/media/" + ep_id + "/broll_manifest.json`.\n"
+        "1) SCRIPT, EXACT ALIGNMENT, DUAL SRT & CC0 BREATHING AUDIO (14 TTS CALLS MAX):\n"
+        "   - Target a **50–65 char concrete curiosity-gap title** (ban repetitive '— The Impossible ___ Physics' suffixes) and write `scripts/" + ep_id + "_script_and_audio.py`: 6 high-retention chapters totaling **~1,450–1,650 spoken words (9m 30s–11m 00s)** with **2 continuous TTS segments per chapter** "
+        "(each embedding `[[BEAT:role]]` markers + intentional `[[PAUSE:0.8]]` reveal breaths) + **2 native 9:16 teasers (~100–115 words -> 45–58s)** opening `0–3s` on a concrete real-world object + visual paradox (NEVER abstract jargon!).\n"
+        "   - Caption & Unit Hygiene: Write 4-digit years directly, NEVER use raw Greek `μ` (spell out `micron`/`micro`), and avoid `.title()` apostrophe bugs.\n"
+        "   - Run `scripts/" + ep_id + "_script_and_audio.py` (using `sound_design_engine.build_chapter_ambient_bgm(..., pause_windows_sec=..., cc0_ambience_wav=...)` + `scripts/audio_cc0_fetcher.py` CC0 bank for **`LRA >= 3.4 LU`**, target `3.8–5.5 LU`), then run `scripts/srt_exporter.py --episode " + ep_id + "` to export `Final/" + ep_id.capitalize() + "_Master_16x9.en.srt` & `.id.srt`.\n"
+        "2) 100% FREE 4K/FULL-HD ANTI-SLOP SEAMLESS B-ROLL (`scripts/broll_fetcher.py`):\n"
+        "   - Search & visually inspect candidates via `read_file` (auto-filters Pixabay AI-generated tags!). Mix **1–2 NASA/Wikimedia/IA Public Domain HD clips alongside 8–10 native 4K Pixabay clips** "
+        "(10–12 diverse clips total, `3.5–4.5s` each, including 2–3 native portrait 9:16 clips for teasers) so every clip stays `<= 2x` reuse across chapters, `autoCrop`-stripped of black bars, **native `CRF 18` inside `<= 45 MB` total (NEVER Unsplash video)**.\n"
+        "   - Run `--mode trim --seamless-loop --grade balanced` so 100% of clips have `seamlessLoop: true` in `public/media/" + ep_id + "/broll_manifest.json`.\n"
         "3) PHOTOREAL 1920x1080 PLATES, THUMBNAIL HERO PLATE & ZERO-HALO RGBA CUTOUTS:\n"
         "   - Generate crisp native `1920x1080` plates (quality >= 92) + `#00FF00` chroma cutouts via `image-generator` (parallelize `invoke_subagent` calls cleanly, max 4 at a time), extract zero-halo RGBA PNGs (`scripts/prep_v3_cutouts.py`), and pre-bake `*_blur.jpg` plates where needed.\n"
         "   - Visually verify key cutouts & thumbnail hero plate via `read_file` before returning."
@@ -132,8 +132,8 @@ phase("1B. v7.3 Physics Simulators, 6 Chapters + 2 Teasers + Bespoke Thumbnail T
 
 builder = agent(
     prompt=(
-        f"You are the Blueprint Earth v7.3 Motion Director & Remotion Engineer for {ep_id.upper()} ('{title}').\n"
-        "Strictly follow AGENTS.md and .agents/skills/blueprint-earth-pipeline/SKILL.md.\n"
+        f"You are the Blueprint Earth v9.0 Motion Director & Remotion Engineer for {ep_id.upper()} ('{title}').\n"
+        "Strictly follow AGENTS.md, .agents/skills/blueprint-earth-pipeline/SKILL.md, and .agents/skills/blueprint-earth-pipeline/references/v9-cinema-standards.md.\n"
         "ENVIRONMENT & PUBLIC-REPO HYGIENE:\n"
         "- On Linux/Remote sandboxes invoke `python3`; on Windows invoke `C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe`.\n"
         "- Phase 1A already produced all audio, timeline, B-roll, plates, and cutouts:\n"
@@ -145,23 +145,19 @@ builder = agent(
         f"- Prior signature techniques already shipped (invent something genuinely fresher): {_prior_techniques[-6:]}\n"
         f"- This episode's mandatory flagship upgrade: {new_tech}\n"
         + (f"- Editorial angle brief: {angle_brief}\n" if angle_brief else "")
-        + "\nMANDATORY v7.3 FLAGSHIP CRAFT STANDARDS:\n"
-        f"- Opening Rotation: Use `{assigned_archetype}` from `src/components/v6/OpeningArchetypes.tsx` (prev was `{_prev_archetype}`). "
-        "ZERO cream/beige newspaper (`TiltShiftNewspaperSpread`) on Frame 0 of teasers or the first 25s of Ch01. Ensure Frame 0 luma spread >= 6 on both 16:9 and 9:16!\n"
-        "- Use moving Full-HD B-roll (`videoSrc`) on Frame 0 of BOTH 9:16 teasers and 0-5s of 16:9 Ch01; use `preset='slow-dolly'` on calmer Wikimedia/NASA archival footage.\n"
-        "- Elevated Physics Simulators, Grounded Cutouts & Spatial Motion (`src/components/v6/`): Build >= 4 bespoke dual-mode (16:9 + 9:16) animated physics/mechanism simulators "
-        "leveraging v7.3 `GeologicalStrataCrossSection` & `PressureWaveTube` plus `ThermalGradientTube`, `LiveTelemetryWaveform`, `FlowStream`, `ForceVectorOverlay`, `ScaleComparator`, `StepMechanismStage`. "
-        "Use `GroundedCutout` (floor shadow + environmental light-wrap, max 1-2 appearances/cutout), `ContinuousCameraStage`, and >= 4 distinct zero-blur transitions from `v6Transitions.tsx` per chapter "
-        "(zero runtime CSS `blur()`/`gradeFilter`, zero Three.js toys, zero raw `μ` in uppercase labels, mount-once MapLibre with `failIfMajorPerformanceCaveat: false` if geographically relevant).\n"
+        + "\nMANDATORY v9.0 FLAGSHIP CINEMA STANDARDS:\n"
+        f"- Opening Rotation & Hook Velocity: Use `{assigned_archetype}` from `src/components/v6/OpeningArchetypes.tsx` (prev was `{_prev_archetype}`). "
+        "ZERO cream/beige newspaper on Frame 0 of teasers or first 25s of Ch01. Hit `>= 7` distinct visual cues in Ch01 opening 30s (`>= 4` in first 12–15s of Shorts), hard `< 7.5s` single-shot ceiling in 16:9 (`< 5.0s` in 9:16)!\n"
+        "- Anti-Slideshow & Clean-16:9-SRT Law: Cap `KineticMatchCutCard <= 2x/ep` in 16:9 and **`0x` in first 15s of Shorts** (`<= 1x` total, `<= 2.2s`). Cap `KineticPhraseSlam <= 35%` of directed shots. Cap every `broll_*.mp4` reuse to `<= 2x/ep`. **Render ZERO burned-in bottom subtitles on 16:9 chapters** (`mode='none'` or omitted; `karaoke9x16` strictly on 9:16 Shorts!).\n"
+        "- Mandatory v9 Visual Diversity (`src/components/v9/` + `src/components/v6/`): Combine ALL 4 across the episode: "
+        "(a) recurring `SpatialProgressAnchor`, (b) `>= 1` single-pass 3D CAD wireframe (`Blueprint3DFieldStage` or `Blueprint3DCutawayStage`, `dpr={1}`, NO ContactShadows/bloom/HDRI!), "
+        "(c) `StudioLightCanvas` / `VisualMultiplicationStage`, (d) `PrimarySourceProofCard` (`roughjs`) or `ScientificEvidenceOverlay` (`CircularMagnifierLoupe`, `PeriodicElementTile`, `CleanSpectrumChart`, `LogScaleRuler`), "
+        "plus `>= 2` `MechanismSimKit` simulators (zero bullet-list SVG boxes!), `CinemaAudioBedV9` (with `pauseWindowsSec`), and `>= 4` distinct zero-blur `v6Transitions` per chapter.\n"
         "- Zero-Math Auto-Timing: Pass `ch.beats` to `computeTransitionDurations(ch.beats, transitionFrames, ch.durationFrames)` from `src/lib/autoBeatTimeline.ts`.\n"
-        "- Theme-First Bespoke Thumbnail (1280x720, strictly Blueprint Navy #0E2A4D + Pitch Black #111318 + Warm Cream #F2EDE4): "
-        "untouched theme-matched full-bleed photography (ZERO edge-pad, ZERO rigid CSS boxes, ZERO AI-slop stickers), "
-        "tight unified 2-tier bold typography glued via `public/media/ep01_thumbs/navy_brush_ribbon.png`, max 1 restrained engineering visual cue, "
-        "100% clear of YouTube's bottom-right 140x44px duration badge verified on a rendered `out/stills_" + ep_id + "/thumb_mobile_320_qa.png`.\n"
+        "- Bespoke Thumbnail V2 (`1280x720`, `BespokeThumbnailV2`): **0–4 words MAX**, zero opaque white-border rectangle boxes, rotate `VisualParadoxSplit` / `XRayGlowCutaway` / `ImpossibleScaleArrow`, strictly Navy #0E2A4D + Black #111318 + Warm Cream #F2EDE4 + 1 accent, clear bottom-right 140x44px pill at 320px.\n"
         "- Deliverables to verify before returning:\n"
-        f"  1) `src/episodes/{ep_id}/` (data module, simulators module, 6 chapters, Master16x9, Teaser1Vertical, Teaser2Vertical, ThumbnailA_Collage, `compositions.tsx`, `entry.ts`)\n"
-        f"  2) `scripts/render_{ep_id}_stills.py` -> `Final/{ep_id.capitalize()}_Thumbnail_A_EditorialCollage.png`, `out/stills_{ep_id}/thumb_mobile_320_qa.png`, "
-        f"`out/stills_{ep_id}/chapters_grid.png`, `out/stills_{ep_id}/teasers_grid.png`, `npx tsc --noEmit` (0 errors), and self-inspection of ALL stills via `read_file`."
+        f"  1) `src/episodes/{ep_id}/` (data, simulators, 6 clean 16:9 chapters, 2 object-paradox 9:16 teasers, `BespokeThumbnailV2`, `compositions.tsx`, `entry.ts`)\n"
+        f"  2) Run `scripts/audit_v82_pacing.py --episode {ep_id} --v9 --check-audio` (0 errors!), `npx tsc --noEmit` (0 errors), and `scripts/render_{ep_id}_stills.py` -> inspect thumbnail, 320px QA, chapter grid & teaser grid via `read_file`."
     ),
     role=f"Motion & TSX Engineer {ep_id.upper()}",
     type_name="self",
@@ -196,14 +192,15 @@ phase(f"2. Strict Flagship Adversarial Art Director Critic Gate (>= {min_critic_
 
 critic = agent(
     prompt=(
-        "You are a ruthless Tier-1 Documentary Art Director (Netflix / Vox / Veritasium / Real Engineering standard) auditing Blueprint Earth v7 stills & manifests. "
-        f"Inspect EVERY image via `read_file` plus `public/media/{ep_id}/broll_manifest.json` and `data/episode_registry.json`, scoring 0-100 across 5 axes (20 pts each):\n"
-        f"1) Anti-Monotony Opening, True Full-HD Anti-Buriq Video & Seamless B-Roll (AUTO-FAIL if ANY cream newspaper appears on Frame 0 teasers or first 25s of Ch01, "
-        f"if opening != `{assigned_archetype}`, if < 5 verified free B-roll clips exist in `broll_manifest.json`, if ANY 16:9 clip is < 1920x1080 or ANY 9:16 clip was stretched from < 1080p source or looks soft/blurry/buriq, or if atmospheric loop clips lack `seamlessLoop: true`),\n"
-        "2) Show-How-It-Works Physics Simulators & Grounded Cutouts (>= 3 custom animated MechanismSimKit simulations, grounded shadows/light-wrap, max 1-2 uses/cutout, zero double-subject ghosting or green halo),\n"
-        "3) Theme-First Bespoke Thumbnail & Unified Lockup (strictly Navy #0E2A4D + Black #111318 + Warm Cream #F2EDE4; unified tight 2-tier bold typography via brushed Navy ribbon; zero rigid boxes/stickers; clear of bottom-right 140x44px pill at 320px),\n"
-        "4) Motion Variety, Framing & Safe Zones (ContinuousCameraStage spatial movement, >= 4 zero-blur transitions/ch, 9:16 right-rail clearance & crisp karaoke spacing),\n"
-        f"5) Lesson-Learned Inheritance & Measurable Craft Leap Over N-1 (AUTO-FAIL if ANY defect from prior critique row recurs or if this episode does not visibly surpass prior episodes:\n  {_latest_critique}).\n"
+        "You are a ruthless Tier-1 Documentary Art Director (Netflix / Veritasium / Fern / Real Engineering standard) auditing Blueprint Earth v9.0 stills, audio & manifests. "
+        f"Inspect EVERY image via `read_file` plus `public/media/{ep_id}/broll_manifest.json`, `audit_v82_pacing.py --v9`, and `data/episode_registry.json`, scoring 0-100 across 5 axes (20 pts each):\n"
+        f"1) Anti-Slideshow, Hook Velocity & Clean Full-HD B-Roll (AUTO-FAIL if cream newspaper opens Frame 0/first 25s, if opening != `{assigned_archetype}`, "
+        "if `KineticMatchCutCard > 2x` in 16:9 or `> 0x` in first 15s of Shorts, if `KineticPhraseSlam > 35%`, if any `broll_*.mp4` repeats `> 2x`, "
+        "if burned-in subtitles appear in 16:9 or `.en.srt`/`.id.srt` are missing, or if B-roll lacks `seamlessLoop: true` / HD sharpness),\n"
+        "2) v9 Storytelling Diversity & Scientific 3D CAD (`SpatialProgressAnchor`, `Blueprint3DFieldStage`/`Blueprint3DCutawayStage` wireframe CAD — zero plastic toys, `StudioLightCanvas`/`VisualMultiplicationStage`, `PrimarySourceProofCard`/`ScientificEvidenceOverlay`, `>= 2` clean `MechanismSimKit` sims),\n"
+        "3) Bespoke Thumbnail V2 & Title Packaging (`BespokeThumbnailV2`, strictly 0–4 words, zero white-border boxes, rotating archetype, bottom-right 320px pill clear; title 50–65 chars curiosity gap with zero jargon wall),\n"
+        "4) Motion Variety, Daylight Balance & Dynamic Audio (`mean luma >= 65`, `>= 4` zero-blur transitions/ch, `>= 7` cues in Ch01 0–30s, `BGM LRA >= 3.4 LU` with real CC0/pause breath dips, 9:16 object-paradox hook + right-rail safe),\n"
+        f"5) Lesson-Learned Inheritance & Measurable Craft Leap Over N-1 (AUTO-FAIL if ANY defect from prior critique row recurs:\n  {_latest_critique}).\n"
         f"Approve ONLY if score >= {min_critic_score} AND zero auto-fail defects exist."
     ),
     role=f"Flagship Critic {ep_id.upper()}",

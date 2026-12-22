@@ -64,4 +64,36 @@ export type {
   DirectedShotSpec,
 } from "../v8";
 
+export {
+  SpatialProgressAnchor,
+  StudioLightCanvas,
+  VisualMultiplicationStage,
+  PrimarySourceProofCard,
+  CircularMagnifierLoupe,
+  PeriodicElementTile,
+  CleanSpectrumChart,
+  LogScaleRuler,
+  ScientificEvidenceOverlay,
+  Blueprint3DFieldStage,
+  Blueprint3DCutawayStage,
+  BespokeThumbnailV2,
+  THUMBNAIL_V2_ARCHETYPES,
+  CinemaAudioBedV9,
+} from "../v9";
+export type {
+  ProgressMilestone,
+  SpatialProgressAnchorProps,
+  StudioLightCanvasProps,
+  ScaleComparisonItem,
+  VisualMultiplicationStageProps,
+  PrimarySourceProofCardProps,
+  FieldMode,
+  Blueprint3DFieldStageProps,
+  CutawayPreset,
+  Blueprint3DCutawayStageProps,
+  ThumbnailV2Archetype,
+  BespokeThumbnailV2Props,
+  CinemaAudioBedV9Props,
+} from "../v9";
+
 

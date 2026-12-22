@@ -244,6 +244,58 @@ function pullBrainRepo() {
   execFileSync("git", ["-C", BRAIN_DIR, "pull", "--rebase", "--autostash", "origin", "main"], { stdio: "inherit" });
 }
 
+function syncEpisodeSidecars(episodeId, opts = {}) {
+  const brainDir = opts.brainDir || BRAIN_DIR;
+  const finalDir = opts.finalDir || FINAL_DIR;
+  const rootDir = opts.rootDir || ROOT;
+  const runSrtFallback = Boolean(opts.runSrtFallback);
+
+  const ep = String(episodeId || "").trim().toLowerCase();
+  const epCap = ep.charAt(0).toUpperCase() + ep.slice(1);
+  const candidates = [
+    `${epCap}_Metadata.json`,
+    `${epCap}_Master_16x9.en.srt`,
+    `${epCap}_Master_16x9.id.srt`,
+  ];
+
+  fs.mkdirSync(finalDir, { recursive: true });
+  const copied = [];
+  for (const name of candidates) {
+    const src = path.join(brainDir, "episodes", name);
+    const dst = path.join(finalDir, name);
+    if (fs.existsSync(src) && !fs.existsSync(dst)) {
+      fs.copyFileSync(src, dst);
+      copied.push(name);
+      console.log(`  [meta] Copied ${name} from studio-brain.`);
+    }
+  }
+
+  const epMatch = ep.match(/^ep(\d+)$/);
+  const epNum = epMatch ? Number(epMatch[1]) : 0;
+  const enSrtDst = path.join(finalDir, `${epCap}_Master_16x9.en.srt`);
+  const timelinePath = path.join(rootDir, "src", "data", `${ep}_timeline.json`);
+  const exporterScript = path.join(rootDir, "scripts", "srt_exporter.py");
+  if (runSrtFallback && epNum >= 15 && !fs.existsSync(enSrtDst) && fs.existsSync(timelinePath) && fs.existsSync(exporterScript)) {
+    const pyCandidates = process.platform === "win32" ? ["py", "python"] : ["python3", "python"];
+    let exported = false;
+    for (const pyBin of pyCandidates) {
+      try {
+        execFileSync(pyBin, [exporterScript, "--episode", ep, "--out-dir", finalDir], { stdio: "inherit" });
+        exported = true;
+        console.log(`  [srt]  Generated ${epCap}_Master_16x9.{en,id}.srt fallback from ${ep}_timeline.json.`);
+        break;
+      } catch {
+        // Try next Python binary or warn non-fatally below
+      }
+    }
+    if (!exported) {
+      console.warn(`  [srt]  WARNING: Could not auto-export fallback SRT for ${epCap} (non-fatal).`);
+    }
+  }
+
+  return { copied };
+}
+
 function pushBrainState(message) {
   execFileSync("git", ["-C", BRAIN_DIR, "add", "state/lock.json", "state/pending_runs.json"], { stdio: "pipe" });
   const staged = execFileSync("git", ["-C", BRAIN_DIR, "diff", "--cached", "--name-only"], { encoding: "utf8" }).trim();
@@ -351,13 +403,8 @@ async function main() {
       }
     }
 
-    // Mirror metadata from studio-brain/episodes/ into Final/ if missing locally
-    const brainMeta = path.join(BRAIN_DIR, "episodes", `${epCap}_Metadata.json`);
-    const finalMeta = path.join(FINAL_DIR, `${epCap}_Metadata.json`);
-    if (fs.existsSync(brainMeta) && !fs.existsSync(finalMeta)) {
-      fs.copyFileSync(brainMeta, finalMeta);
-      console.log(`  [meta] Copied ${epCap}_Metadata.json from studio-brain.`);
-    }
+    // Mirror metadata & dual-language SRT sidecars from studio-brain/episodes/ into Final/ if missing locally
+    syncEpisodeSidecars(ep, { brainDir: BRAIN_DIR, finalDir: FINAL_DIR, rootDir: ROOT, runSrtFallback: true });
 
     if (!skipSheet) {
       syncEpisodeToSheet(ep);
@@ -395,4 +442,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { isLockStale, checkQueueCap, reconcileLockQueue };
+module.exports = { isLockStale, checkQueueCap, reconcileLockQueue, syncEpisodeSidecars };

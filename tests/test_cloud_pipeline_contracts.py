@@ -20,6 +20,7 @@ class TestCloudPipelineContracts(unittest.TestCase):
             "src",
             "scripts",
             "public/audio/sfx",
+            "public/audio/cc0_bank",
             "public/media/film_grain_256.png",
             "public/media/ep01_thumbs/navy_brush_ribbon.png",
             "public/media/ep01_v3/paper_texture_warm.jpg",
@@ -58,6 +59,9 @@ class TestCloudPipelineContracts(unittest.TestCase):
         self.assertNotIn("retention-days: 14", wf)
         self.assertNotIn("retention-days: 3", wf)
         self.assertIn("retention-days: 1", wf)
+        self.assertIn('"loudnessLra"', wf)
+        self.assertIn('"loudnessLufs"', wf)
+        self.assertIn('"loudnessTruePeak"', wf)
 
     def test_pull_cloud_artifacts_supports_proof_only_and_keep_cloud(self) -> None:
         src = (ROOT / "scripts" / "pull_cloud_artifacts.py").read_text(encoding="utf-8")
@@ -73,6 +77,8 @@ class TestCloudPipelineContracts(unittest.TestCase):
             check=True,
         )
         self.assertIn("--x264-preset", proc.stdout)
+        src = (ROOT / "scripts" / "master_v5_singlepass.py").read_text(encoding="utf-8")
+        self.assertIn('"input_lra"', src)
 
     def test_pull_cloud_artifacts_matches_split_and_legacy_artifacts(self) -> None:
         import pull_cloud_artifacts

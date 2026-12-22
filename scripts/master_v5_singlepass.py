@@ -221,6 +221,7 @@ def main() -> None:
         "loudnormMeasured": {
             "input_i": measured_ln["input_i"],
             "input_tp": measured_ln["input_tp"],
+            "input_lra": measured_ln.get("input_lra"),
         },
         "qa": qa,
     }, indent=2))

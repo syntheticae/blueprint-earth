@@ -114,12 +114,34 @@ def is_wikimedia_license_allowed(license_name: str) -> bool:
     return ("public domain" in low) or ("cc0" in low) or (low == "pd")
 
 
+AI_SLOP_TAGS = (
+    "ai generated",
+    "ai-generated",
+    "ai art",
+    "midjourney",
+    "stable diffusion",
+    "sora",
+    "synthetic",
+    "generative ai",
+    "ai video",
+)
+
+
+def is_pixabay_ai_slop(tags: str, title: str = "") -> bool:
+    """Reject Pixabay AI-generated / synthetic stock clips before candidate review."""
+    blob = f"{tags or ''} {title or ''}".lower()
+    return any(tok in blob for tok in AI_SLOP_TAGS)
+
+
 def _search_pixabay(query: str, limit: int, api_key: str) -> list[dict[str, Any]]:
     q = urllib.parse.quote_plus(query)
     url = f"https://pixabay.com/api/videos/?key={api_key}&q={q}&per_page={max(6, min(limit * 3, 25))}&safesearch=true"
     data = _fetch_json(url)
     out: list[dict[str, Any]] = []
     for hit in (data.get("hits") or []):
+        tags = str(hit.get("tags") or "")
+        if is_pixabay_ai_slop(tags):
+            continue
         vids = hit.get("videos") or {}
         # Prefer Full HD / 4K (`large`) first; never settle for SD (`small`/`tiny`)
         chosen = vids.get("large") or vids.get("medium") or {}
@@ -132,7 +154,7 @@ def _search_pixabay(query: str, limit: int, api_key: str) -> list[dict[str, Any]
             "id": f"pixabay_{hit.get('id')}",
             "source": "pixabay",
             "license": "Pixabay Content License (Free Commercial / No Attribution Required)",
-            "title": hit.get("tags") or query,
+            "title": tags or query,
             "query": query,
             "durationSec": float(hit.get("duration") or 0),
             "width": w,
@@ -442,6 +464,51 @@ GRADE_PRESETS: dict[str, str] = {
 }
 
 
+def detect_letterbox_crop(
+    src_path: Path,
+    sample_sec: float = 1.0,
+    duration_sec: float = 3.0,
+    min_bar_px: int = 24,
+) -> str | None:
+    """Detect persistent black letterbox/pillarbox bars via ffmpeg `cropdetect`."""
+    info = _probe_video_stream(src_path)
+    src_w, src_h = info["width"], info["height"]
+    if src_w < 160 or src_h < 120:
+        return None
+    try:
+        proc = subprocess.run(
+            [
+                "ffmpeg", "-hide_banner", "-v", "info",
+                "-ss", f"{max(0.0, sample_sec):.2f}",
+                "-t", f"{max(0.5, min(6.0, duration_sec)):.2f}",
+                "-i", str(src_path),
+                "-vf", "fps=2,cropdetect=24:16:0",
+                "-an", "-f", "null", "-",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        matches = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", proc.stderr or "")
+        if not matches:
+            return None
+        # Use the most common detected crop box across sampled frames
+        from collections import Counter
+
+        (cw_s, ch_s, cx_s, cy_s), _ = Counter(matches).most_common(1)[0]
+        cw, ch, cx, cy = int(cw_s), int(ch_s), int(cx_s), int(cy_s)
+        # Guard against dark scenes over-cropping away genuine frame area
+        if cw < int(src_w * 0.72) or ch < int(src_h * 0.65):
+            return None
+        bar_x = src_w - cw
+        bar_y = src_h - ch
+        if bar_x >= min_bar_px or bar_y >= min_bar_px:
+            return f"crop={cw}:{ch}:{cx}:{cy}"
+        return None
+    except Exception:
+        return None
+
+
 def trim_and_grade_clip(
     src: Path,
     dst: Path,
@@ -455,8 +522,9 @@ def trim_and_grade_clip(
     slow_mo: float = 1.0,
     crop_x: float = 0.5,
     grade: str = "balanced",
+    auto_cropdetect: bool = True,
 ) -> dict[str, Any]:
-    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked LUT (daylight/balanced/moody), focal cropX, slow-mo & seamless loop."""
+    """Trim clip to crisp Full-HD 1080p muted 30fps CFR H.264 with pre-baked LUT (daylight/balanced/moody), focal cropX, slow-mo, cropdetect & seamless loop."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     src_info = _probe_video_stream(src)
     src_w, src_h = src_info["width"], src_info["height"]
@@ -482,13 +550,15 @@ def trim_and_grade_clip(
     grade_key = grade if grade in GRADE_PRESETS else "balanced"
     eq_filter = GRADE_PRESETS[grade_key]
     pts_filter = f"setpts={(1.0 / speed):.4f}*PTS," if speed < 0.999 else ""
+    auto_crop = detect_letterbox_crop(src, sample_sec=safe_start + 0.5, duration_sec=min(4.0, clamped_dur)) if auto_cropdetect else None
+    pre_crop = f"{auto_crop}," if auto_crop else ""
     if vertical:
         scale_crop = (
-            "scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,"
+            f"{pre_crop}scale=1080:1920:flags=lanczos:force_original_aspect_ratio=increase,"
             f"crop=1080:1920:(iw-1080)*{cx:.3f}:(ih-1920)/2"
         )
     else:
-        scale_crop = "scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080"
+        scale_crop = f"{pre_crop}scale=1920:1080:flags=lanczos:force_original_aspect_ratio=increase,crop=1920:1080"
     base_grade = (
         f"{pts_filter}{scale_crop},unsharp=5:5:0.35:3:3:0.0,fps=30,"
         f"{eq_filter},format=yuv420p"
@@ -562,6 +632,7 @@ def trim_and_grade_clip(
         "grade": grade_key,
         "slowMo": round(speed, 2),
         "cropX": round(cx, 2),
+        "autoCrop": auto_crop,
         "seamlessLoop": use_seamless,
         "strobeFlashes": strobe["strobeFlashes"],
         "maxLumaJump": strobe["maxLumaJump"],
@@ -673,6 +744,7 @@ def run_trim_mode(
     only_clips: set[str] | None = None,
     max_clip_mb: float = 6.5,
     default_grade: str = "balanced",
+    auto_cropdetect: bool = True,
 ) -> Path:
     selections = json.loads(selections_path.read_text(encoding="utf-8"))
     if isinstance(selections, dict):
@@ -743,6 +815,7 @@ def run_trim_mode(
                     slow_mo=float(sel.get("slowMo", default_slow_mo)),
                     crop_x=float(sel.get("cropX", default_crop_x)),
                     grade=clip_grade,
+                    auto_cropdetect=auto_cropdetect,
                 )
                 # v8 per-clip budget guard: nudge ONLY an oversized high-entropy clip so sibling clips stay CRF 18!
                 if clip_cap > 0 and meta.get("sizeBytes", 0) / (1024 * 1024) > clip_cap and base_crf < 22:
@@ -757,6 +830,7 @@ def run_trim_mode(
                         slow_mo=float(sel.get("slowMo", default_slow_mo)),
                         crop_x=float(sel.get("cropX", default_crop_x)),
                         grade=clip_grade,
+                        auto_cropdetect=auto_cropdetect,
                     )
                 staged_paths.append(dst_stage)
                 final_rel = f"public/media/{episode}/{out_name}"
@@ -821,6 +895,7 @@ def main() -> None:
     ap.add_argument("--crop-x", type=float, default=0.5, help="Default horizontal focal crop offset (0.0 left .. 0.5 center .. 1.0 right) for vertical 9:16 trims")
     ap.add_argument("--grade", choices=["daylight", "balanced", "moody"], default="balanced", help="Pre-baked color LUT preset (daylight/balanced/moody)")
     ap.add_argument("--only-clip", default="", help="Comma-separated outName(s) to trim incrementally while reusing unchanged clips")
+    ap.add_argument("--no-cropdetect", action="store_true", help="Disable automatic ffmpeg cropdetect letterbox stripping")
     args = ap.parse_args()
     if args.mode == "search":
         if not args.queries:
@@ -840,6 +915,7 @@ def main() -> None:
             only_clips=only_set,
             max_clip_mb=args.max_clip_mb,
             default_grade=args.grade,
+            auto_cropdetect=not args.no_cropdetect,
         )
 
 

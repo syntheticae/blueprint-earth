@@ -486,13 +486,13 @@ export const ArchivalQuoteCard: React.FC<{
 
 export const DocumentarySubtitles: React.FC<{
   words: WordCue[];
-  mode?: "editorial16x9" | "karaoke9x16";
+  mode?: "editorial16x9" | "karaoke9x16" | "none";
 }> = ({ words, mode = "editorial16x9" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const nowSec = frame / fps;
 
-  if (!words.length) return null;
+  if (mode === "none" || !words.length) return null;
 
   // Split overlong hyphenated compounds (e.g. "six-hundred-kilometer-per-hour") into crisp wrap-safe tokens
   const srcWords: WordCue[] = [];

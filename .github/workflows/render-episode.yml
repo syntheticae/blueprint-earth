@@ -75,6 +75,7 @@ jobs:
             scripts
             data/episode_registry.json
             public/audio/sfx
+            public/audio/cc0_bank
             public/media/film_grain_256.png
             public/media/ep01_thumbs/navy_brush_ribbon.png
             public/media/ep01_v3/paper_texture_warm.jpg
@@ -130,6 +131,7 @@ jobs:
             src
             scripts
             public/audio/sfx
+            public/audio/cc0_bank
             public/media/film_grain_256.png
             public/media/ep01_thumbs/navy_brush_ribbon.png
             public/media/ep01_v3/paper_texture_warm.jpg
@@ -226,13 +228,19 @@ jobs:
           ch_files = [str(chunks / f"{c}_raw.mp4") for c in chs]
           out_name = f"{ep_cap}_Master_16x9.mp4" if len(chs) > 1 else f"{chs[0]}_CloudSmoke_16x9.mp4"
           out_mp4 = work_dir / out_name
-          subprocess.run([
+          master_out = subprocess.check_output([
               sys.executable, "scripts/master_v5_singlepass.py",
               "--inputs", *ch_files,
               "--output", str(out_mp4),
               "--preset", "youtube",
               "--x264-preset", "faster",
-          ], check=True)
+          ], text=True)
+          print(master_out, end="" if master_out.endswith("\n") else "\n")
+          ln = {}
+          try:
+              ln = json.loads(master_out).get("loudnormMeasured") or {}
+          except Exception:
+              pass
 
           probe = json.loads(subprocess.check_output([
               "ffprobe", "-v", "error", "-print_format", "json",
@@ -281,6 +289,9 @@ jobs:
                   "pixFmt": v_stream.get("pix_fmt"),
                   "colorPrimaries": v_stream.get("color_primaries"),
                   "audioCodec": a_stream.get("codec_name"),
+                  "loudnessLufs": ln.get("input_i"),
+                  "loudnessTruePeak": ln.get("input_tp"),
+                  "loudnessLra": ln.get("input_lra"),
               }],
           }
           for target_dir in (enc_dir, proof_dir):
@@ -353,13 +364,19 @@ jobs:
               t_num = m.group(1) if m else str(idx)
               canonical_name = f"{ep_cap}_Teaser{t_num}_9x16.mp4"
               out_mp4 = work_dir / out_name
-              subprocess.run([
+              master_out = subprocess.check_output([
                   sys.executable, "scripts/master_v5_singlepass.py",
                   "--inputs", str(t_file),
                   "--output", str(out_mp4),
                   "--preset", "reels",
                   "--x264-preset", "faster",
-              ], check=True)
+              ], text=True)
+              print(master_out, end="" if master_out.endswith("\n") else "\n")
+              ln = {}
+              try:
+                  ln = json.loads(master_out).get("loudnormMeasured") or {}
+              except Exception:
+                  pass
 
               probe = json.loads(subprocess.check_output([
                   "ffprobe", "-v", "error", "-print_format", "json",
@@ -401,6 +418,9 @@ jobs:
                   "pixFmt": v_stream.get("pix_fmt"),
                   "colorPrimaries": v_stream.get("color_primaries"),
                   "audioCodec": a_stream.get("codec_name"),
+                  "loudnessLufs": ln.get("input_i"),
+                  "loudnessTruePeak": ln.get("input_tp"),
+                  "loudnessLra": ln.get("input_lra"),
               })
 
           manifest = {

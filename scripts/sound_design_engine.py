@@ -69,33 +69,69 @@ def build_chapter_ambient_bgm(
     seed: int = 101,
     tension: float = 0.55,
     beat_boundaries_sec: list[float] | None = None,
+    pause_windows_sec: list[tuple[float, float]] | None = None,
+    cc0_ambience_wav: Path | None = None,
+    dynamic_breath: bool = True,
 ) -> None:
-    """Synthesize a v8 multi-section Neo x BBC Earth dynamic dark-orchestral documentary underscore.
+    """Synthesize a v9 dynamic breathing dark-orchestral documentary underscore.
 
-    Dynamic section arc prevents flat drone fatigue:
-      - 0-18%: Sparse investigative sub + clock pulse
-      - 18-55%: Warm cello ensemble + rhythmic ostinato build
-      - 55-62%: Dramatic breath/dip so key reveal hits with contrast
+    Dynamic section arc prevents flat drone fatigue and raises LRA into 3.8-5.5 LU:
+      - 0-16%: Sparse investigative sub + quiet room space
+      - 16-54%: Warm cello ensemble + rhythmic ostinato build
+      - 54-62%: Dramatic silence breath (-20 dB) so key reveal lands with impact
       - 62-88%: High-drive mechanism surge with subtle percussive pulse
       - 88-100%: Editorial resolve outro
+    Optional `pause_windows_sec` carve smooth cosine dips around `[[PAUSE:...]]` moments,
+    and optional `cc0_ambience_wav` blends real-world CC0 acoustic/environmental texture.
     """
     n = int(np.ceil(duration_sec * SAMPLE_RATE))
     t = np.arange(n, dtype=np.float64) / SAMPLE_RATE
     rng = np.random.default_rng(seed)
 
-    # Multi-section energy envelope across chapter runtime
+    # Multi-section energy envelope across chapter runtime (v9 wider breathing contrast)
     u_glob = t / max(duration_sec, 1.0)
-    pad_arc = np.where(
-        u_glob < 0.16,
-        0.58 + 0.35 * (u_glob / 0.16),
-        np.where(
-            (u_glob >= 0.54) & (u_glob < 0.62),
-            0.46,  # dramatic breath/drop before climax surge!
-            np.where(u_glob >= 0.62, 1.08, 0.92),
-        ),
-    )
-    # Smooth section transitions over ~1.2s so arcs breathe organically without clicks
-    pad_arc = lowpass_biquad(pad_arc, 0.8)
+    if dynamic_breath:
+        pad_arc = np.where(
+            u_glob < 0.16,
+            0.38 + 0.34 * (u_glob / 0.16),
+            np.where(
+                (u_glob >= 0.54) & (u_glob < 0.62),
+                0.10,  # dramatic silence breath before climax surge!
+                np.where(u_glob >= 0.62, 1.18, 0.72),
+            ),
+        )
+    else:
+        pad_arc = np.where(
+            u_glob < 0.16,
+            0.58 + 0.35 * (u_glob / 0.16),
+            np.where(
+                (u_glob >= 0.54) & (u_glob < 0.62),
+                0.46,
+                np.where(u_glob >= 0.62, 1.08, 0.92),
+            ),
+        )
+
+    # Carve explicit smooth cosine breath dips for narrated [[PAUSE:...]] reveal windows
+    if pause_windows_sec:
+        for p_start, p_end in pause_windows_sec:
+            ps = float(p_start)
+            pe = max(ps + 0.25, float(p_end))
+            ramp = 0.35
+            mask = np.ones(n, dtype=np.float64)
+            in_dip = (t >= ps) & (t <= pe)
+            mask[in_dip] = 0.08
+            in_down = (t >= ps - ramp) & (t < ps)
+            if np.any(in_down):
+                w = (t[in_down] - (ps - ramp)) / ramp
+                mask[in_down] = 0.08 + 0.92 * 0.5 * (1.0 + np.cos(np.pi * w))
+            in_up = (t > pe) & (t <= pe + ramp)
+            if np.any(in_up):
+                w = (t[in_up] - pe) / ramp
+                mask[in_up] = 0.08 + 0.92 * 0.5 * (1.0 - np.cos(np.pi * w))
+            pad_arc = pad_arc * mask
+
+    # Smooth section transitions over ~1.0s so arcs breathe organically without clicks
+    pad_arc = lowpass_biquad(pad_arc, 0.9)
 
     # Harmonic progression every ~14s: i -> VI -> III -> VII (dark cinematic minor lift)
     chord_len = 14.0
@@ -199,8 +235,27 @@ def build_chapter_ambient_bgm(
                     ostinato_r[s0 : s0 + alen] += accent_sub
 
     # Deep atmospheric air bed (wide stereo filtered pink-ish texture)
-    air_l = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.22
-    air_r = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.22
+    air_l = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.22 * pad_arc
+    air_r = bandpass_fft(rng.normal(0.0, 0.14, n), 45.0, 320.0) * 0.22 * pad_arc
+
+    # Optional real-world CC0 acoustic/environmental ambience stem blend (48kHz stereo WAV)
+    if cc0_ambience_wav is not None and Path(cc0_ambience_wav).exists():
+        try:
+            with wave.open(str(cc0_ambience_wav), "rb") as awf:
+                ach = awf.getnchannels()
+                araw = np.frombuffer(awf.readframes(awf.getnframes()), dtype=np.int16).astype(np.float64) / 32768.0
+                if ach == 2 and len(araw) >= 2:
+                    al = araw[0::2]
+                    ar = araw[1::2]
+                else:
+                    al = araw
+                    ar = araw
+                if len(al) > 100:
+                    reps = int(np.ceil(n / len(al)))
+                    air_l = air_l + np.tile(al, reps)[:n] * 0.24 * pad_arc
+                    air_r = air_r + np.tile(ar, reps)[:n] * 0.24 * pad_arc
+        except Exception:
+            pass
 
     env = np.ones(n, dtype=np.float64)
     fin = min(int(0.75 * SAMPLE_RATE), n // 4)
@@ -210,9 +265,9 @@ def build_chapter_ambient_bgm(
     if fout > 0:
         env[-fout:] *= np.linspace(1.0, 0.0, fout)
 
-    left = (pad_l + ostinato_l + air_l) * env
-    right = (pad_r + ostinato_r + air_r) * env
-    norm = 0.62 / max(float(np.max(np.abs(left))), float(np.max(np.abs(right))), 1e-6)
+    left = (pad_l + ostinato_l * pad_arc + air_l) * env
+    right = (pad_r + ostinato_r * pad_arc + air_r) * env
+    norm = 0.68 / max(float(np.max(np.abs(left))), float(np.max(np.abs(right))), 1e-6)
     write_wav_stereo(dst_wav, left * norm, right * norm)
 
 
