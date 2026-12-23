@@ -267,8 +267,11 @@ def apply_production_timing(
         else:
             skipped.append(f"{reg_p} (episode {ep_low} not yet registered)")
 
+    ep_num = int("".join(ch for ch in ep_low if ch.isdigit()) or "0")
+    sub_meta = ROOT_DIR / "Final" / f"Episode {ep_num:02d}" / f"{ep_cap}_Metadata.json"
+    flat_meta = ROOT_DIR / "Final" / f"{ep_cap}_Metadata.json"
     meta_targets = metadata_paths or [
-        ROOT_DIR / "Final" / f"{ep_cap}_Metadata.json",
+        sub_meta if (ep_num > 0 and (sub_meta.exists() or not flat_meta.exists())) else flat_meta,
         ROOT_DIR / "studio-brain" / "episodes" / f"{ep_cap}_Metadata.json",
     ]
     for mp in meta_targets:

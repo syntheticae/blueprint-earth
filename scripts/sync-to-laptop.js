@@ -26,7 +26,53 @@ const { syncEpisodeToSheet } = require("./sync-sheet-episode");
 const ROOT = path.resolve(__dirname, "..");
 const BRAIN_DIR = path.join(ROOT, "studio-brain");
 const FINAL_DIR = path.join(ROOT, "Final");
+
+function episodeFinalDir(episodeId, baseFinalDir = FINAL_DIR) {
+  const m = String(episodeId || "").trim().match(/(\d+)/);
+  return m ? path.join(baseFinalDir, `Episode ${m[1].padStart(2, "0")}`) : baseFinalDir;
+}
 const STALE_LOCK_MS = 3 * 3600 * 1000;
+const SYNC_LOCK_PATH = path.join(BRAIN_DIR, "state", ".sync.lock");
+const SYNC_LOCK_STALE_MS = 30 * 60 * 1000;
+
+function isPidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return err && err.code === "EPERM";
+  }
+}
+
+function acquireSyncProcessLock() {
+  fs.mkdirSync(path.dirname(SYNC_LOCK_PATH), { recursive: true });
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const fd = fs.openSync(SYNC_LOCK_PATH, "wx");
+      fs.writeFileSync(fd, JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }), "utf8");
+      fs.closeSync(fd);
+      return true;
+    } catch (err) {
+      if (!err || err.code !== "EEXIST") throw err;
+      let stale = false;
+      try {
+        const raw = JSON.parse(fs.readFileSync(SYNC_LOCK_PATH, "utf8"));
+        const ageMs = Date.now() - Date.parse(raw.startedAt || 0);
+        stale = !isPidAlive(Number(raw.pid)) || !Number.isFinite(ageMs) || ageMs > SYNC_LOCK_STALE_MS;
+      } catch {
+        stale = true;
+      }
+      if (!stale) return false;
+      try { fs.unlinkSync(SYNC_LOCK_PATH); } catch {}
+    }
+  }
+  return false;
+}
+
+function releaseSyncProcessLock() {
+  try { fs.unlinkSync(SYNC_LOCK_PATH); } catch {}
+}
 
 function readJson(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
@@ -252,17 +298,18 @@ function syncEpisodeSidecars(episodeId, opts = {}) {
 
   const ep = String(episodeId || "").trim().toLowerCase();
   const epCap = ep.charAt(0).toUpperCase() + ep.slice(1);
+  const targetDir = opts.flat ? finalDir : episodeFinalDir(ep, finalDir);
   const candidates = [
     `${epCap}_Metadata.json`,
     `${epCap}_Master_16x9.en.srt`,
     `${epCap}_Master_16x9.id.srt`,
   ];
 
-  fs.mkdirSync(finalDir, { recursive: true });
+  fs.mkdirSync(targetDir, { recursive: true });
   const copied = [];
   for (const name of candidates) {
     const src = path.join(brainDir, "episodes", name);
-    const dst = path.join(finalDir, name);
+    const dst = path.join(targetDir, name);
     if (fs.existsSync(src) && !fs.existsSync(dst)) {
       fs.copyFileSync(src, dst);
       copied.push(name);
@@ -272,7 +319,7 @@ function syncEpisodeSidecars(episodeId, opts = {}) {
 
   const epMatch = ep.match(/^ep(\d+)$/);
   const epNum = epMatch ? Number(epMatch[1]) : 0;
-  const enSrtDst = path.join(finalDir, `${epCap}_Master_16x9.en.srt`);
+  const enSrtDst = path.join(targetDir, `${epCap}_Master_16x9.en.srt`);
   const timelinePath = path.join(rootDir, "src", "data", `${ep}_timeline.json`);
   const exporterScript = path.join(rootDir, "scripts", "srt_exporter.py");
   if (runSrtFallback && epNum >= 15 && !fs.existsSync(enSrtDst) && fs.existsSync(timelinePath) && fs.existsSync(exporterScript)) {
@@ -280,7 +327,7 @@ function syncEpisodeSidecars(episodeId, opts = {}) {
     let exported = false;
     for (const pyBin of pyCandidates) {
       try {
-        execFileSync(pyBin, [exporterScript, "--episode", ep, "--out-dir", finalDir], { stdio: "inherit" });
+        execFileSync(pyBin, [exporterScript, "--episode", ep, "--out-dir", targetDir], { stdio: "inherit" });
         exported = true;
         console.log(`  [srt]  Generated ${epCap}_Master_16x9.{en,id}.srt fallback from ${ep}_timeline.json.`);
         break;
@@ -301,7 +348,12 @@ function pushBrainState(message) {
   const staged = execFileSync("git", ["-C", BRAIN_DIR, "diff", "--cached", "--name-only"], { encoding: "utf8" }).trim();
   if (!staged) return false;
   execFileSync("git", ["-C", BRAIN_DIR, "commit", "-m", message], { stdio: "inherit" });
-  execFileSync("git", ["-C", BRAIN_DIR, "push", "origin", "main"], { stdio: "inherit" });
+  try {
+    execFileSync("git", ["-C", BRAIN_DIR, "push", "origin", "main"], { stdio: "inherit" });
+  } catch {
+    execFileSync("git", ["-C", BRAIN_DIR, "pull", "--rebase", "--autostash", "origin", "main"], { stdio: "inherit" });
+    execFileSync("git", ["-C", BRAIN_DIR, "push", "origin", "main"], { stdio: "inherit" });
+  }
   return true;
 }
 
@@ -311,6 +363,7 @@ async function main() {
   const cleanVps = args.includes("--clean-vps");
   const refreshOnly = args.includes("--refresh-queue");
   const skipSheet = args.includes("--skip-sheet");
+  const strictSheet = args.includes("--strict-sheet");
   const epIdx = args.indexOf("--episode");
   const targetEp = epIdx >= 0 ? String(args[epIdx + 1] || "").trim().toLowerCase() : null;
 
@@ -390,7 +443,7 @@ async function main() {
       await downloadResumableFile({
         host,
         remotePath: remoteMp4,
-        destPath: path.join(FINAL_DIR, file.canonicalName),
+        destPath: path.join(episodeFinalDir(ep), file.canonicalName),
         expectedBytes: file.bytes,
         expectedSha256: file.sha256,
       });
@@ -406,8 +459,16 @@ async function main() {
     // Mirror metadata & dual-language SRT sidecars from studio-brain/episodes/ into Final/ if missing locally
     syncEpisodeSidecars(ep, { brainDir: BRAIN_DIR, finalDir: FINAL_DIR, rootDir: ROOT, runSrtFallback: true });
 
+    let sheetPendingReason = null;
     if (!skipSheet) {
-      syncEpisodeToSheet(ep);
+      try {
+        syncEpisodeToSheet(ep);
+      } catch (err) {
+        if (strictSheet) throw err;
+        const firstLine = String(err && err.message ? err.message : err).split(/\r?\n/)[0].trim();
+        sheetPendingReason = firstLine.slice(0, 180);
+        console.warn(`  [sheet] WARN: Sheet sync skipped (${sheetPendingReason}); continuing verified VPS cleanup.`);
+      }
     }
 
     if (cleanVps) {
@@ -423,10 +484,23 @@ async function main() {
       if (String(r.episode).toLowerCase() === ep) {
         r.status = "synced_to_laptop";
         r.syncedUtc = nowIso;
+        if (sheetPendingReason) {
+          r.sheetStatus = "pending_cli";
+          r.sheetPendingReason = sheetPendingReason;
+        } else if (!skipSheet) {
+          r.sheetStatus = "synced";
+        }
       }
     }
   }
 
+  try {
+    pullBrainRepo();
+    const freshLock = readJson(lockPath);
+    if (freshLock && freshLock.activeSession) {
+      reconciled.lock.activeSession = freshLock.activeSession;
+    }
+  } catch {}
   reconciled.lock.parkedEpisodes = [...remainingStaged].sort();
   reconciled.lock.lastRefreshUtc = new Date().toISOString();
   writeJson(lockPath, reconciled.lock);
@@ -436,10 +510,19 @@ async function main() {
 }
 
 if (require.main === module) {
-  main().catch((err) => {
-    console.error(`[sync-to-laptop] ERROR: ${err.message}`);
-    process.exit(1);
-  });
+  const isDryRun = process.argv.includes("--dry-run");
+  if (!isDryRun && !acquireSyncProcessLock()) {
+    console.log("[sync-to-laptop] Another Blueprint Earth sync is already running; skipping safely.");
+    process.exit(0);
+  }
+  main()
+    .catch((err) => {
+      console.error(`[sync-to-laptop] ERROR: ${err.message}`);
+      process.exitCode = 1;
+    })
+    .finally(() => {
+      if (!isDryRun) releaseSyncProcessLock();
+    });
 }
 
-module.exports = { isLockStale, checkQueueCap, reconcileLockQueue, syncEpisodeSidecars };
+module.exports = { isLockStale, checkQueueCap, reconcileLockQueue, syncEpisodeSidecars, episodeFinalDir };

@@ -152,19 +152,20 @@ test("Smart Queue Cap, stale lock healing, refresh-queue reconciliation, and nex
   assert.ok(nextInfo.prompt.includes("preflight-public-repo.js"));
 });
 
-test("syncEpisodeSidecars mirrors metadata and dual SRT files idempotently without overwriting", () => {
+test("syncEpisodeSidecars mirrors metadata and dual SRT files idempotently into Final/Episode XX without overwriting", () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "be-sidecar-test-"));
   try {
     const brainEpDir = path.join(tmpDir, "brain", "episodes");
     const finalDir = path.join(tmpDir, "Final");
+    const ep15Dir = path.join(finalDir, "Episode 15");
     fs.mkdirSync(brainEpDir, { recursive: true });
-    fs.mkdirSync(finalDir, { recursive: true });
+    fs.mkdirSync(ep15Dir, { recursive: true });
 
     fs.writeFileSync(path.join(brainEpDir, "Ep15_Metadata.json"), '{"primaryTitle":"Test"}\n', "utf8");
     fs.writeFileSync(path.join(brainEpDir, "Ep15_Master_16x9.en.srt"), "1\n00:00:00,000 --> 00:00:02,000\nHello\n", "utf8");
     fs.writeFileSync(path.join(brainEpDir, "Ep15_Master_16x9.id.srt"), "1\n00:00:00,000 --> 00:00:02,000\nHalo\n", "utf8");
     // Pre-existing edited EN SRT must NOT be overwritten
-    fs.writeFileSync(path.join(finalDir, "Ep15_Master_16x9.en.srt"), "CUSTOM_EN\n", "utf8");
+    fs.writeFileSync(path.join(ep15Dir, "Ep15_Master_16x9.en.srt"), "CUSTOM_EN\n", "utf8");
 
     const res1 = syncEpisodeSidecars("ep15", {
       brainDir: path.join(tmpDir, "brain"),
@@ -173,8 +174,8 @@ test("syncEpisodeSidecars mirrors metadata and dual SRT files idempotently witho
       runSrtFallback: false,
     });
     assert.deepEqual(res1.copied.sort(), ["Ep15_Master_16x9.id.srt", "Ep15_Metadata.json"]);
-    assert.equal(fs.readFileSync(path.join(finalDir, "Ep15_Master_16x9.en.srt"), "utf8"), "CUSTOM_EN\n");
-    assert.ok(fs.readFileSync(path.join(finalDir, "Ep15_Master_16x9.id.srt"), "utf8").includes("Halo"));
+    assert.equal(fs.readFileSync(path.join(ep15Dir, "Ep15_Master_16x9.en.srt"), "utf8"), "CUSTOM_EN\n");
+    assert.ok(fs.readFileSync(path.join(ep15Dir, "Ep15_Master_16x9.id.srt"), "utf8").includes("Halo"));
 
     const res2 = syncEpisodeSidecars("ep15", {
       brainDir: path.join(tmpDir, "brain"),

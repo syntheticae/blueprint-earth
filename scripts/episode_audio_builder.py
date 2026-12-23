@@ -266,7 +266,8 @@ def build_episode_audio(spec: dict[str, Any], *, run_srt: bool = True, skip_id_s
     seg_cache_dir = ROOT_DIR / "out" / f"tts_cache_{ep}"
     wav_work_dir = ROOT_DIR / "out" / f"wav_work_{ep}"
     data_dir = ROOT_DIR / "src" / "data"
-    final_dir = ROOT_DIR / "Final"
+    ep_num = int("".join(ch for ch in ep if ch.isdigit()) or "0")
+    final_dir = ROOT_DIR / "Final" / f"Episode {ep_num:02d}" if ep_num > 0 else ROOT_DIR / "Final"
     for d in (audio_dir, seg_cache_dir, wav_work_dir, data_dir, final_dir):
         d.mkdir(parents=True, exist_ok=True)
 
@@ -505,7 +506,7 @@ def build_episode_audio(spec: dict[str, Any], *, run_srt: bool = True, skip_id_s
         (final_dir / f"{ep_cap}_Metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     if run_srt:
-        srt_cmd = [sys.executable, str(ROOT_DIR / "scripts" / "srt_exporter.py"), "--episode", ep]
+        srt_cmd = [sys.executable, str(ROOT_DIR / "scripts" / "srt_exporter.py"), "--episode", ep, "--out-dir", str(final_dir)]
         if skip_id_srt:
             srt_cmd.append("--skip-id")
         subprocess.run(srt_cmd, check=True)

@@ -378,9 +378,13 @@ def audit_v9_craft(
         if not has_studio_scale:
             errors.append("v9 diversity violation: missing <StudioLightCanvas> or <VisualMultiplicationStage>")
 
-    # 6. Dual-language SRT sidecar check
-    en_srt = final_dir / f"{ep_cap}_Master_16x9.en.srt"
-    id_srt = final_dir / f"{ep_cap}_Master_16x9.id.srt"
+    # 6. Dual-language SRT sidecar check (supports Final/Episode XX/ and flat test fixtures)
+    ep_num = int("".join(ch for ch in ep_cap if ch.isdigit()) or "0")
+    sub_dir = final_dir / f"Episode {ep_num:02d}" if ep_num > 0 else final_dir
+    en_sub, en_flat = sub_dir / f"{ep_cap}_Master_16x9.en.srt", final_dir / f"{ep_cap}_Master_16x9.en.srt"
+    id_sub, id_flat = sub_dir / f"{ep_cap}_Master_16x9.id.srt", final_dir / f"{ep_cap}_Master_16x9.id.srt"
+    en_srt = en_sub if en_sub.exists() else en_flat
+    id_srt = id_sub if id_sub.exists() else id_flat
     if not en_srt.exists() or en_srt.stat().st_size < 20:
         errors.append(f"v9 SRT missing/empty: {en_srt} (run scripts/srt_exporter.py --episode {ep_cap.lower()})")
     if not id_srt.exists() or id_srt.stat().st_size < 20:

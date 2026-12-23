@@ -21,16 +21,52 @@ const { loadDotEnvInto } = require("./artifact-crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 
-function gsheetsBin() {
-  return process.platform === "win32" ? "gsheets.cmd" : "gsheets";
+function resolveGsheetsCandidates() {
+  if (process.platform !== "win32") return ["gsheets"];
+  const candidates = [];
+  const shimsDir = path.join(os.homedir(), ".gemini", "antigravity", "plugin_cli_shims");
+  if (fs.existsSync(shimsDir)) {
+    const shims = [];
+    for (const d of fs.readdirSync(shimsDir, { withFileTypes: true })) {
+      if (!d.isDirectory() || !d.name.startsWith("agy-plugin-cli-")) continue;
+      const cmdPath = path.join(shimsDir, d.name, "gsheets.cmd");
+      if (fs.existsSync(cmdPath)) {
+        shims.push({ cmdPath, mtimeMs: fs.statSync(cmdPath).mtimeMs });
+      }
+    }
+    shims.sort((a, b) => b.mtimeMs - a.mtimeMs);
+    for (const s of shims) candidates.push(s.cmdPath);
+  }
+  candidates.push("gsheets");
+  return candidates;
 }
 
 function runGsheets(args) {
   const opts = { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] };
-  if (process.platform === "win32") {
-    return execFileSync("cmd.exe", ["/d", "/s", "/c", "gsheets", ...args], opts).trim();
+  const candidates = resolveGsheetsCandidates();
+  let lastErr = null;
+  for (const bin of candidates) {
+    try {
+      if (process.platform === "win32") {
+        return execFileSync("cmd.exe", ["/d", "/s", "/c", bin, ...args], opts).trim();
+      }
+      return execFileSync(bin, args, opts).trim();
+    } catch (err) {
+      lastErr = err;
+    }
   }
-  return execFileSync(gsheetsBin(), args, opts).trim();
+  throw lastErr || new Error("No working gsheets CLI shim found");
+}
+
+function episodeFinalDir(ep, baseFinalDir = path.join(ROOT, "Final")) {
+  const m = String(ep || "").trim().match(/(\d+)/);
+  return m ? path.join(baseFinalDir, `Episode ${m[1].padStart(2, "0")}`) : baseFinalDir;
+}
+
+function resolveEpisodeFile(ep, filename, baseFinalDir = path.join(ROOT, "Final")) {
+  const sub = path.join(episodeFinalDir(ep, baseFinalDir), filename);
+  if (fs.existsSync(sub)) return sub;
+  return path.join(baseFinalDir, filename);
 }
 
 function ffprobeDurationMin(mp4Path, fallbackSec = 0) {
@@ -60,10 +96,10 @@ function computeNextRotation(archetypes, currentArchetype) {
 
 function buildEpisodeSheetCluster({ epCode, epCap, lastNo, meta = {}, regEntry = {}, finalDir }) {
   const safeFinalDir = finalDir || path.join(ROOT, "Final");
-  const masterMin = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Master_16x9.mp4`), Number(meta.durationSec || 600));
+  const masterMin = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Master_16x9.mp4`, safeFinalDir), Number(meta.durationSec || 600));
   const hasShortFiles =
-    fs.existsSync(path.join(safeFinalDir, `${epCap}_Short1_9x16.mp4`)) ||
-    fs.existsSync(path.join(safeFinalDir, `${epCap}_Short2_9x16.mp4`));
+    fs.existsSync(resolveEpisodeFile(epCode, `${epCap}_Short1_9x16.mp4`, safeFinalDir)) ||
+    fs.existsSync(resolveEpisodeFile(epCode, `${epCap}_Short2_9x16.mp4`, safeFinalDir));
   const hasShortMeta = Boolean(meta.short1Title || meta.short1Caption || meta.short2Title || meta.short2Caption);
   const isV91Shorts = hasShortFiles || hasShortMeta;
 
@@ -86,9 +122,9 @@ function buildEpisodeSheetCluster({ epCode, epCap, lastNo, meta = {}, regEntry =
   const notes = `${pipelineVer} Encrypted Relay Flagship (${opening}, Critic >= 90/100, synced via VPS Parking Relay + SHA-256 & ffprobe verified).${timingSuffix}`;
 
   if (isV91Shorts) {
-    const t1Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Teaser1_9x16.mp4`), 38);
-    const short1Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Short1_9x16.mp4`), 60);
-    const short2Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Short2_9x16.mp4`), 60);
+    const t1Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Teaser1_9x16.mp4`, safeFinalDir), 38);
+    const short1Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Short1_9x16.mp4`, safeFinalDir), 60);
+    const short2Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Short2_9x16.mp4`, safeFinalDir), 60);
     const rows = [
       [
         lastNo + 1, epCode, `${epCap}_Master_16x9.mp4`, "16:9 Long-Form", masterMin,
@@ -124,8 +160,8 @@ function buildEpisodeSheetCluster({ epCode, epCap, lastNo, meta = {}, regEntry =
     };
   }
 
-  const t1Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Teaser1_9x16.mp4`), 54);
-  const t2Min = ffprobeDurationMin(path.join(safeFinalDir, `${epCap}_Teaser2_9x16.mp4`), 54);
+  const t1Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Teaser1_9x16.mp4`, safeFinalDir), 54);
+  const t2Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Teaser2_9x16.mp4`, safeFinalDir), 54);
   const rows = [
     [
       lastNo + 1, epCode, `${epCap}_Master_16x9.mp4`, "16:9 Long-Form", masterMin,
@@ -169,12 +205,13 @@ function syncEpisodeToSheet(episodeId, options = {}) {
   const epCap = epLower.charAt(0).toUpperCase() + epLower.slice(1);
 
   const metaCandidates = [
+    path.join(episodeFinalDir(epLower), `${epCap}_Metadata.json`),
     path.join(ROOT, "Final", `${epCap}_Metadata.json`),
     path.join(ROOT, "studio-brain", "episodes", `${epCap}_Metadata.json`),
   ];
   const metaPath = metaCandidates.find((p) => fs.existsSync(p));
   if (!metaPath) {
-    throw new Error(`Metadata file not found for ${epCode} in Final/ or studio-brain/episodes/`);
+    throw new Error(`Metadata file not found for ${epCode} in Final/Episode XX/, Final/, or studio-brain/episodes/`);
   }
   const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
 

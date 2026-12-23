@@ -164,9 +164,11 @@ def main(argv: list[str] | None = None) -> None:
 
     ep = args.episode.strip().lower()
     ep_cap = ep[:1].upper() + ep[1:]
+    ep_num = int("".join(ch for ch in ep if ch.isdigit()) or "0")
     bundle_dir = ROOT / "out" / f"{ep}_preview_bundle"
     stills_dir = ROOT / "out" / f"stills_{ep}"
-    thumb_out = ROOT / "Final" / f"{ep_cap}_Thumbnail_A_EditorialCollage.png"
+    thumb_dir = ROOT / "Final" / f"Episode {ep_num:02d}" if ep_num > 0 else ROOT / "Final"
+    thumb_out = thumb_dir / f"{ep_cap}_Thumbnail_A_EditorialCollage.png"
     timeline_path = ROOT / "src" / "data" / f"{ep}_timeline.json"
     entry_path = ROOT / "src" / "episodes" / ep / "entry.ts"
     entry_arg = str(entry_path.relative_to(ROOT)) if entry_path.exists() else "src/index.ts"

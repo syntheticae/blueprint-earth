@@ -347,7 +347,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Blueprint Earth v9.0 Dual-Language SRT Exporter (EN + ID)")
     ap.add_argument("--episode", required=True, help="Episode id, e.g. ep15")
     ap.add_argument("--timeline", type=Path, default=None)
-    ap.add_argument("--out-dir", type=Path, default=ROOT_DIR / "Final")
+    ap.add_argument("--out-dir", type=Path, default=None, help="Override output dir (defaults to Final/Episode XX)")
     ap.add_argument("--skip-id", action="store_true", help="Export English SRT only (offline/test mode)")
     args = ap.parse_args()
 
@@ -358,7 +358,9 @@ def main() -> None:
         print(f"ERROR: Timeline not found: {tl_path}", file=sys.stderr)
         sys.exit(2)
 
-    res = export_episode_srts(tl_path, args.out_dir, ep_cap, skip_id=args.skip_id)
+    ep_num = int("".join(ch for ch in ep if ch.isdigit()) or "0")
+    out_dir = args.out_dir if args.out_dir is not None else (ROOT_DIR / "Final" / f"Episode {ep_num:02d}" if ep_num > 0 else ROOT_DIR / "Final")
+    res = export_episode_srts(tl_path, out_dir, ep_cap, skip_id=args.skip_id)
     print(json.dumps(res, indent=2))
 
 

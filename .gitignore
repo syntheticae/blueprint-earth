@@ -11,7 +11,7 @@ out/
 dist/
 build/
 .remotion/
-Final/*.mp4
+Final/**/*.mp4
 *.mp4
 !public/media/**/*.mp4
 *.enc
