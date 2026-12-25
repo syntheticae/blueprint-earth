@@ -140,6 +140,35 @@ def lint_episode_script_spec(spec: dict[str, Any]) -> tuple[list[str], dict[str,
             f"Only {reveal_pauses} dramatic reveal pause(s) >= 1.6s ([[PAUSE:1.8..2.2]]); need >= 6 across chapters for true mixed-master LRA >= 4.0 LU"
         )
 
+    # Spoken-Ear Readability & Selective Humanizer Metrics (warnings only — non-breaking on test fixtures)
+    joined_master = " ".join(
+        strip_control_tags(str(seg.get("text") or ""))
+        for ch in chapters
+        for seg in (ch.get("segments") or [])
+    ).strip()
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", joined_master) if s.strip()]
+    wc_list = [len(s.split()) for s in sents]
+    avg_w = round(sum(wc_list) / max(1, len(wc_list)), 1) if wc_list else 0.0
+    pct_gt25 = round(100.0 * sum(1 for w in wc_list if w > 25) / max(1, len(wc_list)), 1) if wc_list else 0.0
+    em_dashes = joined_master.count("\u2014") + joined_master.count(" -- ")
+    contr = len(re.findall(r"\b(don't|doesn't|didn't|won't|wouldn't|can't|couldn't|isn't|aren't|wasn't|weren't|it's|that's|here's|there's|you're|we're|they're)\b", joined_master, re.I))
+    uncontr = len(re.findall(r"\b(do not|does not|did not|will not|would not|cannot|could not|is not|are not|was not|were not|it is|that is|here is|there is|you are|we are|they are)\b", joined_master, re.I))
+    contr_rate = round(100.0 * contr / max(1, contr + uncontr), 1) if (contr + uncontr) > 0 else 100.0
+    first60 = " ".join(joined_master.split()[:60])
+    nums_first60 = len(re.findall(r"(\$\d[\d,\.]*|\b\d[\d,\.]*%?\b|\b(?:billion|million|trillion|thousand|hundred|percent|kilometers?|meters?|degrees?)\b)", first60, re.I))
+
+    if joined_master:
+        if avg_w > 20.0:
+            warnings.append(f"Spoken-Ear: avg sentence length {avg_w:.1f}w > 20.0w (target 12-18w)")
+        if pct_gt25 > 25.0:
+            warnings.append(f"Spoken-Ear: {pct_gt25:.1f}% of sentences > 25 words (target <= 20%)")
+        if em_dashes > 6:
+            warnings.append(f"Spoken-Ear: {em_dashes} em-dashes > 6/ep target")
+        if (contr + uncontr) >= 6 and contr_rate < 40.0:
+            warnings.append(f"Spoken-Ear: contraction rate {contr_rate:.0f}% ({contr}/{contr + uncontr}) < 40% (target >= 60%)")
+        if nums_first60 > 3:
+            warnings.append(f"Spoken-Ear: {nums_first60} number tokens in first 60 words > 3 target (concrete object before specs)")
+
     return errors, {
         "ttsCalls": tts_calls,
         "masterWords": master_words,
@@ -148,6 +177,11 @@ def lint_episode_script_spec(spec: dict[str, Any]) -> tuple[list[str], dict[str,
         "shortCount": len(shorts),
         "totalPauses": all_pauses,
         "revealPausesGte16s": reveal_pauses,
+        "avgWordsPerSentence": avg_w,
+        "pctSentencesOver25w": pct_gt25,
+        "emDashes": em_dashes,
+        "contractionRatePct": contr_rate,
+        "openingNumbersFirst60w": nums_first60,
         "warnings": warnings,
     }
 
