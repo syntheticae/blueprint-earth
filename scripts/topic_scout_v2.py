@@ -182,6 +182,7 @@ DISTINCTIVE_ENTITIES = {
     "maglev", "shinkansen", "scmaglev", "superconducting", "null-flux", "chuo", "levitation", "duckbill",
     "geothermal", "gyrotron", "kola", "quaise", "millimeter-wave", "supercritical", "vitrified", "granite",
     "cavitation", "spillway", "hoover", "glen", "oroville", "aerator", "flip-bucket", "peterka", "uplift", "mega-dam", "megadam",
+    "blackout", "black start", "black-start", "ercot", "59.4 hz", "synchroscope", "cold load", "iberian", "synchronous condenser", "grid-forming", "power grid",
 }
 
 

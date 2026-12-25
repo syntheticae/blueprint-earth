@@ -344,6 +344,44 @@
         "topBottleneck": "brollFetchAndTrim 4x retry (30.4m) + dark-to-light sim refactor (43.5m) + 11 R1 Critic fixes (25.8m) + 9.9m single-node master-16x9",
         "deltaVsPrevMinutes": 78.7
       }
+    },
+    {
+      "id": "ep16",
+      "title": "Why Power Plants Can't Restart After a Total Blackout",
+      "status": "completed",
+      "pipelineVersion": "v9.2",
+      "openingArchetype": "TelemetryCountdownHook",
+      "signatureTechniques": [
+        "v9.2 TelemetryCountdownHook Daylight Cold Open (Cycle-3 Step 3 with decimals=1 live 60.0 -> 59.3 Hz countdown over 4K 500 kV transmission tower broll_01, navy-backed 59.4 Hz redline badge, 8 rapid cuts in 0-30s, Frame-0 mean luma 67.23 / spread 116.19)",
+        "v9.2 Clean 16:9 Cinema + Hardened Dual 1-to-1 SRT Sidecars (0 burned-in subtitles across Ep16Ch01-Ch06; 178-cue faster-whisper aligned Ep16_Master_16x9.en.srt & Ep16_Master_16x9.id.srt with strict cue-ID validation, shift anomaly guard & auto-bisect in scripts/srt_exporter.py)",
+        "v9.2 3-Vertical Value-First Funnel (15/15 TTS calls + verified Whisper anti-hallucination guard on ch02_seg1: 1x Launch Funnel Teaser 31.1s + 2x independent Standalone Seamless-Loop Explainer Shorts 55.0s & 54.8s with ZERO promo outro, fgBottomPx=630 caption clearance, 0px letterboxing)",
+        "v9.2 Full Visual Diversity + Single-Pass Drei 3D CAD Wireframes (SpatialProgressAnchor 5-stage continental black-start spine, Blueprint3DCutawayStage turbine-ring & coil-torus, Blueprint3DFieldStage wave-interference & magnetic-flux synthetic inertia, StudioLightCanvas + PeriodicElementTile Cu/Fe + 3-stage DC Field Exciter schematic, VisualMultiplicationStage 40 MW vs 1,000 MW & 5x cold-load surge, PrimarySourceProofCard NYISO 2003 & ENTSO-E Iberia Apr 2025, CircularMagnifierLoupe, CleanSpectrumChart 58.5 Hz blade resonance, light-theme LogScaleRuler 0.46 ms -> 24 h)",
+        "4 Dual-Mode Museum-Paper & Cyanotype Electrical Grid Simulators (GridInertiaFrequencySim 180/3,600/1,800 RPM lockstep & mathematically exact 4m23s+4m37s=9:00 ERCOT Feb 2021 cliff, BlackStartDeadlockSim architectural boiler/turbine/generator schematic + 125V DC battery -> 50 MW hydro -> 345 kV cranking path -> 1,000 MW bootstrap, SynchroscopePhaseSim ±10 deg / 0.46 ms dual AC phasor lock & 45 deg shaft-shear hazard, ColdLoadInrushInverterSim 5x inrush vs 5 MW slices & Kapolei 185 MW / Dalrymple 30 MW grid-forming BESS)",
+        "16-Clip Multi-Source Seamless Full-HD B-Roll (44.20 MB <= 44.5 MB, 12x 1920x1080 + 4x native 1080x1920 verticals, 16/16 seamlessLoop, 0 strobeFlashes, Pixabay 4K + IA Wind Turbines PD, clean European twilight grid broll_12 for Iberia & golden-hour Manhattan broll_10 for 2003 Northeast) + 5 reusable CC0 field ambience tracks (9.31 LU BGM LRA)",
+        "BespokeThumbnailV2 VisualParadoxSplit Archetype (strictly 4 words: STUCK AT ZERO + 59.3HZ, diagonal oxidized-brass pin divider starting cleanly below subTag at y=246 splitting pixel-aligned golden Manhattan vs dead blackout Manhattan, zero boxes, 100% clear of 320px 11:24 pill; 53-char curiosity-gap title scoring 100/100)"
+      ],
+      "completedUtc": "2026-12-25T11:22:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-25T07:41:46Z",
+        "dispatchedUtc": "2026-12-25T10:55:50Z",
+        "completedUtc": "2026-12-25T11:24:40Z",
+        "totalCycleMinutes": 222.9,
+        "preProdMinutes": 194.1,
+        "cloudRenderMinutes": 23.6,
+        "proofQaMinutes": 5.3,
+        "criticRound1Score": 64,
+        "criticFinalScore": 97,
+        "polishRounds": 3,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 3.4,
+          "audio": 44.7,
+          "stills_critic": 145.9,
+          "qa_handoff": 5.3,
+          "cloudRender": 23.6
+        },
+        "topBottleneck": "3-round Critic polish (19m ch02_seg1 Gemini TTS hallucination rebuild + Ch05 .id.srt 1-cue shift fix + B-roll re-trim)",
+        "deltaVsPrevMinutes": 57.2
+      }
     }
   ]
 }

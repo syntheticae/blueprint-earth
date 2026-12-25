@@ -27,5 +27,26 @@
   "short1Caption": "A 1,000-MEGAWATT POWER PLANT CAN'T MAKE ONE WATT WITHOUT ELECTRICITY FIRST! Inside a total blackout, boiler feedwater pumps, fuel compressors, and generator electromagnets sit completely dead—until engineers trigger a hydroelectric Black Start 'matchstick' to send 40 MW down an isolated cranking path! #BlueprintEarth #BlackStart #PowerGrid #ElectricalEngineering",
   "short2Title": "Why Turning a City Back On Can Crash the Grid",
   "short2Caption": "FLIPPING THE POWER BACK ON TOO FAST CAN KILL A RESTARTED GRID IN 2 SECONDS! After hours in the dark, every refrigerator and AC loses diversity and slams on at up to 5x normal peak current (Cold Load Pickup)—forcing operators to rebuild cities in surgical 5 MW slices and sync islands within 10 degrees! #BlueprintEarth #PowerGrid #ColdLoadPickup #ElectricalEngineering",
-  "durationSec": 684.36
+  "durationSec": 684.36,
+  "productionTiming": {
+    "startedUtc": "2026-12-25T07:41:46Z",
+    "dispatchedUtc": "2026-12-25T10:55:50Z",
+    "completedUtc": "2026-12-25T11:24:40Z",
+    "totalCycleMinutes": 222.9,
+    "preProdMinutes": 194.1,
+    "cloudRenderMinutes": 23.6,
+    "proofQaMinutes": 5.3,
+    "criticRound1Score": 64,
+    "criticFinalScore": 97,
+    "polishRounds": 3,
+    "phaseBreakdownMinutes": {
+      "bootstrap": 3.4,
+      "audio": 44.7,
+      "stills_critic": 145.9,
+      "qa_handoff": 5.3,
+      "cloudRender": 23.6
+    },
+    "topBottleneck": "3-round Critic polish (19m ch02_seg1 Gemini TTS hallucination rebuild + Ch05 .id.srt 1-cue shift fix + B-roll re-trim)",
+    "deltaVsPrevMinutes": 57.2
+  }
 }
