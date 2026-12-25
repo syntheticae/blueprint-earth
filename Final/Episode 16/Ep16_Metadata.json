@@ -1,0 +1,31 @@
+{
+  "episodeCode": "EP16",
+  "pipelineVersion": "v9.2",
+  "openingArchetype": "TelemetryCountdownHook",
+  "thumbnailArchetype": "VisualParadoxSplit",
+  "primaryTitle": "Why Power Plants Can't Restart After a Total Blackout",
+  "abTitles": [
+    "How Engineers Restart a Dead Power Grid From Scratch",
+    "Why a 1% Frequency Drop Can Black Out an Entire City"
+  ],
+  "youtubeDescription": "At 1:51 AM on February 15, 2021, the Texas power grid slipped below 59.4 Hz—leaving just 4 minutes and 37 seconds before automatic relays could trip 17,000 MW offline and trigger a total statewide collapse. Why would grid operators deliberately cut power to millions of homes to stop frequency from hitting zero? Because once an entire power grid dies, billion-dollar power plants cannot turn themselves back on.\n\nIn this Blueprint Earth v9.2 engineering documentary, we open the complete electrical and mechanical blueprint of continental power grids and Black Start recovery: why thousands of 500-ton turbines spin locked onto one invisible 60 Hz shaft with almost zero energy storage in the wires, how the August 14, 2003 Northeast Blackout severed ties to New York in 6 seconds and left 50 million people in the dark, why a 1,000 MW power station needs roughly 40 MW of live auxiliary power just to run boiler pumps and field exciters, how battery-actuated hydroelectric dams and diesel matchstick units energize isolated cranking paths during a Black Start, how Cold Load Pickup triggers 4x to 6x appliance inrush surges and why synchroscope breakers must lock electrical islands within 10 degrees (under 0.5 ms), and how the April 28, 2025 Iberian Peninsula blackout accelerated the rollout of 100-ton synchronous condensers and grid-forming battery inverters.\n\nCHAPTERS:\n00:00 Four Minutes From Darkness\n01:59 The Invisible 60-Hertz Shaft\n03:52 Why Power Plants Can't Self-Start\n05:38 Lighting the Matchstick\n07:24 Cold Load & The 10-Degree Razor\n09:18 The Inertia Crisis & Grid-Forming Future\n\n#BlueprintEarth #PowerGrid #BlackStart #ElectricalEngineering #Blackout #EngineeringDocumentary #EnergyGrid",
+  "youtubeTags": [
+    "why power plants cant restart after a blackout",
+    "black start power grid explained",
+    "59.4 hz texas grid 4 minutes 37 seconds",
+    "2003 northeast blackout 50 million",
+    "cold load pickup power grid inrush",
+    "synchroscope phase angle 10 degrees grid",
+    "2025 iberian blackout spain portugal inertia",
+    "synchronous condenser vs grid forming inverter",
+    "Blueprint Earth",
+    "electrical engineering documentary"
+  ],
+  "facebookLongCaption": "WHY A 1,000-MEGAWATT POWER PLANT IS COMPLETELY HELPLESS IN A TOTAL BLACKOUT! In 2021, Texas came 4 minutes and 37 seconds from a total grid collapse—and in 2003, a single power swing blacked out 50 million people in 6 seconds. From 40 MW startup deadlocks and hydroelectric Black Start 'matchsticks' to 5x Cold Load Pickup surges and 100-ton spinning synchronous condensers—open the complete continental power grid blueprint on Blueprint Earth! #BlueprintEarth #PowerGrid #BlackStart #ElectricalEngineering #Blackout",
+  "facebookReelsCaption1": "4 MINUTES AND 37 SECONDS FROM A TOTAL GRID COLLAPSE! A 0.7 Hz frequency drop almost tripped 17,000 MW offline—and once a power grid hits zero, billion-dollar plants can't restart themselves! Tap the related video for the full Black Start blueprint on Blueprint Earth. #BlueprintEarth #PowerGrid #BlackStart #Engineering",
+  "short1Title": "Why Power Plants Can't Turn Themselves Back On",
+  "short1Caption": "A 1,000-MEGAWATT POWER PLANT CAN'T MAKE ONE WATT WITHOUT ELECTRICITY FIRST! Inside a total blackout, boiler feedwater pumps, fuel compressors, and generator electromagnets sit completely dead—until engineers trigger a hydroelectric Black Start 'matchstick' to send 40 MW down an isolated cranking path! #BlueprintEarth #BlackStart #PowerGrid #ElectricalEngineering",
+  "short2Title": "Why Turning a City Back On Can Crash the Grid",
+  "short2Caption": "FLIPPING THE POWER BACK ON TOO FAST CAN KILL A RESTARTED GRID IN 2 SECONDS! After hours in the dark, every refrigerator and AC loses diversity and slams on at up to 5x normal peak current (Cold Load Pickup)—forcing operators to rebuild cities in surgical 5 MW slices and sync islands within 10 degrees! #BlueprintEarth #PowerGrid #ColdLoadPickup #ElectricalEngineering",
+  "durationSec": 684.36
+}

@@ -289,6 +289,7 @@ export const TelemetryCountdownHook: React.FC<{
   label: string;
   subline?: string;
   thresholdBadge?: string;
+  decimals?: number;
   accent?: string;
   vertical?: boolean;
 }> = ({
@@ -300,25 +301,30 @@ export const TelemetryCountdownHook: React.FC<{
   label,
   subline,
   thresholdBadge,
+  decimals = 0,
   accent = EDITORIAL.signalCrimson,
   vertical = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const progress = interpolate(frame, [4, 52], [0, 1], { ...CLAMP, easing: Easing.out(Easing.cubic) });
-  const current = Math.round(interpolate(progress, [0, 1], [startValue, targetValue], CLAMP));
+  const rawCurrent = interpolate(progress, [0, 1], [startValue, targetValue], CLAMP);
+  const formattedCurrent =
+    decimals > 0
+      ? rawCurrent.toFixed(decimals)
+      : Math.round(rawCurrent).toLocaleString("en-US");
   const pop = spring({ frame, fps, config: { damping: 20, stiffness: 180 } });
   const textAccent = accent === EDITORIAL.signalCrimson ? EDITORIAL.crimsonText : accent;
 
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.obsidian, overflow: "hidden" }}>
-      <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-in" darken={0.38} lightBeam="bone" particles={false} />
+      <CinemaMediaPlate imageSrc={imageSrc} videoSrc={videoSrc} preset="dolly-in" darken={0.16} lightBeam="bone" particles={false} />
       {/* Directional editorial vignette guarantees crisp telemetry legibility and high Frame-0 luma spread */}
       <AbsoluteFill
         style={{
           background: vertical
-            ? "linear-gradient(180deg, rgba(9,13,20,0.74) 0%, rgba(9,13,20,0.22) 44%, rgba(9,13,20,0.78) 100%)"
-            : "radial-gradient(ellipse at 50% 48%, rgba(9,13,20,0.26) 0%, rgba(9,13,20,0.78) 100%)",
+            ? "linear-gradient(180deg, rgba(9,13,20,0.62) 0%, rgba(9,13,20,0.14) 44%, rgba(9,13,20,0.66) 100%)"
+            : "radial-gradient(ellipse at 50% 48%, rgba(9,13,20,0.16) 0%, rgba(9,13,20,0.66) 100%)",
           pointerEvents: "none",
         }}
       />
@@ -365,7 +371,7 @@ export const TelemetryCountdownHook: React.FC<{
             whiteSpace: "nowrap",
           }}
         >
-          {current.toLocaleString("en-US")}
+          {formattedCurrent}
           <span style={{ fontSize: vertical ? 58 : 78, color: textAccent, marginLeft: 10 }}>{unit}</span>
         </div>
 
@@ -377,7 +383,7 @@ export const TelemetryCountdownHook: React.FC<{
             marginTop: 18,
           }}
         >
-          <div style={{ width: "100%", height: 10, backgroundColor: "rgba(244,241,234,0.16)", overflow: "hidden" }}>
+          <div style={{ width: "100%", height: 10, backgroundColor: "rgba(244,241,234,0.22)", overflow: "hidden" }}>
             <div style={{ width: `${Math.max(12, Math.round(progress * 100))}%`, height: "100%", backgroundColor: accent }} />
           </div>
           {thresholdBadge && (
@@ -385,13 +391,17 @@ export const TelemetryCountdownHook: React.FC<{
               style={{
                 display: "flex",
                 justifyContent: "space-between",
-                marginTop: 8,
+                alignItems: "center",
+                marginTop: 10,
+                padding: "6px 14px",
+                backgroundColor: "rgba(14, 42, 77, 0.88)",
+                borderLeft: `3px solid ${accent}`,
                 fontFamily: FONTS.mono,
                 fontSize: vertical ? 14 : 15,
                 fontWeight: 700,
                 letterSpacing: 1.8,
                 color: textAccent,
-                textShadow: "0 3px 12px rgba(0,0,0,0.95)",
+                textShadow: "0 2px 8px rgba(0,0,0,0.85)",
               }}
             >
               <span>{thresholdBadge}</span>

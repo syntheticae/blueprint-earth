@@ -239,15 +239,23 @@ def _load_gemini_key(explicit_key: str | None = None) -> str | None:
 def _call_gemini_translate_batch(items: list[dict[str, Any]], api_key: str, model: str) -> dict[int, str]:
     prompt = (
         "Translate these English engineering documentary subtitles into natural, crisp, engaging Indonesian "
-        "(Netflix/Kurzgesagt documentary style). Preserve ALL numbers, scientific units (km, MW, GHz, bar, °C), "
-        "equations, and proper nouns verbatim. Keep each line concise (<= 42 chars/line, max 2 lines). "
-        "Return STRICT JSON array of objects: [{\"id\": <int>, \"text\": \"<indonesian>\"}].\n\n"
+        "(Netflix/Kurzgesagt documentary style). Preserve ALL numbers, scientific units (km, MW, GHz, Hz, bar, °C), "
+        "equations, and proper nouns verbatim. Render spelled-out units cleanly in Indonesian "
+        "(e.g. 'sixty-hertz' -> '60 Hz', 'sixty times every second' -> '60 kali per detik'). "
+        "Translate idioms naturally (e.g. 'software alarm race condition' -> 'konflik alarm perangkat lunak'). "
+        "STRICT 1-TO-1 CUE ALIGNMENT: NEVER merge two cues, NEVER skip a cue, and NEVER shift text from id=N+1 into id=N — "
+        "every output object {\"id\": N, \"text\": ...} MUST translate ONLY the exact English text of input id=N, even if id=N is a 1-word tail like 'once?' -> 'sekaligus?'. "
+        "Keep each translated cue concise (<= 42 chars/line, max 2 lines). "
+        "Return STRICT JSON array of objects with the exact same count and IDs: [{\"id\": <int>, \"text\": \"<indonesian>\"}].\n\n"
         + json.dumps(items, ensure_ascii=False)
     )
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    gen_cfg: dict[str, Any] = {"temperature": 0.15, "responseMimeType": "application/json"}
+    if model.startswith("gemini-2.5"):
+        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+        "generationConfig": gen_cfg,
     }
     req = urllib.request.Request(
         url,
@@ -259,45 +267,88 @@ def _call_gemini_translate_batch(items: list[dict[str, Any]], api_key: str, mode
         data = json.loads(resp.read().decode("utf-8"))
     raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
     parsed = json.loads(raw_text)
+    if not isinstance(parsed, list):
+        raise ValueError("Expected JSON array from Gemini SRT translator")
     out: dict[int, str] = {}
     for row in parsed:
         out[int(row["id"])] = str(row["text"]).strip()
     return out
 
 
+def _validate_translated_batch(req_items: list[dict[str, Any]], mapping: dict[int, str]) -> None:
+    expected_ids = {int(item["id"]) for item in req_items}
+    got_ids = set(mapping.keys())
+    if got_ids != expected_ids:
+        missing = sorted(expected_ids - got_ids)
+        extra = sorted(got_ids - expected_ids)
+        raise ValueError(f"Cue ID mismatch (missing={missing}, extra={extra})")
+    for item in req_items:
+        cid = int(item["id"])
+        en_txt = str(item["text"]).strip()
+        id_txt = str(mapping.get(cid, "")).strip()
+        if not id_txt:
+            raise ValueError(f"Empty Indonesian translation for cue {cid}")
+        en_words = [w for w in en_txt.split() if w]
+        id_words = [w for w in id_txt.split() if w]
+        if len(en_words) >= 4 and id_txt.lower() == en_txt.lower():
+            raise ValueError(f"Cue {cid} returned verbatim untranslated English")
+        # Catch classic 1-cue shift where a 1-2 word tail cue absorbs the entire next sentence
+        if len(en_words) <= 2 and len(id_words) >= 8:
+            raise ValueError(f"Cue {cid} length anomaly ({len(en_words)} EN -> {len(id_words)} ID words; likely cue shift)")
+
+
+def _translate_batch_with_bisect(
+    batch: list[dict[str, Any]],
+    keys: list[str],
+    models: tuple[str, ...],
+    key_state: list[int],
+) -> dict[int, str]:
+    req_items = [{"id": c["index"], "text": c["text"].replace("\n", " ")} for c in batch]
+    last_err: Exception | None = None
+    max_attempts = min(len(keys) * len(models), 4)
+    for attempt in range(max_attempts):
+        k = keys[(key_state[0] + attempt) % len(keys)]
+        model = models[attempt % len(models)]
+        try:
+            mapping = _call_gemini_translate_batch(req_items, k, model)
+            _validate_translated_batch(req_items, mapping)
+            key_state[0] = (key_state[0] + attempt + 1) % len(keys)
+            return mapping
+        except (urllib.error.URLError, KeyError, ValueError, TimeoutError) as exc:
+            last_err = exc
+            continue
+
+    if len(batch) > 1:
+        mid = len(batch) // 2
+        left = _translate_batch_with_bisect(batch[:mid], keys, models, key_state)
+        right = _translate_batch_with_bisect(batch[mid:], keys, models, key_state)
+        left.update(right)
+        return left
+
+    raise RuntimeError(f"Gemini ID translation failed on cue {batch[0]['index']}: {last_err}")
+
+
 def translate_cues_to_indonesian(
     cues: list[dict[str, Any]],
     api_key: str | None = None,
-    batch_size: int = 35,
+    batch_size: int = 20,
 ) -> list[dict[str, Any]]:
-    """Translate cues to natural Indonesian via Gemini Flash API, preserving exact timing & indices."""
+    """Translate cues to natural Indonesian via Gemini Flash API, enforcing strict 1-to-1 cue alignment."""
     keys = _load_gemini_keys(api_key)
     if not keys:
         raise RuntimeError("No GEMINI_API_KEYS / GEMINI_API_KEY configured for Indonesian SRT translation.")
 
-    models = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-3.1-flash-lite")
+    models = ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite")
     translated: list[dict[str, Any]] = []
-    key_idx = 0
+    key_state = [0]
     for start in range(0, len(cues), batch_size):
         batch = cues[start : start + batch_size]
-        req_items = [{"id": c["index"], "text": c["text"].replace("\n", " ")} for c in batch]
-        mapping: dict[int, str] | None = None
-        last_err: Exception | None = None
-        for attempt in range(len(keys) * len(models)):
-            k = keys[(key_idx + attempt) % len(keys)]
-            model = models[attempt % len(models)]
-            try:
-                mapping = _call_gemini_translate_batch(req_items, k, model)
-                key_idx = (key_idx + attempt + 1) % len(keys)
-                break
-            except (urllib.error.URLError, KeyError, ValueError, TimeoutError) as exc:
-                last_err = exc
-                continue
-        if mapping is None:
-            raise RuntimeError(f"Gemini ID translation failed on batch {start}: {last_err}")
+        mapping = _translate_batch_with_bisect(batch, keys, models, key_state)
 
         for c in batch:
-            id_text = mapping.get(c["index"], c["text"])
+            id_text = mapping[c["index"]]
+            id_text = re.sub(r"sixty[\-\s]hertz", "60 Hz", id_text, flags=re.IGNORECASE)
+            id_text = re.sub(r"60\s*Hz\s+per\s+detik", "60 kali per detik", id_text, flags=re.IGNORECASE)
             wrapped = wrap_caption_lines(id_text.replace("\n", " "), max_chars_per_line=42, max_lines=2)
             translated.append({
                 "index": c["index"],

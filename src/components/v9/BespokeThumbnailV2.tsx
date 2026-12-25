@@ -56,7 +56,10 @@ export const BespokeThumbnailV2: React.FC<BespokeThumbnailV2Props> = ({
     text: shortHeadline || "IMPOSSIBLE",
     withinWidth: archetype === "VisualParadoxSplit" ? 960 : 620,
   });
-  const fontSize = Math.max(88, Math.min(168, Math.round(fitted.fontSize)));
+  const fontSize = Math.max(
+    88,
+    Math.min(archetype === "VisualParadoxSplit" ? 152 : 168, Math.round(fitted.fontSize)),
+  );
 
   if (archetype === "VisualParadoxSplit") {
     return (
@@ -78,14 +81,16 @@ export const BespokeThumbnailV2: React.FC<BespokeThumbnailV2Props> = ({
         {/* Clean contrast band behind giant 0–4 word mystery headline */}
         <AbsoluteFill
           style={{
-            background: "linear-gradient(180deg, rgba(17,19,24,0.68) 0%, rgba(17,19,24,0.06) 44%, rgba(17,19,24,0.45) 100%)",
+            background:
+              "linear-gradient(180deg, rgba(11,15,24,0.84) 0%, rgba(11,15,24,0.62) 28%, rgba(11,15,24,0.06) 48%, rgba(11,15,24,0.36) 100%)",
           }}
         />
-        {/* Crisp diagonal razor divider */}
+        {/* Crisp diagonal razor divider starting cleanly below headline + subTag (zero text strike-through!) */}
         <svg width={1280} height={720} viewBox="0 0 1280 720" style={{ position: "absolute", inset: 0 }}>
-          <line x1={691} y1={0} x2={589} y2={720} stroke={accent} strokeWidth={8} />
+          <line x1={656} y1={246} x2={589} y2={720} stroke={accent} strokeWidth={8} strokeLinecap="round" />
+          <circle cx={656} cy={246} r={6} fill={accent} />
         </svg>
-        <div style={{ position: "absolute", top: 44, left: 54, right: 54, textAlign: "center" }}>
+        <div style={{ position: "absolute", top: 36, left: 54, right: 54, textAlign: "center" }}>
           <div
             style={{
               fontFamily: FONTS.condensed,
@@ -93,7 +98,7 @@ export const BespokeThumbnailV2: React.FC<BespokeThumbnailV2Props> = ({
               fontWeight: 700,
               lineHeight: 0.9,
               color: EDITORIAL.paperWarm,
-              textShadow: "0 12px 36px rgba(0,0,0,0.92)",
+              textShadow: "0 12px 36px rgba(0,0,0,0.96)",
               letterSpacing: -1,
             }}
           >
@@ -102,13 +107,13 @@ export const BespokeThumbnailV2: React.FC<BespokeThumbnailV2Props> = ({
           {subTag && (
             <div
               style={{
-                marginTop: 8,
+                marginTop: 10,
                 fontFamily: FONTS.mono,
-                fontSize: 24,
+                fontSize: 36,
                 fontWeight: 700,
-                letterSpacing: 4,
+                letterSpacing: 5,
                 color: accent,
-                textShadow: "0 4px 16px rgba(0,0,0,0.95)",
+                textShadow: "0 4px 18px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,0.92)",
                 textTransform: "uppercase",
               }}
             >

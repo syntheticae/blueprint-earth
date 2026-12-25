@@ -202,7 +202,8 @@ def _remap_markers_to_words(text: str, seg_words: list[dict[str, Any]], word_off
 
 
 def _remap_pauses_to_frames(text: str, seg_words: list[dict[str, Any]], seg_start_sec: float) -> list[dict[str, Any]]:
-    clean_text, pauses = parse_pause_markers(text)
+    clean_text, _ = parse_beat_markers(text)
+    pauses = parse_pause_markers(text)
     clean_tokens = [t for t in clean_text.split() if t.strip()]
     n_clean = max(1, len(clean_tokens))
     n_actual = max(1, len(seg_words))
