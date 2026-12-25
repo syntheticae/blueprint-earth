@@ -27,4 +27,4 @@ Clean ONLY these patterns from `blader/humanizer` (override its flat Wikipedia t
 - **Titles (`<= 58` chars):** concrete curiosity gap + **1 anchor number** (e.g., `Why Tiny Water Bubbles Can Break a 200-Meter Mega-Dam`). Ban `— The Impossible ___ Physics` suffixes.
 - **Thumbnails (`<= 3` words):** **`0%` word overlap** with the title! Always lint the pair with:
   `python3 .agents/skills/blueprint-earth-pipeline/scripts/title.py --title "..." --thumb "..."`
-- **Shorts titles (`<= 65` chars):** **BAN `"— Launch Teaser"`** suffix — use a standalone concrete physical paradox.
+- **Shorts titles (`<= 65` chars):** **`Teaser1` is retired (`Ep17+`) — produce 2 standalone Shorts only**; **BAN `"— Launch Teaser"`** suffix and write a standalone concrete physical paradox.

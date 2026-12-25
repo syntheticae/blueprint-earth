@@ -301,10 +301,8 @@ def audit_v9_craft(
             f"v9 Ch01 hook velocity too slow: only ~{ch01_opening_shots} visual cues in opening 30s (need >= {min_hook_cuts_30s})"
         )
 
-    # 4. v9.1 Vertical suite guard: 1x Funnel Teaser + 2x Standalone Explainer Shorts (0 blank cards in opening 15s, 0 promo outro)
+    # 4. v9.1/v9.3 Vertical suite guard: >= 2 Standalone Explainer Shorts (Ep17+; optional legacy Teaser1, 0 blank cards in opening 15s, 0 promo outro)
     if ch_files:
-        if len(ts_files) < 1:
-            errors.append("v9.1 vertical suite violation: missing *Teaser*Vertical.tsx (need >= 1 Launch Funnel Teaser)")
         if len(short_files) < 2:
             errors.append(f"v9.1 vertical suite violation: only {len(short_files)} *Short*Vertical.tsx (need >= 2 Standalone Explainer Shorts)")
 

@@ -122,37 +122,45 @@ function buildEpisodeSheetCluster({ epCode, epCap, lastNo, meta = {}, regEntry =
   const notes = `${pipelineVer} Encrypted Relay Flagship (${opening}, Critic >= 90/100, synced via VPS Parking Relay + SHA-256 & ffprobe verified).${timingSuffix}`;
 
   if (isV91Shorts) {
-    const t1Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Teaser1_9x16.mp4`, safeFinalDir), 38);
+    const epNum = Number((epCode.match(/\d+/) || [0])[0]);
+    const hasTeaser1File = fs.existsSync(resolveEpisodeFile(epCode, `${epCap}_Teaser1_9x16.mp4`, safeFinalDir));
+    const includeTeaser1 = hasTeaser1File || (epNum > 0 && epNum <= 16 && !hasShortFiles);
+    const t1Min = includeTeaser1 ? ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Teaser1_9x16.mp4`, safeFinalDir), 38) : null;
     const short1Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Short1_9x16.mp4`, safeFinalDir), 60);
     const short2Min = ffprobeDurationMin(resolveEpisodeFile(epCode, `${epCap}_Short2_9x16.mp4`, safeFinalDir), 60);
+    let nextNo = lastNo + 1;
     const rows = [
       [
-        lastNo + 1, epCode, `${epCap}_Master_16x9.mp4`, "16:9 Long-Form", masterMin,
+        nextNo++, epCode, `${epCap}_Master_16x9.mp4`, "16:9 Long-Form", masterMin,
         "YouTube & FB Video", title, meta.facebookLongCaption || meta.youtubeDescription || "",
         thumbFile, "Siap Upload", "Siap Upload", "", notes,
       ],
-      [
-        lastNo + 2, `${epCode}-T1`, `${epCap}_Teaser1_9x16.mp4`, "9:16 Funnel Teaser", t1Min,
+    ];
+    if (includeTeaser1) {
+      rows.push([
+        nextNo++, `${epCode}-T1`, `${epCap}_Teaser1_9x16.mp4`, "9:16 Funnel Teaser", t1Min,
         "YT Shorts, IG & FB Reels", `${title} — Launch Teaser`, meta.facebookReelsCaption1 || "",
         thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Launch Funnel Teaser (link Related Video to Master).`,
-      ],
+      ]);
+    }
+    rows.push(
       [
-        lastNo + 3, `${epCode}-S1`, `${epCap}_Short1_9x16.mp4`, "9:16 Explainer Short", short1Min,
+        nextNo++, `${epCode}-S1`, `${epCap}_Short1_9x16.mp4`, "9:16 Explainer Short", short1Min,
         "YT Shorts, IG & FB Reels", meta.short1Title || `${title} — Short 1`, meta.short1Caption || "",
         thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Standalone Explainer Short 1 (seamless loop, 0 promo outro).`,
       ],
       [
-        lastNo + 4, `${epCode}-S2`, `${epCap}_Short2_9x16.mp4`, "9:16 Explainer Short", short2Min,
+        nextNo++, `${epCode}-S2`, `${epCap}_Short2_9x16.mp4`, "9:16 Explainer Short", short2Min,
         "YT Shorts, IG & FB Reels", meta.short2Title || `${title} — Short 2`, meta.short2Caption || "",
         thumbFile, "Siap Upload", "Siap Upload", "", `${pipelineVer} Standalone Explainer Short 2 (seamless loop, 0 promo outro).`,
       ],
-    ];
+    );
     return {
       rows,
       isV91Shorts: true,
       pipelineVer,
       opening,
-      dashboardVerticalSummary: "1 Teaser + 2 Shorts",
+      dashboardVerticalSummary: includeTeaser1 ? "1 Teaser + 2 Shorts" : "2 Standalone Shorts",
       masterMin,
       t1Min,
       short1Min,

@@ -285,6 +285,11 @@ class TestV92EfficiencyAndTelemetry(unittest.TestCase):
         self.assertEqual(stats["ttsCalls"], 15)
         self.assertGreaterEqual(stats["revealPausesGte16s"], 6)
 
+        ep17_spec = {**good_spec, "episode": "ep17", "teasers": []}
+        ep17_errs, ep17_stats = episode_audio_builder.lint_episode_script_spec(ep17_spec)
+        self.assertEqual(ep17_errs, [], f"Expected clean 14-call Ep17 lint pass, got: {ep17_errs}")
+        self.assertEqual(ep17_stats["ttsCalls"], 14)
+
     def test_master_v5_singlepass_measures_post_mastered_ebur128_and_workflow_contract(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             mp4 = pathlib.Path(td) / "sample_master.mp4"

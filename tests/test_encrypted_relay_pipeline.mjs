@@ -237,6 +237,28 @@ test("buildEpisodeSheetCluster keeps legacy 3-row cluster for Ep14 and builds 4-
     ]);
     assert.equal(v91.dashboardVerticalSummary, "1 Teaser + 2 Shorts");
     assert.ok(String(v91.rows[0][12]).includes("Prod: 165.7m | Cloud 20.6m · Critic 97/100"));
+
+    const ep17 = buildEpisodeSheetCluster({
+      epCode: "EP17",
+      epCap: "Ep17",
+      lastNo: 45,
+      meta: {
+        pipelineVersion: "v9.2",
+        primaryTitle: "Why Deep Tunnels Never Collapse",
+        openingArchetype: "BlueprintUnfoldStage",
+        short1Title: "How Tunnels Hold Back 300m of Rock",
+        short1Caption: "Standalone explainer 1",
+        short2Title: "Why Concrete Rings Crack Less Than Steel",
+        short2Caption: "Standalone explainer 2",
+      },
+      regEntry: {},
+      finalDir: tmpDir,
+    });
+    assert.equal(ep17.isV91Shorts, true);
+    assert.equal(ep17.rows.length, 3);
+    assert.deepEqual(ep17.rows.map((r) => r[0]), [46, 47, 48]);
+    assert.deepEqual(ep17.rows.map((r) => r[1]), ["EP17", "EP17-S1", "EP17-S2"]);
+    assert.equal(ep17.dashboardVerticalSummary, "2 Standalone Shorts");
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

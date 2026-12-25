@@ -12,7 +12,7 @@ on:
         required: true
         default: "Ep10Ch01"
       teasers:
-        description: "Optional comma-separated 9:16 vertical comp IDs (e.g. Ep15Teaser1Vertical,Ep15Short1Vertical,Ep15Short2Vertical)"
+        description: "Optional comma-separated 9:16 vertical comp IDs (e.g. Ep17Short1Vertical,Ep17Short2Vertical)"
         required: false
         default: ""
 

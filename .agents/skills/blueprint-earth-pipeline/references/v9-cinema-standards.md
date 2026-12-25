@@ -45,20 +45,19 @@ Re-exported from both `src/components/v9` and `src/components/v6`. Every compone
   `py scripts/audit_v82_pacing.py --episode ep15 --v9 --check-audio`
   Verifies: `KineticMatchCutCard <= 2×` (16:9) & `0×` in Shorts `0–15s`, `KineticPhraseSlam <= 35%`, `0` burned-in 16:9 subtitles, `.en.srt` + `.id.srt` present, `broll_*.mp4` reuse `<= 2×`, `>= 7` visual cues in `Ch01` `0–30s`, all 4 v9 diversity categories present, `mean luma >= 65`, `BGM LRA >= 3.4 LU`, and v9.1 3-vertical rules below.
 
-## 6. v9.1 3-Vertical Strategy (`Ep15+`: `1× Funnel Teaser` + `2× Standalone Explainer Shorts`)
-- **Total TTS Budget:** **`15` calls/episode** (`12` chapter calls + `1` Launch Funnel Teaser + `2` Standalone Explainer Shorts — still **5 episodes/day** inside 80 daily calls!).
-- **Why Not 2 Promo Teasers or `Part 1 / Part 2`:** Pure promo outros trigger instant swipe-aways before video end (killing APV/loop), and `Part 1 / Part 2` breaks cold feed impressions when YouTube/Reels serves Part 2 first.
-- **Role Split (100% asset reuse from parent episode, 9 parallel cloud jobs, `Rp 0`):**
-  1. **`EpXX_Teaser1_9x16.mp4` (`32–42s`, `~85–105` words — Launch Funnel):** Single vivid paradox hook → rapid visual escalation → contextual CTA pointing to YouTube **Related Video** (Master 16:9).
-  2. **`EpXX_Short1_9x16.mp4` (`50–68s`, `~135–165` words — Standalone Explainer A):** Independently answers ONE discrete physical mechanism (e.g., *why lasers scatter while 170 GHz waves pierce rock dust*). Uses **4-beat Seamless Loop**:
+## 6. 2-Standalone-Shorts Strategy (`Ep17+`: `Teaser1` Retired → `2× Standalone Explainer Shorts`)
+- **Total TTS Budget:** **`14` calls/episode** (`12` chapter calls + `2` Standalone Explainer Shorts; legacy `Ep15–16` used `15` calls with optional `teaser1`).
+- **Why `Teaser1` Was Retired:** Launch funnel teasers suffered high swipe-away (`76–81%` vs `~40%` on standalone paradox Shorts) and are dropped under our alternating 1-day YouTube cadence. Pure promo outros kill APV/loop, and `Part 1 / Part 2` breaks cold feed impressions when YouTube/Reels serves Part 2 first.
+- **Role Split (100% asset reuse from parent episode, 8 parallel cloud jobs, `Rp 0`):**
+  1. **`EpXX_Short1_9x16.mp4` (`50–68s`, `~135–165` words — Standalone Explainer A):** Independently answers ONE discrete physical mechanism (e.g., *why lasers scatter while 170 GHz waves pierce rock dust*). Uses **4-beat Seamless Loop**:
      - `BEAT 01 (0–4s)`: Concrete object paradox hook (0 blank cards).
      - `BEAT 02 (4–22s)`: Why the naive/obvious idea fails (visual sim/diagram).
      - `BEAT 03 (22–50s)`: Real mechanism payoff (3D CAD `<Edges />` or `StudioLightCanvas`).
-     - `BEAT 04 (50–68s)`: Crisp "aha!" resolution that grammatically loops straight back into Beat 01's opening line — **ZERO dead-stop promo outro** (*no* `"watch the full episode"`, `"subscribe"`, or 5s static logo!). Attach parent Master via YouTube Studio **Related Video**.
-  3. **`EpXX_Short2_9x16.mp4` (`50–68s`, `~135–165` words — Standalone Explainer B):** Completely independent second micro-mechanism/analogy from the same episode (never depends on `Short1`!).
-- **Recommended 3-Day Posting Cadence:** **Day 0:** Master 16:9 + `Teaser1` (Related Video → Master); **Day +2:** `Short1` (Related Video → Master); **Day +4:** `Short2` (Related Video → Master). Always upload clean unwatermarked MP4s natively to YouTube Shorts, IG Reels, and FB Reels.
-- **Metadata Fields (`EpXX_Metadata.json` -> dynamic 4-row Sheet cluster via `sync-sheet-episode.js`):**
-  `short1Title`, `short1Caption`, `short2Title`, `short2Caption` (maps automatically to `EPXX`, `EPXX-T1`, `EPXX-S1`, `EPXX-S2` and Dashboard `"1 Teaser + 2 Shorts"`, while `Ep01–Ep14` stay 3-row!).
+     - `BEAT 04 (50–68s)`: Crisp "aha!" resolution that grammatically loops straight back into Beat 01's opening line — **ZERO dead-stop promo outro** (*no* `"watch the full episode"`, `"subscribe"`, or 5s static logo!). Attach parent Master via YouTube Studio **Related Video** once Master is `Public`.
+  2. **`EpXX_Short2_9x16.mp4` (`50–68s`, `~135–165` words — Standalone Explainer B):** Completely independent second micro-mechanism/analogy from the same episode (never depends on `Short1`!).
+- **Alternating 1-Day Posting Cadence (WIB / GMT+07:00):** **Hari 1 `22:00 WIB`:** Master 16:9 (0 Shorts); **Hari 2 `18:00 WIB`:** `Short1` + **`22:00 WIB`:** `Short2` (link `Related video` → Master once `Public`). Upload clean unwatermarked MP4s natively to YouTube Shorts, IG Reels, and FB Reels.
+- **Metadata Fields (`EpXX_Metadata.json` -> dynamic 3-row Sheet cluster via `sync-sheet-episode.js`):**
+  `short1Title`, `short1Caption`, `short2Title`, `short2Caption` (maps automatically to `EPXX`, `EPXX-S1`, `EPXX-S2` and Dashboard `"2 Standalone Shorts"` for `Ep17+`; legacy `Ep15–16` keep 4-row with `Teaser1` MP4, `Ep01–14` keep 3-row!).
 
 ## 7. v9.2 Efficiency, Pre-Still Static Gate, True Output LRA & Production-Duration Telemetry (`Ep16+`)
 1. **Mandatory Production-Duration Telemetry (`scripts/episode_timer.py`):**

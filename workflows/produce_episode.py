@@ -78,7 +78,7 @@ log(
 )
 log(f"[{ep_id}] Inherited N-1 critique row: {_latest_critique[:260]}")
 
-phase("1A. Script, Compact 15-Call Audio (1 Teaser + 2 Standalone Shorts), Free 4K+PD Seamless B-Roll, Plates & Cutouts")
+phase("1A. Script, Compact 14-Call Audio (2 Standalone Shorts, zero Teaser1), Free 4K+PD Seamless B-Roll, Plates & Cutouts")
 
 media_builder = agent(
     prompt=(
@@ -92,16 +92,15 @@ media_builder = agent(
         f"- This episode's mandatory flagship upgrade: {new_tech}\n"
         + (f"- Editorial angle brief: {angle_brief}\n" if angle_brief else "")
         + "\nYOUR EXACT PHASE 1A SCOPE (ONLY scripts, audio, B-roll, plates, cutouts — TSX is handled by Phase 1B!):\n"
-        "1) SCRIPT, EXACT ALIGNMENT, DUAL SRT & CC0 BREATHING AUDIO (15 TTS CALLS MAX):\n"
+        "1) SCRIPT, EXACT ALIGNMENT, DUAL SRT & CC0 BREATHING AUDIO (14 TTS CALLS MAX, NO TEASER1):\n"
         "   - Target a **50–65 char concrete curiosity-gap title** (ban repetitive '— The Impossible ___ Physics' suffixes) and write `scripts/" + ep_id + "_script_and_audio.py`: 6 high-retention chapters totaling **~1,450–1,650 spoken words (9m 30s–11m 00s)** with **2 continuous TTS segments per chapter** (12 calls) "
-        "(each embedding `[[BEAT:role]]` markers + intentional `[[PAUSE:0.8]]` reveal breaths) + **3 distinct 9:16 verticals (3 calls -> 15 total)**: "
-        "(a) **1× Launch Funnel Teaser** (`teaser1`, ~85–105 words -> `32–42s`, concrete object-paradox hook + Related Video link CTA), and "
-        "(b) **2× Standalone Explainer Shorts** (`short1`, `short2`, **NOT Part 1/Part 2!**, ~135–165 words -> `50–68s` each, explaining 1 self-contained micro-mechanism completely with a **seamless loop** back to line 1 and **ZERO dead-stop promo outro**!). Store `short1Title`/`short1Caption`/`short2Title`/`short2Caption` in metadata.\n"
+        "(each embedding `[[BEAT:role]]` markers + intentional `[[PAUSE:0.8]]` reveal breaths) + **2 distinct Standalone Explainer Shorts (2 calls -> 14 total; `Teaser1` retired)**: "
+        "`short1`, `short2` (**NOT Part 1/Part 2!**, ~135–165 words -> `50–68s` each, explaining 1 self-contained micro-mechanism completely with a **seamless loop** back to line 1 and **ZERO dead-stop promo outro**!). Store `short1Title`/`short1Caption`/`short2Title`/`short2Caption` in metadata.\n"
         "   - Caption & Unit Hygiene: Write 4-digit years directly, NEVER use raw Greek `μ` (spell out `micron`/`micro`), and avoid `.title()` apostrophe bugs.\n"
         "   - Run `scripts/" + ep_id + "_script_and_audio.py` (using `sound_design_engine.build_chapter_ambient_bgm(..., pause_windows_sec=..., cc0_ambience_wav=...)` + `scripts/audio_cc0_fetcher.py` CC0 bank for **`LRA >= 3.4 LU`**, target `3.8–5.5 LU`), then run `scripts/srt_exporter.py --episode " + ep_id + "` to export `Final/" + ep_id.capitalize() + "_Master_16x9.en.srt` & `.id.srt`.\n"
         "2) 100% FREE 4K/FULL-HD ANTI-SLOP SEAMLESS B-ROLL (`scripts/broll_fetcher.py`):\n"
         "   - Search & visually inspect candidates via `read_file` (auto-filters Pixabay AI-generated tags!). Mix **1–2 NASA/Wikimedia/IA Public Domain HD clips alongside 8–10 native 4K Pixabay clips** "
-        "(10–12 diverse clips total, `3.5–4.5s` each, including 2–3 native portrait 9:16 clips shared across the Teaser & 2 Shorts) so every clip stays `<= 2x` reuse across chapters, `autoCrop`-stripped of black bars, **native `CRF 18` inside `<= 45 MB` total (NEVER Unsplash video)**.\n"
+        "(10–12 diverse clips total, `3.5–4.5s` each, including 2–3 native portrait 9:16 clips shared across the 2 Shorts) so every clip stays `<= 2x` reuse across chapters, `autoCrop`-stripped of black bars, **native `CRF 18` inside `<= 45 MB` total (NEVER Unsplash video)**.\n"
         "   - Run `--mode trim --seamless-loop --grade balanced` so 100% of clips have `seamlessLoop: true` in `public/media/" + ep_id + "/broll_manifest.json`.\n"
         "3) PHOTOREAL 1920x1080 PLATES, THUMBNAIL HERO PLATE & ZERO-HALO RGBA CUTOUTS:\n"
         "   - Generate crisp native `1920x1080` plates (quality >= 92) + `#00FF00` chroma cutouts via `image-generator` (parallelize `invoke_subagent` calls cleanly, max 4 at a time), extract zero-halo RGBA PNGs (`scripts/prep_v3_cutouts.py`), and pre-bake `*_blur.jpg` plates where needed.\n"
@@ -113,7 +112,7 @@ media_builder = agent(
 )
 
 media_out = await media_builder(
-    f"Complete Phase 1A for {ep_id} (script + 15-call audio [12 ch + 1 teaser + 2 standalone shorts] + timeline JSON + 8-10 native CRF 18 4K/PD seamless B-roll + 1920x1080 plates + RGBA cutouts). "
+    f"Complete Phase 1A for {ep_id} (script + 14-call audio [12 ch + 2 standalone shorts, no Teaser1] + timeline JSON + 8-10 native CRF 18 4K/PD seamless B-roll + 1920x1080 plates + RGBA cutouts). "
     "Return manifest paths, audio summary, and asset inventory.",
     schema={
         "type": "object",
@@ -130,7 +129,7 @@ media_out = await media_builder(
 del media_builder
 log(f"[{ep_id}] Phase 1A complete: {media_out['summary']}")
 
-phase("1B. v9.1 Physics Simulators, 6 Chapters + 1 Teaser + 2 Standalone Shorts + Bespoke Thumbnail TSX & Beat Still Grids")
+phase("1B. v9.2 Physics Simulators, 6 Chapters + 2 Standalone Shorts + Bespoke Thumbnail TSX & Beat Still Grids")
 
 builder = agent(
     prompt=(
@@ -158,7 +157,7 @@ builder = agent(
         "- Zero-Math Auto-Timing: Pass `ch.beats` to `computeTransitionDurations(ch.beats, transitionFrames, ch.durationFrames)` from `src/lib/autoBeatTimeline.ts`.\n"
         "- Bespoke Thumbnail V2 (`1280x720`, `BespokeThumbnailV2`): **0–4 words MAX**, zero opaque white-border rectangle boxes, rotate `VisualParadoxSplit` / `XRayGlowCutaway` / `ImpossibleScaleArrow`, strictly Navy #0E2A4D + Black #111318 + Warm Cream #F2EDE4 + 1 accent, clear bottom-right 140x44px pill at 320px.\n"
         "- Deliverables to verify before returning:\n"
-        f"  1) `src/episodes/{ep_id}/` (data, simulators, 6 clean 16:9 chapters, `EpXXTeaser1Vertical.tsx` [32–42s funnel], `EpXXShort1Vertical.tsx` & `EpXXShort2Vertical.tsx` [50–68s standalone seamless-loop explainers, NOT Part 1/Part 2, ZERO dead-stop promo outro], `BespokeThumbnailV2`, `compositions.tsx`, `entry.ts`)\n"
+        f"  1) `src/episodes/{ep_id}/` (data, simulators, 6 clean 16:9 chapters, `EpXXShort1Vertical.tsx` & `EpXXShort2Vertical.tsx` [50–68s standalone seamless-loop explainers, NOT Part 1/Part 2, ZERO dead-stop promo outro, NO Teaser1], `BespokeThumbnailV2`, `compositions.tsx`, `entry.ts`)\n"
         f"  2) Run `scripts/audit_v82_pacing.py --episode {ep_id} --v9 --check-audio` (0 errors!), `npx tsc --noEmit` (0 errors), and `scripts/render_{ep_id}_stills.py` -> inspect thumbnail, 320px QA, chapter grid & teaser grid via `read_file`."
     ),
     role=f"Motion & TSX Engineer {ep_id.upper()}",
@@ -167,7 +166,7 @@ builder = agent(
 )
 
 build_out = await builder(
-    f"Complete Phase 1B for {ep_id}: build all v9.1 simulators, 6 clean 16:9 chapters, 1 funnel teaser + 2 standalone seamless-loop Shorts, BespokeThumbnailV2, `compositions.tsx`, `entry.ts`, run `npx tsc --noEmit`, and render + inspect all beat still grids & 320px mobile thumbnail QA. "
+    f"Complete Phase 1B for {ep_id}: build all v9.2 simulators, 6 clean 16:9 chapters, 2 standalone seamless-loop Shorts (no Teaser1), BespokeThumbnailV2, `compositions.tsx`, `entry.ts`, run `npx tsc --noEmit`, and render + inspect all beat still grids & 320px mobile thumbnail QA. "
     "Return paths to the thumbnail, chapter still grid, teaser still grid, compositions list, and a 1-sentence summary of how N-1 lessons were inherited.",
     schema={
         "type": "object",
@@ -201,7 +200,7 @@ critic = agent(
         "if burned-in subtitles appear in 16:9 or `.en.srt`/`.id.srt` are missing, or if B-roll lacks `seamlessLoop: true` / HD sharpness),\n"
         "2) v9 Storytelling Diversity & Scientific 3D CAD (`SpatialProgressAnchor`, `Blueprint3DFieldStage`/`Blueprint3DCutawayStage` wireframe CAD — zero plastic toys, `StudioLightCanvas`/`VisualMultiplicationStage`, `PrimarySourceProofCard`/`ScientificEvidenceOverlay`, `>= 2` clean `MechanismSimKit` sims),\n"
         "3) Bespoke Thumbnail V2 & Title Packaging (`BespokeThumbnailV2`, strictly 0–4 words, zero white-border boxes, rotating archetype, bottom-right 320px pill clear; title 50–65 chars curiosity gap with zero jargon wall),\n"
-        "4) Motion Variety, Daylight Balance & Dynamic Audio (`mean luma >= 65`, `>= 4` zero-blur transitions/ch, `>= 7` cues in Ch01 0–30s, `BGM LRA >= 3.4 LU` with real CC0/pause breath dips, 9:16 object-paradox hook + right-rail safe, v9.1 1x Teaser + 2x Standalone Explainer Shorts with seamless loop and ZERO dead-stop promo outro in Shorts),\n"
+        "4) Motion Variety, Daylight Balance & Dynamic Audio (`mean luma >= 65`, `>= 4` zero-blur transitions/ch, `>= 7` cues in Ch01 0–30s, `BGM LRA >= 3.4 LU` with real CC0/pause breath dips, 9:16 object-paradox hook + right-rail safe, 2x Standalone Explainer Shorts with seamless loop and ZERO dead-stop promo outro, no Teaser1),\n"
         f"5) Lesson-Learned Inheritance & Measurable Craft Leap Over N-1 (AUTO-FAIL if ANY defect from prior critique row recurs:\n  {_latest_critique}).\n"
         f"Approve ONLY if score >= {min_critic_score} AND zero auto-fail defects exist."
     ),

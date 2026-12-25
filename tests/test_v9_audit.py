@@ -179,6 +179,50 @@ class TestV9AuditAndFilters(unittest.TestCase):
             self.assertIn("duration out of range", joined)
             self.assertIn("spoken dead-stop promo outro", joined)
 
+    def test_audit_ep17_passes_with_two_shorts_and_no_teaser1(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ep_dir = pathlib.Path(td) / "ep17"
+            ep_dir.mkdir()
+            final_dir = pathlib.Path(td) / "Final"
+            final_dir.mkdir()
+            (ep_dir / "Ep17Chapter01.tsx").write_text(
+                """
+                // BEAT 01
+                shots={[
+                  { render: () => <LiveFootageKineticSlam videoSrc="media/ep17/broll_01_a.mp4" /> },
+                  { render: () => <SpatialProgressAnchor /> },
+                  { render: () => <Blueprint3DFieldStage mode="wave-interference" /> },
+                  { render: () => <PrimarySourceProofCard /> },
+                  { render: () => <StudioLightCanvas><VisualMultiplicationStage /></StudioLightCanvas> },
+                  { render: () => <CinemaMediaPlate videoSrc="media/ep17/broll_02_b.mp4" /> },
+                  { render: () => <KineticPhraseSlam phrase="ONE WATT" /> },
+                ]}
+                // BEAT 03
+                <DocumentarySubtitles words={ch.words} mode="none" />
+                """,
+                encoding="utf-8",
+            )
+            good_short = """
+                // BEAT 01
+                shots={[
+                  { render: () => <LiveFootageKineticSlam /> },
+                  { render: () => <VisualMultiplicationStage vertical /> },
+                  { render: () => <Blueprint3DCutawayStage vertical /> },
+                  { render: () => <CircularMagnifierLoupe /> },
+                ]}
+                // BEAT 03
+                // BEAT 04
+            """
+            (ep_dir / "Ep17Short1Vertical.tsx").write_text(good_short, encoding="utf-8")
+            (ep_dir / "Ep17Short2Vertical.tsx").write_text(good_short, encoding="utf-8")
+            (ep_dir / "Ep17ThumbnailV2.tsx").write_text("<BespokeThumbnailV2 />", encoding="utf-8")
+            (final_dir / "Ep17_Master_16x9.en.srt").write_text("1\n00:00:00,000 --> 00:00:02,000\nHello.\n", encoding="utf-8")
+            (final_dir / "Ep17_Master_16x9.id.srt").write_text("1\n00:00:00,000 --> 00:00:02,000\nHalo.\n", encoding="utf-8")
+
+            errs, stats = audit.audit_v9_craft({"episodeCode": "EP17", "fps": 30, "chapters": []}, ep_dir, final_dir)
+            self.assertEqual(errs, [], f"Expected 0 errors without Teaser1, got: {errs}")
+            self.assertEqual(len(stats["shorts"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

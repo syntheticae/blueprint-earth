@@ -3,7 +3,7 @@
 
 Eliminates rewriting ~250 lines of audio/timeline/metadata boilerplate per episode while adding a
 zero-quota **Pre-TTS Script Lint (`--lint-only`)** that catches BEFORE spending a single Gemini TTS call:
-  1. Total TTS call budget <= 15 calls (12 chapter segments + 1 Launch Funnel Teaser + 2 Standalone Shorts).
+  1. Total TTS call budget <= 14 calls standard for Ep17+ (12 chapter segments + 2 Standalone Shorts; legacy <= 15 max with optional teaser1).
   2. Master 16:9 spoken word budget inside sweet spot (`1,380–1,720` words, target `1,450–1,650`).
   3. Zero dead-stop promo outros (`watch the full`, `subscribe`, etc.) in Standalone Explainer Shorts.
   4. Seamless-loop opening/closing check reminder & polarity guard on Shorts.
@@ -132,7 +132,7 @@ def lint_episode_script_spec(spec: dict[str, Any]) -> tuple[list[str], dict[str,
             errors.append(f"{sid}: forbidden 'Part 1 / Part 2' serialized framing in Standalone Short")
 
     if tts_calls > 15:
-        errors.append(f"TTS call budget exceeded: {tts_calls} calls > 15 max (12 chapter + 1 teaser + 2 shorts)")
+        errors.append(f"TTS call budget exceeded: {tts_calls} calls > 15 max (14 standard: 12 ch + 2 shorts; 15 legacy max with optional teaser1)")
     if master_words < 1300 or master_words > 1800:
         errors.append(f"Master 16:9 spoken word count {master_words} outside 9m30s–11m00s range (target 1,450–1,650, allowed 1,300–1,800)")
     if reveal_pauses < 6:
