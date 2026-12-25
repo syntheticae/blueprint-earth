@@ -92,7 +92,7 @@ function isLockStale(activeSession, nowMs = Date.now(), staleMs = STALE_LOCK_MS)
 }
 
 function checkQueueCap(lock) {
-  const maxParked = Number(lock?.maxParkedEpisodes || 3);
+  const maxParked = Number(lock?.maxParkedEpisodes || 10);
   const parked = Array.isArray(lock?.parkedEpisodes) ? lock.parkedEpisodes : [];
   return {
     parkedCount: parked.length,
@@ -105,7 +105,7 @@ function checkQueueCap(lock) {
 function reconcileLockQueue(lock, pendingRuns, vpsStagedEpisodes, nowIso = new Date().toISOString()) {
   const nextLock = {
     schemaVersion: lock?.schemaVersion || 1,
-    maxParkedEpisodes: Number(lock?.maxParkedEpisodes || 3),
+    maxParkedEpisodes: Number(lock?.maxParkedEpisodes || 10),
     activeSession: lock?.activeSession || null,
     parkedEpisodes: [...new Set((vpsStagedEpisodes || []).map((s) => String(s).trim().toLowerCase()).filter(Boolean))].sort(),
     lastRefreshUtc: nowIso,

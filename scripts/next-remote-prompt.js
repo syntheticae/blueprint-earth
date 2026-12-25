@@ -28,7 +28,7 @@ function buildNextPrompt(rootDir = ROOT) {
   const reg = JSON.parse(fs.readFileSync(regPath, "utf8"));
   const lock = fs.existsSync(lockPath)
     ? JSON.parse(fs.readFileSync(lockPath, "utf8"))
-    : { maxParkedEpisodes: 3, parkedEpisodes: [], activeSession: null };
+    : { maxParkedEpisodes: 10, parkedEpisodes: [], activeSession: null };
 
   const completed = (reg.episodes || []).filter((e) => e.status === "completed");
   const lastEp = completed[completed.length - 1] || { id: "ep00", openingArchetype: "" };
