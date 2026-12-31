@@ -96,19 +96,19 @@ export const CadCalloutOverlay: React.FC<CadCalloutOverlayProps> = ({
         const isCrimson = c.accent === "crimson";
         const strokeHex = isCrimson ? "#FFFFFF" : V10_COLORS.brass;
         const dotFill = isCrimson ? V10_COLORS.crimsonPillBg : V10_COLORS.brass;
-        const labelFontSize = vertical ? 18 : 15;
-        const subFontSize = vertical ? 16 : 14;
+        const labelFontSize = vertical ? 21 : 18;
+        const subFontSize = vertical ? 18 : 16;
         const displayLabel = formatBlueprintCaps(c.label);
         const displaySublabel = formatBlueprintCaps(c.sublabel);
-        const minW = vertical ? 350 : 326;
-        const maxW = vertical ? 470 : 456;
+        const minW = vertical ? 390 : 380;
+        const maxW = vertical ? 540 : 560;
         const neededW =
           Math.max(
             estimateBlueprintTextWidth(displayLabel, labelFontSize, "mono"),
             estimateBlueprintTextWidth(displaySublabel, subFontSize, "mono"),
-          ) + 30;
+          ) + 34;
         const boxW = Math.min(maxW, Math.max(minW, neededW));
-        const boxH = vertical ? 74 : 62;
+        const boxH = vertical ? 84 : 74;
         const { lx, ly } = clampToSafeArea
           ? clampCalloutBox(c.lx, c.ly, boxW, boxH, vertical)
           : { lx: c.lx, ly: c.ly };
@@ -177,13 +177,13 @@ export const CadCalloutOverlay: React.FC<CadCalloutOverlayProps> = ({
               width={boxW}
               height={boxH}
               rx={4}
-              fill={isCrimson ? V10_COLORS.crimsonPillBg : "rgba(10, 31, 58, 0.92)"}
+              fill={isCrimson ? V10_COLORS.crimsonPillBg : "rgba(10, 31, 58, 0.94)"}
               stroke={landingGlow > 0.2 ? "#FFFFFF" : isCrimson ? "#FFFFFF" : V10_COLORS.brass}
-              strokeWidth={2 + landingGlow * 1.4}
+              strokeWidth={2.2 + landingGlow * 1.4}
             />
             <text
-              x={lx + 14}
-              y={ly + (vertical ? 30 : 26)}
+              x={lx + 16}
+              y={ly + (vertical ? 34 : 30)}
               fontFamily={V10_FONTS.mono}
               fontSize={labelFontSize}
               fontWeight={700}
@@ -192,8 +192,8 @@ export const CadCalloutOverlay: React.FC<CadCalloutOverlayProps> = ({
               {displayLabel}
             </text>
             <text
-              x={lx + 14}
-              y={ly + (vertical ? 56 : 48)}
+              x={lx + 16}
+              y={ly + (vertical ? 64 : 56)}
               fontFamily={V10_FONTS.mono}
               fontSize={subFontSize}
               fontWeight={600}

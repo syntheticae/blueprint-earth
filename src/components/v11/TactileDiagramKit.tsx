@@ -1568,9 +1568,9 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
   const topVal = maxValue ?? Math.max(...rows.map((r) => Math.abs(r.value)), 1) * 1.15;
   const padX = framed ? 28 : 8;
   const innerW = width - padX * 2;
-  const barMaxW = Math.max(240, innerW - 196);
-  const barH = Math.min(54, Math.max(38, Math.floor((height - 150) / Math.max(1, rows.length) - 42)));
-  const rowGap = Math.max(16, Math.min(28, Math.floor((height - 140 - rows.length * (barH + 34)) / Math.max(1, rows.length))));
+  const barMaxW = Math.max(260, innerW - 230);
+  const barH = Math.min(60, Math.max(44, Math.floor((height - 150) / Math.max(1, rows.length) - 42)));
+  const rowGap = Math.max(18, Math.min(28, Math.floor((height - 140 - rows.length * (barH + 38)) / Math.max(1, rows.length))));
 
   const tonePalette = {
     cyan: { fill: "rgba(56, 189, 248, 0.56)", hatch: "rgba(248, 250, 253, 0.65)", stroke: "#FFFFFF", text: V10_COLORS.line },
@@ -1598,7 +1598,7 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
           text={title}
           startFrame={startFrame}
           durationFrames={12}
-          fontSize={38}
+          fontSize={40}
           lineHeight={1.0}
           color={V10_COLORS.line}
           cursorColor={V10_COLORS.brass}
@@ -1609,7 +1609,7 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
             text={subtitle}
             startFrame={startFrame < 0 ? startFrame : startFrame + 4}
             durationFrames={10}
-            fontSize={13}
+            fontSize={16}
             color={V10_COLORS.lineMuted}
             letterSpacing="0.08em"
             showCursor={false}
@@ -1619,7 +1619,7 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
         )}
       </div>
 
-      <div style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: rowGap }}>
+      <div style={{ marginTop: 22, display: "flex", flexDirection: "column", gap: rowGap }}>
         {rows.map((row, idx) => {
           const tKey = row.tone ?? "cyan";
           const pal = tonePalette[tKey];
@@ -1639,18 +1639,18 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
                   easing: Easing.out(Easing.quad),
                 });
           const valOp = startFrame < 0 ? 1 : interpolate(p, [0.55, 0.98], [0, 1], CLAMP);
-          const barW = Math.max(18, (Math.abs(row.value) / topVal) * barMaxW) * p;
+          const barW = Math.max(24, (Math.abs(row.value) / topVal) * barMaxW) * p;
           const patId = `bpe-hatch-${tKey}-${idx}`;
 
           return (
-            <div key={idx} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div key={idx} style={{ display: "flex", flexDirection: "column", gap: 7 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <TelemetryLabelType
                   text={row.label}
                   progress={lblP}
-                  fontSize={16}
+                  fontSize={19}
                   color={tKey === "brass" ? V10_COLORS.brass : V10_COLORS.line}
-                  letterSpacing="0.09em"
+                  letterSpacing="0.07em"
                   showCursor={lblP > 0.04 && lblP < 0.94}
                   disableReveal={disableHeaderReveal && startFrame < 0}
                 />
@@ -1658,7 +1658,7 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
                   <span
                     style={{
                       fontFamily: V10_FONTS.mono,
-                      fontSize: 13,
+                      fontSize: 16,
                       color: V10_COLORS.lineMuted,
                       opacity: valOp,
                     }}
@@ -1668,7 +1668,7 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
                 )}
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                 <svg width={barMaxW + 10} height={barH + 10} viewBox={`0 -4 ${barMaxW + 10} ${barH + 10}`} style={{ overflow: "visible", flexShrink: 0 }}>
                   <defs>
                     <pattern id={patId} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -1707,11 +1707,11 @@ export const BlueprintBarChart: React.FC<BlueprintBarChartProps> = ({
                 <div
                   style={{
                     fontFamily: V10_FONTS.mono,
-                    fontSize: 20,
+                    fontSize: 22,
                     fontWeight: 700,
                     color: pal.text,
                     backgroundColor: tKey === "crimson" ? V10_COLORS.crimsonPillBg : "transparent",
-                    padding: tKey === "crimson" ? "4px 10px" : "2px 0",
+                    padding: tKey === "crimson" ? "4px 12px" : "2px 0",
                     borderRadius: tKey === "crimson" ? 4 : 0,
                     opacity: valOp,
                     whiteSpace: "nowrap",

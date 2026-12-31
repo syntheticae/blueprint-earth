@@ -60,7 +60,7 @@ export const SpecimenSpine: React.FC<SpecimenSpineProps> = ({
         }}
       >
         <div>
-          <div style={{ fontFamily: V10_FONTS.mono, fontSize: 14, fontWeight: 700, letterSpacing: "0.12em", color: V10_COLORS.brass }}>
+          <div style={{ fontFamily: V10_FONTS.mono, fontSize: 16, fontWeight: 700, letterSpacing: "0.12em", color: V10_COLORS.brass }}>
             {formatBlueprintCaps(`SPECIMEN ${specimenCode} // STAGE 0${safeStageIdx + 1} OF 0${stages.length}`)}
           </div>
           <div style={{ marginTop: 6, fontFamily: V10_FONTS.condensed, fontSize: vertical ? 50 : 58, fontWeight: 700, lineHeight: 0.96, color: V10_COLORS.line }}>
@@ -71,13 +71,13 @@ export const SpecimenSpine: React.FC<SpecimenSpineProps> = ({
         {/* Stress gauge */}
         <div
           style={{
-            minWidth: vertical ? 180 : 210,
+            minWidth: vertical ? 185 : 220,
             background: V10_COLORS.boxBg,
             border: `${V10_STROKE.hairline}px solid ${stressColor}`,
             padding: "10px 14px",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: V10_FONTS.mono, fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: clampedStress >= 0.65 ? "#FFFFFF" : V10_COLORS.brass }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: V10_FONTS.mono, fontSize: 15, fontWeight: 700, letterSpacing: "0.08em", color: clampedStress >= 0.65 ? "#FFFFFF" : V10_COLORS.brass }}>
             <span>LOAD</span>
             <span
               style={
@@ -99,10 +99,10 @@ export const SpecimenSpine: React.FC<SpecimenSpineProps> = ({
       <div
         style={{
           position: "absolute",
-          top: vertical ? 310 : 184,
-          bottom: vertical ? SAFE_9X16.bottom + 150 : 158,
-          left: vertical ? SAFE_9X16.left : 96,
-          right: vertical ? SAFE_9X16.right : 96,
+          top: vertical ? 310 : 178,
+          bottom: vertical ? SAFE_9X16.bottom + 165 : 154,
+          left: vertical ? SAFE_9X16.left : 86,
+          right: vertical ? SAFE_9X16.right : 86,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -115,12 +115,12 @@ export const SpecimenSpine: React.FC<SpecimenSpineProps> = ({
       <div
         style={{
           position: "absolute",
-          left: vertical ? SAFE_9X16.left : 96,
-          right: vertical ? SAFE_9X16.right : 96,
-          bottom: vertical ? SAFE_9X16.bottom + 24 : 58,
+          left: vertical ? SAFE_9X16.left : 86,
+          right: vertical ? SAFE_9X16.right : 86,
+          bottom: vertical ? SAFE_9X16.bottom + 20 : 44,
           display: "grid",
           gridTemplateColumns: `repeat(${Math.max(1, stages.length)}, 1fr)`,
-          gap: 14,
+          gap: 16,
         }}
       >
         {stages.map((st, idx) => {
@@ -129,8 +129,8 @@ export const SpecimenSpine: React.FC<SpecimenSpineProps> = ({
           const highStressActive = active && clampedStress >= 0.65;
           const barCol = highStressActive ? V10_COLORS.crimsonPillBg : active ? V10_COLORS.line : past ? V10_COLORS.brass : V10_COLORS.lineMuted;
           return (
-            <div key={st.id} style={{ borderTop: `${active ? 3 : 1.5}px solid ${barCol}`, paddingTop: 10 }}>
-              <div style={{ fontFamily: V10_FONTS.mono, fontSize: vertical ? 13 : 15, fontWeight: 700, color: active ? V10_COLORS.line : V10_COLORS.lineMuted, letterSpacing: "0.05em" }}>
+            <div key={st.id} style={{ borderTop: `${active ? 3.5 : 1.5}px solid ${barCol}`, paddingTop: 10 }}>
+              <div style={{ fontFamily: V10_FONTS.mono, fontSize: vertical ? 15 : 17, fontWeight: 700, color: active ? V10_COLORS.line : V10_COLORS.lineMuted, letterSpacing: "0.04em" }}>
                 0{idx + 1} · {formatBlueprintCaps(st.label)}
               </div>
               {st.metric && (
@@ -139,7 +139,7 @@ export const SpecimenSpine: React.FC<SpecimenSpineProps> = ({
                     marginTop: 5,
                     display: "inline-block",
                     fontFamily: V10_FONTS.mono,
-                    fontSize: 13,
+                    fontSize: 15,
                     fontWeight: 700,
                     color: highStressActive ? "#FFFFFF" : V10_COLORS.brass,
                     backgroundColor: highStressActive ? V10_COLORS.crimsonPillBg : "transparent",

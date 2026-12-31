@@ -1,0 +1,39 @@
+{
+  "primaryTitle": "Bluetooth Dodges 50 Signals 1,600 Times a Second",
+  "thumbnailText": "BLIND HOPS",
+  "short1Title": "How Earbuds Jump 79 Blind Channels Without Losing Sync",
+  "short2Title": "Why a 1,000-Watt Microwave Doesn't Kill Bluetooth",
+  "youtubeDescription": "Fifty Wi-Fi routers, rival phones, and a 1,000-watt microwave oven all blast across the exact same unlicensed 2.4 GHz radio strip — yet your 1-milliwatt Bluetooth earbuds never drop a syllable. Instead of fighting louder signals with more power, Bluetooth vanishes into a different slice of spectrum 1,600 times every single second.\n\nInside the radio physics, clock math, and adaptive dodging that let five billion devices share one crowded sliver of sky:\n- Why the 2.400–2.4835 GHz Industrial, Scientific, and Medical (ISM) band became humanity's global free-for-all: just 83.5 MHz wide, originally set aside for leaking industrial machinery and 2,450 MHz kitchen microwaves heating water molecules.\n- How three non-overlapping Wi-Fi channels (1, 6, and 11 at 22 MHz each) swallow 66 MHz — nearly 79% of the entire band — blasting at 100 mW while Class 2 Bluetooth whispers at 1 mW.\n- How Classic Bluetooth slices the junk band into 79 razor-thin 1 MHz lanes (2,402–2,480 MHz) and leaps every 625 microseconds — inspired by Hedy Lamarr and George Antheil's 1942 player-piano frequency-hopping patent (US 2,292,387) and perfected by Jaap Haartsen at Ericsson in the 1990s.\n- How phone and earbud land on the exact same channel 1,600 times per second without ever broadcasting a hop schedule: both chips feed the phone's fixed 48-bit device address and a live 28-bit clock ticking every 312.5 microseconds into identical bit-scrambling hardware, while a ±10 microsecond receiver catch window absorbs ±20 ppm quartz crystal drift inside a warm ear.\n- How Adaptive Frequency Hopping (AFH, Bluetooth 1.2) maps the Wi-Fi minefield live — measuring per-channel packet errors and RSSI noise, packing a 79-bit binary mask (1 = clear, 0 = jammed) into a synchronized control packet, and remapping blacklisted channels onto clean lanes while honoring a strict 20-channel minimum floor.\n- How Bluetooth Low Energy (BLE) splits the band into 40 wider 2 MHz channels and parks its three discovery beacons (Channels 37, 38, and 39 at 2,402, 2,426, and 2,480 MHz) directly inside the quiet gaps between Wi-Fi Channels 1, 6, and 11.\n- How a folded quarter-wave copper meander antenna (31.25 mm for a 12.5 cm 2.4 GHz wavelength) fits inside a 10 mm earbud stem, how Gaussian Frequency-Shift Keying (GFSK, ±160 kHz) keeps symbols from splattering into neighboring lanes, and how 60 Hz half-wave microwave power supplies open an 8.3 millisecond silent window every 16.67 milliseconds — enough to sneak 13 clean 625-microsecond Bluetooth packets right between magnetron pulses.\n- How Bluetooth 6.0 Channel Sounding flips the entire 79-lane spectrum into a phase-based centimeter-level radar ruler across 5+ billion devices shipped every year.\n\nChapters:\n00:00 The Invisible Traffic Jam\n01:09 Why Everyone Shares the Junk Band\n02:30 1,600 Blind Jumps Without a Map\n04:13 Mapping the Wi-Fi Minefield Live\n05:49 Gap Beacons, Folded Copper, and Microwave Pauses\n07:32 Five Billion Whispers Sharing One Sky\n\nEngineering Sources: Bluetooth Special Interest Group (SIG) Core Specification v5.4 & v6.0 (BR/EDR 79-Channel FHSS Hop Selection Kernel, 312.5 μs CLKN / 625 μs Slots, Adaptive Frequency Hopping 79-Bit Map & 20-Channel Floor, BLE 40-Channel Layout Ch 37/38/39, GFSK ±160 kHz Modulation, and Channel Sounding Phase-Based Ranging); IEEE 802.15.1 & IEEE 802.11b/g/n 2.4 GHz Coexistence Standards; FCC Title 47 CFR Part 15.247 (2,400–2,483.5 MHz ISM Spread Spectrum & Hopping Rules); US Patent 2,292,387 (Hedy Kiesler Markey / Hedy Lamarr & George Antheil, 1942 — Secret Communication System); Jaap Haartsen (Ericsson / IEEE Personal Communications, 1998/2000 — The Bluetooth Radio System).",
+  "description": "How 1-milliwatt Bluetooth earbuds dodge 50 competing Wi-Fi routers and 1,000-watt microwave ovens by blind-hopping 79 radio channels 1,600 times a second using a 48-bit device ID, a 312.5-microsecond clock kernel, Adaptive Frequency Hopping, BLE gap beacons, and 8.3-millisecond AC microwave pauses.",
+  "tags": [
+    "bluetooth",
+    "frequency hopping",
+    "adaptive frequency hopping",
+    "2.4 ghz ism band",
+    "wireless engineering",
+    "radio frequency",
+    "bluetooth low energy",
+    "wifi interference",
+    "microwave interference",
+    "hedy lamarr",
+    "gfsk modulation",
+    "blueprint earth"
+  ],
+  "domain": "Compute, Space & Telecom",
+  "thumbnailHook": "BLIND HOPS",
+  "primarySources": [
+    "Bluetooth SIG Core Specification v5.4 & v6.0 — 79-Channel 1,600 Hops/s FHSS Hop Selection Kernel (48-Bit Device Address + 28-Bit 312.5 μs Clock), 79-Bit AFH Mask & 20-Channel Floor, BLE Channels 37/38/39, GFSK ±160 kHz, and Channel Sounding",
+    "FCC 47 CFR Part 15.247 & ITU-R ISM Band Allocation — Unlicensed 2,400–2,483.5 MHz (83.5 MHz) Coexistence & Spread-Spectrum Rules",
+    "US Patent 2,292,387 (Hedy Lamarr & George Antheil, 1942) — Synchronized Piano-Roll Frequency-Hopping Spread Spectrum",
+    "Jaap Haartsen (Ericsson, IEEE Personal Communications 1998/2000) — The Bluetooth Radio System & Ad-Hoc 2.4 GHz Piconet Architecture"
+  ],
+  "episodeCode": "EP36",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "TelemetryCountdownHook",
+  "thumbnailArchetype": "ExtremeEnvironmentHero",
+  "thumbnailFamily": "ExtremeEnvironmentHero",
+  "bgmActs": [
+    "bgm_bpe_drive.mp3"
+  ],
+  "durationSec": 533.0
+}
