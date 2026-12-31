@@ -1,0 +1,39 @@
+{
+  "primaryTitle": "Floating a 100,000-Ton Hospital on 300 Rubber Pads",
+  "thumbnailText": "M9.0 PROOF",
+  "short1Title": "Why 300 Rubber Pads Don't Squash Under a Hospital",
+  "short2Title": "How Floating Hospitals Survive an 80cm Ground Snap",
+  "youtubeDescription": "Bolting a 100,000-ton hospital rigidly into solid bedrock is the fastest way to shatter every operating room inside during a major earthquake. Instead, modern seismic engineers decouple the entire superstructure from Earth and rest it atop 300 flexible laminated rubber-and-steel bearings — slashing peak horizontal floor acceleration by 75%.\n\nInside the structural dynamics, metallurgy, and lifeline engineering that keep surgical suites running nonstop through magnitude 9.0 earthquakes:\n- Why conventional stiff six-story concrete hospitals have a natural sway period around 0.4 seconds — dropping them dead center inside the earthquake's deadliest 0.2–0.8 second energy band and amplifying 0.4 g ground motion 3× into 1.2 g floor whiplash.\n- How base isolation dodges resonance by stretching the building's fundamental sway period 7.5× slower from 0.4 seconds to 3.0 seconds, plunging peak acceleration off the ASCE 7 response spectrum cliff from 1.2 g down to 0.3 g.\n- How a 1.4-meter Lead-Rubber Bearing (LRB) carries up to 500 tons per column without bulging flat: 24 vulcanized 3 mm steel shim plates bonded between 10 mm natural rubber layers block sideways Poisson bulge, making the pad 1,000× stiffer vertically than horizontally while shearing smoothly like a deck of cards.\n- How a press-fit 99.9% pure solid lead cylinder locks the hospital stiff against 150 km/h typhoon wind, then yields plastically at 10 MPa during earthquakes — opening a fat force-displacement hysteresis loop that converts 30% of shaking kinetic energy into harmless heat before dynamically recrystallizing back to full strength at 20°C room temperature.\n- Why lopsided medical centers (500 t imaging/radiation wings beside 200 t glass atriums) use Triple Friction Pendulums with nested concave stainless-steel dishes curved to an effective 4.0 m radius — removing mass from the pendulum period equation (T = 2π √(R/g) = 4.0 s) so every wing glides in lockstep without torsional twist and gravity pulls all 100,000 tons straight back to zero.\n- How a 100 cm perimeter seismic moat (80 cm earthquake travel + 20 cm margin), hinged sacrificial steel cover plates, hung elevator shafts, and braided stainless-steel U-loops with 360° spherical ball joints (±90 cm travel) keep fire mains, power, and liquid oxygen uninterrupted.\n- Real-world proof from the March 11, 2011 magnitude 9.0 Tohoku earthquake — where Ishinomaki Red Cross Hospital stayed open nonstop through 1,000+ aftershocks — alongside Stanford Hospital's 206 triple friction pendulums and Istanbul's 2,068-isolator Basaksehir City Hospital.\n\nChapters:\n00:00 Detaching a 100,000-Ton Hospital\n01:13 The Resonance Whip\n02:39 Inside the Lead-Rubber Sandwich\n04:51 The Steel Bowl That Ignores Weight\n06:36 The One-Meter Moat & Flex Lifelines\n08:15 Tested by Magnitude 9.0\n\nEngineering Sources: ASCE/SEI 7 Minimum Design Loads and Associated Criteria for Buildings and Other Structures (Chapter 17 — Seismic Design Requirements for Seismically Isolated Structures); James M. Kelly & Farzad Naeim (1999) 'Design of Seismic Isolated Structures: From Theory to Practice' (Lead-Rubber Bearing shape-factor stiffness ratio, pure-lead dynamic recrystallization & hysteresis loops); Michael C. Constantinou et al. (2007/2011) MCEER Technical Reports on Triple Friction Pendulum Bearings; Japan Building Research Institute (BRI) & Architectural Institute of Japan (AIJ) 2011 Great East Japan (Tohoku M9.0) Instrumented Base-Isolated Hospital Performance Reports (Sendai / Ishinomaki Red Cross).",
+  "description": "How seismic engineers detach a 100,000-ton hospital from bedrock onto 300 steel-shimmed lead-rubber bearings and concave triple friction pendulums — stretching natural sway period from 0.4 s to 3.0–4.0 s to slash M9.0 floor acceleration by 75% across a 1-meter perimeter moat and 90 cm ball-joint utility loops.",
+  "tags": [
+    "seismic base isolation",
+    "earthquake proof hospital",
+    "lead rubber bearing",
+    "triple friction pendulum",
+    "earthquake engineering",
+    "seismic moat",
+    "structural engineering",
+    "magnitude 9 earthquake",
+    "tohoku earthquake",
+    "civil engineering",
+    "hysteresis damping",
+    "blueprint earth"
+  ],
+  "domain": "Civil & Megastructures",
+  "thumbnailHook": "M9.0 PROOF",
+  "primarySources": [
+    "ASCE/SEI 7 Chapter 17 — Seismic Design Requirements for Seismically Isolated Structures & Response Spectrum Period Shift",
+    "Farzad Naeim & James M. Kelly (1999) — Design of Seismic Isolated Structures: Lead-Rubber Bearings (LRB), Vertical Shape Factor & Pure-Lead Recrystallization Hysteresis",
+    "Michael C. Constantinou et al. (MCEER) — Triple Friction Pendulum Spherical Concave Dish Mass-Independent Kinematics",
+    "Japan Building Research Institute (BRI) — March 11, 2011 Magnitude 9.0 Tohoku Instrumented Base-Isolated Hospital Reports (Sendai & Ishinomaki Red Cross)"
+  ],
+  "episodeCode": "EP35",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "MacroPortalZoom",
+  "thumbnailArchetype": "MacroStructuralCutaway",
+  "thumbnailFamily": "MacroStructuralCutaway",
+  "bgmActs": [
+    "bgm_bpe_anchor.mp3"
+  ],
+  "durationSec": 567.80
+}

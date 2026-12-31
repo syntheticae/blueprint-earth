@@ -1,0 +1,883 @@
+1
+00:00:00,550 --> 00:00:05,490
+How can 300 flexible rubber pads keep a
+100,000-ton hospital standing while rigid
+
+2
+00:00:05,510 --> 00:00:07,430
+concrete towers still shatter around it?
+
+3
+00:00:07,590 --> 00:00:11,170
+Picture yourself inside a sixth-floor
+operating room when a megathrust fault snaps
+
+4
+00:00:11,190 --> 00:00:12,190
+deep underground.
+
+5
+00:00:12,290 --> 00:00:15,470
+You'd assume the safest hospital on Earth
+is anchored straight into solid bedrock
+
+6
+00:00:15,910 --> 00:00:18,530
+with massive rebar cages and
+thick concrete shear walls.
+
+7
+00:00:19,990 --> 00:00:22,670
+That instinct turns a major
+disaster into a second catastrophe.
+
+8
+00:00:23,130 --> 00:00:26,850
+When bedrock jerks violently sideways,
+a rigid foundation grabs all that raw
+
+9
+00:00:26,870 --> 00:00:29,470
+tectonic energy and fires it
+straight up through every column.
+
+10
+00:00:29,490 --> 00:00:33,450
+Even if the outer shell stays standing,
+violent floor whiplash rips surgical lamps
+
+11
+00:00:33,470 --> 00:00:36,750
+from the ceiling, topples oxygen banks,
+and knocks emergency power offline.
+
+12
+00:00:37,642 --> 00:00:40,682
+Modern seismic engineers flip
+that structural rule upside down.
+
+13
+00:00:40,962 --> 00:00:43,042
+Instead of locking a hospital
+rigidly to the planet,
+
+14
+00:00:43,362 --> 00:00:46,922
+they decouple the entire building from the
+ground and rest its concrete columns atop
+
+15
+00:00:46,942 --> 00:00:49,022
+300 thick laminated rubber bearings.
+
+16
+00:00:50,522 --> 00:00:54,202
+When a magnitude 9.0 quake strikes, the
+bedrock underneath whips back and forth like
+
+17
+00:00:54,222 --> 00:00:55,982
+a tablecloth yanked
+from under a heavy vase.
+
+18
+00:00:56,302 --> 00:00:59,562
+Above it, the 100,000-ton
+superstructure glides calmly in place.
+
+19
+00:01:00,062 --> 00:01:04,142
+Peak horizontal acceleration inside the
+surgical wards plunges by 75 percent.
+
+20
+00:01:04,162 --> 00:01:06,542
+Doctors keep operating while
+the city outside convulses,
+
+21
+00:01:06,562 --> 00:01:10,522
+yet pulling off that decoupling breaks
+almost every intuitive rule you ever learned
+
+22
+00:01:10,542 --> 00:01:12,042
+about concrete, weight, and rubber.
+
+23
+00:01:13,362 --> 00:01:15,482
+To see why rigid concrete
+fails so brutally,
+
+24
+00:01:15,982 --> 00:01:18,122
+look at how an earthquake
+actually punches a modern city.
+
+25
+00:01:18,422 --> 00:01:20,622
+Seismic waves don't shove
+evenly across all speeds.
+
+26
+00:01:21,222 --> 00:01:23,802
+Most destructive earthquake
+energy hammers sideways in rapid,
+
+27
+00:01:23,822 --> 00:01:27,482
+violent bursts between 0.2
+seconds and 0.8 seconds per cycle.
+
+28
+00:01:29,222 --> 00:01:32,242
+Now measure a conventional stiff
+six-story reinforced concrete hospital.
+
+29
+00:01:32,822 --> 00:01:34,522
+Because concrete walls
+are heavy and unyielding,
+
+30
+00:01:34,882 --> 00:01:37,822
+the building's natural sway period
+sits right around 0.4 seconds.
+
+31
+00:01:38,242 --> 00:01:41,742
+That drops the entire hospital dead center
+inside the earthquake's deadliest energy
+
+32
+00:01:41,762 --> 00:01:42,042
+spike.
+
+33
+00:01:42,062 --> 00:01:46,062
+It's the exact same physics as pushing a
+playground swing at the precise fraction of
+
+34
+00:01:46,082 --> 00:01:47,342
+a second it starts moving forward.
+
+35
+00:01:48,208 --> 00:01:52,068
+Every incoming tremor stacks directly onto
+the last sway instead of canceling out.
+
+36
+00:01:52,448 --> 00:01:56,588
+A ground jolt hitting 0.4 times gravity
+doesn't stay at 0.4 inside the building.
+
+37
+00:01:56,988 --> 00:02:01,568
+Stiff upper floors whip back and forth and
+amplify that shock 3 times into 1.2 times
+
+38
+00:02:01,588 --> 00:02:02,208
+gravity.
+
+39
+00:02:02,228 --> 00:02:03,588
+At over one full G sideways,
+
+40
+00:02:04,048 --> 00:02:08,128
+unbolted medical gear becomes airborne
+shrapnel and rigid pipe risers burst inside
+
+41
+00:02:08,148 --> 00:02:09,148
+the walls.
+
+42
+00:02:10,128 --> 00:02:13,508
+You can't win a brute-force brawl against
+a megathrust fault by simply pouring
+
+43
+00:02:13,528 --> 00:02:14,508
+thicker concrete.
+
+44
+00:02:14,528 --> 00:02:16,308
+Adding stiffness actually
+makes the whip sharper.
+
+45
+00:02:16,328 --> 00:02:18,828
+Instead, engineers dodge the
+resonance band altogether.
+
+46
+00:02:19,308 --> 00:02:21,428
+By setting the building on
+flexible base isolators,
+
+47
+00:02:21,608 --> 00:02:26,008
+they stretch the hospital's natural sway
+period from 0.4 seconds out to 3.0 seconds,
+
+48
+00:02:26,268 --> 00:02:27,968
+which is 7.5 times slower.
+
+49
+00:02:28,268 --> 00:02:31,928
+On a seismic response spectrum, peak
+acceleration plunges straight off a cliff from
+
+50
+00:02:31,948 --> 00:02:34,608
+1.2 times gravity down
+to 0.3 times gravity.
+
+51
+00:02:34,948 --> 00:02:38,268
+The fault still roars underneath, but
+the hospital refuses to catch its rhythm.
+
+52
+00:02:39,563 --> 00:02:40,263
+Wait a second.
+
+53
+00:02:40,283 --> 00:02:42,543
+That immediately hits a
+brutal materials wall.
+
+54
+00:02:42,843 --> 00:02:46,923
+On average, each of those 300 pads
+holds roughly 333 tons of hospital,
+
+55
+00:02:47,383 --> 00:02:50,863
+and the heaviest central columns load
+a single bearing with 500 tons of solid
+
+56
+00:02:50,883 --> 00:02:51,563
+concrete.
+
+57
+00:02:51,583 --> 00:02:54,603
+If you drop 500 tons onto a
+plain block of natural rubber,
+
+58
+00:02:54,983 --> 00:02:55,603
+what happens?
+
+59
+00:02:55,623 --> 00:02:58,963
+The rubber flattens instantly, bulges
+outward around the waist like a stepped-on
+
+60
+00:02:58,983 --> 00:03:01,303
+marshmallow, and rips
+straight open along the sides.
+
+61
+00:03:02,963 --> 00:03:04,463
+Rubber's volume barely
+changes under compression.
+
+62
+00:03:04,903 --> 00:03:07,443
+It only squashes vertically when its
+outer walls are free to balloon sideways.
+
+63
+00:03:07,463 --> 00:03:12,023
+Engineers beat that physics with a
+deceptively simple stack called a lead-rubber
+
+64
+00:03:12,043 --> 00:03:12,703
+bearing.
+
+65
+00:03:12,723 --> 00:03:17,583
+Inside a 1.4-meter-wide cylinder,
+factories vulcanize 24 thin steel shim plates,
+
+66
+00:03:17,603 --> 00:03:21,223
+each 3 millimeters thick, bonded tightly
+between 10-millimeter slices of natural
+
+67
+00:03:21,243 --> 00:03:21,963
+rubber.
+
+68
+00:03:21,983 --> 00:03:24,003
+Those steel plates act like
+rigid internal handcuffs.
+
+69
+00:03:24,603 --> 00:03:26,663
+Whenever 500 tons of
+gravity push straight down,
+
+70
+00:03:26,923 --> 00:03:29,503
+the bonded steel prevents the thin
+rubber slices from bulging outward,
+
+71
+00:03:29,943 --> 00:03:31,283
+so vertical deflection stays microscopic.
+
+72
+00:03:31,943 --> 00:03:35,223
+Yet the instant an earthquake shoves
+sideways, those thin elastomer layers still
+
+73
+00:03:35,243 --> 00:03:37,723
+shear smoothly over one another
+like a deck of playing cards.
+
+74
+00:03:38,323 --> 00:03:40,083
+The engineering ratio looks fake on paper:
+
+75
+00:03:40,563 --> 00:03:43,423
+one bearing becomes 1,000 times
+stiffer vertically than horizontally.
+
+76
+00:03:44,407 --> 00:03:47,267
+Solving vertical crush immediately
+triggers a nasty second headache.
+
+77
+00:03:47,647 --> 00:03:50,267
+If a hospital floats freely on
+springy elastic rubber alone,
+
+78
+00:03:50,587 --> 00:03:54,467
+even a strong 150-kilometer-per-hour
+typhoon gust makes the upper floors sway
+
+79
+00:03:54,487 --> 00:03:55,487
+sickeningly.
+
+80
+00:03:55,927 --> 00:03:59,307
+Worse still, after an earthquake ends,
+pure rubber acts like a giant trampoline and
+
+81
+00:03:59,327 --> 00:04:01,487
+keeps the whole hospital bouncing
+back and forth for minutes.
+
+82
+00:04:03,367 --> 00:04:06,287
+Engineers fix both flaws with
+one ancient, unglamorous metal.
+
+83
+00:04:06,707 --> 00:04:08,467
+Right down the center of
+the steel-and-rubber stack,
+
+84
+00:04:08,727 --> 00:04:12,747
+they hydraulic-press a thick solid
+cylinder of 99.9 percent pure lead.
+
+85
+00:04:12,767 --> 00:04:16,187
+Under daily wind gusts, solid lead acts
+like a rigid locking pin that holds the
+
+86
+00:04:16,207 --> 00:04:17,227
+hospital completely still.
+
+87
+00:04:17,607 --> 00:04:20,287
+The moment an earthquake pushes
+shear stress past 10 megapascals,
+
+88
+00:04:20,307 --> 00:04:24,347
+however, that soft lead plug gives way
+and yields plastically like warm modeling
+
+89
+00:04:24,367 --> 00:04:24,967
+clay.
+
+90
+00:04:24,987 --> 00:04:29,007
+On a force-displacement plot, every
+horizontal cycle carves open a fat parallelogram
+
+91
+00:04:29,027 --> 00:04:30,107
+called a hysteresis loop.
+
+92
+00:04:30,447 --> 00:04:33,127
+The area inside that loop
+represents pure mechanical damping,
+
+93
+00:04:33,247 --> 00:04:36,507
+converting roughly 30 percent of the
+quake's kinetic energy directly into harmless
+
+94
+00:04:36,527 --> 00:04:37,527
+heat inside the lead.
+
+95
+00:04:37,727 --> 00:04:40,427
+Best of all, solid lead doesn't
+stay fatigue-damaged after bending.
+
+96
+00:04:40,827 --> 00:04:44,327
+Because pure lead dynamically
+recrystallizes at room temperature around 20 degrees
+
+97
+00:04:44,347 --> 00:04:48,747
+Celsius, its sheared crystal grains
+automatically reform into fresh unstrained metal
+
+98
+00:04:48,767 --> 00:04:50,027
+before the aftershocks even finish.
+
+99
+00:04:51,399 --> 00:04:55,179
+Lead-rubber bearings look unstoppable
+until you inspect an actual hospital floor
+
+100
+00:04:55,199 --> 00:04:56,079
+plan.
+
+101
+00:04:56,099 --> 00:05:00,079
+Elastomeric pads have one sneaky blind
+spot: a spring's natural sway period depends
+
+102
+00:05:00,099 --> 00:05:01,979
+directly on the mass sitting on top of it.
+
+103
+00:05:02,319 --> 00:05:05,319
+You'd assume identical rubber pads beneath
+every column keep the entire structure
+
+104
+00:05:05,339 --> 00:05:06,339
+drifting together smoothly.
+
+105
+00:05:06,819 --> 00:05:09,099
+Real medical centers are wildly lopsided.
+
+106
+00:05:09,519 --> 00:05:13,339
+One wing packs dense concrete imaging
+suites, lead-shielded radiation vaults,
+
+107
+00:05:13,499 --> 00:05:16,459
+and rooftop water tanks loading
+columns to 500 tons each,
+
+108
+00:05:16,699 --> 00:05:20,239
+while the sunlit glass outpatient atrium
+next door carries barely 200 tons per
+
+109
+00:05:20,259 --> 00:05:21,259
+column.
+
+110
+00:05:21,599 --> 00:05:25,419
+Put both zones on identical rubber
+bearings, and physics splits the building in two.
+
+111
+00:05:25,839 --> 00:05:29,239
+The heavy imaging wing drifts slowly
+while the lighter glass wing snaps faster.
+
+112
+00:05:29,539 --> 00:05:33,559
+During a powerful fault rupture, that
+frequency mismatch generates violent torsional
+
+113
+00:05:33,579 --> 00:05:37,279
+twist, wringing the concrete floor slabs
+like a wet towel and cracking critical
+
+114
+00:05:37,299 --> 00:05:38,819
+transfer girders right across the middle.
+
+115
+00:05:39,637 --> 00:05:43,177
+To defeat uneven weight completely,
+structural engineers turned to Galileo's
+
+116
+00:05:43,197 --> 00:05:46,717
+four-hundred-year-old pendulum law and
+forged it out of machined stainless steel:
+
+117
+00:05:46,997 --> 00:05:48,097
+the triple friction pendulum.
+
+118
+00:05:48,317 --> 00:05:52,417
+Inside each compact housing sit nested
+concave stainless-steel dishes curved to an
+
+119
+00:05:52,437 --> 00:05:56,057
+effective 4-meter radius, with an
+articulated puck coated in ultra-low-friction
+
+120
+00:05:56,077 --> 00:05:57,517
+composite gliding between them.
+
+121
+00:05:58,977 --> 00:06:02,717
+When the ground lurches violently
+sideways, the entire hospital literally rises a
+
+122
+00:06:02,737 --> 00:06:05,997
+few centimeters upward as every
+slider climbs the curved steel bowl.
+
+123
+00:06:06,017 --> 00:06:07,417
+Remember how a playground pendulum works:
+
+124
+00:06:07,957 --> 00:06:10,197
+swing period depends purely
+on curve radius and gravity.
+
+125
+00:06:10,217 --> 00:06:12,057
+Mass drops completely out of the math.
+
+126
+00:06:12,397 --> 00:06:14,597
+Whether a column weighs
+500 tons or 200 tons,
+
+127
+00:06:14,837 --> 00:06:18,957
+every bearing glides at the exact same
+4.0-second period with zero torsional twist.
+
+128
+00:06:19,377 --> 00:06:23,477
+Even better, nested sliders engage in
+stages, offering gentle low-friction motion in
+
+129
+00:06:23,497 --> 00:06:26,037
+small tremors and heavier friction
+damping in monster quakes.
+
+130
+00:06:26,477 --> 00:06:29,377
+Sliding friction burns shaking energy
+into heat along the composite liner,
+
+131
+00:06:29,657 --> 00:06:33,817
+and once bedrock stops moving, gravity
+pulls all 100,000 tons smoothly back down to
+
+132
+00:06:33,837 --> 00:06:35,142
+the dead center of the bowls.
+
+133
+00:06:36,112 --> 00:06:40,492
+Setting a 100,000-ton hospital on bearings
+solves only half the structural puzzle.
+
+134
+00:06:40,932 --> 00:06:44,652
+Think about what happens at street level
+when bedrock suddenly jerks 80 centimeters
+
+135
+00:06:44,672 --> 00:06:47,572
+sideways while the building
+stays calmly parked in place.
+
+136
+00:06:48,012 --> 00:06:49,012
+If the concrete sidewalk,
+
+137
+00:06:49,492 --> 00:06:52,592
+entrance stairs, or driveway retaining
+wall touch the hospital's perimeter,
+
+138
+00:06:53,072 --> 00:06:56,872
+the surrounding Earth turns into a giant
+battering ram and smashes straight through
+
+139
+00:06:56,892 --> 00:06:57,892
+the ground floor.
+
+140
+00:06:58,952 --> 00:07:02,672
+Walk around the outside of a base-isolated
+hospital and you'll notice a wide strip
+
+141
+00:07:02,692 --> 00:07:05,032
+of brushed stainless steel
+ringing the entire building.
+
+142
+00:07:05,052 --> 00:07:09,052
+Lift one of those hinged panels and you're
+staring down into a deep 100-centimeter
+
+143
+00:07:09,072 --> 00:07:12,812
+concrete moat completely separating
+the hospital from the city around it.
+
+144
+00:07:13,092 --> 00:07:17,012
+That trench reserves 80 centimeters for
+peak earthquake travel plus 20 centimeters
+
+145
+00:07:17,032 --> 00:07:18,032
+of clearance margin.
+
+146
+00:07:18,252 --> 00:07:21,932
+When a quake shifts the street, those
+sacrificial cover plates simply hinge upward
+
+147
+00:07:21,952 --> 00:07:25,572
+and pop aside instead of transmitting a
+single pound of impact into the columns.
+
+148
+00:07:26,581 --> 00:07:30,661
+Carving an empty trench is easy until you
+remember a hospital can't run off-grid for
+
+149
+00:07:30,681 --> 00:07:31,281
+a week.
+
+150
+00:07:31,301 --> 00:07:33,741
+Pressurized fire mains,
+municipal sewage trunks,
+
+151
+00:07:33,941 --> 00:07:37,861
+liquid oxygen lines, and high-voltage
+power conduits all have to jump across that
+
+152
+00:07:37,881 --> 00:07:38,801
+moving gap.
+
+153
+00:07:38,821 --> 00:07:41,741
+Ordinary rigid steel pipes would
+shear clean off in half a second,
+
+154
+00:07:42,221 --> 00:07:45,381
+flooding the isolation basement and
+starving intensive-care ventilators right when
+
+155
+00:07:45,401 --> 00:07:46,401
+patients need them most.
+
+156
+00:07:48,101 --> 00:07:51,821
+Engineers bridge the moat using
+articulated U-shaped stainless-steel expansion loops
+
+157
+00:07:52,041 --> 00:07:54,941
+fitted with heavy spherical ball
+joints and braided flex hoses.
+
+158
+00:07:54,961 --> 00:07:59,441
+Each joint bends, rotates, and stretches
+smoothly across 90 centimeters in any
+
+159
+00:07:59,461 --> 00:08:02,801
+horizontal or vertical direction
+without losing one drop of pressure.
+
+160
+00:08:03,241 --> 00:08:05,221
+Even the elevator shafts can't
+touch the bedrock pit below.
+
+161
+00:08:05,581 --> 00:08:08,621
+Designers hang the steel elevator pit
+from the floating hospital frame above.
+
+162
+00:08:09,141 --> 00:08:12,061
+The shaft hovers freely inside the
+concrete trench so guide rails stay
+
+163
+00:08:12,081 --> 00:08:14,001
+laser-straight while the
+planet slides underneath.
+
+164
+00:08:15,386 --> 00:08:18,946
+All that elegant theory faced its ultimate
+real-world stress test on March 11,
+
+165
+00:08:19,366 --> 00:08:23,726
+2011, when the magnitude 9.0 Tohoku
+earthquake slammed eastern Japan with up to six
+
+166
+00:08:23,746 --> 00:08:25,226
+straight minutes of relentless shaking.
+
+167
+00:08:25,506 --> 00:08:28,706
+Across the hardest-hit coastal cities,
+conventional fixed-base hospitals suffered
+
+168
+00:08:28,726 --> 00:08:31,166
+cracked concrete shear
+walls, burst fire sprinklers,
+
+169
+00:08:31,386 --> 00:08:34,646
+and shattered diagnostic scanners right as
+thousands of injured residents arrived at
+
+170
+00:08:34,666 --> 00:08:35,666
+the doors.
+
+171
+00:08:36,026 --> 00:08:39,866
+Base-isolated medical centers delivered
+stark physical proof that decoupling works.
+
+172
+00:08:40,326 --> 00:08:43,606
+In Sendai and Ishinomaki, roof-to-ground
+accelerometers recorded peak floor
+
+173
+00:08:43,626 --> 00:08:45,946
+accelerations slashed by up to 75 percent.
+
+174
+00:08:45,966 --> 00:08:49,286
+Ishinomaki Red Cross Hospital stayed
+open nonstop through more than 1,000
+
+175
+00:08:49,306 --> 00:08:52,546
+aftershocks, and its surgical wards kept
+power and running water alive without
+
+176
+00:08:52,566 --> 00:08:53,566
+interruption.
+
+177
+00:08:53,902 --> 00:08:56,542
+Look across the world's deadliest fault
+zones today and you'll see this hidden
+
+178
+00:08:56,562 --> 00:08:58,162
+basement engineering multiplying fast.
+
+179
+00:08:58,582 --> 00:09:02,822
+Stanford Hospital in California rides atop
+206 triple friction pendulums engineered
+
+180
+00:09:02,842 --> 00:09:05,082
+to stay operational after a
+major San Andreas rupture.
+
+181
+00:09:05,502 --> 00:09:10,342
+In Turkey, Istanbul's Basaksehir City
+Hospital floats on 2,068 seismic isolators.
+
+182
+00:09:10,642 --> 00:09:12,862
+That's the largest base-isolated
+medical complex on Earth.
+
+183
+00:09:14,322 --> 00:09:17,242
+Cutting a concrete giant loose from
+bedrock defeats brutal horizontal shaking.
+
+184
+00:09:17,662 --> 00:09:20,462
+Yet civil engineers also battle the
+exact opposite geotechnical nightmare:
+
+185
+00:09:20,862 --> 00:09:23,662
+what happens when the seabed itself
+compresses like a wet sponge and drags a
+
+186
+00:09:23,682 --> 00:09:27,002
+20-billion-dollar island airport 13
+meters straight down into Osaka Bay?
