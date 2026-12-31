@@ -4094,6 +4094,394 @@
         "topBottleneck": "Wave 1 parallel script+B-roll+TTS (41.8m: 4.5m Gate-A R1 91/100, 10.7m R1/R2 Gate-B 71->90/100, 6.5m Pass-1 25-clip B-roll 41.34 MB w/ 0 swaps, 9.1m 14/14 fail-closed Zubenelgenubi TTS) & Wave 3 Stills+2-Round Gate C (27.6m: 3.5m 90-still render, 4.5m R1 79/100, 11.2m 7-fix polish + permanent StagedBlueprintChart solver, 15.1s 13-tile delta, 2.9m Delta-R2 94/100); Cloud 18.1m 14/14 1st-try green 0.4s expansion; Proof QA ~1.8m",
         "deltaVsPrevMinutes": -19.0
       }
+    },
+    {
+      "id": "ep35",
+      "title": "Floating a 100,000-Ton Hospital on 300 Rubber Pads",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "MacroPortalZoom",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3"
+      ],
+      "thumbnailFamily": "MacroStructuralCutaway",
+      "runId": "52941553234",
+      "commitSha": "14e8dd9",
+      "cloudStats": {
+        "masterDurationSec": 568.0,
+        "masterPlainMB": 351.2,
+        "masterLufs": -14.7,
+        "masterTruePeak": -4.4,
+        "masterLra": 2.4,
+        "bgmMasterApplied": true,
+        "bgmActCount": 1,
+        "bgmTracks": [
+          "bgm_bpe_anchor.mp3"
+        ],
+        "short1DurationSec": 48.81,
+        "short1Lufs": -14.8,
+        "short1TruePeak": -4.5,
+        "short2DurationSec": 47.81,
+        "short2Lufs": -14.7,
+        "short2TruePeak": -4.6,
+        "proofBytesMB": 10.48,
+        "cloudWallSec": 1138,
+        "jobsGreen": "14/14"
+      },
+      "signatureTechniques": [
+        "v12.4 MacroPortalZoom Daylight Hospital Cold Open (rotated away from Ep34 LiveFootageKineticSlam; 7 rapid cuts in Ch01 0-30s, Ep35Ch01_f0 mean luma 54.3 / p95-p05 102.13, avgMeanLuma 77.01, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated away from Ep34 bgm_bpe_resolve.mp3 to single unbroken bgm_bpe_anchor.mp3 across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.40 dBTP / 2.40 LU LRA / bgmActCount=1, Short1 -14.80 LUFS / -4.50 dBTP, Short2 -14.70 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 AES-256-GCM encrypted cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,703 master words; 6/6 direct you, 12 reveal pauses, 0 em-dashes, 0 buzzwords/cliches/-ing riders; fresh-context bpe-script-reviewer R1 80 -> Delta-Only R2 92/100 APPROVED; 14/14 strict fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls with 3.1 WPM chapter spread 184.9-188.0 WPM & exact 176.0/176.0 WPM Shorts 48.69s & 47.68s)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (MacroStructuralCutaway rotated away from last 3 families + Top-Right text quadrant rotated away from last 3 Top-Left thumbs: giant sliced steel-shimmed lead-rubber isolator cutaway supporting hospital slab with bold 2-word M9.0 PROOF and 0% overlap vs 50-char non-streak title title.py=98/100, Gate A Blind Critic R1 OptA 94/100 PASS with 0 VETO and 0.0% neon/safe-zone clutter in 3.0m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep35Ch01-Ch06; 186-cue faster-whisper synchronized Ep35_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.5 Hybrid 3D/2.5D Photoreal Cutaway + Full-Stage Mobile Sims (World 1 56.6% Bright Cyanotype + 21 obsidian-lab dark shifts with 4 custom dual-orientation seismic sims BaseIsolationPeriodShiftSim, LrbShearHysteresisSim, FrictionPendulumConcaveSim, MoatUtilityFlexJointSim upgraded to full-stage 24-28px vertical SVG layouts + 3D sculpted LrbBearingCad3D w/ 2-callout 9:16 + v12.5 2.5D photoreal animated CNC stainless FrictionPendulumCad3D cutaway + 4-stage SpecimenSpine [0,1,2,3] + BRI Japan Tohoku M9.0 PrimarySourceProofCard w/ LRB hardware companion + global seismic BlueprintMapCanvas; World 2 Daylight Single-Pass Live B-Roll 35.4% across 24 Full-HD clips totaling 42.89 MB <= 45 MB w/ exact 2x staggered reuse & 0 adjacent-chapter repeats + 3 photoreal plates + 4 zero-halo RGBA cutouts incl. bespoke hinged sacrificial moat cover plate)"
+      ],
+      "completedUtc": "2026-12-31T10:03:47Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-31T04:24:38Z",
+        "firstDispatchedUtc": "2026-12-31T09:41:19Z",
+        "dispatchedUtc": "2026-12-31T09:41:19Z",
+        "completedUtc": "2026-12-31T10:03:48Z",
+        "totalCycleMinutes": 339.2,
+        "preProdMinutes": 316.7,
+        "cloudRenderMinutes": 19.0,
+        "cloudActiveMinutes": 19.0,
+        "cloudQueueMinutes": 1.0,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 2.5,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 68,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 2.0,
+          "audio": 246.9,
+          "tsx": 28.6,
+          "stills_critic": 39.1,
+          "qa_handoff": 2.5,
+          "cloudRender": 19.0,
+          "cloudQueue": 1.0
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T04:27:42Z",
+            "endUtc": "2026-12-31T04:27:43Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T04:27:43Z",
+            "endUtc": "2026-12-31T04:27:45Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T04:27:42Z",
+            "endUtc": "2026-12-31T04:27:45Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 257169
+            }
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-31T04:26:37Z",
+            "endUtc": "2026-12-31T04:28:26Z",
+            "durMin": 1.8,
+            "meta": {
+              "candidates": 127
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T04:29:34Z",
+            "endUtc": "2026-12-31T04:29:36Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "thumb_gate_a",
+            "category": "review",
+            "startUtc": "2026-12-31T04:26:36Z",
+            "endUtc": "2026-12-31T04:29:36Z",
+            "durMin": 3.0,
+            "meta": {
+              "rounds": 1,
+              "winner": "OptA",
+              "score": 94,
+              "family": "MacroStructuralCutaway"
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-31T04:45:45Z",
+            "endUtc": "2026-12-31T04:57:47Z",
+            "durMin": 12.0,
+            "meta": {
+              "rounds": 2,
+              "r1Score": 80,
+              "r2Score": 92,
+              "approved": true
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T05:14:49Z",
+            "endUtc": "2026-12-31T05:19:49Z",
+            "durMin": 5.0,
+            "meta": {
+              "clipCount": 8,
+              "totalMB": 20.86
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T05:21:25Z",
+            "endUtc": "2026-12-31T05:26:08Z",
+            "durMin": 4.7,
+            "meta": {
+              "clipCount": 16,
+              "totalMB": 37.58
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T05:27:21Z",
+            "endUtc": "2026-12-31T05:31:34Z",
+            "durMin": 4.2,
+            "meta": {
+              "clipCount": 16,
+              "totalMB": 31.46
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T05:37:57Z",
+            "endUtc": "2026-12-31T05:40:52Z",
+            "durMin": 2.9,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 43.57
+            }
+          },
+          {
+            "name": "tts_synth",
+            "category": "compute",
+            "startUtc": "2026-12-31T04:57:49Z",
+            "endUtc": "2026-12-31T05:42:03Z",
+            "durMin": 44.2,
+            "meta": {
+              "callsCompleted": 4,
+              "callsRemaining": 10,
+              "status": "paused_for_daily_quota_reset_0800UTC"
+            }
+          },
+          {
+            "name": "quota_reset_wait",
+            "category": "compute",
+            "startUtc": "2026-12-31T05:43:40Z",
+            "endUtc": "2026-12-31T08:06:29Z",
+            "durMin": 142.8,
+            "meta": {}
+          },
+          {
+            "name": "tts_synth_resume",
+            "category": "compute",
+            "startUtc": "2026-12-31T08:07:51Z",
+            "endUtc": "2026-12-31T08:11:09Z",
+            "durMin": 3.3,
+            "meta": {
+              "status": "blocked_unattended_trigger_egress",
+              "remainingCalls": 10
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-31T08:22:51Z",
+            "endUtc": "2026-12-31T08:32:19Z",
+            "durMin": 9.5,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 571.918
+            }
+          },
+          {
+            "name": "tts_synth_final",
+            "category": "compute",
+            "startUtc": "2026-12-31T08:22:50Z",
+            "endUtc": "2026-12-31T08:33:30Z",
+            "durMin": 10.7,
+            "meta": {
+              "calls": 14,
+              "masterSec": 571.92,
+              "cues": 186
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-31T08:43:15Z",
+            "endUtc": "2026-12-31T08:44:08Z",
+            "durMin": 0.9,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 567.795
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-31T09:02:11Z",
+            "endUtc": "2026-12-31T09:04:43Z",
+            "durMin": 2.5,
+            "meta": {
+              "renderedCount": 94,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-31T09:05:40Z",
+            "endUtc": "2026-12-31T09:09:54Z",
+            "durMin": 4.2,
+            "meta": {
+              "round": 1,
+              "score": 68,
+              "pass": false,
+              "autoFails": 3,
+              "p1Fixes": 7
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T09:15:57Z",
+            "endUtc": "2026-12-31T09:16:56Z",
+            "durMin": 1.0,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 43.15
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T09:16:56Z",
+            "endUtc": "2026-12-31T09:18:03Z",
+            "durMin": 1.1,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 43.25
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T09:18:03Z",
+            "endUtc": "2026-12-31T09:19:08Z",
+            "durMin": 1.1,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.89
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-31T09:24:08Z",
+            "endUtc": "2026-12-31T09:25:36Z",
+            "durMin": 1.5,
+            "meta": {
+              "renderedCount": 23,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-31T09:09:55Z",
+            "endUtc": "2026-12-31T09:25:46Z",
+            "durMin": 15.8,
+            "meta": {
+              "fixesClosed": 10
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-31T09:29:58Z",
+            "endUtc": "2026-12-31T09:31:22Z",
+            "durMin": 1.4,
+            "meta": {
+              "renderedCount": 23,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-31T09:32:10Z",
+            "endUtc": "2026-12-31T09:39:15Z",
+            "durMin": 7.1,
+            "meta": {
+              "round": 2,
+              "score": 94,
+              "pass": true,
+              "autoFails": 0,
+              "p1Fixes": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 238.7,
+          "review": 26.3,
+          "authoring": 15.8
+        },
+        "topBottleneck": "daily_quota_reset_wait (142.8m) + r1_polish (15.8m)",
+        "deltaVsPrevMinutes": 231.7
+      }
     }
   ]
 }
