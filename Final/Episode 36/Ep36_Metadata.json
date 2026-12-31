@@ -35,5 +35,249 @@
   "bgmActs": [
     "bgm_bpe_drive.mp3"
   ],
-  "durationSec": 533.0
+  "durationSec": 533.0,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-31T10:59:07Z",
+    "firstDispatchedUtc": "2026-12-31T12:11:15Z",
+    "dispatchedUtc": "2026-12-31T12:11:15Z",
+    "completedUtc": "2026-12-31T12:32:15Z",
+    "totalCycleMinutes": 93.1,
+    "preProdMinutes": 72.1,
+    "cloudRenderMinutes": 18.8,
+    "cloudActiveMinutes": 18.8,
+    "cloudQueueMinutes": 0.0,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 2.2,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 69,
+    "criticFinalScore": 93,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.7,
+      "audio": 31.0,
+      "tsx": 0.9,
+      "stills_critic": 39.6,
+      "qa_handoff": 2.2,
+      "cloudRender": 18.8
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:00:41Z",
+        "endUtc": "2026-12-31T11:00:42Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:00:42Z",
+        "endUtc": "2026-12-31T11:00:42Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:00:41Z",
+        "endUtc": "2026-12-31T11:00:43Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 258364
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:04:32Z",
+        "endUtc": "2026-12-31T11:04:33Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "thumb_gate_a",
+        "category": "review",
+        "startUtc": "2026-12-31T10:59:47Z",
+        "endUtc": "2026-12-31T11:04:34Z",
+        "durMin": 4.8,
+        "meta": {
+          "rounds": 1,
+          "winner": "OptB",
+          "score": 94,
+          "family": "ExtremeEnvironmentHero"
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:11:51Z",
+        "endUtc": "2026-12-31T11:15:47Z",
+        "durMin": 3.9,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 38.6
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:20:21Z",
+        "endUtc": "2026-12-31T11:20:55Z",
+        "durMin": 0.6,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 38.56
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-31T11:12:58Z",
+        "endUtc": "2026-12-31T11:22:22Z",
+        "durMin": 9.4,
+        "meta": {
+          "rounds": 2,
+          "r1Score": 80,
+          "r2Score": 93,
+          "approved": true
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:22:23Z",
+        "endUtc": "2026-12-31T11:28:00Z",
+        "durMin": 5.6,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 533.009
+        }
+      },
+      {
+        "name": "tts_synth",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:22:23Z",
+        "endUtc": "2026-12-31T11:30:44Z",
+        "durMin": 8.3,
+        "meta": {
+          "calls": 14,
+          "masterSec": 533.01,
+          "cues": 173
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:40:39Z",
+        "endUtc": "2026-12-31T11:41:17Z",
+        "durMin": 0.6,
+        "meta": {
+          "clipCount": 25,
+          "totalMB": 40.32
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:42:21Z",
+        "endUtc": "2026-12-31T11:42:59Z",
+        "durMin": 0.6,
+        "meta": {
+          "clipCount": 26,
+          "totalMB": 41.72
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-31T11:49:31Z",
+        "endUtc": "2026-12-31T11:51:02Z",
+        "durMin": 1.5,
+        "meta": {
+          "renderedCount": 90,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-31T11:51:37Z",
+        "endUtc": "2026-12-31T11:54:54Z",
+        "durMin": 3.3,
+        "meta": {
+          "round": 1,
+          "score": 69,
+          "pass": false,
+          "autoFails": 4,
+          "p1Fixes": 7
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-31T12:06:02Z",
+        "endUtc": "2026-12-31T12:06:19Z",
+        "durMin": 0.3,
+        "meta": {
+          "renderedCount": 18,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-31T11:54:54Z",
+        "endUtc": "2026-12-31T12:06:19Z",
+        "durMin": 11.4,
+        "meta": {
+          "fixesClosed": 7
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-31T12:07:49Z",
+        "endUtc": "2026-12-31T12:09:51Z",
+        "durMin": 2.0,
+        "meta": {
+          "round": 2,
+          "score": 93,
+          "pass": true,
+          "autoFails": 0,
+          "p1Fixes": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 21.4,
+      "review": 19.5,
+      "authoring": 11.4
+    },
+    "topBottleneck": "r1_polish (11.4m) + script_critic (9.4m)",
+    "deltaVsPrevMinutes": -246.1
+  }
 }
