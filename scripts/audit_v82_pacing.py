@@ -351,14 +351,21 @@ def audit_v9_craft(
     teaser_stats: dict[str, Any] = {p.name: _audit_vertical_tsx(p, is_short=False) for p in ts_files}
     short_stats: dict[str, Any] = {p.name: _audit_vertical_tsx(p, is_short=True) for p in short_files}
 
-    # Check timeline `shorts` duration window (42-75s) and final 25% spoken words for dead-stop promo outro
+    # Check timeline `shorts` duration window (v12.6 Ep37+: 25-46s target 30-38s; legacy: 42-75s)
     fps = float(timeline.get("fps", 30))
+    ep_num_v9 = int(ep_digits) if ep_digits.isdigit() else 0
+    pv_v9 = str(timeline.get("pipelineVersion") or "").lower()
+    is_v126_short = (ep_num_v9 >= 37) or (pv_v9 == "v12.6")
+    sh_min_sec, sh_max_sec = (25.0, 46.0) if is_v126_short else (42.0, 75.0)
     for sid, sdata, kind in _iter_vertical_units(timeline):
         if kind != "short":
             continue
         dur_sec = float(sdata.get("durationSec") or (float(sdata.get("durationFrames", 0)) / fps))
-        if dur_sec > 0 and not (42.0 <= dur_sec <= 75.0):
-            errors.append(f"v9.1 Short duration out of range: {sid}={dur_sec:.1f}s (target 50-68s, allowed 42-75s)")
+        if dur_sec > 0 and not (sh_min_sec <= dur_sec <= sh_max_sec):
+            if is_v126_short:
+                errors.append(f"v12.6 Short duration out of range: {sid}={dur_sec:.1f}s (target 30-38s, allowed 25-46s)")
+            else:
+                errors.append(f"v9.1 Short duration out of range: {sid}={dur_sec:.1f}s (target 50-68s, allowed 42-75s)")
         words = sdata.get("words") or []
         if words:
             tail_start = int(len(words) * 0.75)

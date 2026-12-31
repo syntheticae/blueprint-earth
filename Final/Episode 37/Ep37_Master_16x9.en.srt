@@ -1,0 +1,817 @@
+1
+00:00:00,650 --> 00:00:05,670
+How does an 800-kilogram Grand Prix car
+grip a concrete tunnel ceiling upside down
+
+2
+00:00:05,690 --> 00:00:06,690
+without a drop?
+
+3
+00:00:06,830 --> 00:00:09,090
+Watch any modern race car
+snap through a fast corner,
+
+4
+00:00:09,110 --> 00:00:11,390
+and its wide slick tires look glued down.
+
+5
+00:00:11,730 --> 00:00:13,390
+Sticky rubber alone can't hold that line.
+
+6
+00:00:13,950 --> 00:00:18,030
+An invisible column of rushing air is
+crushing that whole chassis straight down into
+
+7
+00:00:18,050 --> 00:00:18,830
+the asphalt.
+
+8
+00:00:18,850 --> 00:00:21,210
+Picture flipping the road overhead
+onto a concrete tunnel ceiling.
+
+9
+00:00:21,710 --> 00:00:22,370
+No magnets.
+
+10
+00:00:22,390 --> 00:00:23,290
+No adhesive.
+
+11
+00:00:23,310 --> 00:00:25,830
+Just moving air holding
+the entire machine aloft.
+
+12
+00:00:27,821 --> 00:00:29,961
+Roll a race-ready car and
+driver onto the scales,
+
+13
+00:00:30,261 --> 00:00:31,821
+and they weigh 798 kilograms.
+
+14
+00:00:32,381 --> 00:00:37,201
+By 160 kilometers per hour, rushing
+airflow generates 820 kilograms of downward
+
+15
+00:00:37,221 --> 00:00:38,061
+push.
+
+16
+00:00:38,081 --> 00:00:40,121
+That already beats
+gravity by 22 kilograms.
+
+17
+00:00:40,561 --> 00:00:43,061
+Keep the throttle pinned
+past 300 kilometers per hour,
+
+18
+00:00:43,161 --> 00:00:46,101
+and that invisible weight
+surges past 2,500 kilograms.
+
+19
+00:00:46,741 --> 00:00:49,841
+That's over three times the car's own
+mass pressing on four rubber patches.
+
+20
+00:00:50,381 --> 00:00:52,601
+Tire grip grows almost
+directly with vertical load.
+
+21
+00:00:52,961 --> 00:00:56,361
+That's why drivers pull five times gravity
+sideways without sliding off the road.
+
+22
+00:00:56,381 --> 00:00:59,781
+You'd guess those giant sculpted front
+and rear wings do all the heavy lifting.
+
+23
+00:01:00,181 --> 00:01:03,021
+Except if you tried building an
+upside-down car using wings alone,
+
+24
+00:01:03,301 --> 00:01:04,481
+it wouldn't even reach tunnel speed.
+
+25
+00:01:04,501 --> 00:01:07,081
+It'd slam straight into
+an aerodynamic brick wall.
+
+26
+00:01:08,598 --> 00:01:11,938
+Hold your hand flat outside a moving
+car window and tilt your palm slightly
+
+27
+00:01:11,958 --> 00:01:12,818
+downward.
+
+28
+00:01:12,838 --> 00:01:16,298
+Fast air slams off the upper surface and
+shoves your hand straight toward the road.
+
+29
+00:01:16,658 --> 00:01:18,938
+A Formula One wing uses
+that exact physics,
+
+30
+00:01:18,958 --> 00:01:21,218
+just flipped upside down
+compared to a jetliner.
+
+31
+00:01:21,778 --> 00:01:25,678
+Curved carbon blades accelerate air
+underneath while slowing air across the top.
+
+32
+00:01:26,218 --> 00:01:28,098
+Higher static pressure above pushes down.
+
+33
+00:01:28,638 --> 00:01:31,098
+Lower static pressure below
+pulls down toward the tarmac.
+
+34
+00:01:32,298 --> 00:01:36,538
+Multi-element front and rear wings also
+slice narrow slot gaps between stacked
+
+35
+00:01:36,558 --> 00:01:37,558
+carbon flaps.
+
+36
+00:01:37,798 --> 00:01:41,878
+Fresh high-energy air jets through those
+slots and keeps airflow attached at steep
+
+37
+00:01:41,898 --> 00:01:43,938
+angles where a normal
+airplane wing would stall.
+
+38
+00:01:44,458 --> 00:01:48,338
+At Monaco, teams crank those rear flaps
+nearly vertical for slow hairpin grip.
+
+39
+00:01:48,718 --> 00:01:52,358
+On Monza's long straights, they shave the
+blades almost flat so the car can touch
+
+40
+00:01:52,378 --> 00:01:54,238
+350 kilometers per hour.
+
+41
+00:01:55,045 --> 00:01:58,445
+So why not just bolt on massive
+barn-door wings and call it a day?
+
+42
+00:01:59,025 --> 00:02:00,105
+Look closely at the wingtips.
+
+43
+00:02:00,125 --> 00:02:04,185
+High-pressure air on top spills violently
+around the edges into the low-pressure
+
+44
+00:02:04,205 --> 00:02:05,205
+zone underneath.
+
+45
+00:02:05,505 --> 00:02:09,185
+That spill spins up thick turbulent
+wakes that yank the car backward.
+
+46
+00:02:09,945 --> 00:02:13,525
+Engineers call this induced drag, and
+it climbs with the square of your speed.
+
+47
+00:02:14,125 --> 00:02:16,865
+Double your speed and
+drag multiplies by four.
+
+48
+00:02:16,885 --> 00:02:20,565
+Meanwhile, the engine power needed to
+punch through that air multiplies by eight.
+
+49
+00:02:20,585 --> 00:02:24,965
+Front and rear wings only create about
+40 percent of a modern car's total grip.
+
+50
+00:02:25,305 --> 00:02:27,725
+Yet they cause most of its
+straight-line drag penalty.
+
+51
+00:02:28,325 --> 00:02:31,625
+That's why race designers hid a far
+cleaner trick beneath the chassis.
+
+52
+00:02:32,245 --> 00:02:35,485
+It pulls the other 60 percent of
+downforce for nearly half the drag.
+
+53
+00:02:36,045 --> 00:02:37,405
+Except there's a brutal catch.
+
+54
+00:02:38,145 --> 00:02:41,785
+Turning the floor into a giant suction cup
+once flung drivers straight into concrete
+
+55
+00:02:41,805 --> 00:02:43,265
+barriers in a split second.
+
+56
+00:02:45,064 --> 00:02:48,824
+Flip a modern race chassis upside down in
+the garage and you won't find a flat sheet
+
+57
+00:02:48,844 --> 00:02:49,564
+of carbon.
+
+58
+00:02:49,584 --> 00:02:53,804
+Instead, you'll see two deep hourglass
+channels carved lengthwise into the floor.
+
+59
+00:02:54,204 --> 00:02:55,424
+Engineers call them Venturi tunnels.
+
+60
+00:02:55,864 --> 00:02:57,924
+Think of pressing your thumb
+partway over a garden hose.
+
+61
+00:02:58,304 --> 00:03:01,284
+The exact same volume of water has
+to squeeze through a tighter throat,
+
+62
+00:03:01,604 --> 00:03:02,604
+so its speed jumps sharply.
+
+63
+00:03:03,104 --> 00:03:07,604
+Under a race car, tall carbon inlet fences
+scoop incoming air and cram it into a
+
+64
+00:03:07,624 --> 00:03:09,664
+razor-thin gap millimeters
+above the asphalt.
+
+65
+00:03:11,564 --> 00:03:15,324
+Inside that narrow throat, air accelerates
+far faster than the car itself moves.
+
+66
+00:03:15,344 --> 00:03:17,544
+Faster air carries higher kinetic energy,
+
+67
+00:03:17,944 --> 00:03:20,844
+so by Bernoulli's principle
+its static pressure plunges.
+
+68
+00:03:21,424 --> 00:03:24,884
+Suddenly, normal atmospheric pressure
+above the bodywork outweighs the fast
+
+69
+00:03:24,904 --> 00:03:26,404
+low-pressure stream racing underneath.
+
+70
+00:03:26,864 --> 00:03:29,004
+The entire chassis becomes
+a rolling vacuum cleaner.
+
+71
+00:03:29,886 --> 00:03:33,706
+Behind that narrow throat, the rear floor
+sweeps steeply upward into a multi-channel
+
+72
+00:03:33,726 --> 00:03:35,366
+diffuser paired with a lower beam wing.
+
+73
+00:03:35,746 --> 00:03:38,526
+That smooth ramp slows the
+rushing air back down gently.
+
+74
+00:03:38,846 --> 00:03:42,266
+It recovers pressure and rejoins ambient
+air without detaching into messy drag.
+
+75
+00:03:42,786 --> 00:03:45,366
+Because the diffuser creates suction
+right underneath the rear axle,
+
+76
+00:03:45,626 --> 00:03:48,326
+engineers gain massive balance
+without huge blocky wings.
+
+77
+00:03:48,726 --> 00:03:52,746
+Back in 1978, Lotus founder Colin Chapman
+saw that a low-pressure floor fails if
+
+78
+00:03:52,766 --> 00:03:54,006
+outside air leaks in sideways.
+
+79
+00:03:54,586 --> 00:03:58,366
+His Lotus 79 ran spring-loaded sliding
+skirts tipped with ceramic rubbing blocks.
+
+80
+00:03:58,386 --> 00:04:01,686
+They scraped the asphalt nonstop
+and sealed both sides tight,
+
+81
+00:04:01,926 --> 00:04:03,146
+dominating the championship overnight.
+
+82
+00:04:04,826 --> 00:04:06,386
+Then real racetracks bit back hard.
+
+83
+00:04:06,846 --> 00:04:10,106
+If a raised curb jammed or cracked
+one sliding skirt mid-corner,
+
+84
+00:04:10,126 --> 00:04:12,106
+ambient air flooded the
+vacuum cavity in milliseconds.
+
+85
+00:04:12,946 --> 00:04:14,626
+Half the car's grip vanished mid-turn.
+
+86
+00:04:14,646 --> 00:04:17,386
+Drivers hurtled straight into barriers
+before human reflexes could even
+
+87
+00:04:17,406 --> 00:04:18,306
+counter-steer.
+
+88
+00:04:18,326 --> 00:04:19,886
+Regulators outlawed
+sliding skirts for 1983.
+
+89
+00:04:20,746 --> 00:04:24,426
+So when Formula One brought Venturi
+tunnels back in 2022 without physical skirts,
+
+90
+00:04:24,886 --> 00:04:27,086
+how did engineers seal a
+moving gap above bumpy tarmac?
+
+91
+00:04:27,106 --> 00:04:31,026
+Worse, why did their own cars start
+violently hammering drivers at 300 kilometers
+
+92
+00:04:31,046 --> 00:04:32,046
+per hour?
+
+93
+00:04:33,142 --> 00:04:37,042
+When rulebooks ban rubber skirts,
+aerodynamicists build skirts out of swirling air.
+
+94
+00:04:37,382 --> 00:04:40,602
+Look closely at the curled carbon
+edge wings along a modern floor rim.
+
+95
+00:04:40,842 --> 00:04:44,262
+They peel incoming air into tight
+horizontal tornadoes called edge vortices.
+
+96
+00:04:44,622 --> 00:04:47,582
+Those tornadoes spin furiously
+along both edges of the underfloor.
+
+97
+00:04:47,882 --> 00:04:51,402
+They act like invisible air curtains,
+blocking high-pressure outside air from
+
+98
+00:04:51,422 --> 00:04:54,322
+sneaking underneath while flexing
+harmlessly over bumpy curbs.
+
+99
+00:04:55,822 --> 00:04:59,722
+Meanwhile, sculpted front-wing endplates
+spin outwash vortices that kick dirty
+
+100
+00:04:59,742 --> 00:05:02,602
+turbulent wake from the chunky
+spinning front tires outward.
+
+101
+00:05:03,002 --> 00:05:05,902
+You end up feeding clean, dense air
+straight into the Venturi inlets.
+
+102
+00:05:06,382 --> 00:05:09,842
+Wind tunnels test those exact floor edges
+down to a tenth of a millimeter on rolling
+
+103
+00:05:09,862 --> 00:05:10,862
+steel belts.
+
+104
+00:05:11,273 --> 00:05:13,233
+Sounds airtight on a
+simulator screen, right?
+
+105
+00:05:13,553 --> 00:05:18,173
+Then teams hit real straights at 300
+kilometers per hour in 2022 and slammed into a
+
+106
+00:05:18,193 --> 00:05:19,713
+violent trap called porpoising.
+
+107
+00:05:20,013 --> 00:05:24,213
+As speed climbs, fierce Venturi suction
+drags the floor down from 15 millimeters of
+
+108
+00:05:24,233 --> 00:05:26,413
+clearance to barely 4
+millimeters above the asphalt.
+
+109
+00:05:26,933 --> 00:05:30,213
+At 4 millimeters, the sticky boundary
+layer chokes the narrow throat completely
+
+110
+00:05:30,233 --> 00:05:30,953
+shut.
+
+111
+00:05:30,973 --> 00:05:33,073
+Airflow stalls and suction
+collapses in a heartbeat.
+
+112
+00:05:33,093 --> 00:05:36,393
+Rock-hard suspension springs
+snap the chassis right back up.
+
+113
+00:05:36,753 --> 00:05:39,693
+Fresh air rushes underneath, and the
+tunnels slam the car straight down again.
+
+114
+00:05:40,893 --> 00:05:44,813
+Down Baku's two-kilometer main straight,
+titanium skid blocks showered bright
+
+115
+00:05:44,833 --> 00:05:45,593
+sparks.
+
+116
+00:05:45,613 --> 00:05:49,313
+Cars hammered drivers six to eight times
+every second with vertical shocks hitting
+
+117
+00:05:49,333 --> 00:05:50,333
+six times gravity.
+
+118
+00:05:50,813 --> 00:05:54,353
+Regulators added a chassis accelerometer
+limit and raised floor edges by 15
+
+119
+00:05:54,373 --> 00:05:55,513
+millimeters for 2023.
+
+120
+00:05:55,973 --> 00:05:59,253
+They also police a strict 1-millimeter
+wear cap on the 10-millimeter central plank.
+
+121
+00:05:59,733 --> 00:06:01,473
+Even today, teams walk a razor's edge.
+
+122
+00:06:01,893 --> 00:06:05,233
+One millimeter too high loses lap
+time; one millimeter too low triggers a
+
+123
+00:06:05,253 --> 00:06:06,253
+bone-rattling stall.
+
+124
+00:06:07,616 --> 00:06:10,376
+So let's put that famous tunnel
+claim through a real systems audit.
+
+125
+00:06:10,796 --> 00:06:14,936
+Could you actually roll a Formula One car
+upside down onto a concrete ceiling at 160
+
+126
+00:06:14,956 --> 00:06:16,516
+kilometers per hour?
+
+127
+00:06:16,536 --> 00:06:21,656
+On paper, 820 kilograms of aerodynamic
+downforce beats 798 kilograms of weight by
+
+128
+00:06:21,676 --> 00:06:22,836
+22 kilograms.
+
+129
+00:06:22,856 --> 00:06:26,576
+Problem is, 22 kilograms of upward tire
+force isn't nearly enough friction.
+
+130
+00:06:26,956 --> 00:06:29,976
+The rear wheels couldn't overcome
+aerodynamic drag or keep the nose steering
+
+131
+00:06:29,996 --> 00:06:30,716
+straight.
+
+132
+00:06:30,736 --> 00:06:32,476
+To hold steady speed on a ceiling safely,
+
+133
+00:06:33,036 --> 00:06:34,576
+you'd need closer to
+220 kilometers per hour.
+
+134
+00:06:34,596 --> 00:06:38,676
+At that speed, suction climbs
+to roughly 1,550 kilograms.
+
+135
+00:06:38,696 --> 00:06:42,636
+Subtract the car's weight, and you're
+left with 752 kilograms of real tire grip
+
+136
+00:06:42,656 --> 00:06:43,916
+pressed firmly into the concrete.
+
+137
+00:06:45,975 --> 00:06:49,215
+Even at 220, four sneaky engineering
+headaches try to ruin the stunt.
+
+138
+00:06:49,635 --> 00:06:51,755
+First, you can't teleport onto a roof.
+
+139
+00:06:52,075 --> 00:06:56,475
+You need a silky helical banked tunnel
+stretching over 150 meters to roll 180
+
+140
+00:06:56,495 --> 00:06:58,775
+degrees without scraping
+the carbon front wing.
+
+141
+00:06:59,115 --> 00:07:01,955
+Second, inverted gravity pulls
+liquids away from engine pickups.
+
+142
+00:07:02,435 --> 00:07:06,075
+Modern race power units already run
+multi-stage dry-sump scavenge pumps and
+
+143
+00:07:06,095 --> 00:07:08,695
+pressurized Kevlar fuel bladders
+built for five-G corners.
+
+144
+00:07:09,215 --> 00:07:13,235
+Even so, coolant header tanks and
+hydraulic reservoirs would need sealed baffles so
+
+145
+00:07:13,255 --> 00:07:15,015
+trapped air pockets
+don't starve the engine.
+
+146
+00:07:15,035 --> 00:07:18,635
+Gearbox scavenge lines would face that
+exact same upside-down starvation.
+
+147
+00:07:19,215 --> 00:07:22,955
+Third, one uneven concrete ceiling seam
+could break the vortex seal and trip an
+
+148
+00:07:22,975 --> 00:07:23,975
+instant floor stall.
+
+149
+00:07:24,395 --> 00:07:25,895
+And fourth is the cruelest limit of all.
+
+150
+00:07:26,435 --> 00:07:28,055
+Lift your foot off the
+throttle for two seconds,
+
+151
+00:07:28,575 --> 00:07:32,835
+dip below 160 kilometers per hour, and
+nearly a ton of carbon fiber drops straight
+
+152
+00:07:32,855 --> 00:07:33,855
+onto the asphalt.
+
+153
+00:07:35,038 --> 00:07:38,858
+That brutal speed cliff is why no team
+ever risked a multi-million-dollar Formula
+
+154
+00:07:38,878 --> 00:07:40,598
+One chassis inside a highway tunnel.
+
+155
+00:07:40,858 --> 00:07:44,978
+Yet in 2025, an electric British track
+machine called the McMurtry Speirling proved
+
+156
+00:07:44,998 --> 00:07:46,378
+inverted driving for real.
+
+157
+00:07:47,038 --> 00:07:50,438
+Instead of waiting for forward airspeed,
+twin high-speed electric fans inside its
+
+158
+00:07:50,458 --> 00:07:52,758
+chassis pump air straight out
+from under skirted tunnels.
+
+159
+00:07:53,278 --> 00:07:57,078
+They pull 2,000 kilograms of vacuum
+suction even at zero kilometers per hour.
+
+160
+00:07:57,398 --> 00:08:00,498
+It rolled onto a rotating steel
+rig, flipped completely upside down,
+
+161
+00:08:00,518 --> 00:08:03,678
+and crept smoothly across an
+inverted ceiling at walking pace.
+
+162
+00:08:05,844 --> 00:08:08,924
+You don't need a racetrack or a stunt
+tunnel to benefit from this fluid physics
+
+163
+00:08:08,944 --> 00:08:09,604
+either.
+
+164
+00:08:09,624 --> 00:08:14,403
+Modern long-range electric sedans now copy
+smooth sealed underbodies and tidy rear
+
+165
+00:08:14,423 --> 00:08:15,284
+diffusers.
+
+166
+00:08:15,304 --> 00:08:18,343
+Those shapes shrink the low-pressure
+wake behind the trunk and squeeze extra
+
+167
+00:08:18,363 --> 00:08:19,643
+kilometers from every charge.
+
+168
+00:08:20,224 --> 00:08:24,203
+Even shrouded wind turbines borrow curved
+Venturi ducts to accelerate light breeze
+
+169
+00:08:24,223 --> 00:08:26,243
+across their spinning blades
+and harvest more power.
+
+170
+00:08:26,704 --> 00:08:30,384
+Still, rushing air isn't the only extreme
+force engineers harness inside tight
+
+171
+00:08:30,404 --> 00:08:31,043
+margins.
+
+172
+00:08:31,063 --> 00:08:35,944
+What happens when the United States Navy
+has to sling a 30-ton fighter jet from zero
+
+173
+00:08:35,964 --> 00:08:39,544
+to 260 kilometers per hour in
+just 90 meters of steel deck?
+
+174
+00:08:39,904 --> 00:08:42,544
+That electromagnetic catapult problem
+is waiting right on your screen.

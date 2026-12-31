@@ -355,7 +355,8 @@ def lint_episode_script_spec(
     ep_num_m = re.search(r"(\d+)", ep_id_norm)
     ep_num_spec_all = int(ep_num_m.group(1)) if ep_num_m else 0
     pv_lower = str(spec.get("pipelineVersion") or "").lower()
-    is_v124 = use_v12 and (ep_num_spec_all >= 23 or pv_lower == "v12.4")
+    is_v124 = use_v12 and (ep_num_spec_all >= 23 or pv_lower in {"v12.4", "v12.5", "v12.6"})
+    is_v126 = use_v12 and (ep_num_spec_all >= 36 or pv_lower == "v12.6")
     enforce_craft = is_v124 if strict_craft is None else bool(strict_craft)
 
     chapters = spec.get("chapters") or []
@@ -410,7 +411,12 @@ def lint_episode_script_spec(
         txt = str(sh.get("text") or "")
         clean = strip_control_tags(txt)
         wc = count_spoken_words(txt)
-        if wc < 110 or wc > 195:
+        if is_v126:
+            if wc < 75 or wc > 125:
+                errors.append(f"{sid}: {wc} spoken words outside v12.6 30–38s Short gate (allowed 75–125, target 90–115 @ 176 WPM)")
+            elif wc < 90 or wc > 115:
+                warnings.append(f"{sid}: {wc} spoken words outside ideal 90–115w v12.6 Short sweet spot")
+        elif wc < 110 or wc > 195:
             errors.append(f"{sid}: {wc} spoken words out of 50–68s standalone sweet spot (target 135–160, allowed 110–195)")
         elif is_v124 and (wc < 130 or wc > 165):
             errors.append(f"{sid}: {wc} spoken words outside v12.4 Short gate (allowed 130–165, target 135–160 @ 176 WPM)")

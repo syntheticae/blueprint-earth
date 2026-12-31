@@ -870,72 +870,88 @@ def synthesize_segment(
     if (strict_single_voice or prefer_gemini) and keys:
         if not strict_single_voice:
             modes_to_try = [state["vertex_mode"]] if state.get("vertex_mode") is not None else [False, True]
-        start_idx = int(state.get("rr_index", 0)) % len(keys)
-        ordered_indices = [(start_idx + offset) % len(keys) for offset in range(len(keys))]
-        for model in models_to_try:
-            is_primary = model == primary_model
-            for idx in ordered_indices:
-                api_key = keys[idx]
-                key_id = f"acct_{idx + 1}"
-                model_key = f"{key_id}:{model}"
-                if (is_primary and state.get("exhausted", {}).get(key_id)) or state.get("exhaustedModels", {}).get(model_key):
-                    continue
-                for vmode in modes_to_try:
-                    try:
-                        audio_bytes, mime = _synthesize_gemini_tts_once(
-                            api_key=api_key,
-                            text=clean_text,
-                            voice=voice,
-                            style=style,
-                            model=model,
-                            vertex_mode=bool(vmode),
-                        )
-                        tmp_raw = dst_wav.with_suffix(".gemini.wav")
-                        _write_raw_audio_to_temp_wav(audio_bytes, mime, tmp_raw)
-                        _ffmpeg_convert_wav(tmp_raw, dst_wav, archival_filter=archival_filter)
-                        tmp_raw.unlink(missing_ok=True)
-                        dur = _probe_wav_duration(dst_wav)
-
-                        def _record_success(st: dict[str, Any]) -> None:
-                            st["vertex_mode"] = bool(vmode)
-                            st["rr_index"] = (idx + 1) % len(keys)
-                            if is_primary:
-                                st.setdefault("calls", {})[key_id] = int(st.get("calls", {}).get(key_id, 0)) + 1
-                            else:
-                                st.setdefault("fallbackCalls", {})[key_id] = int(st.get("fallbackCalls", {}).get(key_id, 0)) + 1
-
-                        state = _update_quota_state(_record_success)
-                        words, align_engine, max_silence = align_words_acoustic(dst_wav, clean_text, dur)
-                        out_meta: dict[str, Any] = {
-                            "engine": f"gemini:{model}:{'vertex' if vmode else 'aistudio'}",
-                            "voice": voice,
-                            "account": key_id,
-                            "durationSec": round(dur, 3),
-                            "alignmentEngine": align_engine,
-                            "maxInternalSilenceSec": max_silence,
-                            "words": words,
-                        }
-                        if beat_markers:
-                            out_meta["beats"] = build_beats_from_words(
-                                words=words,
-                                markers=beat_markers,
-                                total_frames=int(round(dur * FPS)),
+        transient_backoffs = (0, 4, 8, 14, 22, 30)
+        for attempt_idx, backoff_sec in enumerate(transient_backoffs):
+            if backoff_sec > 0:
+                import time as _time
+                print(
+                    f"[gemini_tts_pool] Transient 5xx spike on {primary_model}; "
+                    f"retrying round {attempt_idx + 1}/{len(transient_backoffs)} in {backoff_sec}s...",
+                    flush=True,
+                )
+                _time.sleep(backoff_sec)
+            saw_transient_5xx = False
+            start_idx = int(state.get("rr_index", 0)) % len(keys)
+            ordered_indices = [(start_idx + offset) % len(keys) for offset in range(len(keys))]
+            for model in models_to_try:
+                is_primary = model == primary_model
+                for idx in ordered_indices:
+                    api_key = keys[idx]
+                    key_id = f"acct_{idx + 1}"
+                    model_key = f"{key_id}:{model}"
+                    if (is_primary and state.get("exhausted", {}).get(key_id)) or state.get("exhaustedModels", {}).get(model_key):
+                        continue
+                    for vmode in modes_to_try:
+                        try:
+                            audio_bytes, mime = _synthesize_gemini_tts_once(
+                                api_key=api_key,
+                                text=clean_text,
+                                voice=voice,
+                                style=style,
+                                model=model,
+                                vertex_mode=bool(vmode),
                             )
-                        return out_meta
-                    except Exception as exc:
-                        err_str = str(exc)
-                        last_errors.append(f"{key_id}/{model}/v={vmode}: {err_str[:160]}")
-                        low = err_str.lower()
-                        if "429" in low or "resource_exhausted" in low or "quota" in low:
-                            def _record_exhausted(st: dict[str, Any]) -> None:
-                                if is_primary:
-                                    st.setdefault("exhausted", {})[key_id] = True
-                                st.setdefault("exhaustedModels", {})[model_key] = True
+                            tmp_raw = dst_wav.with_suffix(".gemini.wav")
+                            _write_raw_audio_to_temp_wav(audio_bytes, mime, tmp_raw)
+                            _ffmpeg_convert_wav(tmp_raw, dst_wav, archival_filter=archival_filter)
+                            tmp_raw.unlink(missing_ok=True)
+                            dur = _probe_wav_duration(dst_wav)
 
-                            state = _update_quota_state(_record_exhausted)
-                            break
-                        if "api key not valid" in low or "invalid_argument" in low or "permission_denied" in low:
-                            continue
+                            def _record_success(st: dict[str, Any]) -> None:
+                                st["vertex_mode"] = bool(vmode)
+                                st["rr_index"] = (idx + 1) % len(keys)
+                                if is_primary:
+                                    st.setdefault("calls", {})[key_id] = int(st.get("calls", {}).get(key_id, 0)) + 1
+                                else:
+                                    st.setdefault("fallbackCalls", {})[key_id] = int(st.get("fallbackCalls", {}).get(key_id, 0)) + 1
+
+                            state = _update_quota_state(_record_success)
+                            words, align_engine, max_silence = align_words_acoustic(dst_wav, clean_text, dur)
+                            out_meta: dict[str, Any] = {
+                                "engine": f"gemini:{model}:{'vertex' if vmode else 'aistudio'}",
+                                "voice": voice,
+                                "account": key_id,
+                                "durationSec": round(dur, 3),
+                                "alignmentEngine": align_engine,
+                                "maxInternalSilenceSec": max_silence,
+                                "words": words,
+                            }
+                            if beat_markers:
+                                out_meta["beats"] = build_beats_from_words(
+                                    words=words,
+                                    markers=beat_markers,
+                                    total_frames=int(round(dur * FPS)),
+                                )
+                            return out_meta
+                        except Exception as exc:
+                            err_str = str(exc)
+                            last_errors.append(f"{key_id}/{model}/v={vmode}: {err_str[:160]}")
+                            low = err_str.lower()
+                            if "429" in low or "resource_exhausted" in low or "quota" in low:
+                                def _record_exhausted(st: dict[str, Any]) -> None:
+                                    if is_primary:
+                                        st.setdefault("exhausted", {})[key_id] = True
+                                    st.setdefault("exhaustedModels", {})[model_key] = True
+
+                                state = _update_quota_state(_record_exhausted)
+                                break
+                            if any(tok in low for tok in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded", "timed out")):
+                                saw_transient_5xx = True
+                                break
+                            if "api key not valid" in low or "invalid_argument" in low or "permission_denied" in low:
+                                continue
+            if not saw_transient_5xx:
+                break
 
     if strict_single_voice:
         raise DailyQuotaExhaustedError(

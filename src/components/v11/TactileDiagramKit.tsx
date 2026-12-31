@@ -1110,7 +1110,7 @@ export type BlueprintCompareBeatProps = {
   headline: string;
   drawingNumber?: string;
   accent?: string;
-  tone?: "lit-drafting" | "cyanotype" | "deep-lab";
+  tone?: "lit-drafting" | "cyanotype" | "deep-lab" | "obsidian-lab";
   children: React.ReactNode;
   vertical?: boolean;
   /** v12: opt out of subtle documentary camera drift on the inner compare stage (default false). */
@@ -1741,7 +1741,7 @@ export type BlueprintVersusBeatProps = {
   eyebrow: string;
   headline: string;
   drawingNumber?: string;
-  tone?: "lit-drafting" | "cyanotype" | "deep-lab";
+  tone?: "lit-drafting" | "cyanotype" | "deep-lab" | "obsidian-lab";
   leftCard: BlueprintVersusCardSpec;
   rightCard: BlueprintVersusCardSpec;
   /** Path relative to public/ for center 2.5D hardware specimen cutout (breathing float animation) */
