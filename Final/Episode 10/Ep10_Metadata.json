@@ -1,0 +1,27 @@
+{
+  "episodeCode": "EP10",
+  "pipelineVersion": "v7.4",
+  "openingArchetype": "MacroPortalZoom",
+  "primaryTitle": "Why Solar Won't Work on the Moon \u2014 Surviving the 14-Day Lunar Night",
+  "abTitles": [
+    "Why Solar Fails on the Moon: The 95-Ton Battery Wall & NASA's 40kW Lunar Reactor",
+    "354 Hours at -180\u00b0C: Why Moon Bases Need Nuclear Fission & 16m Vacuum Radiators"
+  ],
+  "durationSec": 633.98,
+  "youtubeDescription": "The Moon has zero clouds, zero rain, and 1,361 W/m\u00b2 of unfiltered sunlight\u201436% stronger than noon on Earth. So why do solar-powered robotic landers keep freezing to death within two weeks, and why are space agencies building nuclear fission reactors for permanent Moon bases?\n\nIn this Blueprint Earth v7.4 aerospace engineering breakdown, we animate the exact orbital, cryogenic, electrostatic, and nuclear thermal physics governing lunar power: why the Moon's 29.53-Earth-day rotation locks habitats into 354 uninterrupted hours of -180\u00b0C to -230\u00b0C lunar night, why storing 14,160 kWh for a modest 40 kW four-astronaut base demands ~95 metric tons of 150 Wh/kg space lithium-ion batteries at $1M+/kg launch costs, how 20-micron volcanic-glass regolith accelerated to 1,000 m/s by lander plumes\u2014and levitated by UV photoionization\u2014sandblasts and coats solar arrays, why Shackleton Crater's 86%-lit south-pole rim and 16-meter vertical tracking towers still suffer 100-to-160-hour winter eclipses, how NASA's 2018 KRUSTY Kilopower and 40 kWe Fission Surface Power architecture use passive 800\u00b0C sodium heat pipes and free-piston Stirling engines for 10-year baseload power, and why cooling a nuclear reactor in vacuum requires unfolding 16-meter, 134 m\u00b2 double-sided Stefan-Boltzmann T^4 infrared radiator sails ten times taller than the core.\n\nCHAPTERS:\n00:00 The 354-Hour Darkness Trap\n01:40 The 95-Ton Battery Wall\n03:17 Razor-Sharp Electrostatic Moon Dust\n05:03 Peaks of Eternal Light at Shackleton Crater\n06:54 The 40-Kilowatt Lunar Nuclear Reactor\n08:49 Radiating Heat Into Vacuum & The Lunar Grid\n\n#BlueprintEarth #LunarPower #SpaceEngineering #NASAFission #Artemis #ExtremeEngineering",
+  "youtubeTags": [
+    "why solar wont work on the moon",
+    "14 day lunar night physics",
+    "NASA fission surface power 40 kW",
+    "Kilopower KRUSTY Stirling lunar reactor",
+    "Shackleton crater peaks of eternal light",
+    "lunar regolith electrostatic dust solar panels",
+    "vacuum thermal radiator Stefan Boltzmann space",
+    "95 ton moon battery wall",
+    "Blueprint Earth",
+    "aerospace engineering documentary"
+  ],
+  "facebookLongCaption": "Zero clouds and 36% stronger sunlight than Earth\u2014yet solar power alone fails on the Moon. Inside the 354-hour -180\u00b0C lunar night, the 95-ton battery launch wall, razor-sharp levitating Moon dust, Shackleton Crater's 86%-lit rim, and NASA's 40kW sodium heat-pipe nuclear reactor with 134 m\u00b2 vacuum radiator wings on Blueprint Earth! #BlueprintEarth #SpaceEngineering #LunarBase #NASA #ExtremeEngineering",
+  "facebookReelsCaption1": "354 HOURS AT -180\u00b0C\u2014WHY SOLAR DIES ON THE MOON. Running a tiny 40kW four-astronaut lunar base through one two-week night takes 95 metric tons of space batteries\u2014heavier than a loaded airliner! See the real physics of lunar nights and levitating glass dust on Blueprint Earth. #BlueprintEarth #MoonBase #SpaceEngineering",
+  "facebookReelsCaption2": "NASA'S 40KW LUNAR NUCLEAR REACTOR\u2014AND ITS 16-METER RADIATOR PARADOX. Even Shackleton Crater's sunlit rim hits 160-hour winter eclipses. See how passive 800\u00b0C sodium heat pipes, Stirling engines, and 134 m\u00b2 infrared radiator sails power the Moon nonstop on Blueprint Earth. #BlueprintEarth #NASA #NuclearPower"
+}

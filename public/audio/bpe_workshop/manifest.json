@@ -1,0 +1,120 @@
+{
+  "version": "v12",
+  "sourceMode": "cc0-curated",
+  "totalBytes": 9307140,
+  "maxBytes": 12582912,
+  "rotationCycles": [
+    [
+      "bgm_bpe_drive.mp3",
+      "bgm_bpe_anchor.mp3"
+    ],
+    [
+      "bgm_bpe_anchor.mp3",
+      "bgm_bpe_resolve.mp3"
+    ],
+    [
+      "bgm_bpe_resolve.mp3",
+      "bgm_bpe_drive.mp3"
+    ]
+  ],
+  "bannedTracks": [
+    {
+      "file": "bgm_blueprint_focus.mp3",
+      "title": "Chronos",
+      "artist": "Alexander Nakarada (FreePD CC0)",
+      "reason": "Permanently banned (v12 / EP19): 90s Eurodance synth rave clashes with engineering documentary tone."
+    },
+    {
+      "file": "bgm_tension_probe_b.mp3",
+      "title": "Hidden Truth",
+      "artist": "Rafael Krux (FreePD CC0)",
+      "reason": "Permanently banned (v12 / EP19): melodramatic true-crime thriller underscore clashes with BPE tone."
+    },
+    {
+      "file": "bgm_curious_workshop.mp3",
+      "title": "Limit 70",
+      "artist": "Kevin MacLeod (FreePD CC0)",
+      "reason": "Permanently banned (v12 / EP19): arcade chiptune bleeps clash with BPE documentary identity."
+    },
+    {
+      "file": "bgm_blueprint_focus_b.mp3",
+      "title": "Screen Saver",
+      "artist": "Kevin MacLeod (FreePD CC0)",
+      "reason": "Permanently banned (v12 / EP19): generic elevator Muzak drains narrative momentum."
+    },
+    {
+      "file": "bgm_discovery_lift.mp3",
+      "title": "Meditating Beat",
+      "artist": "Kevin MacLeod (FreePD CC0)",
+      "reason": "Permanently banned (v12 / EP19): spa/yoga ambient mismatches engineering payoffs."
+    },
+    {
+      "file": "bgm_curious_workshop_b.mp3",
+      "title": "From Page to Practice",
+      "artist": "Bryan Teoh (FreePD CC0)",
+      "reason": "Permanently banned (v12): thin acoustic filler retired during user curation."
+    },
+    {
+      "file": "bgm_discovery_lift_b.mp3",
+      "title": "Horizon Flare",
+      "artist": "Alexander Nakarada (FreePD CC0)",
+      "reason": "Permanently banned (v12): dramatic swells retired during user curation."
+    }
+  ],
+  "tracks": [
+    {
+      "id": "bpe_anchor",
+      "file": "bgm_bpe_anchor.mp3",
+      "mood": "anchor",
+      "variant": "a",
+      "rank": 1,
+      "title": "Planeteer Reaction",
+      "artist": "Bryan Teoh (FreePD CC0)",
+      "bpm": 116,
+      "loopStartSec": 6.0,
+      "durationSec": 239.5,
+      "integratedLufs": -16.4,
+      "lraLu": 3.4,
+      "bytes": 3833132,
+      "license": "CC0 1.0 Universal (Public Domain Dedication \u2014 https://creativecommons.org/publicdomain/zero/1.0/)",
+      "sourceUrlOrGenerator": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Planeteer%20Reaction.mp3",
+      "sha256": "6f1f025b39155ecb1de4ed415cf2cdffe489259ff36cb018f2c2e9af261a470b"
+    },
+    {
+      "id": "bpe_drive",
+      "file": "bgm_bpe_drive.mp3",
+      "mood": "drive",
+      "variant": "a",
+      "rank": 2,
+      "title": "Driving Concern",
+      "artist": "Kevin MacLeod (FreePD CC0)",
+      "bpm": 116,
+      "loopStartSec": 6.0,
+      "durationSec": 186.5,
+      "integratedLufs": -16.4,
+      "lraLu": 3.3,
+      "bytes": 2984876,
+      "license": "CC0 1.0 Universal (Public Domain Dedication \u2014 https://creativecommons.org/publicdomain/zero/1.0/)",
+      "sourceUrlOrGenerator": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Driving%20Concern.mp3",
+      "sha256": "c236de20d6f0e87f8992991b8f90327f4f22425f05ec372acdf42b09ab7533e4"
+    },
+    {
+      "id": "bpe_resolve",
+      "file": "bgm_bpe_resolve.mp3",
+      "mood": "resolve",
+      "variant": "a",
+      "rank": 3,
+      "title": "Arpent",
+      "artist": "Kevin MacLeod (FreePD CC0)",
+      "bpm": 120,
+      "loopStartSec": 4.0,
+      "durationSec": 155.5,
+      "integratedLufs": -16.4,
+      "lraLu": 3.8,
+      "bytes": 2489132,
+      "license": "CC0 1.0 Universal (Public Domain Dedication \u2014 https://creativecommons.org/publicdomain/zero/1.0/)",
+      "sourceUrlOrGenerator": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Arpent.mp3",
+      "sha256": "d4ce8058a47f1b07ffe2a77f005fa2b7d4d9abc30748731903f06069c7e6db40"
+    }
+  ]
+}

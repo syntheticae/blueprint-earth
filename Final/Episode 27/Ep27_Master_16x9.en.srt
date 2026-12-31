@@ -1,0 +1,840 @@
+1
+00:00:00,650 --> 00:00:05,590
+You toss trash out every week, yet why
+does 2 millimeters of plastic actually stop
+
+2
+00:00:05,610 --> 00:00:07,950
+30 stories of waste before
+it poisons your tap?
+
+3
+00:00:09,390 --> 00:00:13,430
+Most people picture a city landfill as a
+crude dirt pit stuffed with bags until the
+
+4
+00:00:13,450 --> 00:00:14,450
+smell gets too bad.
+
+5
+00:00:14,590 --> 00:00:16,690
+Decades ago, that's
+mostly what towns built.
+
+6
+00:00:17,050 --> 00:00:20,490
+Crews dumped raw garbage straight into
+abandoned gravel pits and low coastal
+
+7
+00:00:20,510 --> 00:00:21,370
+marshes.
+
+8
+00:00:21,390 --> 00:00:23,870
+Rain seeped right through
+rusted paint cans, motor oil,
+
+9
+00:00:24,110 --> 00:00:28,210
+and rotting food, carrying dark chemical
+plumes directly down into neighborhood
+
+10
+00:00:28,230 --> 00:00:29,230
+drinking wells.
+
+11
+00:00:29,410 --> 00:00:31,730
+Walk onto a modern sanitary
+landfill today, though,
+
+12
+00:00:31,850 --> 00:00:32,970
+and you aren't looking at a dump.
+
+13
+00:00:33,350 --> 00:00:37,410
+You're standing on top of a massive
+buried containment vessel engineered under
+
+14
+00:00:37,430 --> 00:00:38,510
+strict federal law.
+
+15
+00:00:39,110 --> 00:00:42,010
+Before a single garbage truck ever
+backs up to the tipping floor,
+
+16
+00:00:42,210 --> 00:00:46,290
+civil crews excavate a sculpted earthen
+amphitheater wide enough to swallow forty
+
+17
+00:00:46,310 --> 00:00:47,310
+football fields.
+
+18
+00:00:47,750 --> 00:00:50,190
+Then they armor the entire floor
+with something startlingly thin.
+
+19
+00:00:51,730 --> 00:00:56,330
+A continuous sheet of black high-density
+polyethylene just 2 millimeters thick sits
+
+20
+00:00:56,350 --> 00:00:59,250
+underneath a 100 meter
+mountain of jagged steel,
+
+21
+00:00:59,510 --> 00:01:01,590
+crushed glass, and
+rain-soaked organic waste.
+
+22
+00:01:02,070 --> 00:01:03,290
+Hold that thickness between your fingers.
+
+23
+00:01:03,630 --> 00:01:05,610
+It's barely thicker than
+two stacked credit cards,
+
+24
+00:01:05,630 --> 00:01:10,130
+yet it has to stay watertight for
+generations under crushing overburden loads that
+
+25
+00:01:10,150 --> 00:01:11,150
+would flatten a pickup truck.
+
+26
+00:01:11,370 --> 00:01:14,790
+On paper, it sounds like an impossible
+bet against gravity and sharp stones.
+
+27
+00:01:14,810 --> 00:01:18,330
+So how does civil engineering turn a thin
+black plastic sheet into an underground
+
+28
+00:01:18,350 --> 00:01:20,430
+vault that practically refuses to leak?
+
+29
+00:01:21,787 --> 00:01:25,327
+Your first instinct might be to pour a
+thick reinforced concrete slab across the
+
+30
+00:01:25,347 --> 00:01:26,187
+bottom of the pit.
+
+31
+00:01:26,207 --> 00:01:27,607
+Engineers rejected concrete fast.
+
+32
+00:01:28,107 --> 00:01:32,387
+Under 100 meters of heavy settling
+garbage, soil underneath flexes unevenly across
+
+33
+00:01:32,407 --> 00:01:33,587
+every corner of the basin,
+
+34
+00:01:34,107 --> 00:01:36,447
+cracking rigid concrete open
+like dry sidewalk pavement.
+
+35
+00:01:36,927 --> 00:01:40,447
+Even a hairline split turns into an
+expressway for contaminated rainwater.
+
+36
+00:01:40,707 --> 00:01:41,707
+So in 1991,
+
+37
+00:01:42,207 --> 00:01:42,467
+U.S.
+
+38
+00:01:42,487 --> 00:01:44,807
+EPA Subtitle D rules locked in a smarter
+
+39
+00:01:45,487 --> 00:01:46,807
+hybrid called a composite liner.
+
+40
+00:01:46,827 --> 00:01:51,667
+First, spiked steel rollers knead and
+compact 60 centimeters of moist clay in thin
+
+41
+00:01:51,687 --> 00:01:55,387
+lifts until water crawls through it at
+just one billionth of a meter per second.
+
+42
+00:01:56,867 --> 00:02:00,307
+At that pace, a single drop takes nearly
+twenty years to cross the clay bed.
+
+43
+00:02:00,867 --> 00:02:04,387
+Then field crews unroll overlapping sheets
+of 2 millimeter textured polyethylene
+
+44
+00:02:04,407 --> 00:02:06,027
+tight across that dense clay floor.
+
+45
+00:02:06,643 --> 00:02:09,503
+Self-propelled hot-wedge welders
+crawl down every overlap.
+
+46
+00:02:09,803 --> 00:02:12,743
+Each dual-track machine fuses
+two parallel polymer seams,
+
+47
+00:02:13,063 --> 00:02:15,683
+sealing a hollow air channel
+straight down the middle of the weld.
+
+48
+00:02:15,703 --> 00:02:19,303
+Inspectors pump compressed air into that
+tunnel and watch the pressure gauge for
+
+49
+00:02:19,323 --> 00:02:20,323
+five minutes.
+
+50
+00:02:20,363 --> 00:02:21,183
+Does pressure hold?
+
+51
+00:02:21,203 --> 00:02:22,203
+The seam passes.
+
+52
+00:02:22,243 --> 00:02:25,703
+Any tiny drop gets patched immediately
+before garbage ever enters the cell.
+
+53
+00:02:26,063 --> 00:02:29,763
+Still, what if a stray pebble punches a
+5 millimeter puncture through the plastic
+
+54
+00:02:29,783 --> 00:02:30,543
+later?
+
+55
+00:02:30,563 --> 00:02:31,563
+That's the real test.
+
+56
+00:02:31,663 --> 00:02:36,043
+In 1989, geotechnical pioneers Giroud and
+Bonaparte showed why intimate contact with
+
+57
+00:02:36,063 --> 00:02:37,123
+clay changes everything.
+
+58
+00:02:38,863 --> 00:02:42,763
+That same puncture in standalone plastic
+over gravel leaks around 3,000 liters a
+
+59
+00:02:42,783 --> 00:02:43,303
+day.
+
+60
+00:02:43,323 --> 00:02:45,483
+Press that same sheet
+tightly onto compacted clay,
+
+61
+00:02:45,503 --> 00:02:47,203
+though, and lateral spreading vanishes.
+
+62
+00:02:47,223 --> 00:02:50,943
+Seepage collapses 10,000-fold
+to roughly 0.3 liters a day,
+
+63
+00:02:51,243 --> 00:02:54,623
+barely a coffee cup, and modern
+facilities even add a second witness liner
+
+64
+00:02:54,643 --> 00:02:57,443
+underneath to catch stray drops
+before they reach native soil.
+
+65
+00:02:57,883 --> 00:03:01,603
+Yet even a tight floor can't hold if
+corrosive liquid pools deep on top of it.
+
+66
+00:03:02,821 --> 00:03:05,141
+Whenever rainstorms hammer
+an open landfill cell,
+
+67
+00:03:05,361 --> 00:03:08,120
+rainwater trickles down through
+decaying food, old batteries,
+
+68
+00:03:08,481 --> 00:03:09,481
+and construction dust.
+
+69
+00:03:09,501 --> 00:03:12,481
+By the time it hits the bottom,
+clean rain has brewed into dark,
+
+70
+00:03:12,501 --> 00:03:14,761
+pungent acidic soup called leachate.
+
+71
+00:03:14,981 --> 00:03:18,641
+A single heavy downpour across fifty
+open hectares can send millions of liters
+
+72
+00:03:18,661 --> 00:03:19,841
+straight into the waste pile overnight.
+
+73
+00:03:20,541 --> 00:03:24,280
+First, engineers shield the black plastic
+from sharp nails and rebar by rolling out
+
+74
+00:03:24,300 --> 00:03:28,701
+heavy needle-punched geotextile felt,
+topped with a 30 centimeter blanket of washed
+
+75
+00:03:28,721 --> 00:03:29,761
+round river gravel.
+
+76
+00:03:31,400 --> 00:03:34,740
+Buried inside that gravel drainage blanket
+sits a herringbone network of thick
+
+77
+00:03:34,981 --> 00:03:36,361
+perforated polyethylene pipes.
+
+78
+00:03:36,721 --> 00:03:40,761
+Wait: why do civil engineers obsess over
+pumping every liter out right away instead
+
+79
+00:03:40,781 --> 00:03:43,240
+of just letting the liner hold
+liquid like a sealed bathtub?
+
+80
+00:03:43,853 --> 00:03:45,793
+Because standing liquid
+builds hydraulic head.
+
+81
+00:03:46,094 --> 00:03:49,213
+Double the depth of pooled leachate, and
+you push far more corrosive fluid through
+
+82
+00:03:49,233 --> 00:03:50,534
+any microscopic weld defect.
+
+83
+00:03:51,073 --> 00:03:55,113
+That's why federal Subtitle D law strictly
+forbids leachate depth from exceeding 30
+
+84
+00:03:55,133 --> 00:03:56,994
+centimeters anywhere
+across the liner floor.
+
+85
+00:03:57,014 --> 00:04:01,254
+Crews laser-grade the entire basin at
+a 2 percent slope so dark runoff races
+
+86
+00:04:01,274 --> 00:04:03,913
+smoothly into reinforced collection
+sumps at the lowest corner.
+
+87
+00:04:04,293 --> 00:04:05,613
+Here's a detail you'd miss from above:
+
+88
+00:04:06,214 --> 00:04:09,293
+engineers never cut a drain hole through
+the bottom plastic to let pipes exit.
+
+89
+00:04:11,154 --> 00:04:14,953
+Instead, submersible pumps drive leachate
+straight up inclined side-slope riser
+
+90
+00:04:14,974 --> 00:04:19,454
+pipes over the earthen rim into lined
+storage tanks and multi-stage reverse-osmosis
+
+91
+00:04:19,474 --> 00:04:20,434
+treatment plants.
+
+92
+00:04:20,454 --> 00:04:24,394
+Clean filtered water returns safely to
+municipal sewers while concentrated brine is
+
+93
+00:04:24,413 --> 00:04:25,293
+solidified.
+
+94
+00:04:25,313 --> 00:04:29,114
+Once the liquid is under control, a far
+hotter chemical engine wakes up inside the
+
+95
+00:04:29,134 --> 00:04:30,134
+trash mountain itself.
+
+96
+00:04:31,327 --> 00:04:34,707
+Fifty-ton steel-wheeled compactors
+rumble back and forth all day,
+
+97
+00:04:34,868 --> 00:04:37,528
+crushing loose garbage down to
+900 kilograms per cubic meter.
+
+98
+00:04:37,988 --> 00:04:41,668
+Every evening, crews spread 15 centimeters
+of daily soil over the working face to
+
+99
+00:04:41,688 --> 00:04:43,827
+block windblown litter,
+odors, and scavenging birds.
+
+100
+00:04:44,408 --> 00:04:46,827
+That crushing pressure squeezes
+trapped air out within weeks.
+
+101
+00:04:47,308 --> 00:04:49,648
+Once oxygen vanishes, you aren't
+looking at inert trash anymore.
+
+102
+00:04:50,188 --> 00:04:53,588
+Anaerobic microbes take over and transform
+the entire buried mountain into a warm
+
+103
+00:04:53,608 --> 00:04:54,608
+chemical reactor.
+
+104
+00:04:55,988 --> 00:04:58,447
+First, acid-forming bacteria
+break down paper and food scraps,
+
+105
+00:04:58,848 --> 00:05:01,088
+pulling internal liquid pH down near 5.5.
+
+106
+00:05:01,108 --> 00:05:05,048
+Next, slower methanogens colonize that
+warm acidic broth for twenty to thirty years,
+
+107
+00:05:05,348 --> 00:05:07,468
+driving core temperatures
+up to 55 degrees Celsius.
+
+108
+00:05:08,221 --> 00:05:10,961
+Out of that dark thermal
+core pours raw landfill gas:
+
+109
+00:05:11,321 --> 00:05:13,701
+roughly 50 percent methane,
+45 percent carbon dioxide,
+
+110
+00:05:14,300 --> 00:05:16,000
+and 5 percent nitrogen and trace gases.
+
+111
+00:05:16,601 --> 00:05:19,541
+That biological churn also creates
+a brutal geotechnical hazard.
+
+112
+00:05:20,041 --> 00:05:24,101
+If you stack slopes too steeply or let
+pore water and gas pressure climb inside wet
+
+113
+00:05:24,120 --> 00:05:25,880
+trash, the whole hill can shear apart.
+
+114
+00:05:26,361 --> 00:05:31,181
+In 1997, Colombia's Dona Juana landfill
+failed along a saturated internal plane and
+
+115
+00:05:31,201 --> 00:05:34,401
+sent over a million tons of garbage
+sliding straight into a river valley.
+
+116
+00:05:35,961 --> 00:05:38,541
+Smooth plastic liners actually
+make slopes far slipperier,
+
+117
+00:05:38,560 --> 00:05:40,500
+with an interface friction
+angle near 10 degrees.
+
+118
+00:05:41,201 --> 00:05:45,021
+Modern megasites from Nevada's Apex
+Regional to Singapore's offshore Semakau island
+
+119
+00:05:45,041 --> 00:05:48,661
+fix that by embossing millions of
+micro-spikes onto textured liner sheets.
+
+120
+00:05:49,081 --> 00:05:53,141
+Friction jumps above 26 degrees while
+terraced benches keep slopes gently graded at
+
+121
+00:05:53,161 --> 00:05:54,441
+three horizontal to one vertical.
+
+122
+00:05:54,961 --> 00:05:58,181
+Still, all that pressurized methane needs
+a safe escape path before it blows through
+
+123
+00:05:58,201 --> 00:05:59,201
+the hillside.
+
+124
+00:05:59,944 --> 00:06:03,204
+Untamed landfill methane creates
+two nasty headaches at once.
+
+125
+00:06:03,704 --> 00:06:07,604
+Over a century, each ton traps 28 times
+more atmospheric heat than carbon dioxide.
+
+126
+00:06:08,184 --> 00:06:11,884
+Worse still, if methane migrates sideways
+through dry soil seams into a nearby
+
+127
+00:06:11,904 --> 00:06:14,724
+basement and hits 5 to 15
+percent concentration in air,
+
+128
+00:06:15,164 --> 00:06:17,584
+a single water-heater pilot
+light can trigger an explosion.
+
+129
+00:06:18,184 --> 00:06:21,164
+So field crews roll towering bucket-auger
+drill rigs straight onto the trash
+
+130
+00:06:21,184 --> 00:06:24,764
+mountain and bore vertical extraction
+shafts 30 to 60 meters deep.
+
+131
+00:06:26,304 --> 00:06:30,084
+They lower perforated plastic well casings
+packed in coarse gravel down each shaft
+
+132
+00:06:30,104 --> 00:06:33,864
+and connect hundreds of surface wellheads
+into a spiderweb of vacuum header pipes.
+
+133
+00:06:34,570 --> 00:06:37,530
+Operating those blower pumps feels
+like walking a narrow tightrope.
+
+134
+00:06:37,650 --> 00:06:40,370
+Pull too gently, and pressurized gas
+leaks straight through cover cracks.
+
+135
+00:06:40,690 --> 00:06:44,730
+Pull too hard, though, and your vacuum
+sucks outside oxygen down into a 55 degree
+
+136
+00:06:44,750 --> 00:06:45,750
+waste pile.
+
+137
+00:06:46,690 --> 00:06:50,110
+Fresh oxygen feeds aerobic runaway
+heating above 65 degrees Celsius,
+
+138
+00:06:50,750 --> 00:06:54,270
+sparking a subterranean smoldering fire
+that can melt plastic liners and burn for
+
+139
+00:06:54,290 --> 00:06:55,030
+years.
+
+140
+00:06:55,050 --> 00:06:58,890
+Technicians carefully tune each wellhead
+valve near 5 kilopascals of gentle negative
+
+141
+00:06:58,910 --> 00:07:02,170
+vacuum while logging oxygen and
+carbon monoxide meters every week.
+
+142
+00:07:02,190 --> 00:07:06,330
+Chiller skids and carbon beds then strip
+out moisture and abrasive silicon compounds
+
+143
+00:07:06,350 --> 00:07:10,350
+called siloxanes that would otherwise turn
+into glass sand inside engine cylinders.
+
+144
+00:07:10,370 --> 00:07:13,490
+Cleaned methane drives industrial
+reciprocating engines or gas turbines.
+
+145
+00:07:14,010 --> 00:07:17,850
+One major complex like California's Puente
+Hills or Nevada's Apex Regional can feed
+
+146
+00:07:17,870 --> 00:07:22,090
+tens of megawatts onto the local grid,
+powering over 20,000 homes from yesterday's
+
+147
+00:07:22,110 --> 00:07:22,770
+trash.
+
+148
+00:07:22,790 --> 00:07:25,190
+Eventually, though, every landfill
+reaches its final permitted height,
+
+149
+00:07:25,210 --> 00:07:26,790
+and engineers have to lock the lid.
+
+150
+00:07:28,215 --> 00:07:31,836
+You might expect crews to seal the
+finished 100 meter summit with the exact same
+
+151
+00:07:31,856 --> 00:07:33,375
+rigid plastic they laid along the bottom.
+
+152
+00:07:33,695 --> 00:07:34,695
+They almost never do.
+
+153
+00:07:34,935 --> 00:07:37,335
+As buried microbes digest
+organic waste over decades,
+
+154
+00:07:37,695 --> 00:07:40,815
+the entire mountain shrinks
+vertically by 15 to 25 percent,
+
+155
+00:07:40,835 --> 00:07:42,615
+and pockets slump at uneven speeds.
+
+156
+00:07:43,236 --> 00:07:46,195
+Stiff bottom plastic can crack right
+across those localized sinkholes.
+
+157
+00:07:47,296 --> 00:07:51,255
+So closure teams unroll a 1 millimeter
+blanket of stretchy linear low-density
+
+158
+00:07:51,275 --> 00:07:53,635
+polyethylene over a
+gas-venting sand layer instead.
+
+159
+00:07:54,075 --> 00:07:57,315
+That flexible umbrella bends gracefully
+without tearing as the hill subsides,
+
+160
+00:07:57,695 --> 00:08:01,786
+shedding storm rainwater sideways through
+a geocomposite drainage net before fresh
+
+161
+00:08:01,805 --> 00:08:02,955
+water can brew new leachate.
+
+162
+00:08:03,498 --> 00:08:07,339
+Above that waterproof umbrella goes 60
+centimeters of protective topsoil seeded
+
+163
+00:08:07,358 --> 00:08:09,418
+strictly with native shallow-root grasses.
+
+164
+00:08:09,698 --> 00:08:13,558
+Park engineers ban deep-taproot oak and
+willow trees from the crown so roots never
+
+165
+00:08:13,578 --> 00:08:14,998
+spear the buried plastic skin.
+
+166
+00:08:15,279 --> 00:08:17,538
+Closing the truck gate doesn't
+mean anyone walks away.
+
+167
+00:08:18,078 --> 00:08:21,819
+Under federal Subtitle D law, operators
+must set aside financial bonds to fund at
+
+168
+00:08:21,839 --> 00:08:24,538
+least 30 years of mandatory
+post-closure care:
+
+169
+00:08:25,258 --> 00:08:27,719
+testing perimeter groundwater
+wells, running leachate risers,
+
+170
+00:08:27,958 --> 00:08:29,779
+and tuning methane headers every month.
+
+171
+00:08:30,978 --> 00:08:33,259
+Look at New York's Freshkills
+Park on Staten Island.
+
+172
+00:08:33,598 --> 00:08:37,078
+Covering 890 hectares, nearly three
+times the area of Central Park,
+
+173
+00:08:37,318 --> 00:08:40,139
+it hides half a century of
+city trash beneath bike paths,
+
+174
+00:08:40,399 --> 00:08:44,619
+osprey nests, and sweeping green ridges
+while gas wells still harvest clean fuel
+
+175
+00:08:44,639 --> 00:08:45,519
+underneath.
+
+176
+00:08:45,538 --> 00:08:47,759
+The next time you pass a manicured
+grassy hill outside your city,
+
+177
+00:08:48,019 --> 00:08:50,218
+remember what's likely sealed
+beneath the turf: a dry,
+
+178
+00:08:50,399 --> 00:08:53,938
+instrumented geotechnical vault working
+every hour to keep your drinking water
+
+179
+00:08:53,958 --> 00:08:54,884
+clean.

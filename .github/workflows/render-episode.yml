@@ -1,0 +1,650 @@
+name: Blueprint Earth — Parallel Cloud Render Farm (v12.4 Encrypted Public)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode ID (e.g. ep10)"
+        required: true
+        default: "ep10"
+      master_chapters:
+        description: "Comma-separated 16:9 chapter comp IDs (e.g. Ep10Ch01,Ep10Ch02)"
+        required: true
+        default: "Ep10Ch01"
+      teasers:
+        description: "Optional comma-separated 9:16 vertical comp IDs (e.g. Ep17Short1Vertical,Ep17Short2Vertical)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.episode }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      all_comps: ${{ steps.calc.outputs.all_comps }}
+      has_teasers: ${{ steps.calc.outputs.has_teasers }}
+    steps:
+      - name: Compute combined parallel render matrix
+        id: calc
+        env:
+          CHAPTERS: ${{ inputs.master_chapters }}
+          TEASERS: ${{ inputs.teasers }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+
+          def parse_list(raw: str) -> list[str]:
+              raw = (raw or "").strip()
+              if not raw or raw == "[]":
+                  return []
+              if raw.startswith("[") and raw.endswith("]"):
+                  try:
+                      return [str(x).strip() for x in json.loads(raw) if str(x).strip()]
+                  except Exception:
+                      raw = raw[1:-1]
+              return [s.strip().strip('"').strip("'") for s in raw.split(",") if s.strip().strip('"').strip("'")]
+
+          chs = parse_list(os.environ["CHAPTERS"])
+          ts = parse_list(os.environ["TEASERS"])
+          combined = [{"comp": c, "kind": "ch"} for c in chs] + [{"comp": t, "kind": "ts"} for t in ts]
+          if not combined:
+              raise SystemExit("Matrix cannot be empty")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"all_comps={json.dumps(combined)}\n")
+              fh.write(f"has_teasers={'true' if ts else 'false'}\n")
+          PY
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            package-lock.json
+            tsconfig.json
+            remotion.config.*
+            src
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - run: npx tsc --noEmit
+
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            package-lock.json
+            tsconfig.json
+            remotion.config.*
+            src
+            scripts
+            data/episode_registry.json
+            public/audio/sfx
+            public/audio/cc0_bank
+            public/media/film_grain_256.png
+            public/media/ep01_thumbs/navy_brush_ribbon.png
+            public/media/ep01_v3/paper_texture_warm.jpg
+            public/media/ep01_v3/desk_blueprint_cable.jpg
+            public/media/ep01_v3/desk_blueprint_cable_blur.jpg
+            public/media/brand
+            public/media/${{ inputs.episode }}
+            public/audio/${{ inputs.episode }}
+      - name: Expand sparse-checkout for legacy episodes without entry.ts
+        run: |
+          if [ ! -f "src/episodes/${{ inputs.episode }}/entry.ts" ]; then
+            git sparse-checkout add public/media/ep01 public/media/ep01_v3 public/media/ep02 public/media/ep03 public/audio/ep01 public/audio/ep02 public/audio/ep03
+          fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Public-repo zero-leak preflight audit
+        run: node scripts/preflight-public-repo.js
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - name: Bundle target episode entry (or legacy src/index.ts)
+        run: |
+          if [ -f "src/episodes/${{ inputs.episode }}/entry.ts" ]; then
+            ENTRY="src/episodes/${{ inputs.episode }}/entry.ts"
+          else
+            ENTRY="src/index.ts"
+          fi
+          echo "Bundling entry: $ENTRY"
+          npx remotion bundle "$ENTRY" --out-dir out/shared_bundle
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shared-bundle-${{ github.run_id }}
+          path: out/shared_bundle
+          retention-days: 1
+
+  render-matrix:
+    needs: [prepare-matrix, bundle]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.prepare-matrix.outputs.all_comps) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            package.json
+            package-lock.json
+            tsconfig.json
+            remotion.config.*
+            src
+            scripts
+            public/audio/sfx
+            public/audio/cc0_bank
+            public/media/film_grain_256.png
+            public/media/ep01_thumbs/navy_brush_ribbon.png
+            public/media/ep01_v3/paper_texture_warm.jpg
+            public/media/ep01_v3/desk_blueprint_cable.jpg
+            public/media/ep01_v3/desk_blueprint_cable_blur.jpg
+            public/media/brand
+            public/media/${{ inputs.episode }}
+            public/audio/${{ inputs.episode }}
+      - name: Expand sparse-checkout for legacy episodes without entry.ts
+        run: |
+          if [ ! -f "src/episodes/${{ inputs.episode }}/entry.ts" ]; then
+            git sparse-checkout add public/media/ep01 public/media/ep01_v3 public/media/ep02 public/media/ep03 public/audio/ep01 public/audio/ep02 public/audio/ep03
+          fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - name: Cache Remotion headless Chromium browser binary
+        uses: actions/cache@v6
+        with:
+          path: |
+            node_modules/.remotion
+            ~/.cache/remotion
+          key: remotion-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            remotion-chromium-${{ runner.os }}-
+      - name: Install missing headless Chromium shared libs (fast-path guarded)
+        run: |
+          MISSING=()
+          for pkg in libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2; do
+            dpkg -s "$pkg" >/dev/null 2>&1 || MISSING+=("$pkg")
+          done
+          if ! dpkg -s libasound2t64 >/dev/null 2>&1 && ! dpkg -s libasound2 >/dev/null 2>&1; then
+            MISSING+=(libasound2t64)
+          fi
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            echo "Installing missing Chromium libs: ${MISSING[*]}"
+            DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=3 update -qq
+            DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=3 install -y -qq --no-upgrade --no-install-recommends "${MISSING[@]}" || \
+              DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=3 install -y -qq --no-upgrade --no-install-recommends libasound2
+          else
+            echo "All headless Chromium shared libs already installed — skipping apt (0.1s fast path)."
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: shared-bundle-${{ github.run_id }}
+          path: out/shared_bundle
+      - name: Render ${{ matrix.item.comp }} on 4-vCPU cloud runner
+        run: |
+          mkdir -p out/chunks
+          npx remotion render out/shared_bundle "${{ matrix.item.comp }}" "out/chunks/${{ matrix.item.comp }}_raw.mp4" \
+            --gl=swangle --concurrency=2 --timeout=120000 --overwrite
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chunk-${{ matrix.item.kind }}-${{ matrix.item.comp }}-${{ github.run_id }}
+          path: out/chunks/${{ matrix.item.comp }}_raw.mp4
+          retention-days: 1
+
+  master-16x9:
+    needs: [render-matrix, typecheck]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/master_v5_singlepass.py
+            scripts/artifact-crypto.js
+            public/audio/bpe_workshop
+            src/data/${{ inputs.episode }}_timeline.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Cache static GPL FFmpeg binary
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/bpe-ffmpeg-static
+          key: bpe-ffmpeg-static-gpl-${{ runner.os }}-v1
+      - name: Ensure GPL FFmpeg with full mastering filters (cached static -> apt fallback)
+        run: |
+          FF_BIN="$HOME/.cache/bpe-ffmpeg-static/bin"
+          verify_ff() {
+            local f="$1"
+            [ -x "$f" ] || return 1
+            local flt
+            flt="$("$f" -hide_banner -filters 2>/dev/null || true)"
+            echo "$flt" | grep -q "acrossfade" && echo "$flt" | grep -q "alimiter" && echo "$flt" | grep -q "ebur128" && echo "$flt" | grep -q "tile" && echo "$flt" | grep -q "loudnorm"
+          }
+          if ! verify_ff "$FF_BIN/ffmpeg"; then
+            mkdir -p "$FF_BIN"
+            if curl -fsSL --connect-timeout 15 --max-time 60 --retry 2 \
+              "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz" \
+              -o /tmp/ffmpeg-static.tar.xz; then
+              tar -xJf /tmp/ffmpeg-static.tar.xz -C /tmp
+              cp /tmp/ffmpeg-master-latest-linux64-gpl/bin/ffmpeg "$FF_BIN/ffmpeg"
+              cp /tmp/ffmpeg-master-latest-linux64-gpl/bin/ffprobe "$FF_BIN/ffprobe"
+              chmod +x "$FF_BIN/ffmpeg" "$FF_BIN/ffprobe"
+              rm -rf /tmp/ffmpeg-static.tar.xz /tmp/ffmpeg-master-latest-linux64-gpl
+            fi
+          fi
+          if verify_ff "$FF_BIN/ffmpeg"; then
+            echo "$FF_BIN" >> "$GITHUB_PATH"
+            echo "Using cached static GPL FFmpeg: $("$FF_BIN/ffmpeg" -version | head -n 1)"
+          else
+            echo "Static FFmpeg unavailable; falling back to timeout-guarded apt-get --no-install-recommends..."
+            DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=3 update -qq
+            DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: chunk-ch-*-${{ github.run_id }}
+          path: out/chunks
+          merge-multiple: true
+      - name: Single-pass FFmpeg 16x9 Master, Proof Sheet & AES-256-GCM Encryption
+        env:
+          EPISODE: ${{ inputs.episode }}
+          CHAPTERS: ${{ inputs.master_chapters }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, subprocess, sys
+          from pathlib import Path
+
+          if not (os.environ.get("ARTIFACT_PASSPHRASE") or "").strip():
+              raise SystemExit("ERROR: GitHub Secret ARTIFACT_PASSPHRASE is required to encrypt public-repo MP4 artifacts.")
+
+          raw = (os.environ["CHAPTERS"] or "").strip()
+          chs = [s.strip().strip('"').strip("'") for s in raw.strip("[]").split(",") if s.strip().strip('"').strip("'")]
+          ep = os.environ["EPISODE"].strip().lower()
+          ep_cap = ep.capitalize()
+          chunks = Path("out/chunks")
+          work_dir = Path("out/work_16x9")
+          enc_dir = Path("out/final_16x9_enc")
+          proof_dir = Path("out/proof_16x9")
+          for d in (work_dir, enc_dir, proof_dir):
+              d.mkdir(parents=True, exist_ok=True)
+
+          ch_files = [str(chunks / f"{c}_raw.mp4") for c in chs]
+          out_name = f"{ep_cap}_Master_16x9.mp4" if len(chs) > 1 else f"{chs[0]}_CloudSmoke_16x9.mp4"
+          out_mp4 = work_dir / out_name
+          tl_path = Path(f"src/data/{ep}_timeline.json")
+          ep_digits = "".join(c for c in ep if c.isdigit())
+          ep_num = int(ep_digits) if ep_digits else 0
+          use_master_bgm = False
+          if tl_path.exists():
+              tl_doc = json.loads(tl_path.read_text(encoding="utf-8"))
+              use_master_bgm = (tl_doc.get("bgmMode") == "master") or (str(tl_doc.get("pipelineVersion") or "").lower() == "v12") or (ep_num >= 20)
+          elif ep_num >= 19:
+              raise SystemExit(f"ERROR: Missing required v12 timeline {tl_path} for {ep}; refusing to master BGM-less video.")
+          master_cmd = [
+              sys.executable, "scripts/master_v5_singlepass.py",
+              "--inputs", *ch_files,
+              "--output", str(out_mp4),
+              "--preset", "youtube",
+              "--x264-preset", "veryfast",
+          ]
+          if use_master_bgm:
+              master_cmd.extend(["--bgm-timeline", str(tl_path), "--bgm-root", "public", "--bgm-unit", "master"])
+          master_out = subprocess.check_output(master_cmd, text=True)
+          print(master_out, end="" if master_out.endswith("\n") else "\n")
+          ln = {}
+          out_ln = {}
+          bgm_applied = False
+          bgm_act_count = 0
+          try:
+              parsed_master = json.loads(master_out)
+              ln = parsed_master.get("loudnormMeasured") or {}
+              out_ln = parsed_master.get("loudnormOutput") or {}
+              bgm_applied = bool(parsed_master.get("bgmMasterApplied"))
+              bgm_act_count = int(parsed_master.get("bgmActCount") or 0)
+          except Exception:
+              pass
+
+          probe = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-print_format", "json",
+              "-show_format", "-show_streams", str(out_mp4)
+          ], text=True))
+          dur = max(1.0, float(probe["format"]["duration"]))
+          v_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "video"), {})
+          a_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "audio"), {})
+
+          qa_name = f"{out_mp4.stem}_qa_sheet.png"
+          subprocess.run([
+              "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+              "-i", str(out_mp4),
+              "-vf", f"fps={12.0 / dur:.5f},scale=480:-1,tile=4x3",
+              "-frames:v", "1", str(proof_dir / qa_name)
+          ], check=True)
+
+          enc_name = f"{out_name}.enc"
+          enc_meta = json.loads(subprocess.check_output([
+              "node", "scripts/artifact-crypto.js", "encrypt",
+              "--in", str(out_mp4),
+              "--out", str(enc_dir / enc_name),
+          ], text=True))
+          out_mp4.unlink()
+
+          manifest = {
+              "schemaVersion": 1,
+              "episode": ep,
+              "runId": os.environ["RUN_ID"],
+              "kind": "16x9",
+              "cipher": "AES-256-GCM",
+              "createdUtc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+              "files": [{
+                  "plainName": out_name,
+                  "canonicalName": out_name,
+                  "encryptedName": enc_name,
+                  "qaSheetName": qa_name,
+                  "plainBytes": enc_meta["plainBytes"],
+                  "encryptedBytes": enc_meta["encryptedBytes"],
+                  "plainSha256": enc_meta["plainSha256"],
+                  "encryptedSha256": enc_meta["encryptedSha256"],
+                  "durationSec": round(dur, 2),
+                  "width": v_stream.get("width"),
+                  "height": v_stream.get("height"),
+                  "videoCodec": v_stream.get("codec_name"),
+                  "pixFmt": v_stream.get("pix_fmt"),
+                  "colorPrimaries": v_stream.get("color_primaries"),
+                  "audioCodec": a_stream.get("codec_name"),
+                  "loudnessLufs": out_ln.get("output_i") or ln.get("output_i") or ln.get("input_i"),
+                  "loudnessTruePeak": out_ln.get("output_tp") or ln.get("output_tp") or ln.get("input_tp"),
+                  "loudnessLra": out_ln.get("output_lra") or ln.get("output_lra") or ln.get("input_lra"),
+                  "inputLoudnessLufs": ln.get("input_i"),
+                  "inputLoudnessTruePeak": ln.get("input_tp"),
+                  "inputLoudnessLra": ln.get("input_lra"),
+                  "bgmMasterApplied": bgm_applied,
+                  "bgmActCount": bgm_act_count,
+              }],
+          }
+          for target_dir in (enc_dir, proof_dir):
+              (target_dir / "manifest_16x9.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blueprint-${{ inputs.episode }}-final-16x9-${{ github.run_id }}
+          path: out/final_16x9_enc/
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blueprint-${{ inputs.episode }}-proof-16x9-${{ github.run_id }}
+          path: out/proof_16x9/
+          retention-days: 1
+
+  master-teasers:
+    needs: [prepare-matrix, render-matrix, typecheck]
+    if: needs.prepare-matrix.outputs.has_teasers == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/master_v5_singlepass.py
+            scripts/artifact-crypto.js
+            public/audio/bpe_workshop
+            src/data/${{ inputs.episode }}_timeline.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Cache static GPL FFmpeg binary
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/bpe-ffmpeg-static
+          key: bpe-ffmpeg-static-gpl-${{ runner.os }}-v1
+      - name: Ensure GPL FFmpeg with full mastering filters (cached static -> apt fallback)
+        run: |
+          FF_BIN="$HOME/.cache/bpe-ffmpeg-static/bin"
+          verify_ff() {
+            local f="$1"
+            [ -x "$f" ] || return 1
+            local flt
+            flt="$("$f" -hide_banner -filters 2>/dev/null || true)"
+            echo "$flt" | grep -q "acrossfade" && echo "$flt" | grep -q "alimiter" && echo "$flt" | grep -q "ebur128" && echo "$flt" | grep -q "tile" && echo "$flt" | grep -q "loudnorm"
+          }
+          if ! verify_ff "$FF_BIN/ffmpeg"; then
+            mkdir -p "$FF_BIN"
+            if curl -fsSL --connect-timeout 15 --max-time 60 --retry 2 \
+              "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz" \
+              -o /tmp/ffmpeg-static.tar.xz; then
+              tar -xJf /tmp/ffmpeg-static.tar.xz -C /tmp
+              cp /tmp/ffmpeg-master-latest-linux64-gpl/bin/ffmpeg "$FF_BIN/ffmpeg"
+              cp /tmp/ffmpeg-master-latest-linux64-gpl/bin/ffprobe "$FF_BIN/ffprobe"
+              chmod +x "$FF_BIN/ffmpeg" "$FF_BIN/ffprobe"
+              rm -rf /tmp/ffmpeg-static.tar.xz /tmp/ffmpeg-master-latest-linux64-gpl
+            fi
+          fi
+          if verify_ff "$FF_BIN/ffmpeg"; then
+            echo "$FF_BIN" >> "$GITHUB_PATH"
+            echo "Using cached static GPL FFmpeg: $("$FF_BIN/ffmpeg" -version | head -n 1)"
+          else
+            echo "Static FFmpeg unavailable; falling back to timeout-guarded apt-get --no-install-recommends..."
+            DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=3 update -qq
+            DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=3 install -y -qq --no-install-recommends ffmpeg
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: chunk-ts-*-${{ github.run_id }}
+          path: out/chunks
+          merge-multiple: true
+      - name: Parallel FFmpeg 9x16 Teasers Master, Proof Sheets & AES-256-GCM Encryption
+        env:
+          EPISODE: ${{ inputs.episode }}
+          TEASERS: ${{ inputs.teasers }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, subprocess, sys
+          from pathlib import Path
+
+          if not (os.environ.get("ARTIFACT_PASSPHRASE") or "").strip():
+              raise SystemExit("ERROR: GitHub Secret ARTIFACT_PASSPHRASE is required to encrypt public-repo MP4 artifacts.")
+
+          raw = (os.environ["TEASERS"] or "").strip()
+          ts = [s.strip().strip('"').strip("'") for s in raw.strip("[]").split(",") if s.strip().strip('"').strip("'")]
+          ep = os.environ["EPISODE"].strip().lower()
+          ep_cap = ep.capitalize()
+          chunks = Path("out/chunks")
+          work_dir = Path("out/work_teasers")
+          enc_dir = Path("out/final_teasers_enc")
+          proof_dir = Path("out/proof_teasers")
+          for d in (work_dir, enc_dir, proof_dir):
+              d.mkdir(parents=True, exist_ok=True)
+
+          tl_path = Path(f"src/data/{ep}_timeline.json")
+          ep_digits = "".join(c for c in ep if c.isdigit())
+          ep_num = int(ep_digits) if ep_digits else 0
+          use_master_bgm = False
+          if tl_path.exists():
+              tl_doc = json.loads(tl_path.read_text(encoding="utf-8"))
+              use_master_bgm = (tl_doc.get("bgmMode") == "master") or (str(tl_doc.get("pipelineVersion") or "").lower() == "v12") or (ep_num >= 20)
+          elif ep_num >= 19:
+              raise SystemExit(f"ERROR: Missing required v12 timeline {tl_path} for {ep}; refusing to master BGM-less Shorts.")
+
+          entries = []
+          for idx, t in enumerate(ts, start=1):
+              t_file = chunks / f"{t}_raw.mp4"
+              out_name = f"{t}_9x16.mp4"
+              m_short = re.search(r"Short(\d+)", t, re.IGNORECASE)
+              m_teaser = re.search(r"Teaser(\d+)", t, re.IGNORECASE)
+              if m_short:
+                  canonical_name = f"{ep_cap}_Short{m_short.group(1)}_9x16.mp4"
+              elif m_teaser:
+                  canonical_name = f"{ep_cap}_Teaser{m_teaser.group(1)}_9x16.mp4"
+              else:
+                  canonical_name = f"{ep_cap}_Teaser{idx}_9x16.mp4"
+              out_mp4 = work_dir / out_name
+              master_cmd = [
+                  sys.executable, "scripts/master_v5_singlepass.py",
+                  "--inputs", str(t_file),
+                  "--output", str(out_mp4),
+                  "--preset", "reels",
+                  "--x264-preset", "faster",
+              ]
+              if use_master_bgm:
+                  if not m_short:
+                      raise SystemExit(f"ERROR: Master BGM enabled for {ep} but teaser '{t}' does not match Short<N>; refusing to master BGM-less Short.")
+                  master_cmd.extend(["--bgm-timeline", str(tl_path), "--bgm-root", "public", "--bgm-unit", f"short{m_short.group(1)}"])
+              master_out = subprocess.check_output(master_cmd, text=True)
+              print(master_out, end="" if master_out.endswith("\n") else "\n")
+              ln = {}
+              out_ln = {}
+              bgm_applied = False
+              try:
+                  parsed_master = json.loads(master_out)
+                  ln = parsed_master.get("loudnormMeasured") or {}
+                  out_ln = parsed_master.get("loudnormOutput") or {}
+                  bgm_applied = bool(parsed_master.get("bgmMasterApplied"))
+              except Exception:
+                  pass
+
+              probe = json.loads(subprocess.check_output([
+                  "ffprobe", "-v", "error", "-print_format", "json",
+                  "-show_format", "-show_streams", str(out_mp4)
+              ], text=True))
+              dur = max(1.0, float(probe["format"]["duration"]))
+              v_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "video"), {})
+              a_stream = next((s for s in probe.get("streams", []) if s.get("codec_type") == "audio"), {})
+
+              qa_name = f"{out_mp4.stem}_qa_sheet.png"
+              subprocess.run([
+                  "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                  "-i", str(out_mp4),
+                  "-vf", f"fps={12.0 / dur:.5f},scale=480:-1,tile=4x3",
+                  "-frames:v", "1", str(proof_dir / qa_name)
+              ], check=True)
+
+              enc_name = f"{out_name}.enc"
+              enc_meta = json.loads(subprocess.check_output([
+                  "node", "scripts/artifact-crypto.js", "encrypt",
+                  "--in", str(out_mp4),
+                  "--out", str(enc_dir / enc_name),
+              ], text=True))
+              out_mp4.unlink()
+
+              entries.append({
+                  "plainName": out_name,
+                  "canonicalName": canonical_name,
+                  "encryptedName": enc_name,
+                  "qaSheetName": qa_name,
+                  "plainBytes": enc_meta["plainBytes"],
+                  "encryptedBytes": enc_meta["encryptedBytes"],
+                  "plainSha256": enc_meta["plainSha256"],
+                  "encryptedSha256": enc_meta["encryptedSha256"],
+                  "durationSec": round(dur, 2),
+                  "width": v_stream.get("width"),
+                  "height": v_stream.get("height"),
+                  "videoCodec": v_stream.get("codec_name"),
+                  "pixFmt": v_stream.get("pix_fmt"),
+                  "colorPrimaries": v_stream.get("color_primaries"),
+                  "audioCodec": a_stream.get("codec_name"),
+                  "loudnessLufs": out_ln.get("output_i") or ln.get("output_i") or ln.get("input_i"),
+                  "loudnessTruePeak": out_ln.get("output_tp") or ln.get("output_tp") or ln.get("input_tp"),
+                  "loudnessLra": out_ln.get("output_lra") or ln.get("output_lra") or ln.get("input_lra"),
+                  "inputLoudnessLufs": ln.get("input_i"),
+                  "inputLoudnessTruePeak": ln.get("input_tp"),
+                  "inputLoudnessLra": ln.get("input_lra"),
+                  "bgmMasterApplied": bgm_applied,
+              })
+
+          manifest = {
+              "schemaVersion": 1,
+              "episode": ep,
+              "runId": os.environ["RUN_ID"],
+              "kind": "teasers",
+              "cipher": "AES-256-GCM",
+              "createdUtc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+              "files": entries,
+          }
+          for target_dir in (enc_dir, proof_dir):
+              (target_dir / "manifest_teasers.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blueprint-${{ inputs.episode }}-final-teasers-${{ github.run_id }}
+          path: out/final_teasers_enc/
+          retention-days: 1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blueprint-${{ inputs.episode }}-proof-teasers-${{ github.run_id }}
+          path: out/proof_teasers/
+          retention-days: 1
+
+  cleanup-chunks:
+    needs: [prepare-matrix, master-16x9, master-teasers]
+    if: always() && (needs.master-16x9.result == 'success' || needs.master-teasers.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Delete intermediate shared-bundle and raw chunk artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          repo = os.environ["REPO"]
+          run_id = os.environ["RUN_ID"]
+          raw = subprocess.check_output(
+              ["gh", "api", "--paginate", f"repos/{repo}/actions/runs/{run_id}/artifacts"],
+              text=True,
+          )
+          arts = []
+          for line in raw.splitlines():
+              line = line.strip()
+              if not line:
+                  continue
+              try:
+                  arts.extend(json.loads(line).get("artifacts", []))
+              except json.JSONDecodeError:
+                  pass
+          if not arts:
+              try:
+                  arts = json.loads(raw).get("artifacts", [])
+              except Exception:
+                  arts = []
+
+          deleted = []
+          kept = []
+          for art in arts:
+              name = str(art.get("name", ""))
+              if name.startswith("shared-bundle-") or name.startswith("chunk-ch-") or name.startswith("chunk-ts-"):
+                  subprocess.run(
+                      ["gh", "api", "-X", "DELETE", f"repos/{repo}/actions/artifacts/{art['id']}"],
+                      check=True,
+                  )
+                  deleted.append(name)
+              else:
+                  kept.append(name)
+          print(f"Deleted {len(deleted)} raw chunk/bundle artifacts: {deleted}")
+          print(f"Kept {len(kept)} encrypted final/proof artifacts: {kept}")
+          PY

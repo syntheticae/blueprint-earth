@@ -1,0 +1,328 @@
+{
+  "primaryTitle": "Why Square Windows Tore 1954 Jetliners Apart Midair",
+  "thumbnailText": "CORNER CRACK",
+  "short1Title": "Why Every Airplane Window Has Rounded Corners",
+  "short2Title": "Why Engineers Drowned a Brand-New Jetliner in 1954",
+  "youtubeDescription": "In January and April 1954, two nearly brand-new De Havilland Comet 1 jetliners vanished out of clear Italian skies just twenty minutes after leaving Rome — killing 56 people despite passing 60 engine and fuel-tank upgrades between crashes. The culprit was hiding in plain sight: 90-degree square corners cut into an aluminum skin thinner than a credit card.\n\nInside the five structural, fracture-mechanics, and forensic breakthroughs born from the 1954 Comet disasters that still keep every modern airliner intact at 11 kilometers:\n- How jumping from 5.5 km piston cruise to the 11 km stratosphere doubled cabin pressure differential from 28 kPa (4 psi) to 57 kPa (8.25 psi) — pressing 5.8 metric tons outward on every square meter of 0.71 mm DTD 546 aluminum-copper alloy skin (thinner than a 0.76 mm credit card), while thin-wall pressure-vessel geometry forced circumferential hoop stress (122 MPa) to pull twice as hard as axial stress (61 MPa).\n- Why static hangar proof tests to 18,000 simulated climbs missed the real killer, and how Royal Aircraft Establishment director Sir Arnold Hall solved the mystery at Farnborough in 1954 by welding a 34-meter, 1.1-million-liter steel water tank around an intact Comet fuselage (G-ALYU): unlike compressed air — which stores explosive energy and shreds fracture evidence into confetti — incompressible water dropped instantly from 57 kPa to 0 kPa at 3,057 total flights, freezing a clean 2.4-meter tear dead on a 90-degree roof navigation window corner.\n- How Charles Inglis's stress-concentration law (Kt = 1 + 2·√(a / ρ)) explains why sharp corners act like highway lane closures: forcing vertical hoop-stress lines around a tight 90-degree corner — right beside mechanically punched rivet burrs — amplified local skin stress past 315 MPa (roughly 70% of the alloy's breaking limit) on every single takeoff.\n- How cyclic metal fatigue turned invisible atomic slip bands and microscopic beach-mark striations into a silent countdown hidden beneath rivet heads and silver paint — advancing one micro-step per flight until BOAC Flight 781 (1,286 cycles) and SAA Flight 201 (903 cycles) crossed the ~30 mm critical crack threshold and unzipped lengthwise at ~1,000 m/s in 0.03 seconds (ten times faster than a human blink).\n- Why every commercial jetliner since 1955 pairs generous forged oval window frames (corner radius R >= 75 mm, cutting peak stress more than 50%) with fail-safe circumferential titanium tear-stopper straps every 50 cm that deflect any running skin crack 90 degrees into a harmless venting flap, plus triple-pane stretched acrylic windows with a 1 mm breather hole balancing cabin pressure.\n\nChapters:\n00:00 Clear-Sky Disappearances\n01:27 The Aluminum Balloon\n02:58 The Farnborough Water Tank\n04:27 Why Corners Multiply Force\n05:54 The Silent Metal Countdown\n07:20 Oval Windows & Tear-Stoppers\n\nEngineering Sources: 1955 Civil Aircraft Accident Report of the Court of Inquiry into the Accidents to Comet G-ALYP (BOAC Flight 781) and Comet G-ALYY (SAA Flight 201); Royal Aircraft Establishment (RAE) Farnborough Full-Scale Water Tank Fatigue Report (Sir Arnold Hall, G-ALYU 3,057-cycle test, 1954); C. E. Inglis (1913) 'Stresses in a Plate Due to the Presence of Cracks and Sharp Corners'; P. C. Paris & F. Erdogan (1963) Fatigue Crack Propagation Laws; FAA 14 CFR § 25.571 Damage-Tolerance and Fatigue Evaluation of Structure.",
+  "description": "Why the 1954 De Havilland Comet 1 broke apart midair in clear skies — and how Sir Arnold Hall's 1.1-million-liter Farnborough water tank, Inglis stress concentration (Kt = 1 + 2·√(a/ρ)), cyclic metal fatigue across 0.71 mm aluminum skin, forged oval window frames (R >= 75 mm), and 50 cm circumferential titanium tear-stopper straps reshaped aviation safety forever.",
+  "tags": [
+    "de havilland comet",
+    "square airplane windows",
+    "why airplane windows are round",
+    "metal fatigue",
+    "stress concentration",
+    "farnborough water tank",
+    "aerospace engineering",
+    "fracture mechanics",
+    "hoop stress",
+    "tear stopper straps",
+    "engineering documentary",
+    "blueprint earth"
+  ],
+  "domain": "Aerospace & Naval",
+  "thumbnailHook": "CORNER CRACK",
+  "primarySources": [
+    "1955 British Ministry of Transport and Civil Aviation — Report of the Court of Inquiry into the Accidents to Comet G-ALYP (BOAC 781) and G-ALYY (SAA 201)",
+    "Royal Aircraft Establishment (RAE) Farnborough — Sir Arnold Hall Full-Scale Water Tank Fatigue Investigation (G-ALYU, 1954)",
+    "C. E. Inglis (1913) — Stresses in a Plate Due to the Presence of Cracks and Sharp Corners, Trans. Inst. Naval Architects",
+    "P. C. Paris & F. Erdogan (1963) — A Critical Analysis of Crack Propagation Laws, Journal of Basic Engineering",
+    "FAA 14 CFR § 25.571 — Damage-Tolerance and Fatigue Evaluation of Transport Category Airplane Structure"
+  ],
+  "episodeCode": "EP32",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "SplitCompareReveal",
+  "thumbnailArchetype": "ExtremeEnvironmentHero",
+  "thumbnailFamily": "ExtremeEnvironmentHero",
+  "bgmActs": [
+    "bgm_bpe_anchor.mp3"
+  ],
+  "durationSec": 528.04,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-30T14:23:15Z",
+    "firstDispatchedUtc": "2026-12-30T16:12:02Z",
+    "dispatchedUtc": "2026-12-30T16:12:02Z",
+    "completedUtc": "2026-12-30T16:34:05Z",
+    "totalCycleMinutes": 130.8,
+    "preProdMinutes": 108.8,
+    "cloudRenderMinutes": 18.6,
+    "cloudActiveMinutes": 18.6,
+    "cloudQueueMinutes": 1.0,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 2.4,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 84,
+    "criticFinalScore": 93,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": 1,
+      "scriptCritic": null,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 1.0,
+      "audio": 44.0,
+      "tsx": 0.0,
+      "stills_critic": 63.8,
+      "qa_handoff": 2.4,
+      "cloudRender": 18.6,
+      "cloudQueue": 1.0
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:25:18Z",
+        "endUtc": "2026-12-30T14:25:19Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:25:19Z",
+        "endUtc": "2026-12-30T14:25:21Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:25:18Z",
+        "endUtc": "2026-12-30T14:25:21Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 236823
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:28:06Z",
+        "endUtc": "2026-12-30T14:28:08Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "review",
+        "startUtc": "2026-12-30T14:25:17Z",
+        "endUtc": "2026-12-30T14:28:08Z",
+        "durMin": 2.9,
+        "meta": {
+          "rounds": 1,
+          "winner": "OptB",
+          "score": 94,
+          "family": "ExtremeEnvironmentHero"
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:33:31Z",
+        "endUtc": "2026-12-30T14:42:58Z",
+        "durMin": 9.4,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 36.02
+        }
+      },
+      {
+        "name": "broll_search_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:25:25Z",
+        "endUtc": "2026-12-30T14:44:18Z",
+        "durMin": 18.9,
+        "meta": {
+          "clips": 24,
+          "totalMB": 36.02
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:45:30Z",
+        "endUtc": "2026-12-30T14:46:11Z",
+        "durMin": 0.7,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 36.02
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:49:39Z",
+        "endUtc": "2026-12-30T14:50:14Z",
+        "durMin": 0.6,
+        "meta": {
+          "clipCount": 21,
+          "totalMB": 30.61
+        }
+      },
+      {
+        "name": "gate_b_script",
+        "category": "review",
+        "startUtc": "2026-12-30T14:43:00Z",
+        "endUtc": "2026-12-30T14:54:22Z",
+        "durMin": 11.4,
+        "meta": {
+          "rounds": 2,
+          "r1Score": 81,
+          "r2Score": 92,
+          "approved": true
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:57:01Z",
+        "endUtc": "2026-12-30T14:58:41Z",
+        "durMin": 1.7,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 35.77
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T15:05:17Z",
+        "endUtc": "2026-12-30T15:05:37Z",
+        "durMin": 0.3,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 528.038
+        }
+      },
+      {
+        "name": "tts_synth",
+        "category": "compute",
+        "startUtc": "2026-12-30T14:54:22Z",
+        "endUtc": "2026-12-30T15:08:12Z",
+        "durMin": 13.8,
+        "meta": {
+          "calls": 14,
+          "masterSec": 528.04,
+          "cues": 169
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T15:30:35Z",
+        "endUtc": "2026-12-30T15:31:54Z",
+        "durMin": 1.3,
+        "meta": {
+          "clipCount": 25,
+          "totalMB": 37.6
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T15:33:31Z",
+        "endUtc": "2026-12-30T15:36:43Z",
+        "durMin": 3.2,
+        "meta": {
+          "renderedCount": 93,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T15:33:30Z",
+        "endUtc": "2026-12-30T15:36:44Z",
+        "durMin": 3.2,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T15:38:02Z",
+        "endUtc": "2026-12-30T15:42:25Z",
+        "durMin": 4.4,
+        "meta": {
+          "r1": 84,
+          "pass": false,
+          "autoFails": 1,
+          "p1Fixes": 6
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T15:53:44Z",
+        "endUtc": "2026-12-30T15:56:35Z",
+        "durMin": 2.9,
+        "meta": {
+          "renderedCount": 93,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T16:01:28Z",
+        "endUtc": "2026-12-30T16:04:00Z",
+        "durMin": 2.5,
+        "meta": {
+          "renderedCount": 93,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T15:42:26Z",
+        "endUtc": "2026-12-30T16:04:57Z",
+        "durMin": 22.5,
+        "meta": {
+          "tiles": 16,
+          "fixes": 6
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T16:04:58Z",
+        "endUtc": "2026-12-30T16:10:04Z",
+        "durMin": 5.1,
+        "meta": {
+          "r2": 93,
+          "pass": true,
+          "autoFails": 0,
+          "p1Fixes": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 58.6,
+      "review": 23.8,
+      "authoring": 22.5
+    },
+    "topBottleneck": "Wave 1 script+B-roll+TTS (44.0m incl. 11.4m R1/R2 Gate B + 13.8m 14/14 TTS w/ 10m shell-timeout resume + 18.9m B-roll search/trim) & Wave 3 Stills+2-Round Gate C Critic (63.8m incl. 3.2m 93-still render + 4.4m R1 84/100 + 22.5m 6-fix right-rail/map/CAD polish + 2x delta renders + 5.1m Delta-R2 93/100); Cloud 18.6m 14/14 1st-try green 0.5s expansion; Proof QA ~2.5m",
+    "deltaVsPrevMinutes": 4.0
+  }
+}

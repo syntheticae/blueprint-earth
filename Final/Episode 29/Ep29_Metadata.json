@@ -1,0 +1,279 @@
+{
+  "primaryTitle": "A Flat Dish Tracking 27,000 km/h Satellites",
+  "thumbnailText": "NO MOTORS",
+  "short1Title": "How a Flat Dish Tracks 27,000 km/h Satellites With Zero Motors",
+  "short2Title": "Why Flat Dishes Lose Half Their Signal Aiming Sideways",
+  "youtubeDescription": "Bolted flat to a mountain cabin roof with zero spinning motors or hinges, a 50 cm solid-state satellite terminal locks onto spacecraft racing 550 km overhead at 27,000 km/h (7.5 km/s) — nine times faster than a rifle bullet — and switches targets across 80 degrees of sky in under 1 millisecond.\n\nInside the five interlocking RF, semiconductor, and orbital engineering breakthroughs behind flat phased-array antennas:\n- Why dropping satellites from 35,786 km geostationary orbit (600 ms round-trip lag) down to 550 km low Earth orbit slashes ping to ~25 ms (65x closer), yet creates a brutal mechanical trap: each satellite crosses your usable sky window in ~4 minutes, forcing a motorized dish into 360 full horizon rewinds a day (131,400 mechanical reversals per year) and 10-second blackouts.\n- How 1,280 miniature hexagonal copper patch antennas spaced exactly half a wavelength apart (12.5 mm at 12 GHz Ku-band, 25 mm wavelength) steer an invisible radio beam via constructive and destructive interference — delaying each neighbor by 20.8 picoseconds (6.25 mm light path at sin 30 deg = 0.5) to focus over 1,000x directional gain (+33 dBi) with zero moving parts.\n- What sits inside the 3 cm multilayer PCB sandwich: a tuned polycarbonate radome, 1,280 etched copper patches, vertical plated vias, and 640 custom 6-bit silicon CMOS beamforming ASICs (64 discrete steps of 5.625 degrees per click) — plus why stretching element spacing beyond half a wavelength spawns illegal phantom grating lobes into rival geostationary satellites.\n- Why flat panels hit the cosine cliff looking sideways (cos 60 deg = 0.50 shrinks a 50 cm board to 25 cm apparent width, slashing 3 dB of raw power and fencing dishes inside a 40-to-53-degree scan cone with a fixed 20-degree mounting tilt) — and how 50 mm/h heavy rain absorbs up to 10 dB (90% loss) while wet slush turns the cover into a microwave mirror.\n- How replacing $1,000/element military gallium-arsenide fighter radar bricks ($1M+ per face) with smartphone-fab silicon CMOS cut hardware cost over 2,500x to ~$350 — and how compliant thermal gap pads plus a cast aluminum backplate tame 75 W of fanless chip heat (<105 C) while software boosts winter bias current to melt 40 mm/h of snow.\n- How digital receivers track a continuous 540 kHz orbital Doppler sweep (+270 kHz approaching to -270 kHz receding) across every 4-minute pass, snap beams across 80 degrees in <1 ms on a synchronized tick, and scale up into 25-square-meter Direct-to-Cell orbital phased arrays.\n\nChapters:\n00:00 The Motionless Rooftop Paradox\n01:44 Steering Invisible Waves With Picoseconds\n03:20 Inside the Sandwich: 6-Bit Silicon Phase Shifters\n04:49 The Cosine Cliff and Ku-Band Rain Fade\n06:21 Turning a Million-Dollar Fighter Radar Into a 350-Dollar Slab\n07:54 Doppler Swings, Millisecond Handoffs, and Orbital Arrays\n\nEngineering Sources: FCC SpaceX Services Ku/Ka-Band User Terminal Filings (Part 25); Balanis, C. A., Antenna Theory: Analysis and Design — Planar Phased Arrays, Half-Wavelength Grating-Lobe Limits & Cosine Scan Loss; IEEE Microwave Theory & Technology Society (MTT-S) — Silicon CMOS/SiGe Beamforming ASIC Architectures; ITU-R Recommendation P.838 — Specific Attenuation Model for Rain at 12 GHz Ku-Band.",
+  "description": "How a motionless 50 cm flat rooftop dish tracks 27,000 km/h low-Earth-orbit satellites without motors using 1,280 copper patch antennas, 20.8-picosecond phase delays, 640 6-bit silicon CMOS beamformers, cast-aluminum 75 W snow-melt thermal management, and sub-millisecond 80-degree orbital handoffs.",
+  "tags": [
+    "phased array antenna",
+    "how flat satellite dish works",
+    "starlink dish engineering",
+    "beamforming physics",
+    "27000 kmh satellites",
+    "constructive interference radio",
+    "6-bit phase shifter",
+    "grating lobe physics",
+    "ku band rain fade",
+    "aesa radar cmos",
+    "engineering documentary",
+    "blueprint earth"
+  ],
+  "domain": "Compute, Space & Telecom",
+  "thumbnailHook": "NO MOTORS",
+  "primarySources": [
+    "FCC SpaceX Services Ku/Ka-Band User Terminal Technical Filings (47 CFR Part 25)",
+    "Balanis, C. A. — Antenna Theory: Analysis and Design (Planar Phased Arrays & Cosine Scan Loss)",
+    "IEEE MTT-S — Mass-Market Silicon CMOS/SiGe Beamforming ASIC Architectures",
+    "ITU-R P.838 — Specific Attenuation Model for Rain in 12 GHz Ku-Band Propagation"
+  ],
+  "episodeCode": "EP29",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "LiveFootageKineticSlam",
+  "thumbnailArchetype": "MacroStructuralCutaway",
+  "thumbnailFamily": "MacroStructuralCutaway",
+  "bgmActs": [
+    "bgm_bpe_anchor.mp3"
+  ],
+  "durationSec": 554.409,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-30T05:43:27Z",
+    "firstDispatchedUtc": "2026-12-30T09:08:49Z",
+    "dispatchedUtc": "2026-12-30T09:08:49Z",
+    "completedUtc": "2026-12-30T09:30:08Z",
+    "totalCycleMinutes": 226.7,
+    "preProdMinutes": 205.4,
+    "cloudRenderMinutes": 18.6,
+    "cloudActiveMinutes": 18.6,
+    "cloudQueueMinutes": 0.9,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.8,
+    "phantomGapMinutes": -0.0,
+    "criticRound1Score": 85,
+    "criticFinalScore": 95,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.0,
+      "audio": 159.2,
+      "tsx": 16.6,
+      "stills_critic": 29.6,
+      "qa_handoff": 1.8,
+      "cloudRender": 18.6,
+      "cloudQueue": 0.9
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T05:44:02Z",
+        "endUtc": "2026-12-30T05:44:03Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T05:44:03Z",
+        "endUtc": "2026-12-30T05:44:05Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T05:44:02Z",
+        "endUtc": "2026-12-30T05:44:05Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 234856
+        }
+      },
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-30T05:44:05Z",
+        "endUtc": "2026-12-30T05:45:00Z",
+        "durMin": 0.9,
+        "meta": {}
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T05:46:59Z",
+        "endUtc": "2026-12-30T05:47:01Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T05:43:28Z",
+        "endUtc": "2026-12-30T05:47:01Z",
+        "durMin": 3.5,
+        "meta": {
+          "winner": "OptA",
+          "family": "MacroStructuralCutaway",
+          "score": 94,
+          "rounds": 1
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T05:53:16Z",
+        "endUtc": "2026-12-30T06:00:47Z",
+        "durMin": 7.5,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 44.71
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T06:03:27Z",
+        "endUtc": "2026-12-30T06:04:50Z",
+        "durMin": 1.4,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.33
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-30T05:57:16Z",
+        "endUtc": "2026-12-30T06:07:10Z",
+        "durMin": 9.9,
+        "meta": {
+          "r1": 79,
+          "r2": 91,
+          "approved": true,
+          "rounds": 2
+        }
+      },
+      {
+        "name": "tts_quota_wait",
+        "category": "wait",
+        "startUtc": "2026-12-30T06:14:19Z",
+        "endUtc": "2026-12-30T08:02:56Z",
+        "durMin": 108.6,
+        "meta": {
+          "reason": "Gemini AI Studio 10 RPD cap across 8 keys; auto-resume trigger at 08:02 UTC (00:02 PST)"
+        }
+      },
+      {
+        "name": "tts_quota_wait",
+        "category": "wait",
+        "startUtc": "2026-12-30T08:05:41Z",
+        "endUtc": "2026-12-30T08:12:24Z",
+        "durMin": 6.7,
+        "meta": {
+          "reason": "Scheduled trigger ran with restricted network egress (generativelanguage.googleapis.com blocked); awaiting interactive reply to resume TTS"
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T08:21:12Z",
+        "endUtc": "2026-12-30T08:21:31Z",
+        "durMin": 0.3,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 554.409
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T08:39:18Z",
+        "endUtc": "2026-12-30T08:42:22Z",
+        "durMin": 3.1,
+        "meta": {
+          "renderedCount": 89,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T08:42:56Z",
+        "endUtc": "2026-12-30T08:49:06Z",
+        "durMin": 6.2,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T08:56:46Z",
+        "endUtc": "2026-12-30T08:58:03Z",
+        "durMin": 1.3,
+        "meta": {
+          "renderedCount": 20,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T09:01:45Z",
+        "endUtc": "2026-12-30T09:03:02Z",
+        "durMin": 1.3,
+        "meta": {
+          "renderedCount": 20,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T08:49:20Z",
+        "endUtc": "2026-12-30T09:03:03Z",
+        "durMin": 13.7,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T09:03:04Z",
+        "endUtc": "2026-12-30T09:05:49Z",
+        "durMin": 2.8,
+        "meta": {}
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 19.4,
+      "review": 18.9,
+      "wait": 115.3,
+      "authoring": 13.7
+    },
+    "topBottleneck": "external Gemini AI Studio RPD reset + restricted trigger wait (115.3m wait); active cycle ~110m (Wave 1 ~25m active, Wave 2 TSX ~18m, Wave 3 Stills+2-Round Visual Critic 26.8m [95/100], Cloud 18.6m 14/14 1st-try green 0.5s expansion, Proof QA ~1.8m)",
+    "deltaVsPrevMinutes": 128.7
+  }
+}

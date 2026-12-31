@@ -1,0 +1,755 @@
+1
+00:00:00,550 --> 00:00:05,110
+Bayangkan truk semi muatan penuh
+meluncur turun di jalan curam Colorado.
+
+2
+00:00:05,490 --> 00:00:08,050
+Asap putih mulai mengepul
+dari gardan belakang.
+
+3
+00:00:08,590 --> 00:00:11,970
+Pengemudi menginjak rem dalam-dalam,
+tetapi tidak ada reaksi.
+
+4
+00:00:12,490 --> 00:00:14,710
+Setiap tikungan di depan
+makin tajam menukik ke lembah,
+
+5
+00:00:14,730 --> 00:00:17,150
+dan pagar pengaman baja takkan
+sanggup menahan beban sebesar itu.
+
+6
+00:00:19,990 --> 00:00:23,710
+Tepat di sisi jalan tol, ada jalur
+keluar yang dipenuhi kerikil kelabu.
+
+7
+00:00:24,270 --> 00:00:26,510
+Jalur ini tampak tak cukup kuat
+menahan truk yang hilang kendali.
+
+8
+00:00:26,990 --> 00:00:30,810
+Truk raksasa diperkirakan menembus
+kubangan kerikil dangkal ini dan
+
+9
+00:00:30,830 --> 00:00:31,550
+terlempar keluar tebing gunung.
+
+10
+00:00:31,570 --> 00:00:35,630
+Namun, pengemudi justru sengaja
+mengarahkannya ke sana setiap bulan,
+
+11
+00:00:35,650 --> 00:00:37,430
+dan mereka keluar tanpa luka sedikit pun.
+
+12
+00:00:38,030 --> 00:00:41,870
+Yang lebih gila, dinas jalan tol
+tidak memungut biaya sepeser pun,
+
+13
+00:00:41,890 --> 00:00:45,390
+karena kalkulasi di balik kerikil itu
+menyelamatkan nyawa setiap minggu.
+
+14
+00:00:46,196 --> 00:00:50,736
+Di Interstate 70 di barat Denver, jalur
+di Lower Straight Creek menghentikan 75
+
+15
+00:00:50,756 --> 00:00:53,016
+truk rem blong hanya dalam lima tahun.
+
+16
+00:00:53,536 --> 00:00:57,536
+Di Colorado saja, jalur darurat gunung
+menghentikan 44 truk dalam setahun.
+
+17
+00:00:57,836 --> 00:00:59,976
+Inilah hukum fisika ekstrem
+di balik tanjakan tersebut.
+
+18
+00:01:00,516 --> 00:01:05,136
+Truk 40 ton yang melaju 130 km/jam
+memiliki 23 megajoule energi
+
+19
+00:01:05,156 --> 00:01:06,156
+kinetik.
+
+20
+00:01:06,236 --> 00:01:09,736
+Daya hantam itu cukup untuk melontarkan
+truk pikap standar sejauh 1 km tegak
+
+21
+00:01:09,756 --> 00:01:10,756
+ke udara.
+
+22
+00:01:13,016 --> 00:01:15,576
+Keberuntungan atau doa tak
+bisa menghapus 23 megajoule.
+
+23
+00:01:15,596 --> 00:01:20,336
+Harus ada yang menyerap tiap joule
+gerak dan membuangnya dengan aman tanpa
+
+24
+00:01:20,356 --> 00:01:21,356
+meremukkan pengemudinya.
+
+25
+00:01:21,676 --> 00:01:25,056
+Lantas, mengapa rem truk berat
+bisa gagal total di turunan tajam,
+
+26
+00:01:25,076 --> 00:01:29,316
+Lalu, bagaimana parit kerikil sederhana
+mampu meredam kekuatan sehebat itu?
+
+27
+00:01:30,716 --> 00:01:35,096
+Truk 18 roda modern mengandalkan
+sepuluh tromol rem besi cor tebal di
+
+28
+00:01:35,116 --> 00:01:35,716
+roda.
+
+29
+00:01:35,736 --> 00:01:39,336
+Setiap kali pengemudi menekan pedal,
+udara bertekanan mendorong batang dorong.
+
+30
+00:01:39,796 --> 00:01:44,436
+Batang itu memutar nok berbentuk S,
+menekan dua sepatu rem ke luar ke arah
+
+31
+00:01:44,456 --> 00:01:45,456
+drum besi yang berputar.
+
+32
+00:01:45,836 --> 00:01:48,716
+Di jalan raya yang datar, perangkat ini
+berhenti dengan mulus sepanjang hari.
+
+33
+00:01:49,096 --> 00:01:51,216
+Namun pada turunan terjal 7% yang panjang,
+
+34
+00:01:51,756 --> 00:01:54,216
+gravitasi menyalurkan
+energi ke truk tanpa henti.
+
+35
+00:01:54,236 --> 00:01:57,676
+Truk muatan penuh yang menuruni
+10 km melepaskan ratusan megajoule
+
+36
+00:01:57,696 --> 00:01:58,916
+langsung ke drum besi tersebut.
+
+37
+00:01:58,936 --> 00:02:01,856
+Jika pengemudi terlambat turun gigi
+atau menekan pedal terlalu lama,
+
+38
+00:02:02,176 --> 00:02:04,656
+suhu drum melonjak melampaui 300 °C,
+
+39
+00:02:04,676 --> 00:02:07,416
+dan dua kegagalan mematikan
+terjadi secara bersamaan.
+
+40
+00:02:08,155 --> 00:02:12,355
+Pertama, resin pengikat dalam kampas rem
+mulai matang dan menguapkan gas panas
+
+41
+00:02:12,375 --> 00:02:13,195
+gas.
+
+42
+00:02:13,215 --> 00:02:16,875
+Bantalan uap mikroskopis terbentuk
+tepat di antara kampas dan besi,
+
+43
+00:02:17,095 --> 00:02:19,115
+memangkas gesekan kian
+keras pengemudi menekan.
+
+44
+00:02:21,875 --> 00:02:26,255
+Kedua, dan lebih licik, tromol besi
+tuang membara memuai secara fisik.
+
+45
+00:02:27,035 --> 00:02:30,775
+Uji jalan raya di Colorado menunjukkan
+tromol panas memuai hingga butuh
+
+46
+00:02:30,795 --> 00:02:34,775
+1 cm penuh dorongan
+batang ekstra pada 315 °C.
+
+47
+00:02:35,295 --> 00:02:39,095
+Sesuai aturan keselamatan federal,
+ruang udara standar hanya punya 5 cm
+
+48
+00:02:39,115 --> 00:02:40,115
+total jarak main.
+
+49
+00:02:40,255 --> 00:02:44,555
+Jika rem mulai agak aus, pemuaian
+termal itu merampas milimeter terakhir
+
+50
+00:02:44,575 --> 00:02:45,215
+jangkauannya.
+
+51
+00:02:45,235 --> 00:02:46,855
+Batang pendorong mentok pada baja padat.
+
+52
+00:02:47,295 --> 00:02:49,035
+Pengemudi tak lagi menekan rem yang lemah.
+
+53
+00:02:49,595 --> 00:02:50,955
+Mereka menekan ruang kosong.
+
+54
+00:02:52,337 --> 00:02:55,276
+Begitu truk 40 ton menjadi
+rudal tak terkendali,
+
+55
+00:02:55,776 --> 00:02:58,256
+insting pertama Anda mungkin menaruh
+sesuatu yang masif di jalurnya.
+
+56
+00:02:58,696 --> 00:03:01,656
+Bagaimana dengan dinding
+penahan atau deretan drum air?
+
+57
+00:03:02,176 --> 00:03:04,796
+Hitung fisika di atas kertas
+dan itu langsung gagal.
+
+58
+00:03:05,516 --> 00:03:10,456
+Berhenti dari 130 km/jam dalam
+1,5 meter menghasilkan 44 G
+
+59
+00:03:10,476 --> 00:03:11,476
+perlambatan.
+
+60
+00:03:11,496 --> 00:03:12,616
+Bahkan jika dinding beton itu bertahan,
+
+61
+00:03:13,176 --> 00:03:14,676
+tak ada penumpang kabin yang selamat.
+
+62
+00:03:17,296 --> 00:03:21,436
+Lalu, bagaimana jika buat jalur keluar
+menanjak yang panjang dan curam, lalu biarkan
+
+63
+00:03:21,457 --> 00:03:22,616
+gravitasi menguras kecepatannya?
+
+64
+00:03:22,636 --> 00:03:25,096
+Para insinyur pernah membuat
+jalur gravitasi murni,
+
+65
+00:03:25,536 --> 00:03:27,656
+dan jalur itu memicu bahaya
+kedua yang mengerikan.
+
+66
+00:03:28,016 --> 00:03:30,436
+Saat truk berhenti total di aspal curam,
+
+67
+00:03:30,897 --> 00:03:32,636
+remnya yang terlalu panas
+tak sanggup menahannya.
+
+68
+00:03:33,352 --> 00:03:37,212
+Gravitasi langsung menarik trailer
+40 ton mundur menuruni jalur,
+
+69
+00:03:37,232 --> 00:03:39,232
+langsung menghantam
+lalu lintas jalan raya.
+
+70
+00:03:39,732 --> 00:03:42,572
+Jadi, para insinyur beralih
+ke hamparan kerikil lepas.
+
+71
+00:03:43,012 --> 00:03:45,352
+Inilah kejanggalan yang mengecoh
+pembuat jalan selama bertahun-tahun.
+
+72
+00:03:48,132 --> 00:03:50,933
+Jika jalur darurat diisi
+batu pecah tambang biasa,
+
+73
+00:03:51,272 --> 00:03:52,272
+hasilnya sangat buruk.
+
+74
+00:03:52,772 --> 00:03:57,032
+Batu pecah punya sisi tajam bergerigi yang
+saling mengunci seperti kepingan puzzle
+
+75
+00:03:57,053 --> 00:03:58,053
+di bawah tekanan gandar berat.
+
+76
+00:03:58,373 --> 00:04:01,972
+Bukannya terperosok, ban justru
+memadatkan serpihan tajam menjadi
+
+77
+00:04:01,993 --> 00:04:04,412
+lapisan keras mirip aspal dan
+meluncur begitu saja di atasnya.
+
+78
+00:04:04,433 --> 00:04:06,352
+Pada jalur tumpukan pasir
+awal di Pennsylvania,
+
+79
+00:04:06,952 --> 00:04:11,172
+truk cepat bahkan melompati gundukan
+padat dan mematahkan gandar depannya
+
+80
+00:04:11,192 --> 00:04:11,812
+hingga lepas.
+
+81
+00:04:11,832 --> 00:04:13,053
+Untuk menghentikan truk lepas
+kendali secara perlahan,
+
+82
+00:04:13,553 --> 00:04:16,112
+insinyur butuh jenis batuan
+yang tak bisa saling mengunci.
+
+83
+00:04:17,543 --> 00:04:21,183
+Coba datangi jalur darurat truk
+modern dan ambil segenggam batu.
+
+84
+00:04:21,683 --> 00:04:23,703
+Batu itu sama sekali bukan
+serpihan tajam dari penambangan.
+
+85
+00:04:24,023 --> 00:04:28,223
+Melainkan kerikil sungai kuarsa yang
+bulat dan halus berukuran 1–2 cm,
+
+86
+00:04:28,243 --> 00:04:32,943
+dicuci bersih dan disaring seukuran
+tanpa ada campuran pasir halus.
+
+87
+00:04:33,223 --> 00:04:35,283
+Karena kerikil sungai yang halus
+tidak memiliki sudut tajam,
+
+88
+00:04:35,703 --> 00:04:37,923
+batu ini tak bisa saling mengunci
+saat menahan beban berat.
+
+89
+00:04:38,363 --> 00:04:42,023
+Batu-batu ini bergeser bagai bak
+mandi raksasa berisi kelereng kaca.
+
+90
+00:04:42,463 --> 00:04:47,143
+Saat truk lepas kendali keluar dari
+aspal, ban beratnya langsung terperosok
+
+91
+00:04:47,163 --> 00:04:48,663
+ke dalam setengah meter
+tumpukan batu kerikil.
+
+92
+00:04:49,103 --> 00:04:53,683
+Insinyur membuat kedalaman bertahap
+dari 75 mm hingga 1 meter penuh
+
+93
+00:04:53,703 --> 00:04:56,863
+agar poros kemudi truk masuk mulus
+tanpa membuat kendaraan terguling.
+
+94
+00:04:57,698 --> 00:05:02,318
+Kini tiap ban yang berputar jadi
+bajak yang mendorong gelombang kerikil
+
+95
+00:05:02,338 --> 00:05:03,378
+ke arah depan dan ke luar.
+
+96
+00:05:03,738 --> 00:05:08,178
+Melontarkan ton-ton batu ke udara
+menyerap energi kinetik di tiap meter
+
+97
+00:05:08,198 --> 00:05:09,198
+perjalanan.
+
+98
+00:05:11,058 --> 00:05:13,178
+Bandingkan angka jalan tol
+federal ini secara berdampingan.
+
+99
+00:05:13,658 --> 00:05:17,718
+Aspal mulus menghasilkan hambatan
+gulir sangat kecil, hanya 1,2 persen.
+
+100
+00:05:17,738 --> 00:05:20,838
+Batu pecah penambangan yang tajam
+bahkan hanya mencapai 5 persen.
+
+101
+00:05:20,858 --> 00:05:24,888
+Kerikil halus yang bulat
+melonjak ke 25 persen,
+
+102
+00:05:24,908 --> 00:05:26,258
+20 kali lebih tinggi dari aspal!
+
+103
+00:05:29,238 --> 00:05:32,598
+Melintas di atas kerikil gembur terasa
+seperti berkendara mendaki tebing
+
+104
+00:05:32,618 --> 00:05:34,178
+gunung yang terjal 25 persen.
+
+105
+00:05:34,598 --> 00:05:38,887
+Padukan dengan tanjakan 10 persen,
+dan truk yang masuk pada 130 km/jam
+
+106
+00:05:38,907 --> 00:05:41,998
+akan berhenti di bawah 190 meter
+pada percepatan tenang setengah G.
+
+107
+00:05:42,298 --> 00:05:44,118
+Hebatnya lagi, begitu poros roda tertanam,
+
+108
+00:05:44,758 --> 00:05:46,518
+truk akan terkunci tanpa
+mundur sedikit pun.
+
+109
+00:05:47,851 --> 00:05:52,511
+Sehebat apa pun kerikil sungai ini,
+cuaca dingin dapat merusak seluruh area
+
+110
+00:05:52,531 --> 00:05:53,431
+dalam semalam.
+
+111
+00:05:53,451 --> 00:05:57,171
+Air hujan membilas debu jalanan halus
+ke celah-celah di antara kerikil.
+
+112
+00:05:57,631 --> 00:06:00,291
+Jika lapisan lembap itu membeku
+di malam gunung yang dingin,
+
+113
+00:06:00,671 --> 00:06:03,951
+spons energi yang fleksibel ini
+berubah menjadi arena seluncur kaku.
+
+114
+00:06:04,351 --> 00:06:08,951
+Truk hilang kendali yang menabrak kerikil
+beku dapat meluncur di atas kerak dan
+
+115
+00:06:08,971 --> 00:06:09,971
+menghantam dinding di sebelahnya.
+
+116
+00:06:10,191 --> 00:06:13,531
+Itulah mengapa jalur penahan modern
+menyembunyikan sistem pipa di bawahnya.
+
+117
+00:06:14,271 --> 00:06:16,811
+Pipa drainase berlubang menyedot
+air keluar melalui dasar jalur,
+
+118
+00:06:17,131 --> 00:06:21,491
+sementara petugas menyemprotkan air
+garam anti-es sebelum badai dan menyeret
+
+119
+00:06:21,511 --> 00:06:23,871
+garu pembajak berat ke
+batu tiap dua minggu.
+
+120
+00:06:24,311 --> 00:06:27,911
+Setiap usai penahanan, alat berat harus
+menggemburkan ulang seluruh jalurnya.
+
+121
+00:06:28,938 --> 00:06:33,118
+Namun, banyak perlintasan gunung
+sempit tak punya lahan untuk parit
+
+122
+00:06:33,138 --> 00:06:33,898
+kerikil yang raksasa.
+
+123
+00:06:33,918 --> 00:06:35,058
+Jika jalur penyelamat harus menurun,
+
+124
+00:06:35,698 --> 00:06:38,098
+kerikil butuh lahan bebas
+lebih dari 500 meter,
+
+125
+00:06:38,418 --> 00:06:42,378
+yang tak ada di tebing curam
+seperti Teton Pass Wyoming atau area
+
+126
+00:06:42,398 --> 00:06:43,398
+Avon Mountain di Connecticut.
+
+127
+00:06:45,478 --> 00:06:49,178
+Jadi insinyur membuat sistem cadangan
+mekanis yang disebut penahan Dragnet.
+
+128
+00:06:49,498 --> 00:06:53,418
+Di sepanjang jalur beraspal yang sempit,
+terbentang 8 hingga 10 jaring rantai baja.
+
+129
+00:06:53,878 --> 00:06:57,958
+Kedua ujung kabel terikat dalam
+kotak baja yang berisi gulungan pita
+
+130
+00:06:57,978 --> 00:07:00,278
+logam paduan di antara pin baja berliku.
+
+131
+00:07:00,758 --> 00:07:04,098
+Saat truk blong tersangkut
+jaring, pita itu tertarik menembus
+
+132
+00:07:04,118 --> 00:07:07,998
+pin sejajar, membengkokkan dan
+meluruskan baja padat berulang kali.
+
+133
+00:07:08,358 --> 00:07:12,838
+Deformasi plastik logam menyerap
+23 megajoule mulus dalam 150 meter,
+
+134
+00:07:12,858 --> 00:07:14,138
+hanya sepertiga dari jarak biasa.
+
+135
+00:07:15,541 --> 00:07:18,841
+Tinggalkan jalan pegunungan dan beralih
+ke ujung landasan bandara yang ramai,
+
+136
+00:07:19,381 --> 00:07:21,941
+insinyur menghadapi krisis
+geometri yang sama persis.
+
+137
+00:07:22,461 --> 00:07:24,341
+Landasan pacu lama di LaGuardia, JFK,
+
+138
+00:07:24,901 --> 00:07:28,601
+dan Boston Logan berbatasan langsung
+dengan teluk dalam atau jalan tol sibuk.
+
+139
+00:07:28,941 --> 00:07:32,281
+Tak ada sisa ruang untuk membuat area
+penghentian darurat standar 300 meter.
+
+140
+00:07:32,741 --> 00:07:35,481
+Anda juga tak bisa menabur kerikil di
+belakang pesawat jet yang mendarat,
+
+141
+00:07:35,841 --> 00:07:39,541
+karena raungan hembusan turbin dapat
+menyemburkan batu ke mesin dan merusak
+
+142
+00:07:39,561 --> 00:07:40,481
+bilah kipas.
+
+143
+00:07:40,501 --> 00:07:44,861
+Insinyur penerbangan menciptakan versi
+padat jebakan kerikil bernama EMAS,
+
+144
+00:07:44,881 --> 00:07:47,441
+yaitu Engineered Material
+Arresting System.
+
+145
+00:07:47,841 --> 00:07:52,301
+Tiap hamparan menyusun lebih dari 3.000
+blok semen seluler ringan yang dipadatkan
+
+146
+00:07:52,321 --> 00:07:53,701
+dengan gelembung udara mikroskopis.
+
+147
+00:07:54,575 --> 00:07:58,515
+Lapisan atas yang kuat membuat truk damkar
+dapat melintas tanpa merusak hamparan.
+
+148
+00:07:58,835 --> 00:08:02,855
+Namun saat pesawat berat meluncur
+keluar jalur hingga 130 km/jam,
+
+149
+00:08:03,255 --> 00:08:06,475
+roda pendaratannya langsung menembus kerak
+dan menghancurkan blok-blok berudara itu
+
+150
+00:08:06,495 --> 00:08:07,515
+hingga hancur menjadi debu.
+
+151
+00:08:10,455 --> 00:08:14,755
+Hancurnya tiap milimeter beton seluler ini
+meredam energi kinetik yang sangat besar
+
+152
+00:08:14,775 --> 00:08:17,675
+secara halus tanpa mematahkan
+penyangga roda pendaratan dari sayap.
+
+153
+00:08:18,355 --> 00:08:19,935
+Di 121 wilayah U.S.,
+
+154
+00:08:19,955 --> 00:08:21,595
+ujung landasan pacu di 70 bandara,
+
+155
+00:08:22,055 --> 00:08:26,335
+hamparan ini telah menghentikan 26
+pesawat yang tergelincir, yang membawa
+
+156
+00:08:26,355 --> 00:08:28,455
+497 awak dan penumpang.
+
+157
+00:08:31,095 --> 00:08:34,235
+Baik menghentikan truk semi 40 ton
+di atas kerikil sungai yang halus,
+
+158
+00:08:34,515 --> 00:08:38,895
+membengkokkan pita baja di ngarai sempit,
+atau meremukkan beton di bawah Boeing 737,
+
+159
+00:08:39,615 --> 00:08:42,995
+cara terbaik menahan momentum tak
+terbendung bukanlah membuat dinding yang lebih kokoh.
+
+160
+00:08:43,355 --> 00:08:45,195
+Melainkan permukaan
+yang dirancang mengalah.

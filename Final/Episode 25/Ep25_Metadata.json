@@ -1,0 +1,340 @@
+{
+  "primaryTitle": "Tokyo's 50-Meter Underground Temple Stops Floods",
+  "thumbnailText": "200 TONS/SEC",
+  "short1Title": "Why 59 Pillars Stop Tokyo's Flood Vault From Floating",
+  "short2Title": "Tokyo Fires 4 Buried Jet Engines When Typhoons Hit",
+  "youtubeDescription": "Step onto a sunny neighborhood soccer field in Kasukabe, north of Tokyo, and nothing looks unusual on the grass — yet 50 meters beneath your cleats sits Japan's $2.6-billion Metropolitan Area Outer Underground Discharge Channel (G-Cans). Inside the real civil and hydraulic physics keeping northern Tokyo dry: why the flat Nakagawa-Ayase river basin traps typhoon runoff like a ceramic dish (flooding ~30,000 homes across 100 km² in September 1991), how passive concrete overflow weirs feed five 70-meter drop shafts using tangential spiral ramps to prevent 110 km/h cavitation and air-geyser blowback, how pressurized bentonite slurry-shield TBMs bored a 10.6-meter-diameter, 6.3-kilometer concrete tunnel directly beneath National Route 16 under 5 atm of groundwater pressure (holding 670,000 m³), why 59 concrete pillars weighing 500 metric tons apiece (29,500 t) plus roof beams and soil ballast pin the 177 × 78 × 18 m hollow surge tank (248,500 m³) down against ~250,000 metric tons of Archimedes groundwater uplift, how four remodeled 14,000-hp aircraft gas turbines (56,000 hp total) running off buried on-site fuel tanks drive 3.8-meter EBARA mixed-flow impellers lifting 200 metric tons per second 14 meters uphill into the Edo River even during total grid blackouts, and how operators ran 68 nonstop hours during Typhoon Hagibis (12.2 million m³) and a record 19 million m³ (15 Tokyo Domes) in September 2015 — cutting flooded basin homes by ~90%.\n\nEngineering Sources: Japan Ministry of Land, Infrastructure, Transport and Tourism (MLIT) Edogawa River Office / Kanto Regional Development Bureau — Metropolitan Area Outer Underground Discharge Channel (G-Cans) Technical Specifications & Operation Logs (1993–2025); EBARA Corporation VLZGT Vertical Mixed-Flow Gas-Turbine Drainage Pump Case Study (4 × 14,000 hp, 50 m³/s each); Japan Society of Civil Engineers (JSCE) Slurry-Shield Tunneling & Vortex Drop Shaft Hydraulic Design Standards.",
+  "description": "Fifty meters beneath a sunny Tokyo soccer field sits Japan's $2.6-billion G-Cans subterranean flood cathedral. Inside the real hydraulic and structural physics: passive concrete overflow weirs feeding 70-meter tangential vortex drop shafts, a 6.3-kilometer pressurized bentonite slurry-shield tunnel under National Route 16, 59 concrete pillars weighing 500 metric tons each pinning the 248,500 m³ surge vault against ~250,000 tons of Archimedes groundwater uplift, and four grid-independent 14,000-hp aircraft gas turbines driving 3.8-meter mixed-flow impellers to hurl 200 tons of typhoon floodwater uphill every second into the Edo River.",
+  "tags": [
+    "tokyo flood tunnel",
+    "g-cans",
+    "underground temple tokyo",
+    "kasukabe flood cathedral",
+    "civil engineering",
+    "hydraulic engineering",
+    "vortex drop shaft",
+    "slurry shield tbm",
+    "archimedes buoyancy",
+    "gas turbine water pump",
+    "typhoon hagibis",
+    "blueprint earth"
+  ],
+  "episodeCode": "EP25",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "MacroPortalZoom",
+  "thumbnailArchetype": "TactileEngineeringArtifact",
+  "thumbnailFamily": "TactileEngineeringArtifact",
+  "bgmActs": [
+    "bgm_bpe_resolve.mp3"
+  ],
+  "durationSec": 527.578,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-29T11:45:17Z",
+    "firstDispatchedUtc": "2026-12-29T13:47:46Z",
+    "dispatchedUtc": "2026-12-29T13:47:46Z",
+    "completedUtc": "2026-12-29T14:04:29Z",
+    "totalCycleMinutes": 139.2,
+    "preProdMinutes": 122.5,
+    "cloudRenderMinutes": 14.7,
+    "cloudActiveMinutes": 14.7,
+    "cloudQueueMinutes": 0.6,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.4,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 75,
+    "criticFinalScore": 93,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 1.0,
+      "audio": 56.6,
+      "tsx": 29.4,
+      "stills_critic": 35.5,
+      "qa_handoff": 1.4,
+      "cloudRender": 14.7,
+      "cloudQueue": 0.6
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T11:46:50Z",
+        "endUtc": "2026-12-29T11:46:51Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T11:46:51Z",
+        "endUtc": "2026-12-29T11:46:53Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T11:46:50Z",
+        "endUtc": "2026-12-29T11:46:53Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 257033
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T11:49:06Z",
+        "endUtc": "2026-12-29T11:49:08Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T11:46:18Z",
+        "endUtc": "2026-12-29T11:49:08Z",
+        "durMin": 2.8,
+        "meta": {
+          "winner": "OptB",
+          "score": 93,
+          "family": "TactileEngineeringArtifact",
+          "rounds": 1
+        }
+      },
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-29T11:46:18Z",
+        "endUtc": "2026-12-29T11:49:09Z",
+        "durMin": 2.9,
+        "meta": {}
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-29T12:01:17Z",
+        "endUtc": "2026-12-29T12:14:01Z",
+        "durMin": 12.7,
+        "meta": {
+          "r1": 71,
+          "r2": 88,
+          "approved": true,
+          "rounds": 2
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T12:35:10Z",
+        "endUtc": "2026-12-29T12:35:10Z",
+        "durMin": 0.0,
+        "meta": {
+          "clipCount": 0,
+          "totalMB": 0.0
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-29T12:41:24Z",
+        "endUtc": "2026-12-29T12:42:06Z",
+        "durMin": 0.7,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 527.578
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T12:36:04Z",
+        "endUtc": "2026-12-29T12:42:32Z",
+        "durMin": 6.5,
+        "meta": {
+          "clipCount": 12,
+          "totalMB": 32.42
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T12:44:46Z",
+        "endUtc": "2026-12-29T12:48:58Z",
+        "durMin": 4.2,
+        "meta": {
+          "clipCount": 12,
+          "totalMB": 23.5
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T12:49:44Z",
+        "endUtc": "2026-12-29T12:53:45Z",
+        "durMin": 4.0,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 42.63
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T11:53:02Z",
+        "endUtc": "2026-12-29T12:55:12Z",
+        "durMin": 62.2,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 42.63
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:01:47Z",
+        "endUtc": "2026-12-29T13:02:53Z",
+        "durMin": 1.1,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 42.63
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:07:06Z",
+        "endUtc": "2026-12-29T13:08:15Z",
+        "durMin": 1.1,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 42.63
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:11:32Z",
+        "endUtc": "2026-12-29T13:12:43Z",
+        "durMin": 1.2,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 42.59
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:13:27Z",
+        "endUtc": "2026-12-29T13:16:34Z",
+        "durMin": 3.1,
+        "meta": {
+          "renderedCount": 99,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:13:26Z",
+        "endUtc": "2026-12-29T13:16:35Z",
+        "durMin": 3.1,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-29T13:17:44Z",
+        "endUtc": "2026-12-29T13:22:34Z",
+        "durMin": 4.8,
+        "meta": {
+          "score": 75,
+          "pass": false,
+          "autoFails": 3
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:33:48Z",
+        "endUtc": "2026-12-29T13:36:39Z",
+        "durMin": 2.9,
+        "meta": {
+          "renderedCount": 99,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render_r2",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:33:47Z",
+        "endUtc": "2026-12-29T13:36:40Z",
+        "durMin": 2.9,
+        "meta": {}
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-29T13:22:35Z",
+        "endUtc": "2026-12-29T13:36:41Z",
+        "durMin": 14.1,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T13:42:19Z",
+        "endUtc": "2026-12-29T13:42:32Z",
+        "durMin": 0.2,
+        "meta": {
+          "renderedCount": 2,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-29T13:43:41Z",
+        "endUtc": "2026-12-29T13:46:49Z",
+        "durMin": 3.1,
+        "meta": {
+          "score": 93,
+          "pass": true,
+          "autoFails": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 99.0,
+      "review": 20.6,
+      "authoring": 14.1
+    },
+    "topBottleneck": "Wave 1 audio+script+incremental B-roll swaps (56.6m, 0 quota wait) + Wave 3 stills/1-round polish & 3 permanent upgrades (35.5m, -28% vs EP24); cloud 14.7m 14/14 1st-try green (0.4s expansion, 0 retries)",
+    "deltaVsPrevMinutes": 34.9
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "primaryTitle": "A 600-Meter Steel Tower Balanced on One Ceramic Pin",
+  "thumbnailText": "ZERO BOLTS",
+  "short1Title": "Why 600-Meter Radio Towers Have Zero Base Bolts",
+  "short2Title": "Why 750-Ton Radio Towers Stand on Brittle Porcelain",
+  "youtubeDescription": "Rising 629 meters over the North Dakota prairie — taller than One World Trade Center on a slender 3-meter steel triangle — the KVLY-TV mast weighs 392 metric tons, endures 160 km/h winter gales, and has ZERO anchor bolts holding its base down. And on live longwave AM giants like the 646-meter Warsaw Radio Mast, 750 metric tons of dead-calm load balanced directly on glazed white porcelain.\n\nInside the five interlocking structural, materials, and RF engineering breakthroughs behind 600-meter guyed broadcast masts:\n- Why bolting a 600-meter, 200:1 slenderness tower rigidly to concrete turns the mast into a giant yardstick clamped in a bench vise, concentrating ~180 MN·m of wind bending moment into the bottom flange until anchor bolts rip concrete and leeward legs buckle — and how tapering all three legs into a single ball-and-socket rocker pin (ANSI/TIA-222-H) drops base bending torque straight to zero.\n- How glazed alumina porcelain (Al₂O₃) survives 750 metric tons of dead-calm axial load (420 t of Warsaw steel + 330 t of downward guy-wire pull) despite shattering at just 40 MPa in tension: pure compression reaches ~500 MPa — twice the yield strength of A36 structural steel (250 MPa) and 12.5× ordinary concrete (40 MPa) — while electrically isolating a live 2 MW, 225 kHz, 120 kV AM radiator from damp soil alongside brass corona rings, interlocking ceramic Johnny-ball guy insulators, and air-gap Austin ring beacon transformers.\n- How a 120-degree spiderweb of 15 to 27 pre-tensioned bridge strands anchored up to 400 meters out turns Leonhard Euler's buckling law (P_cr ∝ 1/L²) into a 64× structural superpower (slicing 600 meters into eight 75-meter braced bays) — and why every guy cable hangs in a deliberate catenary curve so −30°C to +40°C prairie temperature swings never snap buried deadman anchors.\n- Why freezing rain turns round guy cables into 35 mm asymmetric ice airfoils capable of 8-meter galloping loops, how tuned Stockbridge barbell dampers burn off high-frequency aeolian buzz before welds fatigue, why the 646-meter Warsaw Radio Mast twisted and collapsed on August 8, 1991 during a simultaneous upper guy swap, and how modern anti-torque star outrigger arms lock out mast spin.\n- How separating pure vertical compression (slender steel mast + base pin) from distant wind tension (buried guy anchors) lets a 629-meter mast stand in 30 days on 392 tons of steel — over 100× less steel than a 50,000-ton freestanding 600-meter megatall skyscraper.\n\nChapters:\n00:00 The 600-Meter Balancing Act\n01:34 Why Anchor Bolts Destroy Tall Towers\n03:07 Why Brittle Ceramic Carries 750 Tons\n04:31 The Tension Spiderweb Holding It Up\n05:59 Ice Galloping, Twist, and the 1991 Collapse\n07:31 Why Skinny Towers Outbuild Skyscrapers\n\nEngineering Sources: ANSI/TIA-222-H Structural Standard for Antenna Supporting Structures and Antennas (Hinged Guyed-Mast Bases & 10% Initial Pre-Tension); Leonhard Euler (1757) Critical Column Buckling Law (P_cr = π²EI/L²); Polish Technical Commission Report on the August 8, 1991 Konstantynów (Warsaw) 646.38 m Radio Mast Collapse; High-Voltage Alumina Porcelain (Al₂O₃) Mechanical & Dielectric Specifications; IEEE/CIGRE Aeolian Vibration & Stockbridge Damper Guidelines.",
+  "description": "How 600-meter guyed broadcast masts like North Dakota's 629 m KVLY-TV tower and Poland's 646 m Warsaw Radio Mast survive 160 km/h gales without a single base anchor bolt — using ball-and-socket zero-moment hinges, 500 MPa glazed alumina porcelain insulators isolating 120 kV AM power, 64× Euler guy-wire buckling bracing, Stockbridge dampers, and anti-torque star arms.",
+  "tags": [
+    "guyed radio mast",
+    "kvly tv mast",
+    "warsaw radio mast",
+    "ceramic base insulator",
+    "zero base bolts tower",
+    "structural engineering",
+    "euler buckling physics",
+    "porcelain compression strength",
+    "austin ring transformer",
+    "stockbridge damper",
+    "engineering documentary",
+    "blueprint earth"
+  ],
+  "domain": "Civil & Structural Engineering",
+  "thumbnailHook": "ZERO BOLTS",
+  "primarySources": [
+    "ANSI/TIA-222-H — Structural Standard for Antenna Supporting Structures and Antennas",
+    "Euler, L. (1757) — Critical Elastic Column Buckling Law (P_cr = π²EI/L²)",
+    "Polish Technical Commission Report — Collapse of the 646.38 m Warsaw (Konstantynów) Radio Mast (Aug 8, 1991)",
+    "Alumina Porcelain (Al₂O₃) Compressive & High-Voltage RF Insulator Engineering Handbooks",
+    "IEEE / CIGRE — Overhead Conductor & Guy-Strand Ice Galloping and Stockbridge Damper Design"
+  ],
+  "episodeCode": "EP30",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "MacroPortalZoom",
+  "thumbnailArchetype": "SplitFailureVsSurvival",
+  "thumbnailFamily": "SplitFailureVsSurvival",
+  "bgmActs": [
+    "bgm_bpe_drive.mp3"
+  ],
+  "durationSec": 531.161,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-30T10:10:09Z",
+    "firstDispatchedUtc": "2026-12-30T11:29:57Z",
+    "dispatchedUtc": "2026-12-30T11:29:57Z",
+    "completedUtc": "2026-12-30T11:49:35Z",
+    "totalCycleMinutes": 99.4,
+    "preProdMinutes": 79.8,
+    "cloudRenderMinutes": 16.8,
+    "cloudActiveMinutes": 16.8,
+    "cloudQueueMinutes": 0.1,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 2.7,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 75,
+    "criticFinalScore": 94,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 2.1,
+      "audio": 41.5,
+      "tsx": 11.4,
+      "stills_critic": 24.8,
+      "qa_handoff": 2.8,
+      "cloudRender": 16.8,
+      "cloudQueue": 0.1
+    },
+    "spans": [
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:12:17Z",
+        "endUtc": "2026-12-30T10:13:08Z",
+        "durMin": 0.8,
+        "meta": {}
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:13:07Z",
+        "endUtc": "2026-12-30T10:13:08Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:13:08Z",
+        "endUtc": "2026-12-30T10:13:09Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:13:07Z",
+        "endUtc": "2026-12-30T10:13:09Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 230863
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:15:31Z",
+        "endUtc": "2026-12-30T10:15:32Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "thumb_gate_a",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:13:07Z",
+        "endUtc": "2026-12-30T10:15:32Z",
+        "durMin": 2.4,
+        "meta": {
+          "winner": "OptB",
+          "family": "SplitFailureVsSurvival",
+          "score": 92,
+          "rounds": 1
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:18:24Z",
+        "endUtc": "2026-12-30T10:18:24Z",
+        "durMin": 0.0,
+        "meta": {
+          "clipCount": 0,
+          "totalMB": 0.0
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:38:36Z",
+        "endUtc": "2026-12-30T10:42:17Z",
+        "durMin": 3.7,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.02
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:44:58Z",
+        "endUtc": "2026-12-30T10:45:32Z",
+        "durMin": 0.6,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.03
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-30T10:35:14Z",
+        "endUtc": "2026-12-30T10:47:01Z",
+        "durMin": 11.8,
+        "meta": {
+          "r1": 73,
+          "r2": 93,
+          "approved": true,
+          "rounds": 2
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:47:01Z",
+        "endUtc": "2026-12-30T10:52:44Z",
+        "durMin": 5.7,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 531.161
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T10:56:40Z",
+        "endUtc": "2026-12-30T10:57:17Z",
+        "durMin": 0.6,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 41.32
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T11:05:10Z",
+        "endUtc": "2026-12-30T11:06:32Z",
+        "durMin": 1.4,
+        "meta": {
+          "renderedCount": 87,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T11:06:59Z",
+        "endUtc": "2026-12-30T11:11:28Z",
+        "durMin": 4.5,
+        "meta": {
+          "r1": 75,
+          "pass": false
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T11:23:40Z",
+        "endUtc": "2026-12-30T11:24:02Z",
+        "durMin": 0.4,
+        "meta": {
+          "renderedCount": 28,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T11:11:52Z",
+        "endUtc": "2026-12-30T11:24:54Z",
+        "durMin": 13.0,
+        "meta": {
+          "tiles": 28
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T11:24:54Z",
+        "endUtc": "2026-12-30T11:28:26Z",
+        "durMin": 3.5,
+        "meta": {
+          "r2": 94,
+          "pass": true
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 15.6,
+      "review": 19.8,
+      "authoring": 13.0
+    },
+    "topBottleneck": "Wave 1 script+B-roll+TTS (41.5m incl. 11.8m R1/R2 Gate B + 5.7m TTS + 4.9m B-roll) & Wave 3 Stills+2-Round Gate C Critic (24.8m: 1.4m 87-still render + 4.5m R1 75/100 + 13.0m 6-fix polish + 0.4m 28-tile delta grid + 3.5m Delta-R2 94/100); Cloud 16.8m 14/14 1st-try green 0.3s expansion; Proof QA ~2.5m",
+    "deltaVsPrevMinutes": -127.3
+  }
+}

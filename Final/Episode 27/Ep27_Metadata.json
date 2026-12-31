@@ -1,0 +1,266 @@
+{
+  "primaryTitle": "What Lies Under a 100-Meter Modern Landfill",
+  "thumbnailText": "SEALED VAULT",
+  "short1Title": "Why a 2mm Plastic Sheet Won't Flood Groundwater",
+  "short2Title": "Why Pulling Landfill Gas Too Hard Starts Underground Fires",
+  "youtubeDescription": "Beneath a modern 100-meter sanitary landfill sits a 2-millimeter sheet of matte-black high-density polyethylene — thinner than two stacked credit cards, welded across forty football fields to hold back millions of tons of soaked, crushing waste from the drinking aquifer right underneath.\n\nInside the hidden geotechnical, chemical, and gas-collection engineering mandated under U.S. EPA RCRA Subtitle D (40 CFR Part 258):\n- Why a 2 mm HDPE sheet alone leaks ~3,000 liters per day through a single 5 mm puncture over gravel, whereas bonding that same 2 mm sheet tightly onto 60 cm of compacted clay (10⁻⁷ cm/s permeability) collapses seepage 10,000× down to ~0.3 L/day — barely one coffee cup (Giroud & Bonaparte, 1989).\n- How hot-wedge dual-track fusion welders seal overlapping geomembrane panels with a hollow central test channel pressurized to 200 kPa for 5 minutes to catch defects before a single truckload of waste arrives.\n- Why modern landfills can never act like sealed bathtubs: a needle-punched geotextile cushion, 30 cm of washed river gravel, a laser-graded 2% floor slope, herringbone perforated HDPE pipes, and inclined side-slope riser pumps (zero bottom liner penetrations) enforce the federal <= 30 cm leachate head limit.\n- How 50-ton steel-wheeled compactors crush loose trash to ~900 kg/m³, starving oxygen within weeks so anaerobic microbes heat the buried core to 55°C and generate 50% methane (CH4), 45% carbon dioxide (CO2), and 5% nitrogen/trace gases — and why embossed micro-spike textured HDPE (>26° friction angle) plus 3:1 terraced benches prevent catastrophic waste landslides like 1997 Doña Juana.\n- How 30–60 m perforated extraction wells walk a delicate negative-pressure tightrope near -5 kPa: pulling too weakly lets explosive methane (5–15% in air, 28× 100-year CO2 heat trap) escape, while pulling too hard sucks outside oxygen down into the 55°C core, driving temperatures past 65°C into multi-year subterranean smoldering fires.\n- How scrubbed landfill gas feeds reciprocating engines and gas turbines powering 20,000+ homes — and why final closure switches from stiff 2 mm HDPE to a stretchy 1 mm LLDPE umbrella cap under 60 cm of topsoil and shallow-root native grass that flexes through 15–25% settlement over 30 years of mandatory post-closure care.\n\nChapters:\n00:00 The 2-Millimeter Shield\n01:21 The Composite Trap\n03:02 The 30-Centimeter Rule\n04:31 The 55-Degree Bioreactor\n05:59 Vacuuming Explosive Gas\n07:28 The 30-Year Parkland Seal\n\nEngineering Sources: U.S. EPA 40 CFR Part 258 (RCRA Subtitle D, 1991), Criteria for Municipal Solid Waste Landfills; J. P. Giroud & R. Bonaparte (1989), Leakage Through Liners Constructed with Geomembranes, Geotextiles & Geomembranes 8(2); R. M. Koerner, Designing with Geosynthetics (6th Ed.) — Interface Shear Friction & Geomembrane Seaming QA; U.S. EPA Landfill Methane Outreach Program (LMOP) & Subsurface Oxidation Event Field Guidance; NYC Parks / Freshkills Park Engineered Cap & Post-Closure Monitoring Documentation.",
+  "description": "How a 2 mm textured HDPE geomembrane bonded to 60 cm of compacted clay cuts puncture seepage 10,000× under a 100-meter mountain of trash — and how 30 cm leachate drainage, micro-spike 3:1 benches, -5 kPa methane extraction wells, siloxane scrubbers, and stretchy 1 mm LLDPE parkland caps turn buried waste into an engineered 30-year containment reactor.",
+  "tags": [
+    "modern landfill engineering",
+    "hdpe geomembrane liner",
+    "leachate collection system",
+    "giroud bonaparte composite liner",
+    "landfill gas to energy",
+    "methane extraction wells",
+    "epa subtitle d 40 cfr 258",
+    "freshkills park landfill cap",
+    "geotechnical engineering",
+    "anaerobic bioreactor",
+    "civil engineering documentary",
+    "blueprint earth"
+  ],
+  "domain": "Everyday Infrastructure",
+  "thumbnailHook": "SEALED VAULT",
+  "primarySources": [
+    "U.S. EPA 40 CFR Part 258 (RCRA Subtitle D, 1991) — Criteria for Municipal Solid Waste Landfills",
+    "Giroud, J. P. & Bonaparte, R. (1989) — Leakage Through Liners Constructed with Geomembranes, Geotextiles & Geomembranes 8(2)",
+    "Koerner, R. M. — Designing with Geosynthetics (6th Ed.): Interface Shear & Dual-Track Wedge Seam QA",
+    "U.S. EPA Landfill Methane Outreach Program (LMOP) — Gas-to-Energy & Subsurface Oxidation Guidance"
+  ],
+  "episodeCode": "EP27",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "SplitCompareReveal",
+  "thumbnailArchetype": "MonumentalScaleContrast",
+  "thumbnailFamily": "MonumentalScaleContrast",
+  "bgmActs": [
+    "bgm_bpe_drive.mp3"
+  ],
+  "durationSec": 534.884,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-30T01:06:42Z",
+    "firstDispatchedUtc": "2026-12-30T02:31:25Z",
+    "dispatchedUtc": "2026-12-30T02:31:25Z",
+    "completedUtc": "2026-12-30T02:50:51Z",
+    "totalCycleMinutes": 104.2,
+    "preProdMinutes": 84.7,
+    "cloudRenderMinutes": 17.2,
+    "cloudActiveMinutes": 17.2,
+    "cloudQueueMinutes": 0.7,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.6,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 72,
+    "criticFinalScore": 94,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.5,
+      "audio": 41.6,
+      "tsx": 7.5,
+      "stills_critic": 35.1,
+      "qa_handoff": 1.6,
+      "cloudRender": 17.2,
+      "cloudQueue": 0.7
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:07:59Z",
+        "endUtc": "2026-12-30T01:08:00Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:08:00Z",
+        "endUtc": "2026-12-30T01:08:00Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:07:59Z",
+        "endUtc": "2026-12-30T01:08:01Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 284684
+        }
+      },
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:07:14Z",
+        "endUtc": "2026-12-30T01:08:53Z",
+        "durMin": 1.6,
+        "meta": {}
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:10:22Z",
+        "endUtc": "2026-12-30T01:10:23Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:07:14Z",
+        "endUtc": "2026-12-30T01:10:23Z",
+        "durMin": 3.1,
+        "meta": {
+          "winner": "OptB",
+          "family": "MonumentalScaleContrast",
+          "score": 93,
+          "rounds": 1
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:19:28Z",
+        "endUtc": "2026-12-30T01:22:42Z",
+        "durMin": 3.2,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 41.79
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:24:55Z",
+        "endUtc": "2026-12-30T01:25:37Z",
+        "durMin": 0.7,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 42.25
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-30T01:31:28Z",
+        "endUtc": "2026-12-30T01:42:32Z",
+        "durMin": 11.1,
+        "meta": {
+          "r1": 82,
+          "r2": 92,
+          "approved": true,
+          "rounds": 2
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T01:42:33Z",
+        "endUtc": "2026-12-30T01:48:02Z",
+        "durMin": 5.5,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 534.884
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T02:05:55Z",
+        "endUtc": "2026-12-30T02:07:24Z",
+        "durMin": 1.5,
+        "meta": {
+          "renderedCount": 90,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T02:07:42Z",
+        "endUtc": "2026-12-30T02:11:46Z",
+        "durMin": 4.1,
+        "meta": {
+          "score": 72,
+          "pass": false,
+          "autoFails": 4
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T02:18:57Z",
+        "endUtc": "2026-12-30T02:19:43Z",
+        "durMin": 0.8,
+        "meta": {
+          "renderedCount": 25,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T02:21:40Z",
+        "endUtc": "2026-12-30T02:22:25Z",
+        "durMin": 0.8,
+        "meta": {
+          "renderedCount": 25,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T02:11:47Z",
+        "endUtc": "2026-12-30T02:22:26Z",
+        "durMin": 10.7,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T02:22:26Z",
+        "endUtc": "2026-12-30T02:28:33Z",
+        "durMin": 6.1,
+        "meta": {
+          "score": 94,
+          "pass": true,
+          "autoFails": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 17.2,
+      "review": 21.3,
+      "authoring": 10.7
+    },
+    "topBottleneck": "Wave 1 audio+script R2 critic+platform upgrades (41.6m, 0 quota wait, 5.5m TTS); Wave 3 visual polish for vertical 1080x1920 B-roll recrop + 3D CAD focus rigs (10.7m, 13.9s 25-tile delta); cloud 17.2m 14/14 1st-try green (0.3s expansion, 0 retries)",
+    "deltaVsPrevMinutes": -20.4
+  }
+}

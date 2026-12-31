@@ -1,0 +1,743 @@
+1
+00:00:00,300 --> 00:00:05,460
+Mega bendungan beton dua ratus
+meter tampak mustahil dihancurkan—
+
+2
+00:00:05,480 --> 00:00:09,580
+jutaan ton batu cor menancap di ngarai
+untuk menahan seluruh aliran sungai.
+
+3
+00:00:10,360 --> 00:00:11,580
+Namun pada Juni 1983,
+
+4
+00:00:12,320 --> 00:00:17,100
+cacat setipis tumpukan tiga koin
+nyaris merobek bendungan raksasa AS
+
+5
+00:00:17,120 --> 00:00:18,260
+hingga jebol dari dalam.
+
+6
+00:00:19,440 --> 00:00:22,580
+Usai musim dingin ekstrem menimbun
+Rocky Mountains dengan rekor salju,
+
+7
+00:00:22,900 --> 00:00:27,320
+gelombang panas Mei memicu banjir
+dahsyat ke Lake Powell di balik
+
+8
+00:00:27,340 --> 00:00:30,220
+Glen Canyon Dam setinggi dua
+ratus enam belas meter di Arizona.
+
+9
+00:00:30,860 --> 00:00:34,660
+Debit air waduk melonjak melampaui
+tiga ribu meter kubik per detik,
+
+10
+00:00:35,040 --> 00:00:36,040
+operator tak punya pilihan:
+
+11
+00:00:36,420 --> 00:00:40,880
+mereka membuka dua terowongan pelimpah
+beton raksasa berukuran 12,5 meter
+
+12
+00:00:40,900 --> 00:00:43,160
+yang menembus langsung
+dinding ngarai batu pasir.
+
+13
+00:00:43,850 --> 00:00:46,770
+Selama tujuh puluh dua jam,
+terowongan bergemuruh normal.
+
+14
+00:00:47,190 --> 00:00:50,310
+Lalu di pagi hari tanggal 6 Juni,
+operator mendengar dentuman berat
+
+15
+00:00:50,330 --> 00:00:55,170
+berirama yang menggetarkan gunung—
+dan bongkahan batu pasir merah
+
+16
+00:00:55,190 --> 00:00:59,970
+serta serpihan beton bertulang
+baja seukuran bola mulai terlempar
+
+17
+00:00:59,990 --> 00:01:01,170
+keluar dari mulut terowongan.
+
+18
+00:01:02,110 --> 00:01:05,950
+Saat pintu radial ditutup dan tim
+masuk merangkak membawa senter,
+
+19
+00:01:06,330 --> 00:01:09,310
+mereka menatap luka bawah
+tanah yang mencengangkan:
+
+20
+00:01:09,830 --> 00:01:13,190
+gua bergerigi sedalam sepuluh
+meter, selebar lima belas meter,
+
+21
+00:01:13,210 --> 00:01:18,330
+dan panjang empat puluh satu meter,
+menembus satu meter beton bertulang,
+
+22
+00:01:18,350 --> 00:01:21,750
+melintir besi tulangan tebal
+layaknya spageti basah.
+
+23
+00:01:22,910 --> 00:01:26,890
+Penyelidik Bureau of Reclamation
+melacak bencana jutaan dolar ini
+
+24
+00:01:26,910 --> 00:01:31,943
+berakar dari satu endapan kalsit
+kasar yang tingginya nyaris hanya
+
+25
+00:01:31,963 --> 00:01:34,470
+enam koma lima milimeter di
+dekat belokan terowongan.
+
+26
+00:01:35,270 --> 00:01:40,410
+Bagaimana air sungai yang dingin
+mengubah tonjolan setebal tiga koin
+
+27
+00:01:40,430 --> 00:01:44,410
+jadi palu godam penghancur— dan
+bagaimana bendungan modern bertahan?
+
+28
+00:01:45,170 --> 00:01:46,170
+Mari kita bedah rancangannya.
+
+29
+00:01:47,660 --> 00:01:52,040
+Sekilas, pasir dan kerikil tampak
+salah— mengira derasnya arus sungai
+
+30
+00:01:52,060 --> 00:01:54,440
+mengikis dasar beton
+terowongan hingga habis.
+
+31
+00:01:55,000 --> 00:01:57,400
+Tunggu dulu: Lake Powell adalah
+kolam pengendapan raksasa
+
+32
+00:01:57,420 --> 00:02:01,560
+yang sangat jernih dan membentang
+hampir tiga ratus kilometer ke hulu.
+
+33
+00:02:02,660 --> 00:02:06,520
+Saat air mencapai pintu bendungan,
+hampir semua pasir telah tenggelam
+
+34
+00:02:06,540 --> 00:02:08,040
+ke dasar danau bermil-mil
+di belakang dinding.
+
+35
+00:02:08,700 --> 00:02:12,920
+Senjata aslinya adalah fisika fluida
+berdasarkan prinsip Daniel Bernoulli.
+
+36
+00:02:13,700 --> 00:02:17,800
+Saat air bah terjun lebih dari 150 meter
+
+37
+00:02:17,820 --> 00:02:22,120
+di saluran curam, gravitasi memacu air
+
+38
+00:02:22,140 --> 00:02:23,020
+melebihi 160 km per jam.
+
+39
+00:02:23,040 --> 00:02:26,340
+Saat aliran deras itu menghantam tonjolan
+
+40
+00:02:26,640 --> 00:02:31,240
+beton 6 mm, air terangkat dan melesat
+
+41
+00:02:31,260 --> 00:02:32,640
+cepat, membuat tekanan statis anjlok.
+
+42
+00:02:33,260 --> 00:02:36,680
+Air mendidih pada 100
+°C di permukaan laut.
+
+43
+00:02:37,180 --> 00:02:40,200
+Namun, jika tekanan
+turun di bawah 0,023 bar,
+
+44
+00:02:40,220 --> 00:02:45,180
+air sungai yang dingin berubah seketika
+
+45
+00:02:45,200 --> 00:02:47,720
+menjadi gelembung uap mikroskopis.
+
+46
+00:02:48,420 --> 00:02:53,020
+Gelembung itu hanyut selama milidetik,
+
+47
+00:02:53,040 --> 00:02:57,140
+lalu tekanan air menghantamnya kembali.
+
+48
+00:02:57,880 --> 00:02:58,880
+Gelembung itu meledak ke dalam.
+
+49
+00:02:59,400 --> 00:03:02,740
+Karena terhalang dinding beton yang kaku,
+
+50
+00:03:03,320 --> 00:03:08,475
+gelembung runtuh menjadi jarum cair
+
+51
+00:03:08,495 --> 00:03:13,380
+berkecepatan 500 meter per detik—
+
+52
+00:03:13,400 --> 00:03:17,500
+menghantam beton dengan 10.000 bar.
+
+53
+00:03:18,340 --> 00:03:23,000
+Miliaran ledakan ini merusak turbin,
+
+54
+00:03:23,020 --> 00:03:26,980
+mengubah beton menjadi berlubang,
+
+55
+00:03:27,320 --> 00:03:29,460
+memicu reaksi berantai yang destruktif.
+
+56
+00:03:30,940 --> 00:03:33,100
+Saat darurat Glen Canyon tahun 1983,
+
+57
+00:03:34,200 --> 00:03:36,240
+insinyur terjebak dalam dilema hidrolik:
+
+58
+00:03:36,840 --> 00:03:40,360
+kavitasi akan menghancurkan fondasi,
+
+59
+00:03:40,380 --> 00:03:44,500
+atau bendungan akan meluap oleh salju.
+
+60
+00:03:45,320 --> 00:03:49,640
+Dalam 24 jam, kru memasang pelat kayu
+
+61
+00:03:49,660 --> 00:03:54,480
+1,2 meter dan baja 2,4 meter di gerbang,
+
+62
+00:03:54,500 --> 00:03:59,220
+menahan jutaan acre-feet air tambahan.
+
+63
+00:03:59,240 --> 00:03:59,500
+Danau Powell mencapai puncaknya
+
+64
+00:03:59,520 --> 00:04:04,460
+pada 14 Juli, hanya 2 meter di bawah
+
+65
+00:04:04,480 --> 00:04:05,480
+puncak struktural bendungan,
+
+66
+00:04:06,020 --> 00:04:09,580
+mencegah banjir besar di Colorado River
+
+67
+00:04:09,600 --> 00:04:10,600
+menuju Hoover Dam.
+
+68
+00:04:10,900 --> 00:04:15,180
+Insinyur sadar beton mulus tak cukup—
+
+69
+00:04:15,200 --> 00:04:20,080
+retakan kecil atau kerak mineral
+
+70
+00:04:20,100 --> 00:04:21,720
+akan selalu memicu kavitasi lagi.
+
+71
+00:04:22,370 --> 00:04:26,710
+Solusi permanen senilai 30 juta dolar
+ini ternyata sangat kontraintuitif:
+
+72
+00:04:27,510 --> 00:04:29,910
+jika gelembung mikroskopis
+menghancurkan bendungan Anda,
+
+73
+00:04:30,870 --> 00:04:32,710
+sengaja suntikkan jutaan
+gelembung tambahan.
+
+74
+00:04:33,650 --> 00:04:38,030
+Berdasarkan eksperimen hidrolika
+1953 oleh Bureau of Reclamation,
+
+75
+00:04:38,050 --> 00:04:42,830
+dari peneliti Alvin Peterka, tim
+membuat tanjakan baji berundak dan
+
+76
+00:04:42,850 --> 00:04:47,410
+celah asupan udara melingkar yang dalam
+di dasar terowongan Glen Canyon, di hulu
+
+77
+00:04:47,430 --> 00:04:48,370
+persis sebelum tikungan siku.
+
+78
+00:04:48,390 --> 00:04:51,410
+Saat air banjir menghantam tanjakan itu
+dengan kecepatan jalan bebas hambatan,
+
+79
+00:04:51,930 --> 00:04:56,610
+seluruh air melompat lepas dari beton—
+menyedot udara luar ke bawah alirannya
+
+80
+00:04:56,630 --> 00:05:00,370
+hingga konsentrasi udara di dasar
+mencapai enam hingga delapan persen.
+
+81
+00:05:01,570 --> 00:05:03,830
+Tak seperti air murni yang
+tak dapat dimampatkan,
+
+82
+00:05:04,350 --> 00:05:08,450
+bantalan air berbusa ini bekerja
+bagai jutaan pegas karet mikroskopis,
+
+83
+00:05:08,910 --> 00:05:12,710
+meredam gelombang kejut akustik dan
+memangkas erosi beton hingga lebih dari
+
+84
+00:05:12,730 --> 00:05:13,730
+sembilan puluh lima persen.
+
+85
+00:05:14,210 --> 00:05:18,990
+Saat Glen Canyon diuji berdaya penuh
+pada Agustus 1984 di 1.400 meter kubik
+
+86
+00:05:19,010 --> 00:05:20,010
+per detik,
+
+87
+00:05:20,430 --> 00:05:23,730
+inspektur memeriksa ke dalam dan
+menemukan nol kerusakan kavitasi.
+
+88
+00:05:25,270 --> 00:05:28,030
+Melindungi dasar pelimpah hanya
+meredam separuh kedahsyatannya.
+
+89
+00:05:28,710 --> 00:05:33,670
+Bayangkan energi murni dahsyat yang harus
+dibuang mega-bendungan secara aman saat
+
+90
+00:05:33,690 --> 00:05:34,870
+terjadi banjir muson seabad sekali.
+
+91
+00:05:35,470 --> 00:05:39,470
+Saat bendungan raksasa seperti Three
+Gorges membuka pintu air dalamnya,
+
+92
+00:05:39,730 --> 00:05:44,550
+hingga 50.000 meter kubik
+air melesat deras setiap
+
+93
+00:05:44,570 --> 00:05:48,830
+detik—setara 20 kolam renang Olimpiade
+yang dikosongkan setiap detak jantung.
+
+94
+00:05:49,630 --> 00:05:51,710
+Terjun lebih dari seratus meter
+menuruni dinding bendungan,
+
+95
+00:05:51,730 --> 00:05:56,470
+limpasan banjir itu menyimpan sekitar
+75 gigawatt daya kinetik destruktif—
+
+96
+00:05:56,490 --> 00:06:01,630
+lebih dari tiga kali lipat daya listrik
+seluruh armada bendungan yang terdiri dari
+
+97
+00:06:01,650 --> 00:06:03,790
+tiga puluh dua turbin Francis raksasa.
+
+98
+00:06:04,650 --> 00:06:08,770
+Lepas energi kinetik itu di kaki
+dam, dan sungai akan mengeruk
+
+99
+00:06:08,790 --> 00:06:11,710
+jurang yang dalam tepat
+di bawah fondasi betonnya.
+
+100
+00:06:12,280 --> 00:06:17,240
+Saluran beton terbuka biasa pun bisa koyak
+jika air berkecepatan tinggi menyusup
+
+101
+00:06:17,260 --> 00:06:18,260
+ke bagian bawahnya.
+
+102
+00:06:18,520 --> 00:06:23,700
+Pada 7 Februari 2017, di Oroville
+Dam setinggi 235 meter di California,
+
+103
+00:06:24,160 --> 00:06:28,820
+aliran deras menerobos celah halus
+pelat— menciptakan tekanan hidrolik masif
+
+104
+00:06:28,840 --> 00:06:33,580
+yang mencungkil pelat beton tebal
+langsung dari batuan dasar yang lapuk,
+
+105
+00:06:33,600 --> 00:06:37,360
+dan memaksa 188.000 warga
+untuk segera mengungsi.
+
+106
+00:06:37,380 --> 00:06:37,860
+ke arah hilir.
+
+107
+00:06:37,880 --> 00:06:42,820
+Itulah mengapa bendungan ngarai tertinggi
+
+108
+00:06:42,840 --> 00:06:47,640
+melengkungkan pelimpahnya ke atas menjadi
+
+109
+00:06:47,660 --> 00:06:49,480
+flip bucket beton—seperti lompat ski.
+
+110
+00:06:50,120 --> 00:06:53,580
+Melontarkan air 80 hingga 100 meter,
+
+111
+00:06:54,040 --> 00:06:58,340
+hambatan udara memecah air menjadi kabut,
+
+112
+00:06:58,760 --> 00:07:03,460
+mendaratkannya dengan aman di kolam
+
+113
+00:07:03,480 --> 00:07:04,480
+olakan jauh dari kaki bendungan.
+
+114
+00:07:05,630 --> 00:07:08,670
+Namun jauh sebelum banjir pertama,
+
+115
+00:07:09,030 --> 00:07:13,750
+insinyur harus menjinakkan bom kimia.
+
+116
+00:07:14,570 --> 00:07:18,330
+Beton mengeras bukan karena kering.
+
+117
+00:07:18,950 --> 00:07:23,270
+Pencampuran semen dan air memicu reaksi
+
+118
+00:07:23,290 --> 00:07:28,290
+hidrasi eksotermik yang melepaskan
+
+119
+00:07:28,310 --> 00:07:29,310
+panas yang sangat besar.
+
+120
+00:07:29,650 --> 00:07:32,730
+Di trotoar, panas itu hilang cepat.
+
+121
+00:07:33,790 --> 00:07:36,310
+Di dasar Hoover Dam setebal 200 meter,
+
+122
+00:07:36,530 --> 00:07:39,910
+dengan 2,48 juta meter kubik beton,
+
+123
+00:07:40,370 --> 00:07:43,310
+suhu inti bisa melebihi 70 °C.
+
+124
+00:07:44,150 --> 00:07:48,090
+Insinyur Bureau of Reclamation menghitung,
+
+125
+00:07:48,110 --> 00:07:52,090
+butuh 125 tahun untuk mendinginkannya.
+
+126
+00:07:52,650 --> 00:07:56,410
+Menunggu seabad akan merusak struktur.
+
+127
+00:07:57,310 --> 00:08:02,210
+Saat kulit luar menyusut dan inti panas,
+
+128
+00:08:02,230 --> 00:08:07,330
+tegangan internal akan meretakkan
+
+129
+00:08:07,350 --> 00:08:08,610
+bendungan sebelum Lake Mead terisi.
+
+130
+00:08:09,350 --> 00:08:10,350
+Maka pada 1933,
+
+131
+00:08:10,830 --> 00:08:13,650
+pembangun Hoover Dam punya solusi:
+
+132
+00:08:14,290 --> 00:08:19,170
+mengecor 215 kolom beton terpisah
+
+133
+00:08:19,190 --> 00:08:23,790
+dan menanam 937 kilometer pipa baja
+
+134
+00:08:23,810 --> 00:08:26,190
+berdiameter 1 inci di dalamnya.
+
+135
+00:08:26,210 --> 00:08:27,330
+Air sungai, lalu air garam dingin
+
+136
+00:08:27,790 --> 00:08:32,730
+dari pabrik amonia disirkulasikan
+
+137
+00:08:32,750 --> 00:08:37,170
+terus-menerus—membuang panas kimia
+
+138
+00:08:37,190 --> 00:08:38,190
+hanya dalam 22 bulan.
+
+139
+00:08:38,770 --> 00:08:41,490
+Setelah blok beton menyusut sempurna,
+
+140
+00:08:41,750 --> 00:08:45,530
+celah diisi dengan cairan semen grout.
+
+141
+00:08:45,550 --> 00:08:49,250
+mengelas 215 bagian menjadi satu
+
+142
+00:08:49,270 --> 00:08:50,590
+gunung kokoh tanpa retak.
+
+143
+00:08:52,190 --> 00:08:56,870
+Masuklah ke terowongan inspeksi 200 m
+
+144
+00:08:56,890 --> 00:09:01,530
+di bawah puncak bendungan raksasa.
+
+145
+00:09:01,550 --> 00:09:03,150
+Anda berdiri melawan
+beban statis terberat.
+
+146
+00:09:04,010 --> 00:09:07,970
+Tekanan hidrostatik naik tanpa henti,
+
+147
+00:09:07,990 --> 00:09:12,010
+mencapai 22 atmosfer di kedalaman 220 m,
+
+148
+00:09:12,030 --> 00:09:16,690
+mendorong sisi hulu dengan lebih dari
+
+149
+00:09:16,710 --> 00:09:17,710
+40 juta ton gaya yang tak kenal lelah.
+
+150
+00:09:18,090 --> 00:09:22,930
+Itulah mengapa bendungan melengkung
+
+151
+00:09:22,950 --> 00:09:23,950
+seperti busur Romawi yang rebah.
+
+152
+00:09:24,490 --> 00:09:27,470
+Karena beton sangat kuat menahan kompresi,
+
+153
+00:09:27,930 --> 00:09:32,510
+lengkungan menyalurkan jutaan ton dorongan
+
+154
+00:09:33,030 --> 00:09:36,930
+ke dinding ngarai basalt dan granit.
+
+155
+00:09:36,950 --> 00:09:40,190
+Semakin penuh waduk,
+semakin kuat ia menekan.
+
+156
+00:09:40,870 --> 00:09:46,010
+Bahkan beton 6,6 juta ton itu punya musuh,
+
+157
+00:09:46,030 --> 00:09:47,690
+yaitu gaya angkat hidrostatik.
+
+158
+00:09:48,310 --> 00:09:52,530
+Di bawah tekanan 22 bar, air merembes
+
+159
+00:09:52,550 --> 00:09:57,590
+lewat celah batuan dan mendorong ke atas,
+
+160
+00:09:57,610 --> 00:10:00,370
+seperti dongkrak hidrolik tersembunyi
+
+161
+00:10:00,850 --> 00:10:02,730
+yang mencoba menggeser bendungan.
+
+162
+00:10:03,630 --> 00:10:05,030
+Untuk melawannya, insinyur membuat
+
+163
+00:10:05,570 --> 00:10:09,930
+tirai grout beton ke dalam batuan dasar,
+
+164
+00:10:09,950 --> 00:10:14,750
+lalu mengebor sumur pelepas vertikal
+
+165
+00:10:14,770 --> 00:10:19,530
+menuju galeri drainase internal,
+
+166
+00:10:19,550 --> 00:10:24,210
+menetralkan tekanan
+sebelum bendungan bergeser.
+
+167
+00:10:25,090 --> 00:10:29,703
+Dari gelembung kavitasi 6 mm dan perisai
+
+168
+00:10:29,723 --> 00:10:32,790
+udara 8%, hingga 900 km pipa pendingin,
+
+169
+00:10:33,330 --> 00:10:37,930
+bendungan tak hanya menang lewat kekuatan,
+
+170
+00:10:37,950 --> 00:10:41,090
+tapi dengan memanfaatkan hukum fisika.

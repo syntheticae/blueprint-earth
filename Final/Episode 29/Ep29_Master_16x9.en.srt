@@ -1,0 +1,851 @@
+1
+00:00:00,650 --> 00:00:03,250
+Why does your flat rooftop
+dish never move an inch,
+
+2
+00:00:03,570 --> 00:00:06,290
+but still catch an orbiting
+satellite before 4 minutes run out?
+
+3
+00:00:06,710 --> 00:00:09,390
+Walk outside and stare at one
+bolted to a mountain cabin roof.
+
+4
+00:00:09,610 --> 00:00:11,430
+It looks like a white
+plastic serving tray.
+
+5
+00:00:11,770 --> 00:00:14,290
+There aren't any curved radar
+bowls, squeaking motors,
+
+6
+00:00:14,630 --> 00:00:15,950
+or geared hinges hidden behind it.
+
+7
+00:00:16,330 --> 00:00:19,870
+You screw the bracket down, plug in power,
+and the panel sits frozen like a wooden
+
+8
+00:00:19,890 --> 00:00:20,890
+sign.
+
+9
+00:00:21,810 --> 00:00:26,530
+Yet 550 kilometers above your head, a
+satellite is crossing the sky at 27,000
+
+10
+00:00:26,550 --> 00:00:29,470
+kilometers per hour, or 7.5
+kilometers every second.
+
+11
+00:00:29,490 --> 00:00:31,250
+That's nine times faster
+than a rifle bullet.
+
+12
+00:00:31,730 --> 00:00:36,770
+Older satellite internet parked spacecraft
+35,786 kilometers out in geostationary
+
+13
+00:00:36,790 --> 00:00:40,290
+orbit, where they match Earth's rotation
+and hover over one fixed spot on the
+
+14
+00:00:40,310 --> 00:00:41,190
+equator.
+
+15
+00:00:41,210 --> 00:00:43,790
+Geostationary orbit sits
+65 times farther away.
+
+16
+00:00:44,230 --> 00:00:46,730
+A single round-trip radio signal
+burns roughly 600 milliseconds,
+
+17
+00:00:47,230 --> 00:00:49,850
+so live video calls turn into
+awkward walkie-talkie pauses.
+
+18
+00:00:50,816 --> 00:00:52,796
+Drop those satellites
+down to 550 kilometers,
+
+19
+00:00:53,276 --> 00:00:55,396
+and your ping collapses
+to 25 milliseconds.
+
+20
+00:00:56,136 --> 00:00:59,636
+That solves latency, but gravity
+hands you a nasty mechanical trap.
+
+21
+00:01:00,116 --> 00:01:04,036
+At low altitude, every satellite crosses
+your usable sky window in roughly 4
+
+22
+00:01:04,056 --> 00:01:04,356
+minutes.
+
+23
+00:01:04,376 --> 00:01:07,696
+Bolt a classic motorized parabolic
+dish onto your roof to chase it,
+
+24
+00:01:07,716 --> 00:01:08,716
+and watch what happens.
+
+25
+00:01:08,876 --> 00:01:11,576
+The steel bowl has to whip across
+the sky, slam on the brakes,
+
+26
+00:01:11,836 --> 00:01:14,936
+and rewind all the way
+back 360 times a day.
+
+27
+00:01:16,516 --> 00:01:21,496
+That adds up to 131,400 harsh
+mechanical reversals every year
+
+28
+00:01:21,516 --> 00:01:23,276
+on gears exposed to snow and ice.
+
+29
+00:01:23,876 --> 00:01:26,456
+Even worse, during every 10-second
+swing back across the sky,
+
+30
+00:01:26,816 --> 00:01:28,216
+your connection cuts completely dead.
+
+31
+00:01:28,616 --> 00:01:32,796
+Ships avoid that blackout by bolting down
+two giant 50,000-dollar tracking domes so
+
+32
+00:01:32,816 --> 00:01:34,036
+one hunts while the other talks.
+
+33
+00:01:34,536 --> 00:01:36,656
+Nobody puts twin naval
+domes on a family house.
+
+34
+00:01:37,036 --> 00:01:38,536
+So engineers threw the motors away.
+
+35
+00:01:38,936 --> 00:01:42,376
+Instead of moving metal, they learned how
+to bend radio waves in midair with pure
+
+36
+00:01:42,396 --> 00:01:43,396
+timing.
+
+37
+00:01:44,272 --> 00:01:48,792
+How do you aim a radio beam across half
+the sky if the antenna can't move a
+
+38
+00:01:48,812 --> 00:01:49,552
+millimeter?
+
+39
+00:01:49,572 --> 00:01:51,972
+Picture standing beside a glass-calm pond.
+
+40
+00:01:52,272 --> 00:01:53,272
+Drop one stone.
+
+41
+00:01:53,332 --> 00:01:57,492
+Its ripples spread evenly in a circle, so
+almost all that wave energy leaks away in
+
+42
+00:01:57,512 --> 00:01:58,512
+useless directions.
+
+43
+00:01:59,052 --> 00:02:02,992
+Now drop a neat straight row of eight
+stones at the exact same instant.
+
+44
+00:02:03,012 --> 00:02:05,872
+Their rings collide and
+merge into one flat,
+
+45
+00:02:05,892 --> 00:02:07,812
+straight wave marching dead ahead.
+
+46
+00:02:09,272 --> 00:02:10,272
+Now comes the wild twist.
+
+47
+00:02:10,292 --> 00:02:15,392
+Drop those exact same eight stones
+one after another from left to right,
+
+48
+00:02:15,652 --> 00:02:17,692
+each delayed by a tiny
+fraction of a second.
+
+49
+00:02:18,052 --> 00:02:19,132
+The left ripple expands first.
+
+50
+00:02:19,572 --> 00:02:20,592
+The right ripple starts last.
+
+51
+00:02:21,192 --> 00:02:25,292
+Where those offset circles cross, their
+peaks stack together along a tilted diagonal
+
+52
+00:02:25,312 --> 00:02:26,372
+wall of water.
+
+53
+00:02:26,772 --> 00:02:30,032
+You didn't turn your hand at all, yet the
+wave marched off at a brand-new angle.
+
+54
+00:02:30,913 --> 00:02:34,333
+Everywhere else across the pond, peaks
+meet troughs and cancel straight back to flat
+
+55
+00:02:34,353 --> 00:02:35,013
+water.
+
+56
+00:02:35,033 --> 00:02:37,313
+Physicists call this constructive
+and destructive interference,
+
+57
+00:02:37,813 --> 00:02:41,033
+and your rooftop dish runs that
+exact ripple tank at 12 gigahertz.
+
+58
+00:02:41,433 --> 00:02:45,193
+At 12 gigahertz, one full radio wave
+measures exactly 25 millimeters long,
+
+59
+00:02:45,413 --> 00:02:46,593
+roughly the width of a pocket coin.
+
+60
+00:02:47,233 --> 00:02:52,033
+Inside the white radome sit 1,280
+miniature copper patch antennas spaced exactly
+
+61
+00:02:52,053 --> 00:02:54,893
+12.5 millimeters apart, half a
+wavelength from center to center.
+
+62
+00:02:56,333 --> 00:02:59,213
+Suppose you want to tilt your invisible
+beam 30 degrees off straight up.
+
+63
+00:02:59,393 --> 00:03:00,622
+The math is razor-clean.
+
+64
+00:03:00,642 --> 00:03:05,633
+Sine of 30 degrees equals 0.5, so each
+wave needs an extra 6.25 millimeters of path
+
+65
+00:03:05,653 --> 00:03:07,173
+length from one copper tile to the next.
+
+66
+00:03:07,793 --> 00:03:11,133
+Light crosses 6.25 millimeters
+in just 20.8 picoseconds.
+
+67
+00:03:11,393 --> 00:03:16,313
+Delay each neighbor by 20.8 picoseconds,
+and all 1,280 weak ripples fuse into
+
+68
+00:03:16,333 --> 00:03:18,673
+one tight beam with over 1,000
+times the directional power.
+
+69
+00:03:20,219 --> 00:03:22,719
+Slice open that 3-centimeter-thick
+white slab on a workbench,
+
+70
+00:03:22,919 --> 00:03:25,379
+and you won't find an empty
+dish or a single moving shaft.
+
+71
+00:03:25,639 --> 00:03:28,419
+You'll find a tightly bonded
+multilayer circuit board sandwich.
+
+72
+00:03:28,839 --> 00:03:32,459
+On top sits a smooth polycarbonate radome
+tuned to the exact thickness that lets
+
+73
+00:03:32,479 --> 00:03:35,259
+12-gigahertz radio waves slip right
+through with minimal reflection.
+
+74
+00:03:35,619 --> 00:03:40,399
+Directly underneath gleams a flat
+honeycomb matrix of 1,280 copper hexagons etched
+
+75
+00:03:40,419 --> 00:03:42,319
+straight onto high-frequency
+fiberglass laminate.
+
+76
+00:03:43,719 --> 00:03:47,639
+Flip that board over, and 640 custom
+silicon beamforming chips blanket the back.
+
+77
+00:03:47,659 --> 00:03:51,499
+Each chip feeds two neighboring copper
+patches through microscopic plated vertical
+
+78
+00:03:51,519 --> 00:03:51,919
+vias.
+
+79
+00:03:51,939 --> 00:03:55,439
+Early radar engineers actually tried
+delaying waves with physical loops of coaxial
+
+80
+00:03:55,459 --> 00:03:55,939
+cable.
+
+81
+00:03:55,959 --> 00:03:59,139
+Try stuffing 1,280 switched cable
+spools inside a rooftop slab,
+
+82
+00:03:59,499 --> 00:04:00,659
+and you'd build a half-ton monster.
+
+83
+00:04:01,139 --> 00:04:05,319
+Instead, every tiny silicon chip flips
+microscopic transistor delay paths on and off
+
+84
+00:04:05,339 --> 00:04:06,379
+in billionths of a second.
+
+85
+00:04:07,187 --> 00:04:09,167
+Those circuits are 6-bit
+digital phase shifters.
+
+86
+00:04:09,447 --> 00:04:13,687
+Six binary switches give 64 distinct phase
+clicks across a full 360-degree radio
+
+87
+00:04:13,707 --> 00:04:16,807
+wave, or exactly 5.625 degrees per step.
+
+88
+00:04:16,827 --> 00:04:20,007
+Wait—5.625 degrees sounds
+pretty choppy on paper,
+
+89
+00:04:20,187 --> 00:04:20,707
+doesn't it?
+
+90
+00:04:20,727 --> 00:04:23,808
+When your controller coordinates
+all 1,280 patches at once,
+
+91
+00:04:24,267 --> 00:04:26,467
+tiny step errors on one tile
+average out against its neighbors.
+
+92
+00:04:26,867 --> 00:04:29,767
+The combined beam glides across the
+sky accurate to a fraction of a degree.
+
+93
+00:04:31,308 --> 00:04:35,167
+Now check why engineers guard that
+12.5-millimeter half-wavelength spacing so
+
+94
+00:04:35,187 --> 00:04:35,928
+fiercely.
+
+95
+00:04:35,948 --> 00:04:38,067
+Stretch the gaps by just a few
+millimeters to cut chip count,
+
+96
+00:04:38,087 --> 00:04:39,447
+and wave math turns hostile.
+
+97
+00:04:39,467 --> 00:04:43,508
+Ripples start aligning along a second
+unwanted diagonal angle called a grating lobe.
+
+98
+00:04:43,788 --> 00:04:47,008
+That phantom beam steals half your power
+and blasts illegal interference straight
+
+99
+00:04:47,028 --> 00:04:48,528
+into neighboring geostationary satellites.
+
+100
+00:04:50,133 --> 00:04:53,633
+If silicon phase shifters can whip a
+beam anywhere in under a millisecond,
+
+101
+00:04:53,793 --> 00:04:57,453
+why can't a flat rooftop panel track
+satellites all the way down to the horizon?
+
+102
+00:04:57,933 --> 00:04:59,813
+You hit a stubborn wall of basic geometry.
+
+103
+00:05:00,373 --> 00:05:02,853
+Hold a 50-centimeter-wide board
+flat in front of your eyes,
+
+104
+00:05:03,093 --> 00:05:05,553
+and you see all 50 centimeters
+of antenna surface.
+
+105
+00:05:05,973 --> 00:05:10,373
+Now walk sideways until you view that
+same motionless board from 60 degrees off
+
+106
+00:05:10,393 --> 00:05:11,393
+center.
+
+107
+00:05:12,213 --> 00:05:14,513
+Because the panel doesn't tilt
+to face the incoming wave,
+
+108
+00:05:14,833 --> 00:05:17,613
+its visible width shrinks
+by the cosine of 60 degrees,
+
+109
+00:05:18,073 --> 00:05:20,093
+which equals exactly 0.50.
+
+110
+00:05:20,113 --> 00:05:24,593
+Your 50-centimeter slab suddenly looks
+only 25 centimeters wide to the satellite.
+
+111
+00:05:25,313 --> 00:05:28,573
+Half your effective collecting area
+vanishes before a single electron moves.
+
+112
+00:05:29,093 --> 00:05:33,673
+That geometric squeeze costs 3 decibels
+of raw signal power right off the top and
+
+113
+00:05:33,693 --> 00:05:35,353
+smears your tight beam twice as wide.
+
+114
+00:05:36,233 --> 00:05:40,233
+That cosine cliff is why federal spectrum
+rules fence consumer flat panels inside a
+
+115
+00:05:40,253 --> 00:05:43,233
+40-to-53-degree steering
+cone around boresight.
+
+116
+00:05:43,253 --> 00:05:46,913
+It's also why you still mount the fixed
+stand angled roughly 20 degrees toward the
+
+117
+00:05:46,933 --> 00:05:48,333
+densest orbital latitude.
+
+118
+00:05:48,353 --> 00:05:51,313
+One steady mechanical tilt points
+the cone at the busiest strip of sky,
+
+119
+00:05:51,773 --> 00:05:53,653
+and pure electronics take over inside it.
+
+120
+00:05:54,973 --> 00:05:56,553
+Then Earth's atmosphere joins the fight.
+
+121
+00:05:56,853 --> 00:06:01,593
+At 12 gigahertz, your 25-millimeter radio
+waves are short enough that heavy tropical
+
+122
+00:06:01,613 --> 00:06:04,013
+raindrops scatter and
+absorb them in midair.
+
+123
+00:06:04,353 --> 00:06:08,853
+A severe 50-millimeter-per-hour downpour
+can strip away 10 decibels of power—a full
+
+124
+00:06:08,873 --> 00:06:11,253
+90 percent of your signal
+lost between cloud and roof.
+
+125
+00:06:11,273 --> 00:06:15,913
+Worse still, a thin film of wet melting
+slush pooled on the white cover acts like an
+
+126
+00:06:15,933 --> 00:06:17,093
+electromagnetic mirror.
+
+127
+00:06:17,113 --> 00:06:19,653
+It bounces your own signal
+straight back into the antenna.
+
+128
+00:06:21,293 --> 00:06:23,273
+Phased arrays didn't
+start on mountain cabins.
+
+129
+00:06:23,493 --> 00:06:27,013
+For half a century, they belonged to Navy
+Aegis destroyers and the noses of stealth
+
+130
+00:06:27,033 --> 00:06:27,853
+fighter jets.
+
+131
+00:06:27,873 --> 00:06:31,513
+Open a modern fighter radome in a hangar,
+and you'll see a flat circular grid of
+
+132
+00:06:31,533 --> 00:06:35,293
+exotic gallium-arsenide transmit-receive
+modules machined like Swiss watches.
+
+133
+00:06:35,813 --> 00:06:37,793
+Each antenna element ran
+roughly 1,000 dollars.
+
+134
+00:06:37,813 --> 00:06:41,653
+Multiply that across 1,000 elements, and
+one flat military radar face easily topped
+
+135
+00:06:41,673 --> 00:06:42,953
+1 million dollars.
+
+136
+00:06:44,053 --> 00:06:47,353
+Clearly, nobody is bolting a
+million-dollar warship panel onto a suburban garage.
+
+137
+00:06:47,933 --> 00:06:51,058
+Consumer hardware teams cracked the price
+barrier by walking away from hand-built
+
+138
+00:06:51,078 --> 00:06:52,593
+gallium-arsenide blocks altogether.
+
+139
+00:06:52,913 --> 00:06:56,673
+They redesigned the entire radio front end
+in mass-market silicon CMOS in ordinary
+
+140
+00:06:56,693 --> 00:07:00,813
+smartphone chip factories, then soldered
+all 640 chips directly onto a single
+
+141
+00:07:00,833 --> 00:07:01,893
+multilayer circuit board.
+
+142
+00:07:02,093 --> 00:07:05,213
+That factory leap cut hardware
+costs by over 2,500 times,
+
+143
+00:07:05,613 --> 00:07:06,613
+down near 350 dollars.
+
+144
+00:07:07,639 --> 00:07:10,059
+Affordable silicon came with
+an unforgiving thermal bill,
+
+145
+00:07:10,159 --> 00:07:10,459
+though.
+
+146
+00:07:10,479 --> 00:07:14,419
+Silicon amplifiers convert far more
+electricity into waste heat than exotic defense
+
+147
+00:07:14,439 --> 00:07:15,399
+semiconductors.
+
+148
+00:07:15,419 --> 00:07:19,819
+Pack 640 active radio chips inside a
+weather-sealed slab with zero spinning fans,
+
+149
+00:07:20,199 --> 00:07:24,679
+and you trap roughly 75 watts of steady
+heat right behind a sun-baked rooftop shell.
+
+150
+00:07:26,179 --> 00:07:28,599
+If those silicon junctions
+climb past 105 degrees Celsius,
+
+151
+00:07:29,099 --> 00:07:30,939
+phase timing drifts and
+transistors burn out.
+
+152
+00:07:31,179 --> 00:07:34,699
+Engineers solved that trap by pressing
+thick thermal gap pads across every chip,
+
+153
+00:07:35,039 --> 00:07:39,179
+bonding all 640 dies to a full-width
+cast aluminum backplate that sheds heat
+
+154
+00:07:39,199 --> 00:07:40,599
+silently into outside air.
+
+155
+00:07:40,879 --> 00:07:43,919
+Then winter arrived, and software
+turned that waste heat into a feature.
+
+156
+00:07:44,219 --> 00:07:46,439
+When heavy blizzards
+pile slush on the radome,
+
+157
+00:07:46,459 --> 00:07:50,639
+the terminal deliberately boosts chip bias
+current so waste warmth melts up to 40
+
+158
+00:07:50,659 --> 00:07:52,879
+millimeters of snow per
+hour straight off the face.
+
+159
+00:07:54,416 --> 00:07:57,016
+Even with the beam aimed true
+and the silicon running cool,
+
+160
+00:07:57,276 --> 00:07:59,156
+one orbital headache never stops shifting.
+
+161
+00:07:59,556 --> 00:08:03,556
+Your target satellite streaks across
+the sky at 7.5 kilometers per second.
+
+162
+00:08:03,896 --> 00:08:07,216
+Just like an ambulance siren rising in
+pitch as it races toward you and dropping as
+
+163
+00:08:07,236 --> 00:08:11,076
+it passes, those radio waves physically
+compress on approach and stretch out on
+
+164
+00:08:11,096 --> 00:08:12,096
+departure.
+
+165
+00:08:12,936 --> 00:08:17,416
+At 12 gigahertz, that Doppler shift pushes
+your incoming carrier up by 270 kilohertz
+
+166
+00:08:17,436 --> 00:08:22,316
+as the satellite rises above the scan cone
+and drags it down by 270 kilohertz as it
+
+167
+00:08:22,336 --> 00:08:22,486
+sets.
+
+168
+00:08:22,496 --> 00:08:27,476
+That's a continuous 540-kilohertz
+frequency slide across every 4-minute pass.
+
+169
+00:08:27,976 --> 00:08:31,356
+Your dish's digital modem tracks that
+smooth curve live while reading an exact
+
+170
+00:08:31,376 --> 00:08:33,616
+orbital timetable beamed
+down from the constellation.
+
+171
+00:08:34,669 --> 00:08:37,109
+Seconds before satellite A
+dips toward the cosine cliff,
+
+172
+00:08:37,469 --> 00:08:41,329
+your terminal already knows the exact
+elevation and azimuth of satellite B rising on
+
+173
+00:08:41,349 --> 00:08:42,349
+the opposite side of the sky.
+
+174
+00:08:42,709 --> 00:08:47,089
+On one synchronized clock tick, all 640
+beamforming chips load fresh 6-bit phase
+
+175
+00:08:47,109 --> 00:08:48,109
+codes simultaneously.
+
+176
+00:08:48,529 --> 00:08:52,909
+In under 1 millisecond, your invisible
+beam snaps across 80 degrees of empty sky and
+
+177
+00:08:52,929 --> 00:08:55,709
+locks onto the new spacecraft without
+dropping a single frame of your call.
+
+178
+00:08:57,329 --> 00:09:00,189
+Now engineers are flipping that
+exact flat-panel physics upside down.
+
+179
+00:09:00,589 --> 00:09:04,849
+Giant 25-square-meter phased arrays are
+unfolding in low orbit so spacecraft can
+
+180
+00:09:04,869 --> 00:09:08,549
+steer tight radio beams straight down
+to the unmodified phone in your pocket.
+
+181
+00:09:08,929 --> 00:09:13,449
+Zero gears, zero motors—just picoseconds
+turning flat metal into a sky-wide lens.

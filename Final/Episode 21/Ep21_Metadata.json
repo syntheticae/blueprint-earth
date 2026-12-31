@@ -1,0 +1,49 @@
+{
+  "primaryTitle": "Why 200m Cooling Towers Are Thinner Than an Eggshell",
+  "thumbnailText": "20CM CONCRETE",
+  "short1Title": "Why 200m Cooling Towers Are Built From Straight Lines",
+  "short2Title": "The Zero-Fan Chimney Engine Inside Every Cooling Tower",
+  "youtubeDescription": "Scale a 200-meter concrete cooling tower down to the size of a chicken egg in your palm, and its wall is six times thinner than the eggshell. Yet 40,000 tons of hollow concrete shrugs off hurricane winds and moves 25 tons of air every second without a single spinning fan.\n\nChapters:\n00:00 THE EGGSHELL PARADOX\n01:28 STRAIGHT-LINE HYPERBOLOID\n02:52 ZERO-FAN CHIMNEY ENGINE\n04:29 1965 FERRYBRIDGE COLLAPSE\n05:59 CONCRETE RIBS & DOUBLE STEEL\n07:33 WHY THE 1918 CURVE WINS\n\nEngineering Sources: ACI 334.2R Reinforced Concrete Cooling Tower Shells, CEGB 1966 Ferrybridge C Inquiry, van Iterson & Kuypers (1918) Staatsmijn Emma.",
+  "description": "Scale a 200-meter concrete cooling tower down to the size of a chicken egg in your palm, and its wall is six times thinner than the eggshell. Yet 40,000 tons of hollow concrete shrugs off hurricane winds and moves 25 tons of air every second without a single spinning fan. Inside the doubly-ruled 1918 hyperboloid geometry, buoyant water-vapor chimney physics, the 1965 Ferrybridge C collapse, and the reverse golf-ball concrete ribs that keep modern thin shells standing.",
+  "tags": [
+    "cooling tower engineering",
+    "hyperboloid structure",
+    "civil engineering",
+    "structural engineering",
+    "ferrybridge collapse",
+    "thermodynamics",
+    "concrete thin shell",
+    "natural draft cooling tower",
+    "blueprint earth",
+    "how things work"
+  ],
+  "episodeCode": "EP21",
+  "pipelineVersion": "v12",
+  "openingArchetype": "TelemetryCountdownHook",
+  "thumbnailArchetype": "TactileEngineeringArtifact",
+  "thumbnailFamily": "TactileEngineeringArtifact",
+  "durationSec": 538.94,
+  "productionTiming": {
+    "startedUtc": "2026-12-28T14:30:03Z",
+    "dispatchedUtc": "2026-12-28T17:10:22Z",
+    "completedUtc": "2026-12-28T17:52:10Z",
+    "totalCycleMinutes": 202.1,
+    "preProdMinutes": 160.3,
+    "cloudRenderMinutes": 21.6,
+    "proofQaMinutes": 4.5,
+    "criticRound1Score": 59,
+    "criticFinalScore": 93,
+    "polishRounds": 1,
+    "phaseBreakdownMinutes": {
+      "bootstrap": 4.8,
+      "audio": 35.7,
+      "broll": 10.0,
+      "tsx": 15.9,
+      "stills_critic": 94.0,
+      "qa_handoff": 4.5,
+      "cloudRender": 21.6
+    },
+    "topBottleneck": "stills_critic (94.0m): R1 Visual Critic (59/100) caught 7 P0 SVG/chart/3D/B-roll items + splitBeats sims_audit_grid sampling gap, fixed in 1 polish pass to 93/100 PASS; initial cloud run 52344471829 failed at 9m on missing audio/sfx/water_plunge.wav before clean 100% green run 52347135162 (21.6m) + permanent SFX existence guard in audit_v82_pacing.py",
+    "deltaVsPrevMinutes": 22.3
+  }
+}

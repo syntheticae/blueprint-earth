@@ -1,0 +1,326 @@
+{
+  "primaryTitle": "Where 500,000 Volts Actually Go When They Hit Dirt",
+  "thumbnailText": "NOT ABSORBED",
+  "short1Title": "Why Running From a Downed Power Line Stops Your Heart",
+  "short2Title": "Why Every Power Substation Hides Under Sharp Gray Gravel",
+  "youtubeDescription": "If you take one ordinary step near a fallen 500,000-volt cable, wet dirt can stop your heart before you ever touch the wire. Most people picture the Earth as an infinite electrical sponge that swallows stray electricity and makes it vanish — but electricity never disappears into mud. Every single amp must fight back through high-resistance soil to its substation transformer neutral miles away.\n\nInside the four hidden layers of IEEE Std 80 electrical grounding engineering that turn a lethal 20,000-amp substation fault into a survivable jolt:\n- Why damp clay (100 Ω·m resistivity) is roughly 6 billion times worse at conducting electricity than solid copper — turning contact patches past 1,800°C into hollow sand-glass tubes called fulgurites while turning flat pasture into a steep invisible 1/r voltage cliff.\n- How radial hemispherical current spreading (V(r) = ρ · I / 2πr) drops damp grass from 12,000 V at 1 meter down to 6,000 V at 2 meters: one ordinary walking stride puts 6,000 V across a 1,000 Ω human body, driving 6 full amps (60× the 100 mA ventricular fibrillation threshold) straight up one leg and down the other — and why locking both ankles together to shuffle away keeps both soles on a single equipotential ring.\n- Why hammering a single 3-meter copper rod (~30 Ω) fails catastrophically at 30,000 V, and how utilities excavate entire football-field footprints 0.5 meters deep to weave bare 4/0 copper waffles fused with 2,500°C copper-oxide thermite exothermic welds — slashing yard resistance to 0.5 Ω so a 20,000 A fault lifts the whole switchyard uniformly to 10,000 V like a raft on an ocean swell.\n- Why substations are carpeted in 15 centimeters of clean washed angular granite (never smooth concrete or weed cloth): open air pockets drain rainwater in seconds, maintaining ~3,000 Ω·m resistivity (30× clay below) and wiring ~13,000 Ω of series insulation under your boots (14,000 Ω total — multiplying survivable step voltage by 14×), paired with buried perimeter gradient loops 1 meter outside the fence to erase touch potential.\n- How UC Berkeley engineer Charles Dalziel's 1961 heartbeat curve (I_B = 116 / √t mA) drives the 50-millisecond race of modern digital differential relays (< 15 ms sense) and pressurized SF6 circuit breakers (50 ms / 3 cycles @ 60 Hz clear -> 519 mA safe ceiling vs 164 mA at 500 ms), plus the ultimate continental proof that Earth is a return wire rather than a sink: the 1,362 km Pacific DC Intertie (Celilo, Oregon to Sylmar, California) returning 3,100 A directly through western bedrock via 0.2 Ω ground electrodes.\n\nChapters:\n00:00 The Earth Sponge Myth\n01:35 The Invisible Voltage Funnel\n03:06 The Buried Copper Waffle\n04:33 Why Yards Hide Under Sharp Rock\n06:07 The 50-Millisecond Heart Race\n07:36 The Silent Armor Beneath Our Grid\n\nEngineering Sources: IEEE Std 80-2013 Guide for Safety in AC Substation Grounding (hemispherical soil potential V(r) = ρI/2πr, surface layer derating Cs, exothermic copper grids, step & touch equations); C. F. Dalziel & W. R. Lee (1961) 'Reevaluation of Lethal Electric Currents', IEEE Trans. Industry & General Applications; H. B. Dwight (1936) 'Calculation of Resistances to Ground', Electrical Engineering; Bonneville Power Administration (BPA) / LADWP Pacific DC Intertie (±500 kV, 1,362 km Celilo–Sylmar) Monopolar Ground Electrode Technical Specifications.",
+  "description": "Where 500,000 volts actually go when they hit dirt — debunking the 'earth sponge' myth through hemispherical 1/r step-potential physics, 2,500°C exothermic-welded 0.5 Ω copper grounding grids, 15 cm 3,000 Ω·m washed granite armor (+13,000 Ω boot resistance), Charles Dalziel's 50 ms heartbeat race, and the 1,362 km Pacific DC Intertie bedrock return circuit.",
+  "tags": [
+    "electrical grounding",
+    "step potential",
+    "touch potential",
+    "substation grounding",
+    "ieee std 80",
+    "why substations have gravel",
+    "high voltage engineering",
+    "power grid physics",
+    "copper ground grid",
+    "pacific dc intertie",
+    "engineering documentary",
+    "blueprint earth"
+  ],
+  "domain": "Energy, Grid & Materials",
+  "thumbnailHook": "NOT ABSORBED",
+  "primarySources": [
+    "IEEE Std 80-2013 — Guide for Safety in AC Substation Grounding (Soil Resistivity, Equipotential Grids, Crushed Rock Surface Layer Factor Cs, Step & Touch Potential)",
+    "C. F. Dalziel & W. R. Lee (1961) — Ventricular Fibrillation Current Thresholds (I_B = 116 / √t mA for 50 kg Body Weight), UC Berkeley / IEEE",
+    "H. B. Dwight (1936) — Calculation of Resistances to Ground, Electrical Engineering (Single Rod vs Mesh Formulas)",
+    "Bonneville Power Administration (BPA) & LADWP — Pacific DC Intertie (±500 kV, 1,362 km Celilo–Sylmar) Ground Electrode Engineering Specifications"
+  ],
+  "episodeCode": "EP33",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "thumbnailArchetype": "ThermalMaterialReveal",
+  "thumbnailFamily": "ThermalMaterialReveal",
+  "bgmActs": [
+    "bgm_bpe_drive.mp3"
+  ],
+  "durationSec": 538.76,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-30T22:16:50Z",
+    "firstDispatchedUtc": "2026-12-30T23:59:54Z",
+    "dispatchedUtc": "2026-12-30T23:59:55Z",
+    "completedUtc": "2026-12-31T00:23:23Z",
+    "totalCycleMinutes": 126.5,
+    "preProdMinutes": 103.1,
+    "cloudRenderMinutes": 20.7,
+    "cloudActiveMinutes": 20.7,
+    "cloudQueueMinutes": 0.0,
+    "cloudRetryMinutes": 0.1,
+    "proofQaMinutes": 2.6,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 75,
+    "criticFinalScore": 92,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 1.1,
+      "audio": 50.9,
+      "tsx": 21.3,
+      "stills_critic": 29.8,
+      "qa_handoff": 2.6,
+      "cloudRender": 20.7,
+      "cloudRetry": 0.1
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:18:28Z",
+        "endUtc": "2026-12-30T22:18:28Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:18:28Z",
+        "endUtc": "2026-12-30T22:18:29Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:18:28Z",
+        "endUtc": "2026-12-30T22:18:29Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 330589
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:22:21Z",
+        "endUtc": "2026-12-30T22:22:22Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:22:22Z",
+        "endUtc": "2026-12-30T22:22:22Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:22:21Z",
+        "endUtc": "2026-12-30T22:22:23Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 314347
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:25:42Z",
+        "endUtc": "2026-12-30T22:25:44Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "thumb_gate_a",
+        "category": "review",
+        "startUtc": "2026-12-30T22:18:27Z",
+        "endUtc": "2026-12-30T22:25:44Z",
+        "durMin": 7.3,
+        "meta": {}
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:49:54Z",
+        "endUtc": "2026-12-30T22:53:19Z",
+        "durMin": 3.4,
+        "meta": {
+          "clipCount": 25,
+          "totalMB": 41.56
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-30T22:40:20Z",
+        "endUtc": "2026-12-30T22:53:31Z",
+        "durMin": 13.2,
+        "meta": {}
+      },
+      {
+        "name": "broll_fetch",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:19:00Z",
+        "endUtc": "2026-12-30T22:54:50Z",
+        "durMin": 35.8,
+        "meta": {}
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:56:09Z",
+        "endUtc": "2026-12-30T22:56:49Z",
+        "durMin": 0.7,
+        "meta": {
+          "clipCount": 25,
+          "totalMB": 41.54
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T23:03:22Z",
+        "endUtc": "2026-12-30T23:05:29Z",
+        "durMin": 2.1,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 539.039
+        }
+      },
+      {
+        "name": "tts_synth",
+        "category": "compute",
+        "startUtc": "2026-12-30T22:53:32Z",
+        "endUtc": "2026-12-30T23:05:29Z",
+        "durMin": 11.9,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T23:14:36Z",
+        "endUtc": "2026-12-30T23:14:46Z",
+        "durMin": 0.2,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 538.759
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T23:30:09Z",
+        "endUtc": "2026-12-30T23:31:52Z",
+        "durMin": 1.7,
+        "meta": {
+          "renderedCount": 92,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T23:33:42Z",
+        "endUtc": "2026-12-30T23:34:54Z",
+        "durMin": 1.2,
+        "meta": {
+          "renderedCount": 92,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T23:36:07Z",
+        "endUtc": "2026-12-30T23:40:56Z",
+        "durMin": 4.8,
+        "meta": {}
+      },
+      {
+        "name": "polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T23:40:57Z",
+        "endUtc": "2026-12-30T23:48:58Z",
+        "durMin": 8.0,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T23:51:13Z",
+        "endUtc": "2026-12-30T23:52:31Z",
+        "durMin": 1.3,
+        "meta": {
+          "renderedCount": 92,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_delta_r2",
+        "category": "compute",
+        "startUtc": "2026-12-30T23:51:12Z",
+        "endUtc": "2026-12-30T23:52:31Z",
+        "durMin": 1.3,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T23:54:02Z",
+        "endUtc": "2026-12-30T23:57:55Z",
+        "durMin": 3.9,
+        "meta": {
+          "round": 2,
+          "score": 92,
+          "pass": true,
+          "autoFails": 0
+        }
+      },
+      {
+        "name": "cloud_render",
+        "category": "compute",
+        "startUtc": "2026-12-31T00:00:04Z",
+        "endUtc": "2026-12-31T00:20:44Z",
+        "durMin": 20.7,
+        "meta": {
+          "runId": 52866595557,
+          "conclusion": "success",
+          "activeSec": 1242.0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 80.3,
+      "review": 29.2,
+      "authoring": 8.0
+    },
+    "topBottleneck": "Wave 1 parallel script+B-roll+TTS (50.9m incl. 7.3m R1/R2 Gate-A thumb, 13.2m R1/R2 Gate-B script critic, 35.8m B-roll fetch/trim w/ 1-pass budget retry + 1-clip swap totaling 41.54 MB, 11.9m 14/14 fail-closed Zubenelgenubi TTS) & Wave 3 Stills+2-Round Gate C Critic (29.8m incl. 1.7m+1.2m initial 92-still render, 4.8m R1 75/100, 8.0m 5-fix polish, 1.3m delta render, 3.9m Delta-R2 92/100); Cloud 20.7m 14/14 1st-try green 0.3s expansion; Proof QA ~2.5m",
+    "deltaVsPrevMinutes": -4.3
+  }
+}

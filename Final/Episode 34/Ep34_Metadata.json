@@ -1,0 +1,266 @@
+{
+  "primaryTitle": "Catapulting a 30-Ton Fighter to 260 km/h in 90m",
+  "thumbnailText": "2.5 SECONDS",
+  "short1Title": "Why Nuclear Carriers Need Spinning Steel Flywheels Below Deck",
+  "short2Title": "Why Carrier Pilots Slam Full Throttle the Second They Land",
+  "youtubeDescription": "A 30-ton fighter jet needs roughly 2,400 meters of concrete runway to lift off on its own engines. On the steel deck of USS Gerald R. Ford (CVN-78), it gets just 90 meters — slamming from zero to 260 km/h (72 m/s) in 2.5 seconds flat at a steady 3.0 g.\n\nInside the naval power-electronics and mechanical physics that replaced 70 years of blind steam pistons with an electromagnetic linear motor and turbo-electric arresting gear:\n- Why a 30-ton launch requires 78 megajoules of aircraft kinetic energy (and 121 megajoules of rated EMALS capacity for aircraft up to 45 tons), generating a brief 100-megawatt surge across 90 meters of flight deck.\n- Why legacy C-13 steam catapults (250°C, 40 bar saturated steam) wasted 95% of their thermal energy as scalding deck fog, burned 600 kg of desalinated fresh water per shot, and delivered an uncontrollable 4.5 g shock that snaps lightweight 2-ton stealth drones.\n- Why even twin A1B nuclear reactors (300 MW ship grid) cannot supply a direct 100 MW launch pulse without sagging shipboard voltage and tripping radar arrays — and how four vacuum-sealed carbon-steel disc-alternator flywheels trickle-charge for 45 seconds at under 3 MW, spin to 6,400 rpm, then drop to 4,300 rpm in 2.5 seconds to dump 55% of their stored rotational kinetic energy (E = ½ I ω²).\n- How solid-state cycloconverters chop drifting generator AC into a clean 3-phase traveling magnetic wave across only a 4-meter active zone of dual copper-stator troughs — inducing eddy currents inside a cable-free aluminum-copper armature blade across a 1-centimeter air gap for smooth Lorentz thrust (F = I × B), monitored every 1 millisecond by Hall-effect sensors to hold end speed within ±5 km/h and cut airframe fatigue stress by 30%.\n- Why returning 23-ton fighters slam into the angled deck at 240 km/h (67 m/s) at full military power (bolter escape safety), snagging 36 mm braided-steel Wire #2 (center of CVN-78's three wires) while below-deck Advanced Arresting Gear (AAG) twin water-twister turbines and an induction trim motor churn 51 megajoules into turbulent heat inside 90 meters in under 3 seconds.\n- How early sea-trial shared-bus lockouts (90-minute spin-down pauses) were solved by isolating power-conditioning bays and validating the fleet across Lakehurst, NJ -> Newport News, VA -> the North Atlantic, surpassing 14,000 real electromagnetic launches and recoveries by 2024.\n\nChapters:\n00:00 The 90-Meter Runway Trap\n01:31 Why 70 Years of Steam Hit a Wall\n02:55 The 100-Megawatt Power Wall\n04:24 Riding a Traveling Magnetic Wave\n05:54 Catching 23 Tons at Full Throttle\n07:26 Sea-Trial Friction and Electric Decks\n\nEngineering Sources: M. R. Doyle et al. (1995) 'Electromagnetic Aircraft Launch System — EMALS', IEEE Trans. Magnetics Vol. 31 No. 1 (pp. 528-533, linear induction motor, disc-alternator flywheel storage, cycloconverter architecture); Naval Air Systems Command (NAVAIR) & General Atomics EMALS / Advanced Arresting Gear (AAG) Technical Specifications (CVN-78 Gerald R. Ford class, 121 MJ capacity, 45 s cycle, 3-wire water-twister AAG); Office of the Director, Operational Test and Evaluation (DOT&E) FY2019-FY2024 CVN-78 Annual Reports (Lakehurst test track, Newport News build yard, >14,000 fleet launches & recoveries).",
+  "description": "How USS Gerald R. Ford (CVN-78) launches a 30-ton fighter jet from 0 to 260 km/h in 90 meters (2.5 seconds) without blacking out its nuclear grid — covering 4× 6,400 rpm vacuum flywheels, solid-state cycloconverters, 4 m traveling-wave linear induction propulsion with 1 ms Hall feedback, and full-throttle 51 MJ water-twister arresting gear.",
+  "tags": [
+    "emals",
+    "aircraft carrier catapult",
+    "electromagnetic catapult",
+    "uss gerald r ford",
+    "cvn-78",
+    "flywheel energy storage",
+    "linear induction motor",
+    "advanced arresting gear",
+    "water twister turbine",
+    "naval engineering",
+    "carrier landing physics",
+    "blueprint earth"
+  ],
+  "domain": "Aerospace, Naval & Power Systems",
+  "thumbnailHook": "2.5 SECONDS",
+  "primarySources": [
+    "M. R. Doyle, D. J. Samuel, T. Conway & R. R. Klimowski (1995) — Electromagnetic Aircraft Launch System (EMALS), IEEE Transactions on Magnetics Vol. 31 No. 1, pp. 528-533",
+    "NAVAIR / General Atomics — CVN-78 EMALS (121 MJ Rated Energy, 4x Disc-Alternator Flywheels, Linear Induction Motor) & Advanced Arresting Gear (AAG Water-Twister + Induction Trim) Technical Specifications",
+    "US Department of Defense DOT&E FY2019-FY2024 Annual Reports — USS Gerald R. Ford (CVN-78) EMALS & AAG Sea Trials, Shared-Bus Isolation Upgrades, and >14,000 Operational Launches & Recoveries"
+  ],
+  "episodeCode": "EP34",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "LiveFootageKineticSlam",
+  "thumbnailArchetype": "TactileEngineeringArtifact",
+  "thumbnailFamily": "TactileEngineeringArtifact",
+  "bgmActs": [
+    "bgm_bpe_resolve.mp3"
+  ],
+  "durationSec": 539.97,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-31T00:52:15Z",
+    "firstDispatchedUtc": "2026-12-31T02:18:54Z",
+    "dispatchedUtc": "2026-12-31T02:18:54Z",
+    "completedUtc": "2026-12-31T02:39:44Z",
+    "totalCycleMinutes": 107.5,
+    "preProdMinutes": 86.7,
+    "cloudRenderMinutes": 18.1,
+    "cloudActiveMinutes": 18.1,
+    "cloudQueueMinutes": 0.0,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 2.7,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 79,
+    "criticFinalScore": 94,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 1.2,
+      "audio": 41.8,
+      "tsx": 16.2,
+      "stills_critic": 27.6,
+      "qa_handoff": 2.7,
+      "cloudRender": 18.1
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T00:54:17Z",
+        "endUtc": "2026-12-31T00:54:19Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T00:54:19Z",
+        "endUtc": "2026-12-31T00:54:20Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T00:54:17Z",
+        "endUtc": "2026-12-31T00:54:20Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 267984
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T00:57:52Z",
+        "endUtc": "2026-12-31T00:57:54Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "thumb_gate_a",
+        "category": "review",
+        "startUtc": "2026-12-31T00:53:25Z",
+        "endUtc": "2026-12-31T00:57:54Z",
+        "durMin": 4.5,
+        "meta": {
+          "rounds": 1,
+          "winner": "OptB",
+          "score": 91,
+          "family": "TactileEngineeringArtifact"
+        }
+      },
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-31T00:53:25Z",
+        "endUtc": "2026-12-31T00:57:54Z",
+        "durMin": 4.5,
+        "meta": {
+          "candidates": 125
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-31T01:09:24Z",
+        "endUtc": "2026-12-31T01:15:57Z",
+        "durMin": 6.5,
+        "meta": {
+          "clipCount": 25,
+          "totalMB": 41.34
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-31T01:15:21Z",
+        "endUtc": "2026-12-31T01:26:03Z",
+        "durMin": 10.7,
+        "meta": {
+          "rounds": 2,
+          "r1Score": 71,
+          "r2Score": 90,
+          "approved": true
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-31T01:26:04Z",
+        "endUtc": "2026-12-31T01:33:57Z",
+        "durMin": 7.9,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 539.973
+        }
+      },
+      {
+        "name": "tts_synth",
+        "category": "compute",
+        "startUtc": "2026-12-31T01:26:03Z",
+        "endUtc": "2026-12-31T01:35:11Z",
+        "durMin": 9.1,
+        "meta": {
+          "calls": 14,
+          "masterSec": 539.97,
+          "cues": 172
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-31T01:51:22Z",
+        "endUtc": "2026-12-31T01:54:51Z",
+        "durMin": 3.5,
+        "meta": {
+          "renderedCount": 90,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-31T01:55:30Z",
+        "endUtc": "2026-12-31T01:59:59Z",
+        "durMin": 4.5,
+        "meta": {
+          "score": 79,
+          "pass": false,
+          "autoFails": 3
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-31T02:08:30Z",
+        "endUtc": "2026-12-31T02:09:57Z",
+        "durMin": 1.4,
+        "meta": {
+          "renderedCount": 13,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-31T01:59:59Z",
+        "endUtc": "2026-12-31T02:11:12Z",
+        "durMin": 11.2,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-31T02:11:13Z",
+        "endUtc": "2026-12-31T02:14:04Z",
+        "durMin": 2.9,
+        "meta": {
+          "score": 94,
+          "pass": true,
+          "autoFails": 0,
+          "p1Fixes": 0
+        }
+      },
+      {
+        "name": "cloud_render",
+        "category": "compute",
+        "startUtc": "2026-12-31T02:18:56Z",
+        "endUtc": "2026-12-31T02:37:00Z",
+        "durMin": 18.1,
+        "meta": {
+          "runId": 52885309712,
+          "conclusion": "success",
+          "activeSec": 1084.0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 51.1,
+      "review": 22.6,
+      "authoring": 11.2
+    },
+    "topBottleneck": "Wave 1 parallel script+B-roll+TTS (41.8m: 4.5m Gate-A R1 91/100, 10.7m R1/R2 Gate-B 71->90/100, 6.5m Pass-1 25-clip B-roll 41.34 MB w/ 0 swaps, 9.1m 14/14 fail-closed Zubenelgenubi TTS) & Wave 3 Stills+2-Round Gate C (27.6m: 3.5m 90-still render, 4.5m R1 79/100, 11.2m 7-fix polish + permanent StagedBlueprintChart solver, 15.1s 13-tile delta, 2.9m Delta-R2 94/100); Cloud 18.1m 14/14 1st-try green 0.4s expansion; Proof QA ~1.8m",
+    "deltaVsPrevMinutes": -19.0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "episodeCode": "EP18",
+  "pipelineVersion": "v11.3",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "thumbnailArchetype": "ImpossibleScaleArrow",
+  "primaryTitle": "Why the 14,500-Ton Leaning Tower Still Won't Fall",
+  "thumbnailHeadline": "DIG THIS SIDE",
+  "short1Title": "Why Digging Under the High Side Saved Pisa's Tower",
+  "short1Caption": "In 1995, freezing the ground under the Leaning Tower of Pisa nearly knocked it over in one night. Engineers had to stack 900 tons of lead ingots just to stop it—before removing two dump trucks of clay from the HIGH side pulled it back 45 cm. #engineering #physics #architecture #pisa #civilengineering",
+  "short2Title": "Why 4 Earthquakes Couldn't Topple the Leaning Tower",
+  "short2Caption": "Why did four strong earthquakes shatter rigid stone buildings nearby while leaving the crooked Leaning Tower of Pisa undamaged? The exact soft Pancone clay that made it lean acts as a giant natural seismic isolator (DSSI). #engineering #earthquakes #physics #pisa #architecture",
+  "youtubeDescription": "For 800 years, the 14,500-ton Leaning Tower of Pisa sat inches from catastrophic collapse—and almost every attempt to fix it made the lean worse. In 1934, pumping 80 tons of cement grout jolted it further south. In September 1995 (\"Black September\"), freezing the wet clay with liquid nitrogen caused a full year's tilt in a single night.\n\nSo how did geotechnical engineer John Burland pull a 58-meter medieval marble cylinder back by 45 centimeters without pushing the low side—and why did the exact soft Pancone clay that doomed it turn into a world-record earthquake shock absorber?\n\nCHAPTERS:\n00:00 The Crooked Marble Cylinder\n01:28 The Trap Beneath the Lawn\n03:03 Every Fix Made It Worse\n04:43 Digging Under the High Side\n06:09 45 Centimeters and the Rain Ratchet\n07:41 The Earthquake Shock Absorber\n\nSOURCES & ENGINEERING PAPERS:\n- Burland, J.B., Jamiolkowski, M., & Viggiani, C. (2009). Leaning Tower of Pisa: Behaviour after Stabilization Operations. International Journal of Geoengineering Case Histories.\n- Mylonakis, G., Fiorentino, G., Lavorato, D., et al. (2018). Seismic Reassessment of the Leaning Tower of Pisa: Dynamic Soil-Structure Interaction (University of Bristol / Roma Tre University).\n\n#BlueprintEarth #Engineering #LeaningTowerOfPisa #GeotechnicalEngineering #Architecture #Physics",
+  "tags": [
+    "Leaning Tower of Pisa",
+    "engineering",
+    "geotechnical engineering",
+    "John Burland",
+    "soil underexcavation",
+    "Black September Pisa",
+    "dynamic soil structure interaction",
+    "DSSI earthquakes",
+    "structural engineering",
+    "Blueprint Earth"
+  ],
+  "durationSec": 555.33,
+  "productionTiming": {
+    "startedUtc": "2026-12-27T10:27:28Z",
+    "dispatchedUtc": "2026-12-27T13:11:51Z",
+    "completedUtc": "2026-12-27T13:59:15Z",
+    "totalCycleMinutes": 211.8,
+    "preProdMinutes": 164.4,
+    "cloudRenderMinutes": 14.9,
+    "proofQaMinutes": 31.0,
+    "criticRound1Score": 67,
+    "criticFinalScore": 92,
+    "polishRounds": 2,
+    "phaseBreakdownMinutes": {
+      "bootstrap": 2.5,
+      "audio": 11.8,
+      "broll": 18.8,
+      "tsx": 20.6,
+      "stills_critic": 110.6,
+      "qa_handoff": 31.0,
+      "cloudRender": 14.9
+    },
+    "topBottleneck": "R1 67->92 visual polish + 3x B-roll budget re-trim + 14.9m ForceVector cloud re-render",
+    "deltaVsPrevMinutes": 77.9
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "episodeCode": "EP08",
+  "pipelineVersion": "v7.2",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "primaryTitle": "Why Gigawatt AI Data Centers Boil Air \u2014 The Extreme Liquid Cooling & Nuclear Grid Physics",
+  "abTitles": [
+    "Why Air Conditioning Fails at 120 kW: Inside a 1-Gigawatt Liquid-Cooled AI Data Center",
+    "The 20-Millisecond Grid Hammer: How 100,000 AI GPUs Force Liquid Cooling & Nuclear Substations"
+  ],
+  "durationSec": 668.46,
+  "youtubeDescription": "Behind every weightless AI prompt sits the most intense indoor thermal and electrical system ever built: a 1,000-megawatt AI supercluster pulling the continuous electricity of 800,000 homes.\n\nIn this Blueprint Earth v7.2 engineering deep dive, we animate the exact thermal and power-grid physics forcing hyperscalers off air cooling and onto nuclear substations: why ordinary air conditioning collapses at 120 kW per rack due to a 3,500x volumetric heat-capacity cliff and cubic fan-power growth, how 350-micron CNC-skived copper cold plates, drip-free quick-disconnects, and 50\u00b0C two-phase boiling immersion baths strip 1,400 watts from thumbnail-sized silicon dies, why synchronized 100,000-GPU All-Reduce barriers slam continental grids with +500 MW / 20 ms frequency shocks tamed by flywheels and 48V-to-1V/1,000A copper busbars, how Northern Virginia's Data Center Alley and 3-year 500 kV transformer waitlists are driving dedicated behind-the-meter nuclear and SMR substations, and how 45\u00b0C warm-water closed-loop dry coolers eliminate 5-million-gallon evaporative water waste while feeding municipal district heating.\n\nCHAPTERS:\n00:00 The 1,000-Megawatt Wall\n01:42 Why Air Breaks at 120 Kilowatts\n03:28 350-Micron Cold Plates & Boiling Baths\n05:24 The 20-Millisecond Grid Hammer\n07:18 Rebuilding Grids & Nuclear Substations\n09:12 Closed-Loop Cooling & Waste-Heat Reuse\n\n#BlueprintEarth #AIDataCenters #LiquidCooling #ElectricalEngineering #NuclearEnergy #Thermodynamics",
+  "youtubeTags": [
+    "gigawatt AI data center physics",
+    "direct to chip liquid cooling 120kW rack",
+    "two phase immersion cooling fluorocarbon",
+    "AI data center grid hammer 20ms All Reduce",
+    "nuclear power AI data center SMR",
+    "Northern Virginia Data Center Alley 500kV",
+    "closed loop chillerless cooling water reuse",
+    "Blueprint Earth",
+    "extreme thermal engineering documentary"
+  ],
+  "facebookLongCaption": "A 1-gigawatt AI supercluster pulls the continuous electricity of 800,000 homes\u2014and ordinary air conditioning breaks completely at 120 kW per rack. See inside 350-micron copper cold plates, 50\u00b0C boiling fluorocarbon immersion tanks, 20-millisecond +500 MW grid shocks, and dedicated nuclear substations on Blueprint Earth! #BlueprintEarth #AIDataCenters #LiquidCooling #NuclearGrid #Engineering",
+  "facebookReelsCaption1": "WHY AIR BREAKS AT 120 KW/RACK. Water holds 3,500\u00d7 more heat by volume than air\u2014push fans past 115 dB and they burn a quarter of rack power! See how 350-micron copper cold plates and 50\u00b0C boiling immersion baths cool 1,400W AI GPUs on Blueprint Earth. #BlueprintEarth #LiquidCooling #AI #Engineering",
+  "facebookReelsCaption2": "THE 20-MILLISECOND GRID HAMMER. When 100,000 AI GPUs sync up on an All-Reduce barrier, campus power slams +500 MW in 20 milliseconds\u2014shaking 60 Hz power grids! See how kinetic flywheels, 1,000-amp copper busbars, and nuclear substations keep 1GW AI alive on Blueprint Earth. #BlueprintEarth #PowerGrid #Nuclear #AI"
+}

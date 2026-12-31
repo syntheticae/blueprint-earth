@@ -1,0 +1,27 @@
+{
+  "episodeCode": "EP09",
+  "pipelineVersion": "v7.3",
+  "openingArchetype": "LiveFootageKineticSlam",
+  "primaryTitle": "How Engineers Dug a 50km High-Speed Tunnel Beneath the English Channel",
+  "abTitles": [
+    "38 km Under the Ocean: How Engineers Built the Channel Tunnel Without Flooding",
+    "Why 160 km/h Undersea Trains Need 480 km of Cooling Pipes & +50 Pa Airlocks"
+  ],
+  "durationSec": 666.36,
+  "youtubeDescription": "For 37.9 kilometers out of a 50.45-kilometer rail crossing, high-speed trains rocket 75 meters beneath the English Channel\u2014directly under 500 daily ships and 11 bars of seawater pressure\u2014without a single drop flooding the tracks.\n\nIn this Blueprint Earth v7.3 engineering deep dive, we animate the exact geological, aerodynamic, and thermal systems keeping the Channel Tunnel alive for 120 years: why surveyors threaded a winding 3D path inside a 25-meter waterproof ribbon of Cretaceous Chalk Marl between flooded upper chalk and swelling Gault Clay, how eleven 1,100-ton Tunnel Boring Machines (6 British open-face vs 5 French 11-bar closed-face EPB) bolted 6-segment precast keystone rings and met blind in 1990 within 358 mm horizontally and 58 mm vertically, why 160 km/h trains slam into +4.2 kPa piston-effect air walls tamed by 187 overhead 250-meter relief ducts cutting drag by 30%, how 480 kilometers of 3-degree-Celsius chilled-water pipes strip 250 megawatts of trapped rail friction heat while a +50 Pa pressurized Service Tunnel saved every single life during the 1996 and 2008 fires, and how 156-meter undersea crossover caverns and dual-grid 25kV catenaries sustain 400 daily trains.\n\nCHAPTERS:\n00:00 The 50-Kilometer Undersea Paradox\n01:49 The 25-Meter Chalk Marl Corridor\n03:40 1,100-Ton Monsters & The 358-mm Miracle\n05:35 The 160 km/h Piston-Effect Air Wall\n07:20 250 MW Heat & The +50 Pascal Lifeboat\n09:20 Undersea Caverns & The 120-Year Lifespan\n\n#BlueprintEarth #ChannelTunnel #CivilEngineering #TunnelBoringMachine #HighSpeedRail #ExtremeEngineering",
+  "youtubeTags": [
+    "Channel Tunnel engineering physics",
+    "how the Channel Tunnel was built",
+    "Chalk Marl impermeable seabed geology",
+    "1100 ton tunnel boring machine breakthrough 1990",
+    "piston effect high speed train tunnel relief ducts",
+    "Channel Tunnel chilled water cooling pipes 250MW",
+    "Channel Tunnel service tunnel +50 Pa fire safety",
+    "undersea crossover cavern 156m",
+    "Blueprint Earth",
+    "extreme civil engineering documentary"
+  ],
+  "facebookLongCaption": "37.9 kilometers under the English Channel\u201475 meters beneath 500 daily ships and 11 bars of ocean pressure\u2014and not a single drop floods the tracks. See inside the 25-meter waterproof Chalk Marl corridor, eleven 1,100-ton boring machines that met within 358 mm in 1990, 250-meter piston-relief arches, 480 km of cooling pipes, and the +50 Pa fire-lock Service Tunnel on Blueprint Earth! #BlueprintEarth #ChannelTunnel #CivilEngineering #TBM #ExtremeEngineering",
+  "facebookReelsCaption1": "38 KM UNDER THE OCEAN\u2014NEVER FLOODED. How did engineers dig 75 meters beneath 500 daily ships without the English Channel drowning the tunnel? Inside the 25-meter waterproof Chalk Marl ribbon and the 1990 358-mm blind breakthrough on Blueprint Earth. #BlueprintEarth #ChannelTunnel #Engineering #TBM",
+  "facebookReelsCaption2": "WHY UNDERSEA TRAINS NEED 480 KM OF COOLING PIPES. At 160 km/h inside a concrete tube, trains slam a +4.2 kPa air wall and dump 250 MW of heat! See how 187 piston-relief ducts and a +50 Pa pressurized Service Tunnel saved every life in 1996 and 2008 on Blueprint Earth. #BlueprintEarth #ChannelTunnel #RailPhysics"
+}

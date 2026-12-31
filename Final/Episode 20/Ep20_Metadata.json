@@ -1,0 +1,56 @@
+{
+  "episodeCode": "EP20",
+  "pipelineVersion": "v12",
+  "openingArchetype": "MacroPortalZoom",
+  "thumbnailArchetype": "XRayGlowCutaway",
+  "primaryTitle": "The Mach 3.2 Jet Built to Leak Fuel on Runways",
+  "thumbnailHeadline": "SEALS AT 300°C",
+  "bgmActs": [
+    "bgm_bpe_anchor.mp3",
+    "bgm_bpe_resolve.mp3"
+  ],
+  "short1Title": "Why Sealing the SR-71's Fuel Leaks Would Break It Midair",
+  "short1Caption": "The SR-71 Blackbird dripped JP-7 jet fuel onto the runway before every mission—on purpose. At Mach 3.2, aerodynamic compression heats the 32.7-meter titanium airframe close to 300°C, stretching it nearly 10 centimeters longer. Loose slip panels and corrugated accordion wings let the jet swell shut in flight without buckling. #engineering #aerospace #sr71 #blackbird #physics",
+  "short2Title": "Why a Lit Match Dies Inside SR-71 Blackbird Fuel",
+  "short2Caption": "Drop a lit match into a puddle of SR-71 JP-7 fuel on a cool runway, and the flame goes out. With a 60°C flash point and near-zero vapor pressure, JP-7 doubled as the Blackbird's 700 kW liquid heat sink—and required pyrophoric triethylborane (TEB), firing a vivid green flame with just 16 shots per engine, just to start. #engineering #aerospace #sr71 #chemistry #physics",
+  "youtubeDescription": "Step beneath a parked Lockheed SR-71 Blackbird before takeoff, and you'll find drip pans catching clear JP-7 jet fuel seeping straight out of its titanium wings. On any commercial airliner, a single fuel leak grounds the aircraft immediately. Yet on the fastest air-breathing jet ever built, sealing those seams tight on the tarmac would have torn its wings apart at Mach 3.2.\n\nIn this engineering breakdown, we examine the coupled thermal physics that forced Skunk Works to build an airframe that literally changes shape in flight: ram stagnation heating close to 300°C across the wings and over 330°C on the nose, nearly 10 centimeters of titanium thermal expansion, corrugated accordion wing skins, match-proof JP-7 heat-sink fuel ignited by 16 green shots of pyrophoric triethylborane (TEB), and the 66-centimeter translating J58 inlet spike that generated 54% of cruise thrust.\n\nCHAPTERS:\n00:00 The Runway Puddle Paradox\n01:28 When Thin Air Turns Into an Oven\n02:59 The 10-Centimeter Titanium Stretch\n04:26 The Fuel That Puts Out a Match\n06:02 The Sliding Spike and the Morphing Engine\n07:37 Why Mach 3.2 Became the Hard Wall\n\nSOURCES & ENGINEERING PAPERS:\n- NASA Dryden Flight Research Center / Peter W. Merlin (2009). Design and Development of the Blackbird: Challenges and Lessons Learned (AIAA / NASA SP-4525).\n- Lockheed SR-71A-1 Flight Manual & MIL-T-38219 JP-7 Low-Volatility Turbine Fuel Specification.\n- Pratt & Whitney J58 (JT11D-20) Continuous-Bleed Turboramjet Propulsion & NASA Ames Unitary Wind Tunnel Inlet Reports.\n\n#BlueprintEarth #Engineering #SR71 #Blackbird #Aerospace #Physics #Thermodynamics",
+  "tags": [
+    "SR-71 Blackbird",
+    "Mach 3.2",
+    "JP-7 fuel",
+    "thermal expansion",
+    "titanium airframe",
+    "triethylborane TEB",
+    "Pratt Whitney J58",
+    "turboramjet",
+    "shock cone inlet",
+    "inlet unstart",
+    "aerospace engineering",
+    "Blueprint Earth"
+  ],
+  "srtEnFile": "Ep20_Master_16x9.en.srt",
+  "durationSec": 547.34,
+  "productionTiming": {
+    "startedUtc": "2026-12-28T09:02:04Z",
+    "dispatchedUtc": "2026-12-28T11:38:39Z",
+    "completedUtc": "2026-12-28T12:01:53Z",
+    "totalCycleMinutes": 179.8,
+    "preProdMinutes": 156.6,
+    "cloudRenderMinutes": 16.7,
+    "proofQaMinutes": 6.5,
+    "criticRound1Score": 64,
+    "criticFinalScore": 94,
+    "polishRounds": 1,
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.4,
+      "audio": 32.6,
+      "broll": 12.4,
+      "tsx": 25.2,
+      "stills_critic": 85.9,
+      "qa_handoff": 6.5,
+      "cloudRender": 16.7
+    },
+    "topBottleneck": "stills_critic (85.9m): R1 Visual Critic caught 16 Oswald uppercase SVG box-width overflows, split-tension forceLabel overlap, and green-screen/neon-CGI stock swaps; fixed in 1 polish pass to 94/100 and 1st-try green cloud render (16.7m)",
+    "deltaVsPrevMinutes": -7.8
+  }
+}

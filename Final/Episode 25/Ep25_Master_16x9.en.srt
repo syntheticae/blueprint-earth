@@ -1,0 +1,825 @@
+1
+00:00:00,650 --> 00:00:05,750
+How can your quiet Tokyo soccer field hide
+59 buried pillars that stop floods before
+
+2
+00:00:05,770 --> 00:00:06,630
+streets drown?
+
+3
+00:00:06,650 --> 00:00:09,190
+Step onto this green pitch in
+Kasukabe on a sunny weekend,
+
+4
+00:00:09,470 --> 00:00:11,970
+and you'll watch kids chase a ball
+past a neighborhood skate park.
+
+5
+00:00:12,330 --> 00:00:13,770
+Nothing looks unusual on the grass.
+
+6
+00:00:15,270 --> 00:00:20,370
+Yet directly beneath that turf opens a
+vast subterranean concrete cavern nearly two
+
+7
+00:00:20,390 --> 00:00:21,390
+football fields long.
+
+8
+00:00:21,670 --> 00:00:23,330
+You pass through an ordinary
+gray maintenance door,
+
+9
+00:00:23,550 --> 00:00:28,130
+climb down a hundred echoing steel steps,
+and suddenly stand inside a dim concrete
+
+10
+00:00:28,150 --> 00:00:29,790
+hall bigger than an ancient temple.
+
+11
+00:00:29,810 --> 00:00:32,470
+Engineers call it the
+Pressure-Adjusting Water Tank.
+
+12
+00:00:32,850 --> 00:00:34,790
+Locals nicknamed it
+the Underground Temple.
+
+13
+00:00:35,170 --> 00:00:37,850
+It didn't get carved out for tourists
+or science-fiction film crews,
+
+14
+00:00:37,970 --> 00:00:38,530
+though.
+
+15
+00:00:38,550 --> 00:00:42,610
+Spread a relief map across northern Tokyo,
+and you'll spot a brutal geographic trap
+
+16
+00:00:42,630 --> 00:00:43,850
+hiding in plain sight.
+
+17
+00:00:44,250 --> 00:00:48,090
+The Nakagawa and Ayase river basin sits
+shaped like the flat bottom of a wide
+
+18
+00:00:48,110 --> 00:00:50,250
+ceramic dish waiting to fill.
+
+19
+00:00:51,145 --> 00:00:55,665
+Giant waterways like the Tone, Edo, and
+Arakawa surround this low alluvial plain on
+
+20
+00:00:55,685 --> 00:00:57,645
+three sides behind towering flood walls.
+
+21
+00:00:57,965 --> 00:01:01,225
+Whenever warm Pacific typhoons dump
+torrential sheets of rain over Saitama,
+
+22
+00:01:01,605 --> 00:01:04,765
+small urban rivers trapped inside
+the dish can't drain fast enough.
+
+23
+00:01:05,225 --> 00:01:08,765
+Their riverbed slope is simply too flat,
+so runoff backs up and spills across
+
+24
+00:01:08,785 --> 00:01:09,785
+suburban streets.
+
+25
+00:01:10,865 --> 00:01:16,025
+Back in September 1991, heavy typhoon
+rains swamped roughly 30,000 homes across 100
+
+26
+00:01:16,045 --> 00:01:17,685
+square kilometers in this exact bowl.
+
+27
+00:01:17,705 --> 00:01:20,605
+Widening surface channels through dense
+commuter neighborhoods would've meant
+
+28
+00:01:20,625 --> 00:01:22,585
+bulldozing thousands of
+houses and rail lines.
+
+29
+00:01:22,945 --> 00:01:26,145
+So Japanese civil engineers
+placed an audacious bet in 1993.
+
+30
+00:01:26,465 --> 00:01:28,345
+If they couldn't build a
+wider river above ground,
+
+31
+00:01:28,365 --> 00:01:31,425
+they'd carve an artificial river
+50 meters beneath the streets,
+
+32
+00:01:31,445 --> 00:01:33,845
+and bolt an underground storm
+cathedral onto its exit.
+
+33
+00:01:35,356 --> 00:01:39,816
+Capturing a surging typhoon river sounds
+easy until you try dropping it 50 meters
+
+34
+00:01:39,836 --> 00:01:40,876
+vertically into darkness.
+
+35
+00:01:41,356 --> 00:01:44,256
+Along flood-prone waterways north
+of Tokyo, including the Nakagawa,
+
+36
+00:01:44,376 --> 00:01:48,716
+Kuramatsu, and Ootoshi Furutone rivers,
+engineers sculpted thick concrete overflow
+
+37
+00:01:48,736 --> 00:01:50,556
+weirs right beside each riverbank.
+
+38
+00:01:50,876 --> 00:01:53,956
+You won't find delicate electronic
+floodgates waiting to jam during a storm
+
+39
+00:01:53,976 --> 00:01:54,956
+blackout.
+
+40
+00:01:54,976 --> 00:01:57,556
+Instead, pure river elevation
+triggers the intake automatically.
+
+41
+00:01:58,136 --> 00:02:00,416
+Once swollen water climbs
+above a preset concrete crest,
+
+42
+00:02:01,056 --> 00:02:04,796
+gravity pours the excess sheet over the
+lip into four riverbank intake silos linked
+
+43
+00:02:04,816 --> 00:02:08,356
+to a fifth terminal shaft, up to
+70 meters deep and 30 meters wide.
+
+44
+00:02:08,816 --> 00:02:12,256
+You could stand a full-size Space Shuttle
+inside the widest shaft and still close
+
+45
+00:02:12,276 --> 00:02:13,276
+the concrete lid overhead.
+
+46
+00:02:14,716 --> 00:02:18,376
+Now picture what happens if you let an
+angry river plunge 50 meters straight down
+
+47
+00:02:18,396 --> 00:02:19,396
+onto bare concrete.
+
+48
+00:02:20,083 --> 00:02:24,383
+Free-falling storm water accelerates past
+110 kilometers per hour before slamming
+
+49
+00:02:24,403 --> 00:02:26,403
+into the shaft floor
+like a liquid jackhammer.
+
+50
+00:02:26,703 --> 00:02:30,523
+Extreme impact triggers violent
+vapor-bubble cavitation that gouges pits out of
+
+51
+00:02:30,543 --> 00:02:32,063
+steel-reinforced concrete in minutes.
+
+52
+00:02:32,543 --> 00:02:36,063
+Worse still, trapped air pockets compress
+at the bottom and erupt back up the drop
+
+53
+00:02:36,083 --> 00:02:37,503
+shaft like a street-level geyser.
+
+54
+00:02:37,803 --> 00:02:41,343
+So at Shafts Three and Five, hydraulic
+engineers curved the intake channels into
+
+55
+00:02:41,363 --> 00:02:42,643
+tangential spiral ramps.
+
+56
+00:02:43,263 --> 00:02:46,423
+Instead of plunging down the open center,
+incoming floodwater hugs the circular
+
+57
+00:02:46,443 --> 00:02:48,723
+concrete wall in a
+smooth, controlled vortex.
+
+58
+00:02:50,283 --> 00:02:54,423
+Wall friction steadily bleeds off violent
+drop energy while an open hollow air core
+
+59
+00:02:54,443 --> 00:02:55,603
+vents safely up the center.
+
+60
+00:02:55,923 --> 00:02:57,803
+The raging waterfall reaches
+the tunnel floor calm,
+
+61
+00:02:58,243 --> 00:02:59,603
+pressurized, and ready to flow.
+
+62
+00:03:01,118 --> 00:03:03,798
+Once swirling floodwater hits
+the bottom of those five silos,
+
+63
+00:03:03,998 --> 00:03:06,958
+it needs a clear expressway east
+toward the massive Edo River.
+
+64
+00:03:07,258 --> 00:03:10,058
+Buying private land across packed Saitama
+suburbs would've dragged construction
+
+65
+00:03:10,078 --> 00:03:11,838
+through decades of courtroom battles.
+
+66
+00:03:12,298 --> 00:03:14,838
+Engineers spotted a smart public
+corridor overhead instead.
+
+67
+00:03:15,358 --> 00:03:19,198
+They traced the exact path of National
+Route 16 and bored 50 meters underneath
+
+68
+00:03:19,218 --> 00:03:20,218
+public highway asphalt,
+
+69
+00:03:20,618 --> 00:03:23,158
+dodging private foundations and
+tangled shallow utility pipes.
+
+70
+00:03:23,498 --> 00:03:26,478
+Down at that depth, Tokyo doesn't
+rest on solid granite bedrock.
+
+71
+00:03:26,818 --> 00:03:30,458
+You're excavating through saturated
+alluvial sand and soft marine clay squeezed
+
+72
+00:03:30,478 --> 00:03:33,398
+under roughly five atmospheres of
+relentless groundwater pressure.
+
+73
+00:03:34,498 --> 00:03:37,158
+Carve an unpressurized open
+hole through wet sand like that,
+
+74
+00:03:37,398 --> 00:03:40,678
+and the busy four-lane highway above would
+collapse into a sinkhole before sunrise.
+
+75
+00:03:41,718 --> 00:03:45,278
+That soft geology forced crews to launch
+pressurized slurry-shield tunnel boring
+
+76
+00:03:45,298 --> 00:03:46,958
+machines wider than a three-story house.
+
+77
+00:03:47,378 --> 00:03:49,818
+Behind a rotating cutterhead
+lined with tungsten disc cutters,
+
+78
+00:03:50,058 --> 00:03:53,098
+operators pumped dense bentonite
+clay-water slurry into the sealed excavation
+
+79
+00:03:53,118 --> 00:03:53,958
+chamber.
+
+80
+00:03:53,978 --> 00:03:55,418
+That mud acts like an invisible jack.
+
+81
+00:03:55,878 --> 00:03:59,038
+It pushes forward against wet earth with
+the exact force groundwater pushes back,
+
+82
+00:03:59,358 --> 00:04:00,778
+holding the tunnel face rock steady.
+
+83
+00:04:01,198 --> 00:04:03,298
+As each steel shield crawled
+forward meter by meter,
+
+84
+00:04:03,518 --> 00:04:07,118
+robotic arms bolted interlocking
+reinforced concrete ring segments right behind its
+
+85
+00:04:07,138 --> 00:04:07,318
+tail.
+
+86
+00:04:07,338 --> 00:04:11,458
+Those curved precast shells lock into a
+waterproof cylinder 10.6 meters in internal
+
+87
+00:04:11,478 --> 00:04:12,278
+diameter.
+
+88
+00:04:12,298 --> 00:04:14,718
+Over 13 years and 2.6 billion dollars,
+
+89
+00:04:14,738 --> 00:04:18,098
+crews linked all five silos along
+a 6.3-kilometer underground river.
+
+90
+00:04:19,638 --> 00:04:24,178
+Filled from end to end, the entire
+underground system holds 670,000 cubic meters of
+
+91
+00:04:24,198 --> 00:04:25,678
+storm runoff racing toward the pumps.
+
+92
+00:04:27,210 --> 00:04:31,550
+You can't aim a 10.6-meter underground
+river directly into spinning pump impellers.
+
+93
+00:04:31,890 --> 00:04:35,530
+When hundreds of thousands of tons of
+water barrel down a 6.3-kilometer concrete
+
+94
+00:04:35,550 --> 00:04:38,430
+pipe, that moving liquid column
+carries freight-train momentum.
+
+95
+00:04:38,910 --> 00:04:40,610
+Stop it abruptly and physics fights back.
+
+96
+00:04:40,970 --> 00:04:42,870
+If a mechanical fault trips
+a pump's emergency brake,
+
+97
+00:04:43,150 --> 00:04:46,530
+a violent water-hammer pressure spike
+surges backward and could crack tunnel joints
+
+98
+00:04:46,550 --> 00:04:47,550
+in seconds.
+
+99
+00:04:47,750 --> 00:04:51,290
+So the 50-meter tunnel rises up Shaft One
+into the Pressure-Adjusting Water Tank,
+
+100
+00:04:51,630 --> 00:04:55,370
+its floor 22 meters below the
+park, stretching 177 meters long,
+
+101
+00:04:55,690 --> 00:04:57,830
+78 meters wide, and 18 meters tall.
+
+102
+00:04:58,250 --> 00:05:00,090
+Entering water spreads across
+that cavernous footprint,
+
+103
+00:05:00,430 --> 00:05:04,530
+losing forward speed smoothly while giving
+backflow surge waves huge open volume to
+
+104
+00:05:04,550 --> 00:05:05,550
+dissipate.
+
+105
+00:05:06,370 --> 00:05:08,410
+Walk across its dim
+concrete floor on a dry day,
+
+106
+00:05:08,430 --> 00:05:11,470
+and 59 towering rectangular
+pillars command your gaze.
+
+107
+00:05:11,910 --> 00:05:14,130
+You'd swear their sole job is
+holding that soccer field up.
+
+108
+00:05:14,916 --> 00:05:18,096
+You'd only be half right, and the bigger
+physics problem pulls the exact opposite
+
+109
+00:05:18,116 --> 00:05:18,816
+direction.
+
+110
+00:05:18,836 --> 00:05:21,356
+Multiply 177 by 78 by 18 meters,
+
+111
+00:05:21,656 --> 00:05:26,356
+and you get 248,500 cubic meters
+of hollow interior air buried below
+
+112
+00:05:26,376 --> 00:05:27,716
+Saitama's shallow water table.
+
+113
+00:05:27,956 --> 00:05:31,036
+Almost 95 percent of the year, this
+massive temple stands bone dry.
+
+114
+00:05:32,676 --> 00:05:35,536
+Picture shoving an empty sealed
+submarine hull deep underwater.
+
+115
+00:05:36,076 --> 00:05:40,336
+Saturated earth around the vault pushes
+upward with nearly 250,000 metric tons of
+
+116
+00:05:40,356 --> 00:05:41,916
+relentless Archimedes buoyancy.
+
+117
+00:05:42,196 --> 00:05:45,116
+Without enormous dead weight holding it
+down, groundwater would buckle the base slab
+
+118
+00:05:45,136 --> 00:05:47,456
+and pop the concrete box up
+through the soccer grass.
+
+119
+00:05:47,856 --> 00:05:50,336
+So engineers cast each
+individual pillar 7 meters deep,
+
+120
+00:05:50,616 --> 00:05:53,956
+2 meters wide, and 18 meters
+tall at 500 metric tons apiece.
+
+121
+00:05:53,976 --> 00:05:58,416
+Together, those 59 pillars pack 29,500
+metric tons of concrete anchor weight,
+
+122
+00:05:58,656 --> 00:06:02,216
+backed by thick roof beams and compacted
+soil overhead to pin the cathedral down.
+
+123
+00:06:03,706 --> 00:06:07,386
+Trapping a typhoon underground only buys
+you a few precious hours before the shafts
+
+124
+00:06:07,406 --> 00:06:08,386
+fill to the brim.
+
+125
+00:06:08,406 --> 00:06:11,446
+At the eastern end of the cathedral
+rises the Showa Drainage Pump Station,
+
+126
+00:06:11,866 --> 00:06:15,826
+engineered to heave that captured
+floodwater 14 meters upward into the wide Edo
+
+127
+00:06:15,846 --> 00:06:16,426
+River.
+
+128
+00:06:16,446 --> 00:06:19,946
+Yet pumping at full storm scale hits one
+terrifying vulnerability during a major
+
+129
+00:06:19,966 --> 00:06:20,906
+typhoon.
+
+130
+00:06:20,926 --> 00:06:24,586
+Violent winds topple high-voltage
+transmission towers right when river gauges hit
+
+131
+00:06:24,606 --> 00:06:25,346
+redline.
+
+132
+00:06:25,366 --> 00:06:28,746
+Gigantic electric pump motors also yank
+punishing startup current spikes that can
+
+133
+00:06:28,766 --> 00:06:30,386
+knock shaky local substations offline.
+
+134
+00:06:32,186 --> 00:06:34,866
+So engineers refused to depend
+on Tokyo's commercial power grid.
+
+135
+00:06:35,386 --> 00:06:38,886
+Inside the spotless pump hall, they
+mounted four remodeled aircraft gas turbines
+
+136
+00:06:38,906 --> 00:06:41,566
+running off dedicated on-site
+underground fuel tanks.
+
+137
+00:06:42,166 --> 00:06:45,086
+Each jet core cranks out
+14,000 horsepower on its own.
+
+138
+00:06:45,897 --> 00:06:49,877
+Bring all four jet cores up to full
+throttle, and you pour 56,000 horsepower through
+
+139
+00:06:49,897 --> 00:06:52,697
+heavy reduction gearboxes down
+vertical steel drive shafts.
+
+140
+00:06:52,877 --> 00:06:56,797
+Deep inside concrete volute casings spin
+four custom EBARA mixed-flow impellers,
+
+141
+00:06:56,997 --> 00:07:00,637
+each measuring 3.8 meters wide across
+sculpted bronze-and-steel vanes.
+
+142
+00:07:00,657 --> 00:07:02,897
+Why pick mixed-flow rotors
+over ordinary flat propellers?
+
+143
+00:07:03,337 --> 00:07:04,257
+Simple fluid dynamics.
+
+144
+00:07:04,277 --> 00:07:07,237
+They marry high axial flow volume
+with strong radial lifting pressure,
+
+145
+00:07:07,537 --> 00:07:10,777
+hoisting muddy water four stories high
+without stalling or destructive blade
+
+146
+00:07:10,797 --> 00:07:11,797
+cavitation.
+
+147
+00:07:12,737 --> 00:07:15,857
+Each unit blasts 50 metric tons
+of floodwater upward every second.
+
+148
+00:07:16,097 --> 00:07:20,237
+At peak typhoon output, all four pumps
+fire 200 metric tons per second through wide
+
+149
+00:07:20,257 --> 00:07:21,897
+concrete sluiceways into the Edo River.
+
+150
+00:07:22,317 --> 00:07:26,117
+That's a full 25-meter school swimming
+pool hurled uphill with every tick of your
+
+151
+00:07:26,137 --> 00:07:27,137
+watch.
+
+152
+00:07:27,883 --> 00:07:31,183
+Even with 200 metric tons per
+second of jet-driven muscle,
+
+153
+00:07:31,443 --> 00:07:34,043
+you can't just push all four
+throttles wide open and walk away.
+
+154
+00:07:34,343 --> 00:07:38,623
+In October 2019, Typhoon Hagibis battered
+eastern Japan with record rainfall that
+
+155
+00:07:38,643 --> 00:07:40,743
+shattered river dikes across
+neighboring prefectures.
+
+156
+00:07:40,763 --> 00:07:43,863
+Floodwater spilled into G-Cans
+Shaft Three at 11:30 in the morning,
+
+157
+00:07:43,883 --> 00:07:47,663
+and Showa's turbines roared
+nonstop for 68 grueling hours.
+
+158
+00:07:48,103 --> 00:07:49,803
+Inside the central control
+room overlooking the river,
+
+159
+00:07:50,043 --> 00:07:52,283
+operators played a high-stakes
+hydraulic chess match.
+
+160
+00:07:52,303 --> 00:07:55,903
+Pump too slowly, and suburban Kasukabe
+streets vanish under muddy water.
+
+161
+00:07:55,923 --> 00:07:58,083
+Pump too aggressively while
+the Edo River peaks downstream,
+
+162
+00:07:58,103 --> 00:08:01,423
+and you'd push floodwaters right over
+the levees guarding downtown Tokyo.
+
+163
+00:08:02,883 --> 00:08:05,563
+Tracking live upstream radar and
+river gauges minute by minute,
+
+164
+00:08:05,743 --> 00:08:09,923
+engineers feathered pump output to move
+12.2 million cubic meters without bursting a
+
+165
+00:08:09,943 --> 00:08:10,943
+single downstream bank.
+
+166
+00:08:11,768 --> 00:08:14,728
+Remarkably, Hagibis wasn't even the
+cathedral's heaviest battle test.
+
+167
+00:08:14,988 --> 00:08:19,408
+Back in September 2015, twin storm bands
+pushed G-Cans to discharge a record 19
+
+168
+00:08:19,428 --> 00:08:23,228
+million cubic meters, equal to
+15 Tokyo Domes of floodwater.
+
+169
+00:08:23,388 --> 00:08:26,988
+Since partial operations launched in 2002,
+the channel has activated roughly seven
+
+170
+00:08:27,008 --> 00:08:27,868
+times a year.
+
+171
+00:08:27,888 --> 00:08:31,348
+Across its protection basin, flooded
+homes dropped by around 90 percent.
+
+172
+00:08:32,288 --> 00:08:36,028
+Most sunny afternoons, you'll see
+commuters cruising along Route 16 and local kids
+
+173
+00:08:36,048 --> 00:08:38,828
+chasing soccer balls overhead
+with zero clue what sits below.
+
+174
+00:08:38,848 --> 00:08:42,848
+Fifty meters beneath their shoes waits
+a 2.6-billion-dollar physics machine,
+
+175
+00:08:43,128 --> 00:08:46,708
+built to hide in pitch darkness until the
+next Pacific typhoon turns the sky black.

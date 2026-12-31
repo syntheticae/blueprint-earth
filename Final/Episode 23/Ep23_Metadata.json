@@ -1,0 +1,414 @@
+{
+  "primaryTitle": "10 Million Wood Logs Still Hold Up Venice Today",
+  "thumbnailText": "NO OXYGEN",
+  "short1Title": "Why Venice's Underwater Wood Never Rotted",
+  "short2Title": "The 1591 Wood Gamble Holding Up Rialto Bridge",
+  "youtubeDescription": "Drop a fresh oak mooring pole into Venice's Grand Canal, and marine shipworms chew it hollow inside 24 months — yet inches away under stone palaces, roughly 10 million wooden logs have carried Venice for centuries. Inside the real geotechnical physics beneath Venice's 118 lagoon islands: why the wood never turned to stone (and what CNR 2016 and 2025 University of Padua / TU Delft core tests actually discovered), how short 1.5-to-3.5-meter alder friction piles compact soft silt without reaching bedrock, Antonio da Ponte's 1591 12,000-pile stepped foundation under Rialto Bridge, the 1950–1970 Marghera pumping collapse, and MOSE's 78 compressed-air floodgates.\n\nEngineering Sources: Nicola Macchioni, Benedetto Pizzo & Chiara Capretti (2016) 'An investigation into preservation of wood from Venice foundations' (CNR-IVALSA, Construction and Building Materials 111), G. Pagella et al. (2025, University of Padua / TU Delft, Wood Material Science & Engineering), CORILA Venice Foundation Studies (2012), Trincardi et al. (2016) 'The 1966 Flooding of Venice' (Oceanography / Gatto & Carbognin 1981), and Consorzio Venezia Nuova MOSE Inlet Specifications.",
+  "description": "Drop a fresh oak mooring pole into Venice's Grand Canal, and marine shipworms chew it hollow inside 24 months — yet inches away under stone palaces, roughly 10 million wooden logs have carried Venice for centuries. Inside the real geotechnical physics beneath Venice: why CNR core tests debunked the petrified-wood myth, how short friction piles compact lagoon mud, Antonio da Ponte's 1591 12,000-pile Rialto Bridge foundation, 1950–1970 groundwater subsidence, and MOSE's 78 compressed-air floodgates.",
+  "tags": [
+    "venice wooden piles",
+    "how venice was built",
+    "venice foundations",
+    "venice underwater wood",
+    "rialto bridge engineering",
+    "mose flood barrier",
+    "caranto clay",
+    "civil engineering",
+    "geotechnical engineering",
+    "blueprint earth"
+  ],
+  "episodeCode": "EP23",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "thumbnailArchetype": "MonumentalScaleContrast",
+  "thumbnailFamily": "MonumentalScaleContrast",
+  "durationSec": 537.942,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-29T06:03:07Z",
+    "firstDispatchedUtc": "2026-12-29T08:56:59Z",
+    "dispatchedUtc": "2026-12-29T08:56:59Z",
+    "completedUtc": "2026-12-29T09:13:57Z",
+    "totalCycleMinutes": 190.8,
+    "preProdMinutes": 173.9,
+    "cloudRenderMinutes": 15.4,
+    "cloudActiveMinutes": 15.4,
+    "cloudQueueMinutes": 0.4,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.1,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 78,
+    "criticFinalScore": 91,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 2.5,
+      "audio": 40.3,
+      "tsx": 94.8,
+      "stills_critic": 36.2,
+      "qa_handoff": 1.1,
+      "cloudRender": 15.4,
+      "cloudQueue": 0.4
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:06:29Z",
+        "endUtc": "2026-12-29T06:06:30Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:06:30Z",
+        "endUtc": "2026-12-29T06:06:31Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:06:29Z",
+        "endUtc": "2026-12-29T06:06:32Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 268924
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:08:26Z",
+        "endUtc": "2026-12-29T06:08:27Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "thumb_gate_a",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:06:28Z",
+        "endUtc": "2026-12-29T06:08:27Z",
+        "durMin": 2.0,
+        "meta": {
+          "winner": "OptB",
+          "family": "MonumentalScaleContrast",
+          "score": 95,
+          "round": 1
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-29T06:14:31Z",
+        "endUtc": "2026-12-29T06:23:53Z",
+        "durMin": 9.4,
+        "meta": {
+          "score": 92,
+          "rounds": 2,
+          "approved": true
+        }
+      },
+      {
+        "name": "tts_build",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:23:56Z",
+        "endUtc": "2026-12-29T06:41:36Z",
+        "durMin": 17.7,
+        "meta": {
+          "cachedSegments": 9,
+          "totalSegments": 14,
+          "reason": "daily_rpd_exhausted_until_0800Z"
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:36:07Z",
+        "endUtc": "2026-12-29T06:42:52Z",
+        "durMin": 6.8,
+        "meta": {
+          "clipCount": 20,
+          "totalMB": 39.69
+        }
+      },
+      {
+        "name": "broll_fetch",
+        "category": "compute",
+        "startUtc": "2026-12-29T06:06:28Z",
+        "endUtc": "2026-12-29T06:44:33Z",
+        "durMin": 38.1,
+        "meta": {}
+      },
+      {
+        "name": "tts_quota_wait",
+        "category": "wait",
+        "startUtc": "2026-12-29T06:41:36Z",
+        "endUtc": "2026-12-29T08:15:04Z",
+        "durMin": 93.5,
+        "meta": {
+          "reason": "daily_rpd_and_sandbox_midnight_pst_reset"
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:15:06Z",
+        "endUtc": "2026-12-29T08:19:00Z",
+        "durMin": 3.9,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 537.942
+        }
+      },
+      {
+        "name": "tts_build_part2",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:15:04Z",
+        "endUtc": "2026-12-29T08:20:30Z",
+        "durMin": 5.4,
+        "meta": {
+          "totalSegments": 14,
+          "totalMasterSec": 537.942,
+          "enSrtCues": 180
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:33:44Z",
+        "endUtc": "2026-12-29T08:33:46Z",
+        "durMin": 0.0,
+        "meta": {
+          "chapters": 1,
+          "shorts": 1,
+          "totalMasterSec": 26.2
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:33:47Z",
+        "endUtc": "2026-12-29T08:33:47Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:33:47Z",
+        "endUtc": "2026-12-29T08:33:47Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:33:47Z",
+        "endUtc": "2026-12-29T08:33:48Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 63965
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:32:32Z",
+        "endUtc": "2026-12-29T08:35:31Z",
+        "durMin": 3.0,
+        "meta": {
+          "renderedCount": 98,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_r1",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:32:32Z",
+        "endUtc": "2026-12-29T08:35:31Z",
+        "durMin": 3.0,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:38:57Z",
+        "endUtc": "2026-12-29T08:39:00Z",
+        "durMin": 0.1,
+        "meta": {
+          "chapters": 1,
+          "shorts": 1,
+          "totalMasterSec": 26.2
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:39:01Z",
+        "endUtc": "2026-12-29T08:39:02Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:39:02Z",
+        "endUtc": "2026-12-29T08:39:02Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:39:01Z",
+        "endUtc": "2026-12-29T08:39:02Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 63965
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-29T08:36:55Z",
+        "endUtc": "2026-12-29T08:41:23Z",
+        "durMin": 4.5,
+        "meta": {
+          "round": 1,
+          "score": 78,
+          "autoFails": 2
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-29T08:41:24Z",
+        "endUtc": "2026-12-29T08:47:25Z",
+        "durMin": 6.0,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:48:04Z",
+        "endUtc": "2026-12-29T08:50:22Z",
+        "durMin": 2.3,
+        "meta": {
+          "renderedCount": 98,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_r2",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:48:03Z",
+        "endUtc": "2026-12-29T08:50:23Z",
+        "durMin": 2.3,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:52:58Z",
+        "endUtc": "2026-12-29T08:53:00Z",
+        "durMin": 0.0,
+        "meta": {
+          "chapters": 1,
+          "shorts": 1,
+          "totalMasterSec": 26.2
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:53:01Z",
+        "endUtc": "2026-12-29T08:53:01Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:53:01Z",
+        "endUtc": "2026-12-29T08:53:02Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T08:53:01Z",
+        "endUtc": "2026-12-29T08:53:02Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 63965
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-29T08:51:23Z",
+        "endUtc": "2026-12-29T08:54:40Z",
+        "durMin": 3.3,
+        "meta": {
+          "round": 2,
+          "score": 91,
+          "pass": true,
+          "autoFails": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 84.7,
+      "review": 17.2,
+      "wait": 93.5,
+      "authoring": 6.0
+    },
+    "topBottleneck": "external midnight PST RPD + sandbox pause (93.5m wait); active cycle ~97.8m (Wave 1 ~44m, Wave 2 TSX ~18m, Wave 3 Stills+2-Round Visual Critic 19.1m [-89% vs EP22], Cloud 15.4m 14/14 1st-try green, Proof QA 2.5m)",
+    "deltaVsPrevMinutes": -157.4
+  }
+}

@@ -1,0 +1,820 @@
+1
+00:00:00,650 --> 00:00:04,950
+If you float a 60,000-ton oil rig
+in deep Gulf water without stilts,
+
+2
+00:00:05,250 --> 00:00:08,070
+why does it never heave, and
+what stops pipes failing?
+
+3
+00:00:08,510 --> 00:00:12,330
+Stand out on that steel helideck during
+a fierce squall and glance straight down
+
+4
+00:00:12,350 --> 00:00:13,350
+through the floor grating.
+
+5
+00:00:13,390 --> 00:00:15,650
+Towering swells slam the hull columns.
+
+6
+00:00:16,370 --> 00:00:17,910
+Spray whips past the yellow deck cranes.
+
+7
+00:00:18,510 --> 00:00:21,550
+Yet the steel beneath your boots
+barely rises 3 centimeters.
+
+8
+00:00:23,230 --> 00:00:26,090
+That shouldn't feel possible once you
+measure what drops away underneath.
+
+9
+00:00:26,690 --> 00:00:29,910
+Straight below your feet plunges
+1,500 meters of pitch-black ocean,
+
+10
+00:00:29,930 --> 00:00:33,130
+deep enough to stack four Empire
+State Buildings end to end.
+
+11
+00:00:33,450 --> 00:00:37,010
+No concrete tower or rigid pier props
+this floating city up from the mud.
+
+12
+00:00:37,430 --> 00:00:41,590
+Even wilder, thin steel well risers drop
+straight from that floating deck all the
+
+13
+00:00:41,610 --> 00:00:43,710
+way down into pressurized seafloor rock.
+
+14
+00:00:44,090 --> 00:00:46,810
+If the platform bobs up and down
+like an ordinary cargo ship,
+
+15
+00:00:47,130 --> 00:00:48,870
+those live steel pipes bend and rupture.
+
+16
+00:00:49,867 --> 00:00:53,347
+Most people picture massive steel
+stilts bolted straight into the seabed.
+
+17
+00:00:53,627 --> 00:00:57,327
+That approach works fine along shallow
+coasts where water stays under a few hundred
+
+18
+00:00:57,347 --> 00:00:59,987
+meters and calm bay floors
+stay within easy reach.
+
+19
+00:01:00,407 --> 00:01:04,607
+Out here in the deep Gulf of Mexico, tall
+steel legs buckle and collapse long before
+
+20
+00:01:04,627 --> 00:01:05,627
+they ever reach the bottom.
+
+21
+00:01:07,087 --> 00:01:09,867
+So offshore engineers had to break
+every rule of terrestrial construction.
+
+22
+00:01:10,507 --> 00:01:14,387
+First, they flipped buoyancy upside down
+and pulled floating steel hulls downward on
+
+23
+00:01:14,407 --> 00:01:15,467
+giant tensioned pipes.
+
+24
+00:01:15,967 --> 00:01:17,987
+Then, when deepwater wells
+plunged down to three kilometers,
+
+25
+00:01:18,607 --> 00:01:22,307
+seven Empire State Buildings deep, they
+threw physical tethers overboard completely.
+
+26
+00:01:22,727 --> 00:01:26,647
+They taught sixty-thousand-ton steel ships
+to hover over a half-meter seabed hole
+
+27
+00:01:26,667 --> 00:01:29,587
+using underwater sound pings
+and raw thruster power.
+
+28
+00:01:31,115 --> 00:01:33,594
+To see why deep water wrecks
+conventional building habits,
+
+29
+00:01:33,934 --> 00:01:37,415
+check the tallest fixed steel oil
+jacket ever planted on the ocean floor.
+
+30
+00:01:37,835 --> 00:01:41,874
+Shell's Bullwinkle platform in the Gulf
+of Mexico stood 412 meters underwater.
+
+31
+00:01:42,475 --> 00:01:47,135
+Just fabricating that rigid steel lattice
+burned through 77,000 tons of structural
+
+32
+00:01:47,154 --> 00:01:49,715
+metal, heavier than ten
+Eiffel Towers bolted together.
+
+33
+00:01:50,174 --> 00:01:52,035
+Now try doubling or
+tripling that tower height.
+
+34
+00:01:52,434 --> 00:01:54,235
+Buckling physics turns unforgiving fast.
+
+35
+00:01:54,255 --> 00:01:58,475
+Euler's column equation punishes tall
+slender legs by the square of their
+
+36
+00:01:58,495 --> 00:01:59,275
+unsupported length.
+
+37
+00:01:59,294 --> 00:02:01,654
+Push fixed steel stilts past 500 meters,
+
+38
+00:02:01,975 --> 00:02:05,555
+and you burn more tonnage just keeping the
+legs from bowing sideways than holding up
+
+39
+00:02:05,575 --> 00:02:06,575
+the drilling deck overhead.
+
+40
+00:02:08,154 --> 00:02:12,274
+By 1,500 meters of water depth, a rigid
+seabed jacket would top half a million tons
+
+41
+00:02:12,294 --> 00:02:13,035
+of steel.
+
+42
+00:02:13,055 --> 00:02:16,535
+It would crush its own lower cross-braces
+under dead weight before the first winter
+
+43
+00:02:16,555 --> 00:02:17,875
+storm ever crossed the horizon.
+
+44
+00:02:18,810 --> 00:02:22,709
+Fine, you might think, forget rigid stilts
+and float the platform on heavy anchor
+
+45
+00:02:22,730 --> 00:02:24,029
+chains like a moored warship.
+
+46
+00:02:24,410 --> 00:02:29,029
+Offshore crews tested loose catenary
+chains in deep swells and hit a brutal trap.
+
+47
+00:02:29,430 --> 00:02:33,929
+Slack steel chains hang in wide curved
+arcs that only tighten when a hull drifts far
+
+48
+00:02:33,950 --> 00:02:34,929
+sideways.
+
+49
+00:02:34,950 --> 00:02:37,730
+They provide almost zero resistance
+against straight vertical lift.
+
+50
+00:02:38,109 --> 00:02:42,162
+When a fifteen-meter storm wave rolls
+past, an unconstrained floating hull heaves
+
+51
+00:02:42,183 --> 00:02:44,149
+ten meters up and down
+every twelve seconds.
+
+52
+00:02:44,589 --> 00:02:49,169
+Now picture a rigid steel oil pipe
+cemented into seabed rock and clamped to that
+
+53
+00:02:49,190 --> 00:02:50,189
+bouncing deck.
+
+54
+00:02:50,209 --> 00:02:54,309
+You'd flex that pipe back and forth like
+a bent paperclip until metal fatigue tears
+
+55
+00:02:54,329 --> 00:02:55,329
+it clean off.
+
+56
+00:02:56,409 --> 00:03:00,269
+Grab an inflated beach ball underwater and
+tie it down to the pool floor with a taut
+
+57
+00:03:00,289 --> 00:03:01,289
+fishing line.
+
+58
+00:03:01,309 --> 00:03:05,069
+You can tap that ball sideways with one
+finger, and it glides effortlessly across
+
+59
+00:03:05,089 --> 00:03:05,889
+the water.
+
+60
+00:03:05,909 --> 00:03:08,609
+Try pushing it deeper or waiting
+for ripples to lift it up,
+
+61
+00:03:08,669 --> 00:03:10,329
+though, and it won't budge a millimeter.
+
+62
+00:03:10,889 --> 00:03:14,909
+That backyard physics trick is the exact
+engine behind the Tension-Leg Platform.
+
+63
+00:03:15,509 --> 00:03:18,909
+Engineers pioneered the first one at
+Hutton in the North Sea back in 1984,
+
+64
+00:03:19,509 --> 00:03:24,469
+then scaled the blueprint to deep Gulf
+giants like Ursa at 1,200 meters and Big Foot
+
+65
+00:03:24,489 --> 00:03:26,009
+at 1,580 meters.
+
+66
+00:03:26,489 --> 00:03:28,189
+They don't rest the rig
+on legs in compression.
+
+67
+00:03:28,749 --> 00:03:33,029
+Instead, they weld four gigantic hollow
+steel columns linked by submerged ring
+
+68
+00:03:33,049 --> 00:03:35,309
+pontoons engineered to float way too high.
+
+69
+00:03:36,849 --> 00:03:40,029
+Picture a full production deck
+and hull weighing 60,000 tons,
+
+70
+00:03:40,409 --> 00:03:44,189
+while those submerged steel tanks
+displace 78,000 tons of seawater.
+
+71
+00:03:45,057 --> 00:03:48,637
+During offshore hookup, crews pump
+seawater into internal ballast compartments until
+
+72
+00:03:48,657 --> 00:03:50,197
+the platform sinks low in the swells.
+
+73
+00:03:50,517 --> 00:03:53,797
+Next, heavy crane vessels lower
+sixteen hollow steel tendon pipes,
+
+74
+00:03:54,077 --> 00:03:57,037
+each roughly 80 centimeters wide
+with 38-millimeter steel walls,
+
+75
+00:03:57,257 --> 00:03:58,737
+and latch them straight
+into seabed sockets.
+
+76
+00:03:59,257 --> 00:04:01,317
+Then engineers pump that
+ballast water right back out.
+
+77
+00:04:01,537 --> 00:04:05,897
+Instantly, 78,000 tons of upward buoyancy
+minus 60,000 tons of structure generates
+
+78
+00:04:05,917 --> 00:04:08,277
+18,000 tons of permanent upward pull.
+
+79
+00:04:08,537 --> 00:04:13,337
+Split evenly across sixteen pipes, each
+tendon stays stretched under 1,125 tons of
+
+80
+00:04:13,357 --> 00:04:13,977
+relentless tension.
+
+81
+00:04:13,997 --> 00:04:16,377
+Even when deep hurricane wave
+troughs drop beneath the hull,
+
+82
+00:04:16,617 --> 00:04:17,717
+those steel legs never go slack.
+
+83
+00:04:18,237 --> 00:04:20,757
+Vertical heave collapses from ten
+meters to under 3 centimeters.
+
+84
+00:04:21,337 --> 00:04:25,277
+Meanwhile, the entire rig glides up to 25
+meters sideways in storm winds like a calm
+
+85
+00:04:25,297 --> 00:04:26,297
+inverted pendulum.
+
+86
+00:04:27,751 --> 00:04:28,371
+Hang on.
+
+87
+00:04:28,391 --> 00:04:32,091
+If 18,000 tons of buoyancy are
+yanking straight up around the clock,
+
+88
+00:04:32,491 --> 00:04:36,531
+what keeps those seabed anchors from
+ripping out of soft mud like tent pegs in wet
+
+89
+00:04:36,551 --> 00:04:37,431
+beach sand?
+
+90
+00:04:37,451 --> 00:04:40,271
+If you send a camera down 1,500
+meters onto the Gulf floor,
+
+91
+00:04:40,551 --> 00:04:41,971
+you won't find solid granite bedrock.
+
+92
+00:04:42,451 --> 00:04:46,811
+You'll find deep, peanut-butter-soft
+marine clay that swallows ordinary steel stakes
+
+93
+00:04:46,831 --> 00:04:47,431
+whole.
+
+94
+00:04:47,451 --> 00:04:50,831
+Standard hydraulic pile hammers lose
+punch at that depth and cost a fortune to
+
+95
+00:04:50,851 --> 00:04:51,571
+operate.
+
+96
+00:04:51,591 --> 00:04:56,091
+So marine engineers lower gigantic
+upside-down hollow steel buckets called suction
+
+97
+00:04:56,111 --> 00:04:57,171
+caissons.
+
+98
+00:04:57,191 --> 00:04:59,611
+Each open-bottom cylinder
+stretches six meters across,
+
+99
+00:04:59,871 --> 00:05:02,911
+stands thirty meters tall, and tips
+the scales past two hundred tons.
+
+100
+00:05:04,931 --> 00:05:08,611
+First, its heavy steel skirt sinks part of
+the way into the soft clay under gravity
+
+101
+00:05:08,631 --> 00:05:09,391
+alone.
+
+102
+00:05:09,411 --> 00:05:13,791
+Then a remote subsea robot docks onto a
+valve on top and pumps trapped seawater out
+
+103
+00:05:13,811 --> 00:05:14,811
+from inside the can.
+
+104
+00:05:15,668 --> 00:05:20,208
+Right outside that sealed steel cap
+presses 150 atmospheres of deep ocean water,
+
+105
+00:05:20,288 --> 00:05:23,428
+roughly 15 megapascals crushing
+down on every square meter.
+
+106
+00:05:23,628 --> 00:05:27,268
+That immense water column jams the steel
+bucket straight into the seafloor like an
+
+107
+00:05:27,288 --> 00:05:28,268
+inverted syringe.
+
+108
+00:05:28,288 --> 00:05:31,848
+Once the robot locks the top valve shut,
+any upward yank creates fierce reverse
+
+109
+00:05:31,868 --> 00:05:33,768
+suction against tons of clinging clay.
+
+110
+00:05:33,988 --> 00:05:37,208
+A single caisson resists over 3,000
+tons of pull without slipping.
+
+111
+00:05:37,468 --> 00:05:41,108
+Yet you still face one nasty mechanical
+headache where each stiff tendon meets the
+
+112
+00:05:41,128 --> 00:05:42,408
+swaying hull and seabed foundation.
+
+113
+00:05:42,728 --> 00:05:45,208
+A solid steel weld would snap
+from bending fatigue in weeks.
+
+114
+00:05:45,808 --> 00:05:49,348
+Instead, each end carries an elastomeric
+flex-joint—alternating rings of vulcanized
+
+115
+00:05:49,368 --> 00:05:54,308
+rubber and curved steel shims that
+shoulder 1,125 tons while tilting ten degrees
+
+116
+00:05:54,328 --> 00:05:55,328
+freely.
+
+117
+00:05:56,137 --> 00:06:00,497
+Tension legs work so cleanly at 1,500
+meters that you naturally wonder why engineers
+
+118
+00:06:00,517 --> 00:06:02,497
+don't stretch them down to 3,000 meters.
+
+119
+00:06:02,957 --> 00:06:06,817
+Past roughly 1,800 meters of water,
+though, solid steel slams straight into elastic
+
+120
+00:06:06,837 --> 00:06:07,817
+physics.
+
+121
+00:06:07,837 --> 00:06:10,597
+Even thick hollow steel pipes
+stretch slightly under load.
+
+122
+00:06:11,077 --> 00:06:13,877
+Double their length, and you double how
+far they stretch like stiff industrial
+
+123
+00:06:13,897 --> 00:06:14,897
+bungee cords.
+
+124
+00:06:15,117 --> 00:06:18,577
+That hidden elasticity shifts the whole
+platform's natural bounce period straight
+
+125
+00:06:18,597 --> 00:06:19,697
+into the ocean's kill zone.
+
+126
+00:06:20,077 --> 00:06:23,437
+At 1,200 meters, a tension-leg hull's
+vertical bounce period sits near three
+
+127
+00:06:23,457 --> 00:06:25,497
+seconds, safely below
+ordinary storm swells.
+
+128
+00:06:25,517 --> 00:06:29,237
+Push tendons past 1,800 meters and
+that bounce climbs past five seconds,
+
+129
+00:06:29,257 --> 00:06:30,657
+right into the storm-wave band.
+
+130
+00:06:30,677 --> 00:06:34,477
+Everyday ocean waves suddenly match the
+platform's rhythm and hammer the steel
+
+131
+00:06:34,497 --> 00:06:35,497
+toward resonance fatigue.
+
+132
+00:06:37,097 --> 00:06:41,037
+So over three kilometers of dark water,
+ultra-deepwater drillships drop zero tendons
+
+133
+00:06:41,057 --> 00:06:42,057
+and zero anchor chains.
+
+134
+00:06:42,876 --> 00:06:46,796
+Instead, they stay pinned over a
+half-meter seabed well using Dynamic Positioning.
+
+135
+00:06:47,196 --> 00:06:49,516
+Overhead GPS receivers track
+the hull against satellites
+
+136
+00:06:49,996 --> 00:06:53,656
+while subsea acoustic beacons bolted to
+the ocean floor fire sharp sound pulses
+
+137
+00:06:53,676 --> 00:06:55,636
+straight up through three
+kilometers of water.
+
+138
+00:06:55,936 --> 00:06:58,256
+Sound moves near 1,500 meters
+per second in seawater,
+
+139
+00:06:58,436 --> 00:07:01,036
+so a six-kilometer round trip
+takes exactly four seconds.
+
+140
+00:07:01,476 --> 00:07:04,996
+That timing lets onboard computers catch
+tiny drift before you'd ever feel the deck
+
+141
+00:07:05,016 --> 00:07:05,636
+shift.
+
+142
+00:07:05,656 --> 00:07:09,156
+Instantly, flight-grade control loops spin
+six to eight underwater azimuth thrusters
+
+143
+00:07:09,176 --> 00:07:11,776
+through full 360-degree
+circles beneath the ship.
+
+144
+00:07:12,116 --> 00:07:14,196
+Burning up to 40 megawatts
+of diesel-electric power,
+
+145
+00:07:14,496 --> 00:07:17,896
+those shrouded propellers push back
+against three-knot loop currents and gale winds
+
+146
+00:07:17,916 --> 00:07:22,196
+to hold 60,000 tons of floating steel
+within 1.5 meters of dead center.
+
+147
+00:07:23,656 --> 00:07:27,796
+Still, deep ocean physics never gives you
+a free pass when a Category 5 hurricane
+
+148
+00:07:27,816 --> 00:07:28,896
+marches across the Gulf.
+
+149
+00:07:29,456 --> 00:07:34,356
+Back in 2004, Hurricane Ivan drove
+27-meter rogue waves straight across deepwater
+
+150
+00:07:34,376 --> 00:07:35,256
+oil fields.
+
+151
+00:07:35,276 --> 00:07:39,156
+Unlike a tension-leg hull, a dynamically
+positioned drillship still rises and falls
+
+152
+00:07:39,176 --> 00:07:40,176
+over big swells,
+
+153
+00:07:40,476 --> 00:07:42,956
+yet its three-kilometer drill
+pipe can't compress or buckle.
+
+154
+00:07:43,516 --> 00:07:47,376
+That's why the top of every marine riser
+slides inside a giant telescoping slip
+
+155
+00:07:47,396 --> 00:07:49,356
+joint backed by hydraulic
+tensioner cylinders.
+
+156
+00:07:49,376 --> 00:07:52,276
+As storm waves heave the
+hull six meters up and down,
+
+157
+00:07:52,576 --> 00:07:56,996
+pressurized air banks reel steel cables
+in and out so the pipe below feels steady
+
+158
+00:07:57,016 --> 00:07:58,016
+constant tension.
+
+159
+00:07:59,476 --> 00:08:02,387
+What if a fire or flood knocks
+out an engine room mid-storm?
+
+160
+00:08:02,407 --> 00:08:04,896
+Class-3 ships split diesel
+generators, switchboards,
+
+161
+00:08:05,116 --> 00:08:07,236
+and thrusters across
+separate fireproof bulkheads,
+
+162
+00:08:07,256 --> 00:08:10,456
+so half the ship can lose power while
+the other half keeps fighting the gale.
+
+163
+00:08:11,266 --> 00:08:15,106
+Even in a worst-case blackout, if drift
+crosses three percent of water depth—90
+
+164
+00:08:15,126 --> 00:08:18,546
+meters at three kilometers—an automated
+Emergency Disconnect Sequence takes over.
+
+165
+00:08:18,806 --> 00:08:22,206
+Within 45 seconds, high-pressure
+hydraulic rams shear the drill string,
+
+166
+00:08:22,406 --> 00:08:26,086
+lock the seabed blowout preventer shut,
+and release the ship to drift safely clear
+
+167
+00:08:26,106 --> 00:08:27,326
+without spilling crude into the sea.
+
+168
+00:08:28,786 --> 00:08:31,446
+Best of all, this deepwater playbook
+isn't stopping with fossil fuel.
+
+169
+00:08:31,666 --> 00:08:36,046
+Today, marine engineers are bolting
+15-megawatt offshore wind turbines onto compact
+
+170
+00:08:36,066 --> 00:08:39,806
+tension-leg hulls over deep continental
+shelves where fixed monopiles could never
+
+171
+00:08:39,826 --> 00:08:40,146
+reach bottom.
+
+172
+00:08:40,166 --> 00:08:43,826
+Eighty percent of Earth's offshore wind
+blows over deep water just like that.
+
+173
+00:08:44,146 --> 00:08:45,186
+By turning excess buoyancy,
+
+174
+00:08:45,686 --> 00:08:48,446
+mud suction, and active thrust
+into invisible structural steel,
+
+175
+00:08:48,806 --> 00:08:51,746
+you can anchor entire industrial
+cities straight onto empty ocean.

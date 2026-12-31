@@ -1,0 +1,48 @@
+{
+  "primaryTitle": "38 Microseconds Would Break GPS by 11km Daily",
+  "thumbnailText": "EINSTEIN'S FIX",
+  "short1Title": "The 1977 Radio Switch Built to Test Einstein in Orbit",
+  "short2Title": "Why Engineers Break Every GPS Atomic Clock Before Launch",
+  "youtubeDescription": "Without Albert Einstein's 1915 relativity equations wired straight into space hardware, your smartphone's GPS navigation would drift more than 11 kilometers off course every day. Inside the 38-microsecond orbital time clash, the 1977 NTS-2 relativity off-switch experiment, factory-detuned 10.22999999543 MHz rubidium atomic clocks, and the hidden elliptical and Sagnac corrections running inside your pocket right now.\n\nEngineering Sources: IS-GPS-200 Interface Specification (Navstar GPS Space Segment), Neil Ashby (2003) 'Relativity in the Global Positioning System' (Living Reviews in Relativity), US Naval Research Laboratory NTS-2 Flight Telemetry (1977).",
+  "description": "Without Albert Einstein's 1915 relativity equations wired straight into space hardware, your smartphone's GPS navigation would drift more than 11 kilometers off course every day. Inside the 38-microsecond orbital time clash, the 1977 NTS-2 relativity off-switch experiment, factory-detuned rubidium atomic clocks, and the hidden Sagnac rotation fix running inside your pocket right now.",
+  "tags": [
+    "gps relativity",
+    "einstein gps",
+    "atomic clocks",
+    "space engineering",
+    "satellite navigation",
+    "general relativity",
+    "special relativity",
+    "rubidium atomic clock",
+    "blueprint earth",
+    "how gps works"
+  ],
+  "episodeCode": "EP22",
+  "pipelineVersion": "v12",
+  "openingArchetype": "SplitCompareReveal",
+  "thumbnailArchetype": "ExtremeEnvironmentHero",
+  "thumbnailFamily": "ExtremeEnvironmentHero",
+  "durationSec": 513.31,
+  "productionTiming": {
+    "startedUtc": "2026-12-28T22:43:11Z",
+    "dispatchedUtc": "2026-12-29T03:50:27Z",
+    "completedUtc": "2026-12-29T04:31:23Z",
+    "totalCycleMinutes": 348.2,
+    "preProdMinutes": 307.3,
+    "cloudRenderMinutes": 13.3,
+    "proofQaMinutes": 2.8,
+    "criticRound1Score": 67,
+    "criticFinalScore": 93,
+    "polishRounds": 2,
+    "phaseBreakdownMinutes": {
+      "bootstrap": 19.4,
+      "audio": 87.5,
+      "tsx": 20.5,
+      "stills_critic": 179.8,
+      "qa_handoff": 2.8,
+      "cloudRender": 13.3
+    },
+    "topBottleneck": "stills_critic (179.8m across 3 critic rounds: 67->82->93/100) + audio/script review (87.5m incl. 4 pre-TTS passes + surgical WPM re-synth) + 24.2m GitHub Actions ghost-queued run 52444058020 before active run 52447173878 cleared 13/13 green in 13.3m",
+    "deltaVsPrevMinutes": 146.1
+  }
+}

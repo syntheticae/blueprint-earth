@@ -1,0 +1,792 @@
+1
+00:00:00,350 --> 00:00:04,330
+You'd expect giant anchor bolts
+under North Dakota's 629-meter mast,
+
+2
+00:00:04,730 --> 00:00:08,170
+yet how does its loose base stop
+collapse before storms peak?
+
+3
+00:00:08,690 --> 00:00:12,190
+Stand inside the gravel yard near
+Blanchard and tilt your neck straight back.
+
+4
+00:00:12,570 --> 00:00:16,250
+Painted red and white lattice climbs
+higher than One World Trade Center until the
+
+5
+00:00:16,270 --> 00:00:17,970
+upper mast fades into prairie clouds.
+
+6
+00:00:18,410 --> 00:00:22,150
+Walk right up to the concrete footing
+expecting heavy steel plates and thick anchor
+
+7
+00:00:22,170 --> 00:00:22,910
+studs.
+
+8
+00:00:22,930 --> 00:00:25,150
+You won't find a single bolt
+clamping those legs down.
+
+9
+00:00:26,590 --> 00:00:29,210
+Even stranger is how impossibly
+skinny this giant is.
+
+10
+00:00:29,230 --> 00:00:31,990
+Each triangular face measures
+just 3 meters across,
+
+11
+00:00:32,570 --> 00:00:35,710
+barely wide enough to squeeze a cramped
+two-person service elevator up the middle.
+
+12
+00:00:36,010 --> 00:00:39,610
+That slender frame hits an
+aspect ratio above 200 to 1.
+
+13
+00:00:39,890 --> 00:00:43,650
+Imagine balancing a plastic drinking straw
+upright on your driveway during a fierce
+
+14
+00:00:43,670 --> 00:00:46,670
+hurricane and expecting it to
+stand through sixty harsh winters.
+
+15
+00:00:47,433 --> 00:00:52,413
+Look closer at ground level and the entire
+392-ton steel frame bends sharply inward
+
+16
+00:00:52,433 --> 00:00:54,053
+into one tapered metal cone.
+
+17
+00:00:54,633 --> 00:00:58,053
+That whole towering column balances
+on a single rounded rocker pin.
+
+18
+00:00:58,593 --> 00:01:02,533
+On live longwave radio masts, that steel
+cone sits straight atop glazed white
+
+19
+00:01:02,553 --> 00:01:03,473
+porcelain.
+
+20
+00:01:03,493 --> 00:01:07,035
+Press your palm near the pier and you'll
+feel faint wind hum vibrating down six
+
+21
+00:01:07,055 --> 00:01:08,353
+hundred meters of steel.
+
+22
+00:01:09,833 --> 00:01:14,113
+At first glance, balancing a 600-meter
+spire on a loose rocker hinge looks like a
+
+23
+00:01:14,133 --> 00:01:18,953
+reckless shortcut from 1963, when a small
+rigging crew stacked the KVLY-TV mast
+
+24
+00:01:18,973 --> 00:01:20,233
+skyward in just 30 days.
+
+25
+00:01:20,573 --> 00:01:22,913
+Why didn't they weld those
+steel legs solidly into bedrock?
+
+26
+00:01:23,373 --> 00:01:26,773
+When engineers actually ran the wind
+equations, they hit a brutal structural truth.
+
+27
+00:01:27,113 --> 00:01:29,773
+Lock a slender 600-meter
+tower rigidly into concrete,
+
+28
+00:01:29,793 --> 00:01:33,473
+and the first severe prairie storm will
+snap the mast clean off at its ankles.
+
+29
+00:01:34,215 --> 00:01:36,775
+Try a quick tabletop experiment and
+you'll feel the trap right away.
+
+30
+00:01:37,075 --> 00:01:40,575
+Clamp a thin wooden yardstick tightly
+inside a steel bench vise and push its upper
+
+31
+00:01:40,595 --> 00:01:41,595
+tip sideways.
+
+32
+00:01:41,715 --> 00:01:43,535
+Watch where the grain
+groans and splinters first.
+
+33
+00:01:43,995 --> 00:01:46,855
+Every ounce of bending leverage
+piles straight onto that rigid jaw.
+
+34
+00:01:47,215 --> 00:01:50,755
+Structural engineers call that
+concentrated twist a cantilever bending moment.
+
+35
+00:01:52,355 --> 00:01:57,175
+Now scale your yardstick up to a 600-meter
+broadcast mast slammed by a 160 kilometer
+
+36
+00:01:57,195 --> 00:01:58,195
+per hour prairie gale.
+
+37
+00:01:58,475 --> 00:02:01,895
+Wind drag pushes sideways across half
+a kilometer of open steel lattice,
+
+38
+00:02:02,155 --> 00:02:03,175
+antennas, and guy cables.
+
+39
+00:02:03,425 --> 00:02:05,635
+Because that lever arm stretches
+hundreds of meters overhead,
+
+40
+00:02:05,655 --> 00:02:10,355
+a rigidly bolted footing absorbs roughly
+180 meganewton-meters of overturning
+
+41
+00:02:10,375 --> 00:02:10,995
+torque.
+
+42
+00:02:11,015 --> 00:02:14,875
+Across a narrow 3-meter triangle, windward
+legs yank upward with violent tension
+
+43
+00:02:14,895 --> 00:02:17,195
+while leeward steel tubes
+crush straight down.
+
+44
+00:02:17,794 --> 00:02:21,014
+Bigger anchor bolts won't rescue a
+skinny mast from that crushing leverage.
+
+45
+00:02:21,514 --> 00:02:25,914
+You'd have to pour a fortress-sized
+concrete footing and bolt down massive flange
+
+46
+00:02:25,934 --> 00:02:28,114
+plates just to survive one fierce gust.
+
+47
+00:02:28,134 --> 00:02:32,314
+Stiffer steel flanges only focus
+peak stress onto bolt threads,
+
+48
+00:02:32,334 --> 00:02:36,834
+concrete grout, and lower weld seams until
+anchor studs rip loose or bottom legs
+
+49
+00:02:36,854 --> 00:02:37,454
+buckle.
+
+50
+00:02:37,474 --> 00:02:41,654
+Even minor frost heave under a wide rigid
+slab tilts the whole mast like a lever.
+
+51
+00:02:42,414 --> 00:02:45,954
+So broadcast engineers flipped
+conventional building logic upside down.
+
+52
+00:02:47,054 --> 00:02:50,894
+Instead of fighting rotation at ground
+level, they funnel all three tubular legs
+
+53
+00:02:50,914 --> 00:02:53,154
+onto a single ball-and-socket pivot pin.
+
+54
+00:02:53,494 --> 00:02:56,834
+A loose hinge can't resist tilting, so
+base bending moment drops straight to zero.
+
+55
+00:02:57,394 --> 00:02:59,574
+When a gale bows the shaft
+several meters downwind,
+
+56
+00:02:59,914 --> 00:03:02,134
+the foot rocks smoothly
+through a fraction of a degree.
+
+57
+00:03:02,734 --> 00:03:06,174
+Zero bending torque enters the pier, and
+the mast rides out gusts without breaking
+
+58
+00:03:06,194 --> 00:03:07,074
+its own ankles.
+
+59
+00:03:07,424 --> 00:03:10,964
+That loose hinge cures bending stress,
+yet it sparks an even wilder puzzle on
+
+60
+00:03:10,984 --> 00:03:14,924
+massive AM radio masts like Poland's
+646-meter Warsaw Radio Mast.
+
+61
+00:03:15,264 --> 00:03:19,524
+Why would you balance a 420-ton steel
+tower straight on white glazed porcelain?
+
+62
+00:03:19,664 --> 00:03:23,564
+Even worse, steep support cables pull
+vertically downward with another 330 metric
+
+63
+00:03:23,584 --> 00:03:24,664
+tons of constant force.
+
+64
+00:03:26,164 --> 00:03:27,444
+Add those two vertical loads together
+
+65
+00:03:27,904 --> 00:03:32,044
+and that smooth ceramic base bears 750
+metric tons even in dead calm weather.
+
+66
+00:03:32,424 --> 00:03:35,224
+Drop a porcelain coffee mug onto your
+kitchen tile and it shatters into sharp
+
+67
+00:03:35,244 --> 00:03:35,884
+shards.
+
+68
+00:03:35,904 --> 00:03:37,604
+Why doesn't the tower
+crush it into fine powder?
+
+69
+00:03:37,624 --> 00:03:41,584
+Ceramics fracture easily around 40
+megapascals under bending or pulling tension,
+
+70
+00:03:41,984 --> 00:03:45,844
+yet dense alumina porcelain withstands
+500 megapascals under pure downward
+
+71
+00:03:45,864 --> 00:03:46,832
+compression.
+
+72
+00:03:46,852 --> 00:03:51,492
+That's twice the 250 megapascal yield
+limit of standard structural steel and 12.5
+
+73
+00:03:51,512 --> 00:03:53,852
+times stronger than ordinary
+40 megapascal concrete.
+
+74
+00:03:54,052 --> 00:03:56,092
+Because the tapered rocker
+pin wipes out bending twist,
+
+75
+00:03:56,392 --> 00:03:58,472
+that glazed cone stays
+locked in clean compression.
+
+76
+00:03:58,912 --> 00:04:01,472
+Still, engineers didn't choose
+porcelain for crushing strength alone.
+
+77
+00:04:03,152 --> 00:04:06,452
+On longwave AM masts pumping
+2 megawatts at 225 kilohertz,
+
+78
+00:04:06,632 --> 00:04:09,052
+the entire steel lattice
+is the live antenna wire,
+
+79
+00:04:09,232 --> 00:04:10,792
+humming at 120,000 volts.
+
+80
+00:04:11,192 --> 00:04:14,492
+Touch damp earth directly and all your
+broadcast power shorts straight into the
+
+81
+00:04:14,512 --> 00:04:15,112
+dirt.
+
+82
+00:04:15,132 --> 00:04:18,412
+Ribbed glazed base insulators keep the
+mast floating electrically above ground,
+
+83
+00:04:18,732 --> 00:04:20,992
+while brass corona rings stop
+sparks from jumping in rain.
+
+84
+00:04:21,472 --> 00:04:24,732
+Interlocking ceramic egg insulators
+slice each guy cable in pure compression,
+
+85
+00:04:25,152 --> 00:04:29,192
+and an air-gap Austin ring transformer
+powers red aircraft beacons across empty air
+
+86
+00:04:29,212 --> 00:04:30,452
+without a single direct wire.
+
+87
+00:04:31,131 --> 00:04:35,511
+Of course, a 600-meter steel pencil
+perched on a smooth pivot pin would topple in
+
+88
+00:04:35,531 --> 00:04:37,991
+three seconds without an
+invisible web gripping it upright.
+
+89
+00:04:38,371 --> 00:04:41,631
+Drive half a kilometer out across
+surrounding farmland and you'll spot massive
+
+90
+00:04:41,651 --> 00:04:45,771
+buried concrete blocks laid out along
+three symmetrical lanes spaced exactly 120
+
+91
+00:04:45,791 --> 00:04:46,791
+degrees apart.
+
+92
+00:04:46,891 --> 00:04:50,451
+Those blocks sit buried beneath tons of
+packed soil so gale pull never lifts them
+
+93
+00:04:50,471 --> 00:04:51,471
+out.
+
+94
+00:04:51,951 --> 00:04:56,731
+Between 15 and 27 high-tensile galvanized
+steel guy cables fan down from stacked
+
+95
+00:04:56,751 --> 00:04:59,851
+mast heights to buried deadman
+anchors up to 400 meters away.
+
+96
+00:04:59,871 --> 00:05:04,651
+Under TIA-222 codes, riggers crank heavy
+turnbuckles while watching tension gauges
+
+97
+00:05:04,671 --> 00:05:07,191
+until each cable hits roughly
+10 percent of its breaking load.
+
+98
+00:05:07,571 --> 00:05:10,431
+That steady pre-tension clamps
+the spire solidly onto its pivot,
+
+99
+00:05:10,731 --> 00:05:14,671
+which is why Warsaw's porcelain bears
+750 metric tons instead of just 420.
+
+100
+00:05:15,675 --> 00:05:18,935
+Those angled strands cure a far deadlier
+structural threat than simple tipping.
+
+101
+00:05:19,355 --> 00:05:23,255
+Squeeze a long slender steel rod from
+both ends and it suddenly bows sideways in
+
+102
+00:05:23,275 --> 00:05:23,935
+Euler buckling.
+
+103
+00:05:23,955 --> 00:05:27,955
+Leonhard Euler proved that critical
+buckling resistance climbs as one divided by
+
+104
+00:05:27,975 --> 00:05:29,055
+unbraced length squared.
+
+105
+00:05:29,615 --> 00:05:33,095
+Slice a 600-meter column into
+8 guyed bays of 75 meters each,
+
+106
+00:05:33,355 --> 00:05:35,875
+and buckling strength
+rockets upward 64 times.
+
+107
+00:05:37,375 --> 00:05:40,655
+Look closely across the prairie sky and
+you'll notice crews never pull guy wires
+
+108
+00:05:40,675 --> 00:05:41,875
+dead straight like guitar strings.
+
+109
+00:05:42,235 --> 00:05:44,915
+Every cable hangs in a
+gentle curved catenary sag.
+
+110
+00:05:44,935 --> 00:05:48,835
+When North Dakota plunges from plus 40
+degrees Celsius summers down to minus 30
+
+111
+00:05:48,855 --> 00:05:52,635
+degrees Celsius winters, that 70 degree
+thermal shift shrinks steel strands.
+
+112
+00:05:53,075 --> 00:05:56,875
+Instead of over-tightening until anchors
+yield, that built-in curve unfolds smoothly
+
+113
+00:05:57,295 --> 00:05:58,455
+like a natural coil spring.
+
+114
+00:05:59,252 --> 00:06:02,172
+Steady wind rarely takes down a
+properly maintained guyed mast.
+
+115
+00:06:02,772 --> 00:06:05,992
+The hidden killers arrive during
+freezing storms and sloppy cable swaps.
+
+116
+00:06:06,732 --> 00:06:10,332
+In freezing rain, heavy glaze ice builds
+along the windward face of a round steel
+
+117
+00:06:10,352 --> 00:06:12,592
+guy cable up to 35 millimeters thick.
+
+118
+00:06:13,172 --> 00:06:16,952
+That lopsided ridge reshapes a clean round
+wire into a crude airplane wing right
+
+119
+00:06:16,972 --> 00:06:17,972
+before your eyes.
+
+120
+00:06:18,152 --> 00:06:21,192
+Stand underneath in sleet and you'll hear
+heavy cables humming like bass strings
+
+121
+00:06:21,212 --> 00:06:22,212
+overhead.
+
+122
+00:06:23,412 --> 00:06:27,032
+Crosswinds suddenly generate upward lift,
+and the iced cable starts bucking in slow
+
+123
+00:06:27,052 --> 00:06:28,052
+waves called galloping.
+
+124
+00:06:28,512 --> 00:06:29,852
+Loops whip 8 meters high.
+
+125
+00:06:30,512 --> 00:06:33,812
+Those heavy strokes hammer the slender
+steel spine until welds fatigue fast.
+
+126
+00:06:34,412 --> 00:06:36,892
+And to kill high-frequency
+cable buzz before metal cracks,
+
+127
+00:06:36,912 --> 00:06:40,592
+crews clamp cast-iron Stockbridge
+barbell dampers near each wire end.
+
+128
+00:06:41,132 --> 00:06:44,772
+Those paired iron weights flex their
+short braided stems out of phase and burn
+
+129
+00:06:44,792 --> 00:06:46,272
+vibration off as harmless warmth.
+
+130
+00:06:46,969 --> 00:06:48,729
+Even deadlier is rotational twist.
+
+131
+00:06:49,249 --> 00:06:52,669
+A single conical pin at the footing can't
+resist spinning around its vertical axis,
+
+132
+00:06:53,289 --> 00:06:56,469
+so opposing guy strands must always
+stay tightly balanced at every level.
+
+133
+00:06:56,829 --> 00:07:01,949
+On August 8, 1991, rigging crews high
+up on Poland's 646-meter Warsaw Radio
+
+134
+00:07:01,969 --> 00:07:05,189
+Mast were swapping frayed top guy
+wires during gusty afternoon winds.
+
+135
+00:07:06,929 --> 00:07:10,689
+Workers mistakenly unhooked two upper
+strands on the same mast face before locking
+
+136
+00:07:10,709 --> 00:07:11,729
+in temporary holding cables.
+
+137
+00:07:12,249 --> 00:07:13,989
+Unbalanced tension spun the upper shaft,
+
+138
+00:07:14,549 --> 00:07:17,989
+buckled the slender steel chords midair,
+and snapped the tallest structure on Earth
+
+139
+00:07:18,009 --> 00:07:19,029
+in half within seconds.
+
+140
+00:07:19,549 --> 00:07:23,609
+To stop that twist failure cold, modern
+tall masts bolt wide star-shaped steel
+
+141
+00:07:23,629 --> 00:07:25,529
+outriggers called torque
+arrestors near the crown.
+
+142
+00:07:26,169 --> 00:07:29,549
+Splitting dual cables left and right
+across those arms gives the mast a wide lever
+
+143
+00:07:29,569 --> 00:07:30,569
+that locks out twist.
+
+144
+00:07:31,174 --> 00:07:34,174
+Step back and measure what that
+clever hinged base actually buys you.
+
+145
+00:07:34,374 --> 00:07:38,814
+A freestanding 600-meter megatall
+skyscraper consumes over 50,000 metric tons of
+
+146
+00:07:38,834 --> 00:07:41,454
+structural steel, 100,000
+metric tons of concrete,
+
+147
+00:07:41,734 --> 00:07:45,914
+and five years of dense city excavation
+just to fight wind bending as a giant rigid
+
+148
+00:07:45,934 --> 00:07:46,934
+cantilever.
+
+149
+00:07:47,714 --> 00:07:52,674
+North Dakota's 629-meter KVLY-TV mast
+climbed even higher using only 392
+
+150
+00:07:52,694 --> 00:07:56,794
+metric tons of tubular steel, and a small
+crew of ironworkers stacked it skyward in
+
+151
+00:07:56,814 --> 00:07:57,614
+30 days.
+
+152
+00:07:57,634 --> 00:08:00,985
+By dividing structural loads cleanly
+in two, engineers captured more than a
+
+153
+00:08:01,005 --> 00:08:02,614
+hundredfold leap in material efficiency.
+
+154
+00:08:03,054 --> 00:08:06,274
+The skinny steel shaft carries pure
+vertical compression down onto its base pin,
+
+155
+00:08:06,514 --> 00:08:10,034
+while distant buried concrete blocks
+absorb every ton of horizontal wind pull.
+
+156
+00:08:10,657 --> 00:08:13,957
+Naturally, you can't stack office
+floors inside a 3-meter steel triangle,
+
+157
+00:08:14,277 --> 00:08:18,097
+and dense downtown blocks don't have an
+800-meter open circle to spare for guy
+
+158
+00:08:18,117 --> 00:08:18,677
+anchors.
+
+159
+00:08:18,697 --> 00:08:22,017
+Out across open prairies, rural
+farmland, and remote mountain ridges,
+
+160
+00:08:22,037 --> 00:08:25,957
+though, nothing rivals a pinned mast
+for pure skyward reach per ton of metal.
+
+161
+00:08:27,617 --> 00:08:30,197
+Thousands of these needle-thin towers
+still carry regional weather radar,
+
+162
+00:08:30,717 --> 00:08:33,857
+emergency broadcasts, and maritime
+navigation beacons across every continent,
+
+163
+00:08:34,277 --> 00:08:36,917
+even as cities shift toward fiber
+cables and low-orbit satellites.
+
+164
+00:08:37,417 --> 00:08:40,897
+Next time you spot blinking red aviation
+lights hanging half a kilometer overhead,
+
+165
+00:08:41,257 --> 00:08:43,717
+picture what waits down
+inside that quiet gravel yard.
+
+166
+00:08:43,937 --> 00:08:46,437
+Zero anchor bolts, a single
+steel or ceramic pivot,
+
+167
+00:08:46,657 --> 00:08:50,797
+and pure structural physics holding 600
+meters of steel steady against the wind.

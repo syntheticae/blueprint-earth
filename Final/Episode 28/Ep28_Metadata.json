@@ -1,0 +1,241 @@
+{
+  "primaryTitle": "How 18,000-Ton Submarines Vanish 300m Underwater",
+  "thumbnailText": "SILENT HULL",
+  "short1Title": "Why Cold Ocean Water Boils Off a Submarine Propeller",
+  "short2Title": "Why Submarine Engines Float Without Touching the Hull",
+  "youtubeDescription": "At 300 meters below the ocean surface, an 18,750-ton ballistic submarine stretches 170 meters — longer than a 50-story skyscraper laid flat — carrying 155 sailors and running pressurized steam turbines continuously, yet registering near 95 dB, quieter than the 100 dB hiss of natural breaking waves.\n\nInside the four interlocking naval physics traps behind deep-ocean stealth engineering:\n- Why external seawater pressure climbs by 10 metric tons per square meter every 10 meters down — reaching 3.0 MPa (300 metric tons per square meter, like stacking 200 family cars on a kitchen table) at 300 m — and why plain thick cylinders fold into elastic lobar buckling at ~1/3 of material yield unless broken into short ~1 m bays by welded internal T-frame rings inside 50 mm HY-80 / HY-100 (550–690 MPa) Ni-Cr-Mo alloy steel that shrinks ~15 mm across its 13 m diameter on deep dives.\n- Why bolting a 100-ton steam turbine tightly to curved hull steel backfires, turning the entire 170 m vessel into a 130 dB underwater steel drum — and how floating the engine room on vulcanized elastomer isolation mounts bridged by flexible corrugated metal bellows slashes radiated noise by 35 dB to 95 dB, while 30,000+ perforated 50 mm polyurethane anechoic tiles flex incoming active sonar pings into trace heat (-15 dB echo).\n- Why fast propeller blade tips drop local suction pressure below 0.8 kPa, flashing freezing 4°C seawater into imploding cavitation bubbles that crackle like gravel across 50 km of passive sonar — and how diving deep (3,100 kPa ambient squeeze) plus wrapping 7 skewed Ni-Al-Cu bronze blades inside a shrouded stator pump-jet duct keeps internal water pressure above boiling.\n- How an enriched-uranium pressurized water reactor burns zero oxygen for 30 years while reverse-osmosis membranes and vacuum evaporators distill ~40,000 liters of fresh water per day — feeding high-pressure electrolysis stacks (2 H2O -> O2 + 2 H2) while regenerative amine scrubbers strip CO2 and catalytic burners oxidize trace carbon monoxide and hydrogen so 155 sailors can remain submerged for 90 days.\n- How the April 10, 1963 loss of USS Thresher (SSN-593) — triggered by a silver-brazed seawater pipe rupture, electrical reactor scram, and frozen moist air strainers blocking emergency ballast blow — forged the U.S. Navy SUBSAFE certification standard: full-penetration welded joints, ultrasonic 100% inspection, wide-bore dry-air emergency blow systems, and zero SUBSAFE hull losses in over six decades.\n\nChapters:\n00:00 The 18,750-Ton Ghost\n01:31 300 Tons on Every Square Meter\n03:10 Floating the Engine Room\n04:39 Why Cold Seawater Boils\n06:04 Breathing the Ocean for 90 Days\n07:24 The 1963 Law Written in Steel\n\nEngineering Sources: U.S. Navy Naval Sea Systems Command (NAVSEA) — SUBSAFE Certification Program & 1963 USS Thresher (SSN-593) Court of Inquiry Findings; Burcher, R. & Rydill, L. (1994), Concepts in Submarine Design, Cambridge University Press — Ring-Stiffened Hull Buckling, HY-80/HY-100 Metallurgy, Double-Raft Acoustic Isolation & Shrouded Pump-Jet Cavitation; Urick, R. J. (1983), Principles of Underwater Sound (3rd Ed.) — Ambient Sea Noise Floor & Radiated Vessel Signatures; U.S. Navy Submarine Atmosphere Control Manual (S9510-AB-ATM-010) — Electrolytic Oxygen Generation, Amine CO2 Scrubbers & Catalytic Burners.",
+  "description": "How 18,750-ton ballistic submarines survive 300 t/m² deep-ocean hydrostatic crush without buckling, silence 100-ton nuclear turbines below the 100 dB ambient ocean floor via floating double-raft rubber mounts and 30,000+ anechoic tiles, defeat 4°C propeller cavitation with shrouded pump-jet propulsors, manufacture water and O2 from seawater for 90 days, and enforce the 1963 SUBSAFE engineering law.",
+  "tags": [
+    "submarine engineering",
+    "how submarines stay silent",
+    "nuclear submarine physics",
+    "hy-100 submarine hull",
+    "double raft isolation",
+    "anechoic tiles sonar",
+    "pump-jet propulsor cavitation",
+    "uss thresher subsafe",
+    "submarine life support electrolysis",
+    "naval architecture",
+    "engineering documentary",
+    "blueprint earth"
+  ],
+  "domain": "Aerospace & Naval",
+  "thumbnailHook": "SILENT HULL",
+  "primarySources": [
+    "U.S. Navy NAVSEA — SUBSAFE Certification Program & 1963 USS Thresher (SSN-593) Court of Inquiry",
+    "Burcher, R. & Rydill, L. (1994) — Concepts in Submarine Design (Cambridge University Press)",
+    "Urick, R. J. (1983) — Principles of Underwater Sound (3rd Ed.): Ambient Sea Floor & Radiated Acoustics",
+    "U.S. Navy Submarine Atmosphere Control Manual (S9510-AB-ATM-010)"
+  ],
+  "episodeCode": "EP28",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "thumbnailArchetype": "ExtremeEnvironmentHero",
+  "thumbnailFamily": "ExtremeEnvironmentHero",
+  "bgmActs": [
+    "bgm_bpe_resolve.mp3"
+  ],
+  "durationSec": 530.089,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-30T03:07:23Z",
+    "firstDispatchedUtc": "2026-12-30T04:29:44Z",
+    "dispatchedUtc": "2026-12-30T04:29:44Z",
+    "completedUtc": "2026-12-30T04:45:25Z",
+    "totalCycleMinutes": 98.0,
+    "preProdMinutes": 82.3,
+    "cloudRenderMinutes": 13.9,
+    "cloudActiveMinutes": 13.9,
+    "cloudQueueMinutes": 0.7,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.1,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 82,
+    "criticFinalScore": 94,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.7,
+      "audio": 49.7,
+      "tsx": 9.3,
+      "stills_critic": 22.7,
+      "qa_handoff": 1.1,
+      "cloudRender": 13.9,
+      "cloudQueue": 0.7
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:08:37Z",
+        "endUtc": "2026-12-30T03:08:38Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:08:38Z",
+        "endUtc": "2026-12-30T03:08:39Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:08:37Z",
+        "endUtc": "2026-12-30T03:08:39Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 213355
+        }
+      },
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:08:03Z",
+        "endUtc": "2026-12-30T03:09:39Z",
+        "durMin": 1.6,
+        "meta": {}
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:11:03Z",
+        "endUtc": "2026-12-30T03:11:04Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:08:03Z",
+        "endUtc": "2026-12-30T03:11:05Z",
+        "durMin": 3.0,
+        "meta": {
+          "winner": "OptB",
+          "family": "ExtremeEnvironmentHero",
+          "score": 94,
+          "rounds": 1
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:13:22Z",
+        "endUtc": "2026-12-30T03:20:04Z",
+        "durMin": 6.7,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.19
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-30T03:28:34Z",
+        "endUtc": "2026-12-30T03:45:02Z",
+        "durMin": 16.5,
+        "meta": {
+          "r1": 74,
+          "r2": 91,
+          "approved": true,
+          "rounds": 2
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T03:45:02Z",
+        "endUtc": "2026-12-30T03:54:09Z",
+        "durMin": 9.1,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 530.089
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T04:12:00Z",
+        "endUtc": "2026-12-30T04:14:46Z",
+        "durMin": 2.8,
+        "meta": {
+          "renderedCount": 92,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T04:15:31Z",
+        "endUtc": "2026-12-30T04:19:29Z",
+        "durMin": 4.0,
+        "meta": {
+          "score": 82,
+          "pass": false,
+          "autoFails": 1
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T04:22:47Z",
+        "endUtc": "2026-12-30T04:23:57Z",
+        "durMin": 1.2,
+        "meta": {
+          "renderedCount": 8,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T04:19:29Z",
+        "endUtc": "2026-12-30T04:24:54Z",
+        "durMin": 5.4,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T04:24:54Z",
+        "endUtc": "2026-12-30T04:26:49Z",
+        "durMin": 1.9,
+        "meta": {
+          "score": 94,
+          "pass": true,
+          "autoFails": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 24.4,
+      "review": 22.4,
+      "authoring": 5.4
+    },
+    "topBottleneck": "Wave 1 audio+script R2 critic (49.7m: 16.5m R1/R2 script critic, 9.1m 14/14 TTS, 6.7m 24-clip Pass-1 B-roll); Wave 3 stills+delta polish cut -35.3% vs EP27 (22.7m, 15.1s 8-tile delta); cloud 14.0m 14/14 1st-try green (0.5s expansion, 0 retries)",
+    "deltaVsPrevMinutes": -6.2
+  }
+}

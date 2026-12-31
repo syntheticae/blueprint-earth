@@ -1,0 +1,4099 @@
+{
+  "schemaVersion": 1,
+  "openingArchetypes": [
+    "LiveFootageKineticSlam",
+    "MacroPortalZoom",
+    "TelemetryCountdownHook",
+    "SplitCompareReveal",
+    "BlueprintUnfoldStage"
+  ],
+  "thumbnailFamilies": [
+    "ThermalMaterialReveal",
+    "MacroStructuralCutaway",
+    "MonumentalScaleContrast",
+    "SplitFailureVsSurvival",
+    "ExtremeEnvironmentHero",
+    "TactileEngineeringArtifact"
+  ],
+  "episodes": [
+    {
+      "id": "ep01",
+      "title": "How Undersea Internet Cables Survive 8km Below the Ocean",
+      "status": "completed",
+      "pipelineVersion": "v4",
+      "openingArchetype": "LegacyColdOpen",
+      "signatureTechniques": [
+        "DepthLayeredHero",
+        "ZeroFlashMapLibreFlyover",
+        "TactilePrintEngine"
+      ],
+      "completedUtc": "2026-12-18T12:00:00Z"
+    },
+    {
+      "id": "ep02",
+      "title": "How the Panama Canal Lifts 100,000-Ton Ships Over Mountains Without Pumps",
+      "status": "completed",
+      "pipelineVersion": "v5.1",
+      "openingArchetype": "LegacyColdOpen",
+      "signatureTechniques": [
+        "PanamaElevationLockStepper",
+        "Blueprint1914vs2016SplitWipe"
+      ],
+      "completedUtc": "2026-12-19T04:15:00Z"
+    },
+    {
+      "id": "ep03",
+      "title": "Why the World's Most Important Machine Is Made by Only One Company (ASML EUV)",
+      "status": "completed",
+      "pipelineVersion": "v5.1",
+      "openingArchetype": "LegacyColdOpen",
+      "signatureTechniques": [
+        "BrassXRayLoupe",
+        "StraightedgeSplitWipe"
+      ],
+      "completedUtc": "2026-12-19T05:30:00Z"
+    },
+    {
+      "id": "ep04",
+      "title": "How Stealth Bombers Hide From Radar — The Impossible Physics of Invisibility",
+      "status": "completed",
+      "pipelineVersion": "v6",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "signatureTechniques": [
+        "Animated Phased-Array Radar Wavefront Deflection & S-Duct RAM Absorption Physics Simulator (RadarWaveSim + Dynamic RCS Sphere Shrinkage Telemetry HUD)",
+        "OverWingIRDiffuserSim",
+        "SplitDragRudderBlueprintStage"
+      ],
+      "completedUtc": "2026-12-19T11:42:00Z"
+    },
+    {
+      "id": "ep05",
+      "title": "How Pulsed Magnetic Fusion Crushes Plasma to 100 Million Degrees in Nanoseconds",
+      "status": "completed",
+      "pipelineVersion": "v6",
+      "openingArchetype": "MacroPortalZoom",
+      "signatureTechniques": [
+        "Animated Lorentz Force JxB Magnetic Pinch & 60-MA Capacitor-Bank Discharge Physics Simulator (MagneticPinchSim + 100-Nanosecond Pulse vs Tokamak Scale Comparator)",
+        "RadialMarx36RingSim",
+        "MagLIFThreeStageChoreographySim"
+      ],
+      "completedUtc": "2026-12-19T11:42:00Z"
+    },
+    {
+      "id": "ep06",
+      "title": "How 30-Meter Rogue Waves Break 100,000-Ton Ships — The Impossible Ocean Physics",
+      "status": "completed",
+      "pipelineVersion": "v7",
+      "openingArchetype": "TelemetryCountdownHook",
+      "signatureTechniques": [
+        "Benjamin-Feir Nonlinear Wave-Focusing Simulator (30.2m Rogue Wall + Drained Troughs)",
+        "Agulhas Current Caustic Wave-Refraction Lens",
+        "Ship Hull Hogging & Sagging Structural Bending-Stress Simulator (15.5 GN-m / 137% Yield)",
+        "Hydrostatic Flared-Bow & EH47 Crack-Arrest Defense Simulator",
+        "ESA MaxWave C-Band SAR Orbital Scan + X-Band Marine Wave Radar PPI Scope",
+        "AI Dynamic Caustic-Avoidance Routing Simulator",
+        "10x --seamless-loop Pixabay Ocean B-Roll (0 Flashes)"
+      ],
+      "completedUtc": "2026-12-19T14:15:00Z"
+    },
+    {
+      "id": "ep07",
+      "title": "Why Building a 1-Kilometer Skyscraper Almost Breaks Wind & Elevator Physics",
+      "status": "completed",
+      "pipelineVersion": "v7.1",
+      "openingArchetype": "SplitCompareReveal",
+      "signatureTechniques": [
+        "12x 4K/Full-HD Anti-Buriq B-Roll (11x 4K Pixabay + 1x NASA 1080p Wind Tunnel, 100% seamlessLoop, 0 Flashes)",
+        "14x Native 1920x1080 Photographic Plates",
+        "Karman Vortex-Shedding Aerodynamic Wind-Tunnel Taper Simulator (-62% Lateral Load)",
+        "800-Ton Tuned Mass Damper Pendulum & Live Oscilloscope (-81% Sway)",
+        "Steel vs Carbon UltraRope 500m Self-Weight Yield Snap Simulator (1km Single Shaft)",
+        "600m 250-Bar Ice-Chilled Concrete Riser + 105m 270-Pile Raft Foundation Simulator",
+        "Thermal Stack-Effect Airlock Spine + 100-Bar 6-Zone Vertical Plumbing Simulator",
+        "MapLibre Red Sea Jeddah Coastline"
+      ],
+      "completedUtc": "2026-12-19T16:07:00Z"
+    },
+    {
+      "id": "ep08",
+      "title": "Why Gigawatt AI Data Centers Boil Air — The Extreme Liquid Cooling & Nuclear Grid Physics",
+      "status": "completed",
+      "pipelineVersion": "v7.2",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "signatureTechniques": [
+        "v7.2 BlueprintUnfoldStage Frame-0 Live 4K Cyanotype CAD Unfold (Completing Full 5-Archetype Rotation)",
+        "10x Native 4K Pixabay B-Roll at Native CRF 18 (40.11 MB <= 45 MB, Zero CRF Bump, 100% seamlessLoop, 0 Flashes)",
+        "14x Native 1920x1080 Photographic Plates + 8x Zero-Halo Grounded Cutouts",
+        "v7.2 ThermalGradientTube (userSpaceOnUse) Direct-to-Chip 350-Micron Copper Cold Plate & Closed-Loop Dry Cooler Simulators",
+        "Two-Phase 50C Dielectric Fluorocarbon Boiling Immersion Bath Simulator",
+        "v7.2 LiveTelemetryWaveform 20ms All-Reduce +500 MW Grid-Hammer SCADA Oscilloscope & Spinning Steel Flywheel Buffer",
+        "48V Copper Busbar to 1V/1,000A Ohmic I^2R Simulator & 500kV Step-Down Transformer Cascade",
+        "Behind-the-Meter Dedicated Nuclear / SMR 94% Baseload Simulator & 60C Municipal District Heat Reuse",
+        "MapLibre Northern Virginia Data Center Alley to North Anna Nuclear Corridor (Mount-Once)"
+      ],
+      "completedUtc": "2026-12-19T23:38:00Z"
+    },
+    {
+      "id": "ep09",
+      "title": "How Engineers Dug a 50km High-Speed Tunnel Beneath the English Channel",
+      "status": "completed",
+      "pipelineVersion": "v7.3",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "signatureTechniques": [
+        "v7.3 LiveFootageKineticSlam Elevated Opening (Contrast Gradient + Brass Rule + Subline, Frame-0 Spread 17.3/32.3/15.8)",
+        "v7.3 GeologicalStrataCrossSection (Seabed Chalk-Marl Impermeable 25m Corridor & Curved 3D TBM Alignment Sim)",
+        "v7.3 PressureWaveTube (160 km/h +4.2 kPa Piston-Effect Air Wall vs 187 Overhead 250m Relief Ducts -30% Drag Sim)",
+        "1,100-Ton Split TBM Fleet (6 UK Open-Face vs 5 French 11-Bar EPB) + 358mm/58mm 1990 Laser Rendezvous Sim",
+        "480km 3C Chilled-Water ThermalGradientTube + +50Pa Pressurized Service Tunnel Fire-Lock SCADA Sim (Zero Fatalities 1996/2008)",
+        "156m Undersea Crossover Caverns & Dual-Grid 25kV Catenary Failover Sim",
+        "8x Multi-Source Native CRF 18 4K/Full-HD B-Roll (37.78 MB <= 45 MB, 7x Pixabay + 1x Wikimedia CC0, 100% seamlessLoop)",
+        "MapLibre Strait of Dover Folkestone to Sangatte Crossing (Mount-Once)"
+      ],
+      "completedUtc": "2026-12-20T01:40:00Z"
+    },
+    {
+      "id": "ep10",
+      "title": "Why Solar Won't Work on the Moon — Surviving the 14-Day Lunar Night",
+      "status": "completed",
+      "pipelineVersion": "v7.4",
+      "openingArchetype": "MacroPortalZoom",
+      "signatureTechniques": [
+        "v7.4 MacroPortalZoom Elevated Optical Iris Opening (Contrast Gradient + Brass Aperture + Subline, Frame-0 Spread 37.6/44.1/36.8)",
+        "v7.4 OrbitalIlluminationArc (29.53-Day Synodic Terminator +120C to -180C Diurnal & 1.5-Degree Shackleton Polar-Grazing Modes)",
+        "v7.4 VacuumRadiatorFinArray (Stefan-Boltzmann P = e*sigma*A*T^4 16m / 134 m^2 Infrared Wings in Hard Vacuum)",
+        "95-Ton Space Lithium-Ion Battery Mass Wall & $1M+/kg Cislunar Launch Cascade Simulator",
+        "Electrostatic UV Photoionization 20-Micron Volcanic Glass Levitation & 1,000 m/s Apollo 12 Plume Sandblast + EDS Simulator",
+        "NASA KRUSTY 2018 / 40 kWe Self-Regulating Uranium Core + 800C Passive Liquid-Sodium Heat Pipes & Free-Piston Stirling Simulator",
+        "2-Phase Mid-Beat Visual Evolution + Right-Rail-Safe ContinuousCameraStage on All >8s 9:16 Teaser Beats",
+        "10x Zero-Upscale Multi-Source 4K/NASA/IA B-Roll at Native CRF 18 (27.25 MB <= 45 MB, 3x NASA PD + 1x IA NASA SVS + 6x Pixabay 4K, 100% seamlessLoop, 0 strobeFlashes via v7.4 detect_strobe_flash_metrics)"
+      ],
+      "completedUtc": "2026-12-20T14:06:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-20T12:28:05Z",
+        "dispatchedUtc": "2026-12-20T13:46:37Z",
+        "completedUtc": "2026-12-20T14:08:52Z",
+        "totalCycleMinutes": 100.8,
+        "preProdMinutes": 78.5,
+        "cloudRenderMinutes": 18.5,
+        "proofQaMinutes": 3.8,
+        "criticRound1Score": null,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "v7.4 remote autopilot baseline",
+        "deltaVsPrevMinutes": null
+      },
+      "thumbnailFamily": "ExtremeEnvironmentHero"
+    },
+    {
+      "id": "ep11",
+      "title": "How Jet Engine Blades Survive 1,700°C — Hotter Than Melting Metal",
+      "status": "completed",
+      "pipelineVersion": "v7.5",
+      "openingArchetype": "TelemetryCountdownHook",
+      "signatureTechniques": [
+        "v7.5 TelemetryCountdownHook Elevated Redline Cold Open (Live Threshold Gauge + Directional Scrim + SAFE_9X16, Frame-0 Spread 47.4/49.4/86.9)",
+        "v7.5 GrainBoundaryCreepSim (Polycrystalline Intergranular Creep Fracture vs Bridgman Spiral-Helix [001] Single-Crystal CMSX-4 Superalloy)",
+        "v7.5 BoundaryLayerCoolingFlow (600C Compressor Bleed Air -> 400 Laser-Drilled 0.3mm Micro-Holes -> 0.5mm Protective Laminar Curtain inside 1,700C Flame)",
+        "Turbofan 60:1 Overall Pressure Ratio & 10:1 High-Bypass Brayton Cutaway + 18-Ton Centrifugal Pull Simulator",
+        "200-Micron EB-PVD Columnar YSZ Thermal Barrier Coating Flex & 1,300C Silicon-Carbide CMC Shroud Simulator",
+        "FAR 33.94 Redline Explosive Fan Blade-Off Detonation & 10-Millisecond Braided Composite Containment Ring Flex Simulator",
+        "v7.5 broll_fetcher.py Focal-Point --crop-x Vertical Reframing + Automatic 3-Frame vertical_crop_qa.jpg + Incremental --only-clip Re-Trim",
+        "10x Zero-Upscale Multi-Source 4K/NASA-Glenn PD B-Roll (39.12 MB <= 45 MB, 9x Pixabay 4K + 1x Wikimedia NASA Glenn Test-Stand Plume 1080p, 100% seamlessLoop, 0 strobeFlashes)"
+      ],
+      "completedUtc": "2026-12-20T15:54:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-20T14:22:37Z",
+        "dispatchedUtc": "2026-12-20T15:35:00Z",
+        "completedUtc": "2026-12-20T15:58:17Z",
+        "totalCycleMinutes": 95.7,
+        "preProdMinutes": 72.4,
+        "cloudRenderMinutes": 19.5,
+        "proofQaMinutes": 3.8,
+        "criticRound1Score": null,
+        "criticFinalScore": 95,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "vertical crop focal polish",
+        "deltaVsPrevMinutes": -5.1
+      },
+      "thumbnailFamily": "ThermalMaterialReveal"
+    },
+    {
+      "id": "ep12",
+      "title": "How 2-Kilometer Suspension Bridges Don't Snap in Hurricanes — The Physics of Impossible Spans",
+      "status": "completed",
+      "pipelineVersion": "v8",
+      "openingArchetype": "SplitCompareReveal",
+      "signatureTechniques": [
+        "v8 SplitCompareReveal Cold Open (1940 Tacoma Narrows 68 km/h vs 2022 1915 Canakkale 2,023m / 300 km/h + Word-Synced Upper-Right KineticPhraseSlam, Frame-0 Spread 151.3/152.7/61.8)",
+        "v8 True Documentary Pacing Engine (BrollMontageReel 3-6 clip cuts @ 4.2-4.8s, GuidedCameraTour 6-stop macro zooms, VisualMetaphorStage 3x scale/force analogies, AnnotatedCutawayOverlay, computeSubShots() & computeMicroSfxFrames(), Anti-Template Caps: 2x Workbench / 3x DepthLayeredHero / 0x HUD bars)",
+        "v8 AeroelasticFlutterSim (1940 Solid Plate Girder 68 km/h Negative Aerodynamic Damping vs 2022 Twin-Box 9m Central Air-Slot Pressure Equalizer >300 km/h)",
+        "v8 CatenaryTensionLoadSim (13 Animated Vertical Suspender Hangers & 120,000T Catenary Pull, Exaggerated +10.1 cm Earth Curvature Tower Tilt, Interleaved Steel-Brass Thermal Breathing Comb Joints +1.5m)",
+        "Cold-Drawn 1,960 MPa Wire Dry-Air (<40% RH) Corrosion Purge, 1995 Kobe M6.9 +1.0m Fault Rupture & 60m Granite Caisson + 20 Tower TMD Sim, and 3,300m Messina 80% Self-Weight Steel Cliff Sim",
+        "v8 Multi-Section 5-Arc Dynamic BGM (beat_boundaries_sec pre-climax breath/surge) + 6 Tactile 48kHz Micro-SFX Layer",
+        "11x Zero-Upscale Multi-Source 4K/NASA-Langley PD B-Roll (39.28 MB <= 45 MB, 10x Pixabay 4K + 1x text-free Wikimedia/NASA Langley 14x22 Wind Tunnel 1080p, 11/11 seamlessLoop, 0 strobeFlashes, vertical_crop_qa.jpg verified)"
+      ],
+      "completedUtc": "2026-12-20T18:10:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-20T16:32:38Z",
+        "dispatchedUtc": "2026-12-20T17:51:48Z",
+        "completedUtc": "2026-12-20T18:12:54Z",
+        "totalCycleMinutes": 100.3,
+        "preProdMinutes": 79.2,
+        "cloudRenderMinutes": 18.0,
+        "proofQaMinutes": 3.1,
+        "criticRound1Score": null,
+        "criticFinalScore": 96,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "v8 multi-angle pacing engine debut",
+        "deltaVsPrevMinutes": 4.6
+      },
+      "thumbnailFamily": "MonumentalScaleContrast"
+    },
+    {
+      "id": "ep13",
+      "title": "How 600 km/h Maglev Trains Float Without Touching the Track — The Impossible Physics of Superconducting Rail",
+      "status": "completed",
+      "pipelineVersion": "v8.2",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "signatureTechniques": [
+        "v8.2 BlueprintUnfoldStage Daylight Cold Open (603 km/h Yamanashi L0 Series Maglev, completing 2nd full 5-archetype cycle, 0x TiltShiftNewspaperSpread, Frame-0 Spread 62.2/76.8/74.5)",
+        "v8.2 Daylight-Balanced Anti-Murk Engine (lightingMode='daylight'|'balanced', avgMeanLuma=125.61 >= 65, 0 murky tiles, vivid --grade balanced 4K B-roll, localized frosted Navy/Paper panels)",
+        "v8.2 Exact Acoustic VO-to-Text Sync (8/8 units aligned via local faster-whisper 16kHz float32 NumPy loader bypassing PyAV, 0 weighted fallback, maxInternalSilenceSec 0.66s-1.02s, zero-lag DocumentarySubtitles + multi-word beat-windowed findWordFrame)",
+        "v8.2 Hard <7.5s Multi-Angle Editing Kit (MultiAngleShotDirector + clampShotStarts enforcing 16:9 3.17s-6.27s & 9:16 3.43s-4.20s across all 38 beats, full-bleed SplitScreenEvidence, KineticMatchCutCard, VisualMetaphorStage Phase-2 camera punch, DepthLayeredHero vertical axis symmetry)",
+        "4 Bespoke Canonical-ViewBox Animated Physics Simulators (CryoSuperconductorLoopSim -269C 0.000 Ohm vs 1,085C copper melt, NullFluxLevitationSim passive Figure-8 Faraday+Lenz self-centering 10 cm gap, LinearSyncMotorSim strictly alternating N/S/N/S wave + 150 km/h retractable wheel liftoff, TunnelSonicBoomSim 1,225 km/h Mach 1.0 piston boom vs 15m duckbill + perforated concrete hood <70 dB)",
+        "11x Zero-Upscale 4K Daylight Seamless-Loop B-Roll (41.6 MB <= 44.5 MB, 6/11 preserved at native CRF 18, 11/11 seamlessLoop, 0 strobeFlashes, meanLuma 91.8-196.6) + 15x 1080p daylight plates + 8x zero-halo studio cutouts",
+        "Bespoke 3-Color Daylight Mount Fuji Thumbnail (ZERO WHEELS • ZERO TRACK POWER / FLOATING AT 600 KM/H + 10 CM AIR GAP hover caliper, 100% clear of 320px 8:19 YouTube pill)"
+      ],
+      "completedUtc": "2026-12-21T15:52:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-21T13:26:23Z",
+        "dispatchedUtc": "2026-12-21T15:35:20Z",
+        "completedUtc": "2026-12-21T15:54:38Z",
+        "totalCycleMinutes": 148.3,
+        "preProdMinutes": 129.0,
+        "cloudRenderMinutes": 16.9,
+        "proofQaMinutes": 2.4,
+        "criticRound1Score": 71,
+        "criticFinalScore": 97,
+        "polishRounds": 2,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "v8.2 daylight+whisper engine debut + 2 polish rounds",
+        "deltaVsPrevMinutes": 48.0
+      }
+    },
+    {
+      "id": "ep14",
+      "title": "How Engineers Are Drilling 20 Kilometers Into Earth Without Drill Bits — The Impossible Physics of Vaporizing Granite",
+      "status": "completed",
+      "pipelineVersion": "v8.3",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "signatureTechniques": [
+        "v8.3 LiveFootageKineticSlam Daylight Cold Open (Cycle-3 start over 4K Reykjanes geothermal plume, 0x TiltShiftNewspaperSpread, Frame-0 mean luma 99.0/99.2/97.9, p95-p05 spread 138.6/128.2/154.8)",
+        "v8.3 Zero-Letterbox 9:16 Auto-Cover Guard (CinemaMediaPlate videoAspect/needsLandscapeInPortraitCover + 100% native 1080x1920 vertical teaser B-roll delivering 0px letterboxing across all 24 cloud teaser QA tiles)",
+        "v8.3 Stacked Mobile-First Dual-Layout Simulators (AnnotatedCutawayOverlay tallDiagram + dual-mode 16:9 & stacked 9:16 MillimeterWaveWaveguideSim, SupercriticalEnthalpySim, DrillBitMeltVsGyrotronSim, VitrifiedBoreholeGlassSim)",
+        "4-Source $0 Full-HD B-Roll Mix (44.16 MB <= 44.5 MB, 13/13 seamlessLoop, 0 strobeFlashes, 6/13 native CRF 18: 10x Pixabay 4K + 1x IA US NPS Yellowstone 1080p PD + 1x Wikimedia NASA 4K ISS Earth 0px-cropped PD + 1x NASA JPL Class-1 Cleanroom Optical Laser 1080p PD)",
+        "Exact Acoustic VO Sync & <6.5s Multi-Angle Pacing (8/8 faster-whisper, maxInternalSilenceSec 0.70-0.82s, 16:9 3.20-6.20s & 9:16 2.47-4.43s, avgMeanLuma 109.25, 0 murky tiles, 0 prose paragraphs)",
+        "Bespoke 3-Color Daylight Geothermal Rig Thumbnail (NO DRILL BITS • 1 MW BEAM / VAPORIZING 20 KM OF ROCK + basalt-horizon-anchored 20 KM ↓ 500°C GRANITE depth caliper, 100% clear of 320px 7:51 pill)"
+      ],
+      "completedUtc": "2026-12-21T17:58:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-21T16:35:45Z",
+        "dispatchedUtc": "2026-12-21T17:43:16Z",
+        "completedUtc": "2026-12-21T18:02:46Z",
+        "totalCycleMinutes": 87.0,
+        "preProdMinutes": 67.5,
+        "cloudRenderMinutes": 15.9,
+        "proofQaMinutes": 3.6,
+        "criticRound1Score": 89,
+        "criticFinalScore": 98,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {},
+        "topBottleneck": "mature v8.3 baseline (fastest full cycle + record 98/100)",
+        "deltaVsPrevMinutes": -61.3
+      },
+      "thumbnailFamily": "ThermalMaterialReveal"
+    },
+    {
+      "id": "ep15",
+      "title": "Why Tiny Water Bubbles Can Break a 200-Meter Mega-Dam",
+      "status": "completed",
+      "pipelineVersion": "v9.1",
+      "openingArchetype": "MacroPortalZoom",
+      "signatureTechniques": [
+        "v9.1 MacroPortalZoom Daylight Cold Open (Cycle-3 Step 2 over sunlit 4K mega-dam aerial broll_03 + 7 rapid cuts / 10 opening cues in 0-30s, 0x TiltShiftNewspaperSpread, Frame-0 mean luma 60.56 / spread 94.04)",
+        "v9.1 Clean 16:9 Cinema + Dual Synced SRT Sidecars (0 burned-in subtitles across Ep15Ch01-Ch06; 170-cue faster-whisper synchronized Ep15_Master_16x9.en.srt & Ep15_Master_16x9.id.srt via active Gemini 2.5 Flash translator)",
+        "v9.1 3-Vertical Value-First Funnel (15/15 TTS calls: 12 chapter segments + 1x Launch Funnel Teaser 41.2s + 2x independent Standalone Seamless-Loop Explainer Shorts 64.0s & 59.8s with ZERO dead-stop promo outro, 0px letterboxing, 0x vertical KineticMatchCutCard)",
+        "v9.1 Full Visual Diversity + Single-Pass Drei 3D CAD Wireframes (SpatialProgressAnchor 220m dam anatomy, 2x Blueprint3DFieldStage wave-interference & stress-bend, 2x Blueprint3DCutawayStage turbine-ring & pressure-vessel with depthWrite=false, StudioLightCanvas + PeriodicElementTile H/O, VisualMultiplicationStage 20x/1,600x/68x, PrimarySourceProofCard USBR 1983 & Oroville 2018 with roughjs highlight + arrowhead, CircularMagnifierLoupe navy pill, CleanSpectrumChart Peterka 1953 decay, light-theme LogScaleRuler 0.023->10,000 bar)",
+        "4 Dual-Mode Museum-Paper & Cyanotype Hydraulic Simulators (CavitationImplosionSim 160 km/h Bernoulli drop & 500 m/s 10,000-bar microjet, AeratorFlipBucketSim 8% air cushion & 75 GW flip-bucket ski jump, HydrationCoolingPipeSim 125-yr 74C heat trap vs 215 columns + 937 km ammonia-brine pipes, ArchGravityUpliftSim 40M-ton canyon granite compression & live dynamic uplift relief drain)",
+        "Verified $0 PD/CC0 Field Audio Bank (1.20 MB <= 8 MB: 5 real NASA JPL & IA PDM hydro/waterfall/river recordings + CinemaAudioBedV9 pause breath dips achieving 8.24 LU BGM LRA) + 14-Clip Multi-Source Seamless Full-HD B-Roll (39.9 MB <= 44.5 MB, 14/14 seamlessLoop, 0 strobeFlashes, auto cropdetect & AI-slop exclusion)",
+        "BespokeThumbnailV2 ImpossibleScaleArrow Archetype (strictly 4 words: IT EATS CONCRETE + 6.5MM, zero boxed stickers, curved oxidized-brass arrow onto roaring spillway foam, 100% clear of 320px 10:42 pill; 53-char curiosity-gap title scoring 100/100)"
+      ],
+      "completedUtc": "2026-12-22T05:52:27Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-22T03:18:57Z",
+        "dispatchedUtc": "2026-12-22T05:31:49Z",
+        "completedUtc": "2026-12-22T06:04:41Z",
+        "totalCycleMinutes": 165.7,
+        "preProdMinutes": 132.9,
+        "cloudRenderMinutes": 20.6,
+        "proofQaMinutes": 12.2,
+        "criticRound1Score": 80,
+        "criticFinalScore": 97,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {
+          "bootstrapAndCc0": 6.6,
+          "imagesAndScript": 9.0,
+          "ttsWhisperSrt": 17.6,
+          "brollFetchAndTrim": 30.4,
+          "tsxAndSims": 43.5,
+          "stillsAndCritic": 25.8,
+          "cloudRender": 20.6,
+          "proofQaAndHandoff": 12.2
+        },
+        "topBottleneck": "brollFetchAndTrim 4x retry (30.4m) + dark-to-light sim refactor (43.5m) + 11 R1 Critic fixes (25.8m) + 9.9m single-node master-16x9",
+        "deltaVsPrevMinutes": 78.7
+      },
+      "thumbnailFamily": "MacroStructuralCutaway"
+    },
+    {
+      "id": "ep16",
+      "title": "Why Power Plants Can't Restart After a Total Blackout",
+      "status": "completed",
+      "pipelineVersion": "v9.2",
+      "openingArchetype": "TelemetryCountdownHook",
+      "signatureTechniques": [
+        "v9.2 TelemetryCountdownHook Daylight Cold Open (Cycle-3 Step 3 with decimals=1 live 60.0 -> 59.3 Hz countdown over 4K 500 kV transmission tower broll_01, navy-backed 59.4 Hz redline badge, 8 rapid cuts in 0-30s, Frame-0 mean luma 67.23 / spread 116.19)",
+        "v9.2 Clean 16:9 Cinema + Hardened Dual 1-to-1 SRT Sidecars (0 burned-in subtitles across Ep16Ch01-Ch06; 178-cue faster-whisper aligned Ep16_Master_16x9.en.srt & Ep16_Master_16x9.id.srt with strict cue-ID validation, shift anomaly guard & auto-bisect in scripts/srt_exporter.py)",
+        "v9.2 3-Vertical Value-First Funnel (15/15 TTS calls + verified Whisper anti-hallucination guard on ch02_seg1: 1x Launch Funnel Teaser 31.1s + 2x independent Standalone Seamless-Loop Explainer Shorts 55.0s & 54.8s with ZERO promo outro, fgBottomPx=630 caption clearance, 0px letterboxing)",
+        "v9.2 Full Visual Diversity + Single-Pass Drei 3D CAD Wireframes (SpatialProgressAnchor 5-stage continental black-start spine, Blueprint3DCutawayStage turbine-ring & coil-torus, Blueprint3DFieldStage wave-interference & magnetic-flux synthetic inertia, StudioLightCanvas + PeriodicElementTile Cu/Fe + 3-stage DC Field Exciter schematic, VisualMultiplicationStage 40 MW vs 1,000 MW & 5x cold-load surge, PrimarySourceProofCard NYISO 2003 & ENTSO-E Iberia Apr 2025, CircularMagnifierLoupe, CleanSpectrumChart 58.5 Hz blade resonance, light-theme LogScaleRuler 0.46 ms -> 24 h)",
+        "4 Dual-Mode Museum-Paper & Cyanotype Electrical Grid Simulators (GridInertiaFrequencySim 180/3,600/1,800 RPM lockstep & mathematically exact 4m23s+4m37s=9:00 ERCOT Feb 2021 cliff, BlackStartDeadlockSim architectural boiler/turbine/generator schematic + 125V DC battery -> 50 MW hydro -> 345 kV cranking path -> 1,000 MW bootstrap, SynchroscopePhaseSim ±10 deg / 0.46 ms dual AC phasor lock & 45 deg shaft-shear hazard, ColdLoadInrushInverterSim 5x inrush vs 5 MW slices & Kapolei 185 MW / Dalrymple 30 MW grid-forming BESS)",
+        "16-Clip Multi-Source Seamless Full-HD B-Roll (44.20 MB <= 44.5 MB, 12x 1920x1080 + 4x native 1080x1920 verticals, 16/16 seamlessLoop, 0 strobeFlashes, Pixabay 4K + IA Wind Turbines PD, clean European twilight grid broll_12 for Iberia & golden-hour Manhattan broll_10 for 2003 Northeast) + 5 reusable CC0 field ambience tracks (9.31 LU BGM LRA)",
+        "BespokeThumbnailV2 VisualParadoxSplit Archetype (strictly 4 words: STUCK AT ZERO + 59.3HZ, diagonal oxidized-brass pin divider starting cleanly below subTag at y=246 splitting pixel-aligned golden Manhattan vs dead blackout Manhattan, zero boxes, 100% clear of 320px 11:24 pill; 53-char curiosity-gap title scoring 100/100)"
+      ],
+      "completedUtc": "2026-12-25T11:22:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-25T07:41:46Z",
+        "dispatchedUtc": "2026-12-25T10:55:50Z",
+        "completedUtc": "2026-12-25T11:24:40Z",
+        "totalCycleMinutes": 222.9,
+        "preProdMinutes": 194.1,
+        "cloudRenderMinutes": 23.6,
+        "proofQaMinutes": 5.3,
+        "criticRound1Score": 64,
+        "criticFinalScore": 97,
+        "polishRounds": 3,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 3.4,
+          "audio": 44.7,
+          "stills_critic": 145.9,
+          "qa_handoff": 5.3,
+          "cloudRender": 23.6
+        },
+        "topBottleneck": "3-round Critic polish (19m ch02_seg1 Gemini TTS hallucination rebuild + Ch05 .id.srt 1-cue shift fix + B-roll re-trim)",
+        "deltaVsPrevMinutes": 57.2
+      },
+      "thumbnailFamily": "TactileEngineeringArtifact"
+    },
+    {
+      "id": "ep17",
+      "title": "How Loose Gravel Stops a 40-Ton Truck Without Brakes",
+      "status": "completed",
+      "pipelineVersion": "v10",
+      "openingArchetype": "SplitCompareReveal",
+      "signatureTechniques": [
+        "v10 SplitCompareReveal Daylight Cold Open (Cycle-3 Step 4 contrasting 40-ton runaway highway grade vs loose river pea gravel bed, 7 rapid cuts in Ch01 0-30s, avgMeanLuma 111.7, 0 murky tiles)",
+        "v10 Strict Zubenelgenubi Curious Field Engineer Voice + Workshop Bank (14/14 fail-closed gemini-3.8-flash-tts aistudio calls: 12 chapter segments + 2 standalone explainer Shorts 58.2s & 60.6s with Teaser1 retired; bpe_tts_polish 166-179 WPM across all 4 deliveryPresets hook/workshop/tension/resolve; 10x real spliced 2.2s pauses; 4-track public/audio/bpe_workshop bank with CinemaAudioBedV10 dynamic phrasing swell achieving 5.99 LU BGM LRA and 0 cc0Ambience; post-mastered Master -14.20 LUFS / -2.70 dBTP / 3.90 LU output LRA from 4.50 LU input, Short1 -14.10 LUFS / -2.40 dBTP, Short2 -14.30 LUFS / -2.50 dBTP)",
+        "v10 Clean 16:9 Cinema + Dual 1-to-1 Synced SRT Sidecars (0 burned-in subtitles across Ep17Ch01-Ch06; 160-cue faster-whisper synchronized Ep17_Master_16x9.en.srt & Ep17_Master_16x9.id.srt with Gemini 3.5 Flash Lite fallback guard and 0 cue-shift warnings)",
+        "v10 3-World Visual Architecture & SpecimenSpine (World 1 Living Blueprint #0E2A4D 40.7% via BlueprintMechanismBeat & CadModel3D dpr=1, World 2 Bright Drafting Desk #F4F1EA 25.9% via DraftingDeskCompareBeat, World 3 Static Photo 7.4% <= 30% with <=3x plate reuse; SpecimenSpine across 4 chapters with strictly increasing activeStageIndex [0,1,2,3]; 4 bespoke dual-mode mechanical/geotechnical simulators BrakeDrumFadeSim, CrushedRockVsGravelSim, PeaGravelSinkSim, DragnetAndEmasSim + Blueprint3DFieldStage 23 MJ kinetic & 70-knot EMAS crush fields)",
+        "v10 First-Class 9:16 Standalone Explainer Shorts (Ep17Short1Vertical 58.2s brake-drum expansion + Ep17Short2Vertical 60.6s pea-gravel vs crushed-rock & EMAS, leadSec=0.0, ShortsParadoxHookV10 Beat-01 X-ray scan-line wipe & split-tension raised safely above karaoke9x16 captions, vertical BlueprintMechanismBeat + DraftingDeskCompareBeat, seamless loop back to line 1, zero promo outro)",
+        "12-Clip Full-HD Seamless-Loop B-Roll (44.49 MB <= 45 MB, 9x 1920x1080 + 3x native 1080x1920 verticals, 12/12 seamlessLoop, 0 strobeFlashes, meanLuma 97.2-175.1, <=2x clip reuse) + 8 Daylight 1920x1080 Plates + 2 Zero-Halo Studio Cutouts",
+        "BespokeThumbnailV2 XRayGlowCutaway Archetype (strictly 3 words: WHY IT SINKS over real sunlit gravel arrester photo with focalX=820 focalY=465 X-ray wheel-sink glow, zero navy blueprint thumbnail, 0% title overlap, 100% clear of 320px 8:46 pill; 52-char curiosity-gap title scoring 98/100)"
+      ],
+      "completedUtc": "2026-12-27T05:03:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-27T02:50:21Z",
+        "dispatchedUtc": "2026-12-27T04:29:33Z",
+        "completedUtc": "2026-12-27T05:04:13Z",
+        "totalCycleMinutes": 133.9,
+        "preProdMinutes": 99.2,
+        "cloudRenderMinutes": 11.4,
+        "proofQaMinutes": 5.5,
+        "criticRound1Score": 75,
+        "criticFinalScore": 94,
+        "polishRounds": 2,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 2.8,
+          "audio": 43.7,
+          "stills_critic": 52.7,
+          "qa_handoff": 22.4,
+          "cloudRender": 11.4
+        },
+        "topBottleneck": "3-unit TTS WPM/duration delta + B-roll 2-batch trim + R1 Critic 75->94 polish + cloud proof ForceVector re-render (12.3m + 11.5m)",
+        "deltaVsPrevMinutes": -89.0
+      },
+      "thumbnailFamily": "ExtremeEnvironmentHero"
+    },
+    {
+      "id": "ep18",
+      "title": "Why the 14,500-Ton Leaning Tower Still Won't Fall",
+      "status": "completed",
+      "pipelineVersion": "v11.2",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "signatureTechniques": [
+        "v11.2 BlueprintUnfoldStage Daylight Cold Open (Cycle-3 Step 5 over sunlit 4K Pisa marble tower broll_01, 8 rapid cuts / 10 opening cues in Ch01 0-30s, avgMeanLuma 90.52, 0 murky tiles, 0 full-screen cream slides)",
+        "v11.2 Strict 192 WPM Zubenelgenubi Curious Field Engineer Audio + 8-Track CC0 Workshop Bank (14/14 fail-closed gemini-3.8-flash-tts aistudio calls: 12 chapter segments 185.5-201.3 WPM + 2 standalone explainer Shorts 55.0s/195.5 WPM & 54.9s/190.5 WPM with Teaser1 retired; 12 crisp 1.1-1.3s spliced visual pauses; 8-track public/audio/bpe_workshop A/B rotation with CinemaAudioBedV10 baseBgmVolume=0.42 & 0 cc0Ambience -> 5.89 LU BGM LRA; post-mastered Master -14.20 LUFS / -2.70 dBTP / 2.90 LU output LRA [3.40 LU input], Short1 -14.20 LUFS / -2.80 dBTP, Short2 -14.20 LUFS / -2.40 dBTP)",
+        "v11.2 Clean 16:9 Cinema + Dual 1-to-1 Synced SRT Sidecars (0 burned-in subtitles across Ep18Ch01-Ch06; 186-cue faster-whisper synchronized Ep18_Master_16x9.en.srt & Ep18_Master_16x9.id.srt with 0 cue-shift warnings)",
+        "v11.2 2-World Bright Architectural Cyanotype + Borderless Direct-on-Grid Kit (World 1 Living Bright Blueprint Family #1456A6/#1A67B8/#0F3E7E 51.1% >= 45% with 0 frame-in-frame boxes; World 2 Daylight Live Video B-Roll 35.9% >= 35% with 5-6 clips/ch; static photo 5.4% <= 20% with <=2x plate reuse; 8 transient B-roll overlays, 3 zero-halo RGBA cutouts, 34 v11 tactile widgets including BlueprintMapCanvas, BlueprintSplitFlap, StagedBlueprintChart, BlueprintMarkerAnnotate; SpecimenSpine across 4 chapters [0,1,2,3]; PrimarySourceProofCard theme='blueprint' & CleanSpectrumChart dynamic pill width)",
+        "4 Bespoke Geotechnical/Seismic Simulators + 3 Open-Cutaway Drei 3D CAD Models (PanconeSoilStrataSim, UnderExcavationAugerSim, RainwaterRatchetSim, SeismicDssiResonanceSim structurally separated bedrock_snap vs clay_cushion; PisaHollowCylinderCad3D phase-aligned Romanesque cornice rings + 2.44m brass walls + crimson spiral stairwell, NorthAugerExtractionCad3D, SeismicClayCushionCad3D, all dpr=1)",
+        "v11.2 First-Class 9:16 Standalone Explainer Shorts (Ep18Short1Vertical 55.1s Black September 900T lead + 41 north augers & Ep18Short2Vertical 54.9s 4 Tuscan quakes + 30m Pancone clay DSSI, max shot hold <= 3.6s, leadSec=0.0, ShortsParadoxHookV10 Beat-01 concrete hooks, vertical BlueprintMechanismBeat + BlueprintCompareBeat, zero-lag karaoke9x16 captions, seamless loops, zero promo outro)",
+        "20-Clip Full-HD Seamless-Loop B-Roll (43.75 MB <= 45 MB, 17x 1920x1080 + 3x native 1080x1920 verticals, 20/20 seamlessLoop, 0 strobeFlashes, meanLuma 73.16-145.84, <=2x clip reuse) + 6 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts",
+        "BespokeThumbnailV2 ImpossibleScaleArrow Archetype (strictly 3 words: DIG THIS SIDE over sunlit Pisa Tower photo, zero navy blueprint thumbnail, sweeping oxidized-brass arrow onto high-side north plinth focalX=672 focalY=606, 0% title overlap with 49-char curiosity-gap title title.py=98/100, 100% clear of 320px 9:15 pill)"
+      ],
+      "completedUtc": "2026-12-27T13:59:15Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-27T10:27:28Z",
+        "dispatchedUtc": "2026-12-27T13:11:51Z",
+        "completedUtc": "2026-12-27T13:59:15Z",
+        "totalCycleMinutes": 211.8,
+        "preProdMinutes": 164.4,
+        "cloudRenderMinutes": 14.9,
+        "proofQaMinutes": 31.0,
+        "criticRound1Score": 67,
+        "criticFinalScore": 92,
+        "polishRounds": 2,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 2.5,
+          "audio": 11.8,
+          "broll": 18.8,
+          "tsx": 20.6,
+          "stills_critic": 110.6,
+          "qa_handoff": 31.0,
+          "cloudRender": 14.9
+        },
+        "topBottleneck": "R1 67->92 visual polish + 3x B-roll budget re-trim + 14.9m ForceVector cloud re-render",
+        "deltaVsPrevMinutes": 77.9
+      },
+      "thumbnailFamily": "MonumentalScaleContrast"
+    },
+    {
+      "id": "ep19",
+      "title": "The Hidden 1982 Pipe Keeping Lake Bled Alive",
+      "status": "completed",
+      "pipelineVersion": "v12",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "bgmActs": [
+        "bgm_bpe_drive.mp3",
+        "bgm_bpe_anchor.mp3"
+      ],
+      "signatureTechniques": [
+        "v12 LiveFootageKineticSlam Daylight Cold Open + Living Blueprint Motion (Cycle-4 Step 1 over sunlit 4K Lake Bled aerial broll_01, 8 rapid cuts / 10 opening cues in Ch01 0-30s, 00:08 & 00:15 hook dead-holds eliminated, avgMeanLuma 76.58, 0 murky tiles, 0 full-screen cream slides, tempo.py median 0.5%->0.9% / longest frozen 7.4s->5.4s)",
+        "v12 Master-Level Seamless qsin Continuous BGM + 3-Track Curated Full-Groove CC0 Bank (Act 1 Ch01-Ch03 bgm_bpe_drive.mp3 Driving Concern -> single 3.0s qsin equal-power crossfade at 04:21 -> Act 2 Ch04-Ch06 bgm_bpe_anchor.mp3 Planeteer Reaction; Short1 Driving Concern, Short2 Planeteer Reaction; 7 legacy tracks permanently deleted & banned; ~20 MB per-chapter *_bgm.mp3 removed from git; openingSting={null} on Ch02-Ch06 eliminating inter-chapter booms; post-mastered Master -14.8 LUFS / -4.2 dBTP / 0 dropouts / 0% silence, Short1 -14.7 LUFS / -4.2 dBTP, Short2 -14.6 LUFS / -4.5 dBTP)",
+        "v11.3/v12 Pre-TTS Script Craft & Adversarial Review + Decoupled 188/176 WPM Zubenelgenubi Audio (1,614 master words; Ch01 hookscore 76 STRONG, Short1 70, Short2 70; 0 -ing riders, 0 staged run-ups, 0 buzzwords, 0 cliches, 6/6 you engagement; fresh-context bpe-script-reviewer R1 73 -> R2 93/100 APPROVED; 14/14 fail-closed gemini-3.8-flash-tts aistudio calls preserved with 0 TTS re-synthesis on v12 patch)",
+        "v12 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep19Ch01-Ch06; 173-cue faster-whisper synchronized Ep19_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12 2-World Bright Architectural Cyanotype + Living Blueprint Motion & Shared CadCalloutOverlay (World 1 58.2% with documentary camera drift, flowing ForceVector pulse beads, BlueprintSpecCard shimmer, fixed Ch02 HYPOLIMNION + 6-8 M WARM CAP, Ch04 25 M STAGNANT ZONE, Ch05 5.0 M NET HEAD + TARGET DEEP; World 2 Daylight Single-Pass Live B-Roll 37.4% loopVideo=false; static photo 4.4%; 17 transient B-roll overlays, 6 zero-halo RGBA cutout mounts, 24 v11 tactile widgets; SpecimenSpine [0,1,2,3]; shared v10 CadCalloutOverlay with center-based computeCalloutElbow fixing JEZERNICA arrow fold and staggered 6/36/66/96 reveals)",
+        "v12 First-Class 9:16 Standalone Explainer Shorts (Ep19Short1Vertical 49.1s & Ep19Short2Vertical 49.5s with bgmMode='master', max shot hold <= 3.6s, leadSec=0.0, ShortsParadoxHookV10, zero-lag karaoke9x16 captions, logical seamless loops, zero promo outro)",
+        "20-Clip Single-Pass Full-HD B-Roll (59.25 MB, 17x 1920x1080 incl. US NPS Mountain Falls PD + 3x native 1080x1920 verticals, loop=false single-pass 5.9-7.5s clips, 0 strobeFlashes, <=2x clip reuse) + 4 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts",
+        "BespokeThumbnailV2 VisualParadoxSplit Archetype (crisp 2-word DEAD BELOW with tiny subTag removed over pixel-aligned healthy vs Burgundy blood-bloom Lake Bled aerial photo, 0% title overlap with tightened 44-char title title.py=98/100, 100% clear of 320px 9:00 pill)"
+      ],
+      "completedUtc": "2026-12-28T07:54:15Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-27T23:22:27Z",
+        "dispatchedUtc": "2026-12-28T07:40:06Z",
+        "completedUtc": "2026-12-28T07:54:15Z",
+        "totalCycleMinutes": 187.6,
+        "preProdMinutes": 143.5,
+        "cloudRenderMinutes": 14.2,
+        "proofQaMinutes": 28.5,
+        "criticRound1Score": 66,
+        "criticFinalScore": 95,
+        "polishRounds": 2,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 3.5,
+          "audio": 26.2,
+          "tsx": 20.8,
+          "stills_critic": 93.0,
+          "qa_handoff": 28.5,
+          "cloudRender": 14.2
+        },
+        "topBottleneck": "v12 patch cloud re-render (run 52249756457) cleared in 14.2m first try after senior branch review hardened Short bgmMode, Ch02-Ch06 openingSting={null}, unmatched Short fail-fast, and Ch04 left-edge DimensionLine clip",
+        "deltaVsPrevMinutes": -24.2
+      },
+      "thumbnailFamily": "MacroStructuralCutaway"
+    },
+    {
+      "id": "ep20",
+      "title": "The Mach 3.2 Jet Built to Leak Fuel on Runways",
+      "status": "completed",
+      "pipelineVersion": "v12",
+      "openingArchetype": "MacroPortalZoom",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3",
+        "bgm_bpe_resolve.mp3"
+      ],
+      "signatureTechniques": [
+        "v12 MacroPortalZoom Runway Drip Cold Open + Living Blueprint Motion (Cycle-4 Step 2 over sunlit SR-71 runway drip pan plate_01 -> macro titanium seam, 8 rapid cuts in Ch01 0-30s, avgMeanLuma 93.2, minLuma 62.62, 0 murky tiles, 0 full-screen cream slides)",
+        "v12 Master-Level Seamless qsin Continuous BGM + Cross-Episode Act-1 Rotation (rotated away from EP19 bgm_bpe_drive.mp3 to Act 1 Ch01-Ch03 bgm_bpe_anchor.mp3 Planeteer Reaction -> single 3.0s qsin equal-power crossfade at 04:26 -> Act 2 Ch04-Ch06 bgm_bpe_resolve.mp3 Arpent; bgmMode='master' across all 6 chapters + 2 Shorts, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 files committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.10 dBTP / 3.00 LU LRA, Short1 -14.90 LUFS / -4.40 dBTP, Short2 -14.50 LUFS / -4.20 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12 Pre-TTS Script Craft & Adversarial Review + Decoupled 188/176 WPM Zubenelgenubi Audio (1,682 master words; Ch01 hookscore 76 STRONG, Short1 70, Short2 66; 1 -ing rider, 0 staged run-ups, 0 buzzwords, 0 cliches, 6/6 you engagement; fresh-context bpe-script-reviewer R1 71 -> R2 93/100 APPROVED before TTS; 14/14 fail-closed gemini-3.8-flash-tts aistudio calls, chapters 182.5-196.9 WPM & Shorts 180.8-185.0 WPM)",
+        "v12 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep20Ch01-Ch06; 174-cue faster-whisper synchronized Ep20_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12 2-World Bright Architectural Cyanotype + Living Blueprint Motion & Hybrid 3D/2.5D (World 1 57.1% cyanotype/lit-drafting/deep-lab with 4 bespoke aerospace/thermodynamics sims ThermalExpansionSealSim, AerodynamicStagnationSim, Jp7HeatSinkTebSim, J58TurboramjetUnstartSim + 2 sculpted 3D CAD stages with shared CadCalloutOverlay staggered 6/34/62/90 + SpecimenSpine [0,1,2,3] with upgraded Signal Crimson stress pills; World 2 Daylight Single-Pass Live B-Roll 36.7% loopVideo=false; static photo 5.1%; 27 transient B-roll overlays, 12 zero-halo RGBA cutout mounts, 41 v11 tactile widgets including high-contrast BlueprintSplitFlap)",
+        "v12 All-Sub-Beat Pre-Cloud Shorts QA & First-Class 9:16 Standalone Explainer Shorts (new shorts_all_subbeats_grid.png in single-browser render_episode_stills.py audited 100% of Short1 & Short2 sub-beats locally in 79.5s alongside sims_audit_grid.png, eliminating un-sampled Short cloud re-renders; Ep20Short1Vertical 47.6s & Ep20Short2Vertical 46.6s with ShortsParadoxHookV10 split-tension guard, max shot hold <= 3.4s, leadSec=0.0, zero-lag karaoke9x16, logical seamless loops, zero promo outro)",
+        "21-Clip Single-Pass Full-HD B-Roll Under Budget (43.89 MiB <= 45 MB, 18x 1920x1080 daylight clips + 3x native 1080x1920 verticals, seamlessLoop=false, 0 strobeFlashes, 0 green-screen/neon-CGI clips after visual audit swaps, <= 2x reuse) + 5 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts",
+        "BespokeThumbnailV2 XRayGlowCutaway Archetype (crisp 3-word SEALS AT 300°C with reticle centered on runway drip pan, 0% overlap with 46-char non-Why/How title title.py=98/100, 100% clear of 320px 9:07 pill)"
+      ],
+      "completedUtc": "2026-12-28T12:01:53Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-28T09:02:04Z",
+        "dispatchedUtc": "2026-12-28T11:38:39Z",
+        "completedUtc": "2026-12-28T12:01:53Z",
+        "totalCycleMinutes": 179.8,
+        "preProdMinutes": 156.6,
+        "cloudRenderMinutes": 16.7,
+        "proofQaMinutes": 6.5,
+        "criticRound1Score": 64,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 0.4,
+          "audio": 32.6,
+          "broll": 12.4,
+          "tsx": 25.2,
+          "stills_critic": 85.9,
+          "qa_handoff": 6.5,
+          "cloudRender": 16.7
+        },
+        "topBottleneck": "stills_critic (85.9m): R1 Visual Critic caught 16 Oswald uppercase SVG box-width overflows, split-tension forceLabel overlap, and green-screen/neon-CGI stock swaps; fixed in 1 polish pass to 94/100 and 1st-try green cloud render (16.7m)",
+        "deltaVsPrevMinutes": -7.8
+      },
+      "thumbnailFamily": "SplitFailureVsSurvival"
+    },
+    {
+      "id": "ep21",
+      "title": "Why 200m Cooling Towers Are Thinner Than an Eggshell",
+      "status": "completed",
+      "pipelineVersion": "v12.3",
+      "openingArchetype": "TelemetryCountdownHook",
+      "bgmActs": [
+        "bgm_bpe_drive.mp3"
+      ],
+      "thumbnailFamily": "TactileEngineeringArtifact",
+      "signatureTechniques": [
+        "v12.3 TelemetryCountdownHook 200cm -> 20cm Cold Open + Living Blueprint Motion (Cycle-4 Step 3 over sunlit twin river cooling towers, 7 rapid cuts in Ch01 0-30s, avgMeanLuma 87.42, minLuma 57.13, 0 murky tiles, 0 full-screen cream slides)",
+        "v12.3 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (first episode enforcing MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP20 bgm_bpe_anchor.mp3 to single unbroken bgm_bpe_drive.mp3 Driving Concern across all 6 chapters with 0 mid-episode track crossfades; bgmMode='master' across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.10 dBTP / 2.70 LU LRA / bgmActCount=1, Short1 -14.50 LUFS / -2.80 dBTP, Short2 -14.60 LUFS / -4.40 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.3 Consistent Two-Sided VO Tempo Lock + Pre-TTS Script Critic (1,605 master words; Ch01 hookscore 76 STRONG, Short1 70, Short2 68; <= 4 -ing riders, 0 staged run-ups, 0 buzzwords, 0 cliches, 6/6 you engagement; fresh-context bpe-script-reviewer R1 70 -> R2 94/100 APPROVED before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, chapters ultra-consistent 181.4-184.2 WPM with 2.8 WPM intra-episode spread & 2.7 WPM max adjacent jump, Shorts 175.6 WPM at exact 53.31s / 53.31s)",
+        "v12.3 Direct Nano Banana Gate A Thumbnail (first episode retiring legacy EpXXThumbnailA.tsx; 1280x720 TactileEngineeringArtifact leather-gloved cracked eggshell vs sunlit hyperboloid cooling towers, crisp 2-word 20CM CONCRETE with 0% overlap vs 52-char title title.py=98/100, Gate A Blind Packaging Critic R1 93/100 PASS with 0 VETO, 100% clear of 320px 8:59 pill)",
+        "v12.3 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep21Ch01-Ch06; 181-cue faster-whisper synchronized Ep21_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.3 2-World Bright Architectural Cyanotype + CAD Kinetic Text + Hybrid 3D/2.5D (World 1 53.4% cyanotype/lit-drafting/deep-lab with 4 bespoke structural/thermodynamic sims HyperboloidShellDraftSim, RuledStraightRebarSim, EvaporativeLatentHeatSim, WindVortexBucklingSim + 2 sculpted 3D CAD stages HyperboloidRuledCad3D and bolted/nozzled CoolingSprayFillCad3D with shared CadCalloutOverlay staggered 6/34/62/90 + SpecimenSpine [0,1,2,3]; World 2 Daylight Single-Pass Live B-Roll 36.4% loopVideo=false; static photo 9.1%; 21 transient B-roll overlays, 12 zero-halo RGBA cutout mounts, 36 v11 tactile widgets including BlueprintBarChart, StagedBlueprintChart, BlueprintSplitFlap, and BlueprintMapCanvas)",
+        "Autonomous Pipeline Upgrades Shipped (splitBeats-aware 100%-mode sims_audit_grid.png targeting in render_episode_stills.py catching all 19/19 sims/3D/charts/spine stages in 48.7s; StagedBlueprintChart zero-value axis-clamp; ForceVector horizontal crimson pill clearance; karaoke9x16 dangling-tail guard; Oswald SVG box-width overflow linter + static public/audio/sfx existence guard in audit_v82_pacing.py)",
+        "19-Clip Single-Pass Full-HD B-Roll Under Budget (39.78 MB <= 45 MB, 16x 1920x1080 daylight clips + 3x native 1080x1920 verticals, seamlessLoop=false, 0 strobeFlashes, <= 2x reuse, authentic Ferrybridge-scale cooling tower implosion broll_11 & hydro spillway spray broll_08) + 4 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-28T17:52:10Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-28T14:30:03Z",
+        "dispatchedUtc": "2026-12-28T17:10:22Z",
+        "completedUtc": "2026-12-28T17:52:10Z",
+        "totalCycleMinutes": 202.1,
+        "preProdMinutes": 160.3,
+        "cloudRenderMinutes": 21.6,
+        "proofQaMinutes": 4.5,
+        "criticRound1Score": 59,
+        "criticFinalScore": 93,
+        "polishRounds": 1,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 4.8,
+          "audio": 35.7,
+          "broll": 10.0,
+          "tsx": 15.9,
+          "stills_critic": 94.0,
+          "qa_handoff": 4.5,
+          "cloudRender": 21.6
+        },
+        "topBottleneck": "stills_critic (94.0m): R1 Visual Critic (59/100) caught 7 P0 SVG/chart/3D/B-roll items + splitBeats sims_audit_grid sampling gap, fixed in 1 polish pass to 93/100 PASS; initial cloud run 52344471829 failed at 9m on missing audio/sfx/water_plunge.wav before clean 100% green run 52347135162 (21.6m) + permanent SFX existence guard in audit_v82_pacing.py",
+        "deltaVsPrevMinutes": 22.3
+      }
+    },
+    {
+      "id": "ep22",
+      "title": "38 Microseconds Would Break GPS by 11km Daily",
+      "status": "completed",
+      "pipelineVersion": "v12.3",
+      "openingArchetype": "SplitCompareReveal",
+      "bgmActs": [
+        "bgm_bpe_resolve.mp3"
+      ],
+      "thumbnailFamily": "ExtremeEnvironmentHero",
+      "signatureTechniques": [
+        "v12.3 SplitCompareReveal Highway Bridge vs 20,200 km Orbital Horizon Cold Open + Living Blueprint Motion (Cycle-4 Step 4 with 7 cuts in Ch01 0-30s, avgMeanLuma 80.23, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.3 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP21 bgm_bpe_drive.mp3 to single unbroken bgm_bpe_resolve.mp3 Arpent across all 6 chapters, completing the full 3-track rotation cycle anchor->drive->resolve; bgmMode='master' across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.20 dBTP / 2.60 LU LRA / bgmActCount=1, Short1 -14.90 LUFS / -4.40 dBTP, Short2 -14.90 LUFS / -4.40 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.3 Consistent Two-Sided VO Tempo Lock + Pre-TTS Script Critic (1,514 master words; Ch01 hookscore 76 STRONG, Short1 72, Short2 70; <= 4 -ing riders, <= 2 staged run-ups, 0 buzzwords, 0 cliches, 6/6 you engagement; fresh-context bpe-script-reviewer R1 69 -> Final 91/100 APPROVED before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, chapters locked 178.9-184.4 WPM with 5.5 WPM intra-episode spread & 3.7 WPM max adjacent jump, Shorts 53.53s & 48.97s at 170.5/170.4 WPM)",
+        "v12.3 Direct Nano Banana Gate A Thumbnail (ExtremeEnvironmentHero gold-foil GPS satellite with physical white analog clock face above Earth's blue limb, bold 2-word EINSTEIN'S FIX with 0% overlap vs 45-char title title.py=100/100, Gate A Blind Packaging Critic R3 92/100 PASS with 0 VETO, 100% clear of 320px 8:33 pill, zero legacy Ep22ThumbnailA.tsx)",
+        "v12.3 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep22Ch01-Ch06; 168-cue faster-whisper synchronized Ep22_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.3 2-World Bright Architectural Cyanotype + CAD Kinetic Text + Hybrid 3D/2.5D (World 1 56.2% cyanotype/lit-drafting/deep-lab with 4 bespoke multi-mode relativistic sims RelativisticClockDriftSim, FourSatelliteTrilaterationSim, FactoryDetuneFrequencySim, OrbitalWobbleSagnacSim + 2 sculpted 3D CAD stages GpsBlockIIISatelliteCad3D and RubidiumAtomicClockCad3D with shared CadCalloutOverlay staggered 6/34/62/90 + SpecimenSpine [0,1,2,3]; World 2 Daylight Single-Pass Live B-Roll 36.0% loopVideo=false; static photo 6.7%; 23 transient B-roll overlays, 3 zero-halo RGBA cutout hardware renders, 31 v11 tactile widgets including BlueprintBarChart, StagedBlueprintChart, BlueprintSplitFlap, and BlueprintMapCanvas)",
+        "Autonomous Pipeline Upgrades Shipped (render_episode_stills.py settled-frame min_local=38 sampling + BlueprintBarChart/BlueprintCompareBeat coverage in sims_audit_grid.png verified by 9/9 test_v92_efficiency.py; BrollOverlayKit.tsx SI-safe casing + lineHeight 1.12 descender clearance on BrollKineticStatPill; TactileDiagramKit.tsx StagedBlueprintChart colliding-label suppression & upper-left banner auto-dock + BlueprintMapCanvas true quadratic Bezier midpoint & span-proportional arc lift)",
+        "20-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (43.69 MB <= 45 MB Pass 1, 16x 1920x1080 daylight/orbital clips incl. 3 verified NASA Goddard/JPL/IA PD clips + 4x native 1080x1920 verticals, seamlessLoop=false, 0 strobeFlashes, exact 2x max reuse with zero adjacent-chapter repeats) + 4 Daylight/Archival 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-29T04:30:00Z",
+      "productionTiming": {
+        "startedUtc": "2026-12-28T22:43:11Z",
+        "dispatchedUtc": "2026-12-29T03:50:27Z",
+        "completedUtc": "2026-12-29T04:31:23Z",
+        "totalCycleMinutes": 348.2,
+        "preProdMinutes": 307.3,
+        "cloudRenderMinutes": 13.3,
+        "proofQaMinutes": 2.8,
+        "criticRound1Score": 67,
+        "criticFinalScore": 93,
+        "polishRounds": 2,
+        "phaseBreakdownMinutes": {
+          "bootstrap": 19.4,
+          "audio": 87.5,
+          "tsx": 20.5,
+          "stills_critic": 179.8,
+          "qa_handoff": 2.8,
+          "cloudRender": 13.3
+        },
+        "topBottleneck": "stills_critic (179.8m across 3 critic rounds: 67->82->93/100) + audio/script review (87.5m incl. 4 pre-TTS passes + surgical WPM re-synth) + 24.2m GitHub Actions ghost-queued run 52444058020 before active run 52447173878 cleared 13/13 green in 13.3m",
+        "deltaVsPrevMinutes": 146.1
+      }
+    },
+    {
+      "id": "ep23",
+      "title": "10 Million Wood Logs Still Hold Up Venice Today",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3"
+      ],
+      "thumbnailFamily": "MonumentalScaleContrast",
+      "signatureTechniques": [
+        "v12.4 BlueprintUnfoldStage Daylight Lagoon Cold Open + Living Blueprint Motion (Cycle-4 Step 5 rotated away from EP22 SplitCompareReveal; 7 rapid cuts in Ch01 0-30s, avgMeanLuma 82.62, minLuma 56.53, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP22 bgm_bpe_resolve.mp3 to single unbroken bgm_bpe_anchor.mp3 Planeteer Reaction across all 6 chapters; bgmMode='master' across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.30 dBTP / 2.70 LU LRA / bgmActCount=1, Short1 -14.60 LUFS / -4.50 dBTP, Short2 -14.90 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo Record + Pre-TTS Script Critic (1,618 master words; Ch01 hookscore 75 STRONG, Short1 70, Short2 73 STRONG; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 6/6 you engagement; fresh-context bpe-script-reviewer R1 77 -> Delta-Only R2 92/100 APPROVED correcting historical Rialto vertical stepped elm tiers + tilted stone courses before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, studio-record 0.1 WPM intra-episode chapter spread 187.9-188.0 WPM & 0.1 WPM max adjacent jump, Shorts 50.76s & 51.44s at exact 175.9 WPM, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (MonumentalScaleContrast sunlit Venice Grand Canal palazzos above deep submerged timber forest silhouette, bold 2-word NO OXYGEN with 0% overlap vs 47-char non-Why/How title title.py=98/100, Gate A Blind Critic R1 95/100 PASS with 0 VETO on single combined 262.6 KB Ep23_GateA_Sheet.jpg in 2.0m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep23Ch01-Ch06; 180-cue faster-whisper synchronized Ep23_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 First Episode Shipping Live 3D-Tracked anchor3D CadCalloutOverlay + 2-World Bright Architectural Cyanotype (World 1 45.6% cyanotype/lit-drafting/deep-lab with 4 peer-reviewed geotechnical/microbiological sims AnaerobicPileBearingSim, AerobicVsAnaerobicDecaySim, RialtoArchThrustSim, GroundwaterSubsidenceMoseSim using SvgLabelPill + SvgHaloText + 2 sculpted 3D CAD stages VenicePileRaftCad3D and MoseBarrierGateCad3D with live frame-exact anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3]; World 2 Daylight Single-Pass Live B-Roll 35.6% loopVideo=false with staggered startFromSec=1.8 on all 16 2nd-use clips and 0 adjacent-chapter repeats; static photo 6.7%; 32 transient B-roll overlays, 13 zero-halo RGBA cutout mounts, 33 tactile v11 widgets)",
+        "Autonomous Pipeline Upgrades Shipped (TactileDiagramKit.tsx systemic 9:16 vertical BlueprintCompareBeat & BlueprintVersusBeat bottom:616 / right:SAFE_9X16.right+20 / cardW:760 safe-zone hardening eliminating 2-line karaoke9x16 caption & x>905 action-rail collisions permanently + BlueprintMapCanvas 24px pad & neighboring pin-dot keep-out collision solver; audit_v82_pacing.py episode-relative broll_manifest.json lookup priority preventing test/worktree shadowing)",
+        "20-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (39.69 MB <= 45 MB Pass 1, 16x 1920x1080 daylight clips incl. 2 verified Wikimedia/Internet Archive PD sea-wave clips + 4x native 1080x1920 verticals, seamlessLoop=false, 0 dark frames min luma 81.97, 0 green-screens/strobes, <= 2x reuse with staggered startFromSec=1.8) + 4 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-29T09:15:00Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-29T06:03:07Z",
+        "firstDispatchedUtc": "2026-12-29T08:56:59Z",
+        "dispatchedUtc": "2026-12-29T08:56:59Z",
+        "completedUtc": "2026-12-29T09:13:57Z",
+        "totalCycleMinutes": 190.8,
+        "preProdMinutes": 173.9,
+        "cloudRenderMinutes": 15.4,
+        "cloudActiveMinutes": 15.4,
+        "cloudQueueMinutes": 0.4,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.1,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 78,
+        "criticFinalScore": 91,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 2.5,
+          "audio": 40.3,
+          "tsx": 94.8,
+          "stills_critic": 36.2,
+          "qa_handoff": 1.1,
+          "cloudRender": 15.4,
+          "cloudQueue": 0.4
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:06:29Z",
+            "endUtc": "2026-12-29T06:06:30Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:06:30Z",
+            "endUtc": "2026-12-29T06:06:31Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:06:29Z",
+            "endUtc": "2026-12-29T06:06:32Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 268924
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:08:26Z",
+            "endUtc": "2026-12-29T06:08:27Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "thumb_gate_a",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:06:28Z",
+            "endUtc": "2026-12-29T06:08:27Z",
+            "durMin": 2.0,
+            "meta": {
+              "winner": "OptB",
+              "family": "MonumentalScaleContrast",
+              "score": 95,
+              "round": 1
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-29T06:14:31Z",
+            "endUtc": "2026-12-29T06:23:53Z",
+            "durMin": 9.4,
+            "meta": {
+              "score": 92,
+              "rounds": 2,
+              "approved": true
+            }
+          },
+          {
+            "name": "tts_build",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:23:56Z",
+            "endUtc": "2026-12-29T06:41:36Z",
+            "durMin": 17.7,
+            "meta": {
+              "cachedSegments": 9,
+              "totalSegments": 14,
+              "reason": "daily_rpd_exhausted_until_0800Z"
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:36:07Z",
+            "endUtc": "2026-12-29T06:42:52Z",
+            "durMin": 6.8,
+            "meta": {
+              "clipCount": 20,
+              "totalMB": 39.69
+            }
+          },
+          {
+            "name": "broll_fetch",
+            "category": "compute",
+            "startUtc": "2026-12-29T06:06:28Z",
+            "endUtc": "2026-12-29T06:44:33Z",
+            "durMin": 38.1,
+            "meta": {}
+          },
+          {
+            "name": "tts_quota_wait",
+            "category": "wait",
+            "startUtc": "2026-12-29T06:41:36Z",
+            "endUtc": "2026-12-29T08:15:04Z",
+            "durMin": 93.5,
+            "meta": {
+              "reason": "daily_rpd_and_sandbox_midnight_pst_reset"
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:15:06Z",
+            "endUtc": "2026-12-29T08:19:00Z",
+            "durMin": 3.9,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 537.942
+            }
+          },
+          {
+            "name": "tts_build_part2",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:15:04Z",
+            "endUtc": "2026-12-29T08:20:30Z",
+            "durMin": 5.4,
+            "meta": {
+              "totalSegments": 14,
+              "totalMasterSec": 537.942,
+              "enSrtCues": 180
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:33:44Z",
+            "endUtc": "2026-12-29T08:33:46Z",
+            "durMin": 0.0,
+            "meta": {
+              "chapters": 1,
+              "shorts": 1,
+              "totalMasterSec": 26.2
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:33:47Z",
+            "endUtc": "2026-12-29T08:33:47Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:33:47Z",
+            "endUtc": "2026-12-29T08:33:47Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:33:47Z",
+            "endUtc": "2026-12-29T08:33:48Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 63965
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:32:32Z",
+            "endUtc": "2026-12-29T08:35:31Z",
+            "durMin": 3.0,
+            "meta": {
+              "renderedCount": 98,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_r1",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:32:32Z",
+            "endUtc": "2026-12-29T08:35:31Z",
+            "durMin": 3.0,
+            "meta": {}
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:38:57Z",
+            "endUtc": "2026-12-29T08:39:00Z",
+            "durMin": 0.1,
+            "meta": {
+              "chapters": 1,
+              "shorts": 1,
+              "totalMasterSec": 26.2
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:39:01Z",
+            "endUtc": "2026-12-29T08:39:02Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:39:02Z",
+            "endUtc": "2026-12-29T08:39:02Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:39:01Z",
+            "endUtc": "2026-12-29T08:39:02Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 63965
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-29T08:36:55Z",
+            "endUtc": "2026-12-29T08:41:23Z",
+            "durMin": 4.5,
+            "meta": {
+              "round": 1,
+              "score": 78,
+              "autoFails": 2
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-29T08:41:24Z",
+            "endUtc": "2026-12-29T08:47:25Z",
+            "durMin": 6.0,
+            "meta": {}
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:48:04Z",
+            "endUtc": "2026-12-29T08:50:22Z",
+            "durMin": 2.3,
+            "meta": {
+              "renderedCount": 98,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_r2",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:48:03Z",
+            "endUtc": "2026-12-29T08:50:23Z",
+            "durMin": 2.3,
+            "meta": {}
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:52:58Z",
+            "endUtc": "2026-12-29T08:53:00Z",
+            "durMin": 0.0,
+            "meta": {
+              "chapters": 1,
+              "shorts": 1,
+              "totalMasterSec": 26.2
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:53:01Z",
+            "endUtc": "2026-12-29T08:53:01Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:53:01Z",
+            "endUtc": "2026-12-29T08:53:02Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T08:53:01Z",
+            "endUtc": "2026-12-29T08:53:02Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 63965
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-29T08:51:23Z",
+            "endUtc": "2026-12-29T08:54:40Z",
+            "durMin": 3.3,
+            "meta": {
+              "round": 2,
+              "score": 91,
+              "pass": true,
+              "autoFails": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 84.7,
+          "review": 17.2,
+          "wait": 93.5,
+          "authoring": 6.0
+        },
+        "topBottleneck": "external midnight PST RPD + sandbox pause (93.5m wait); active cycle ~97.8m (Wave 1 ~44m, Wave 2 TSX ~18m, Wave 3 Stills+2-Round Visual Critic 19.1m [-89% vs EP22], Cloud 15.4m 14/14 1st-try green, Proof QA 2.5m)",
+        "deltaVsPrevMinutes": -157.4
+      }
+    },
+    {
+      "id": "ep24",
+      "title": "How 5nm Quantum Traps Store Data Inside Your Phone",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "bgmActs": [
+        "bgm_bpe_drive.mp3"
+      ],
+      "thumbnailFamily": "MacroStructuralCutaway",
+      "signatureTechniques": [
+        "v12.4 LiveFootageKineticSlam Daylight Macro Silicon Cold Open + Living Blueprint Motion (Cycle-5 Step 1 rotated away from EP23 BlueprintUnfoldStage; 7 rapid cuts in Ch01 0-30s, Ep24Ch01_f0 mean luma 99.68, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP23 bgm_bpe_anchor.mp3 to single unbroken bgm_bpe_drive.mp3 Driving Concern across all 6 chapters; bgmMode='master' across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -3.60 dBTP / 2.70 LU LRA / bgmActCount=1, Short1 -14.90 LUFS / -4.40 dBTP, Short2 -14.70 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo Record + Pre-TTS Script Critic (1,605 master words; Ch01 hookscore 87 STRONG, Short1 84 STRONG, Short2 74 STRONG; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 12 reveal pauses; fresh-context bpe-script-reviewer R1 79 -> Delta-Only R2 90/100 APPROVED sealing natural causal Short loop seams before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls in 5.7m, tied studio-record 0.1 WPM intra-episode chapter spread 188.0-188.1 WPM, Shorts 51.78s & 49.38s at exact 176.0 WPM, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (MacroStructuralCutaway physical cutaway silicon microchip gripped in steel precision calipers revealing glowing gold electron spheres locked behind glass vaults, bold 2-word ZERO POWER with 0% overlap vs 50-char title title.py=98/100, Gate A Blind Critic R1 93/100 PASS with 0 VETO on single combined 234.7 KB Ep24_GateA_Sheet.jpg in 3.1m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep24Ch01-Ch06; 170-cue faster-whisper synchronized Ep24_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (World 1 48.9% cyanotype/lit-drafting/deep-lab with 4 semiconductor quantum physics sims QuantumTunnelTrapSim, TlcVoltageLadderSim, NandTowerScaleSim, OxideWearAndLdpcSim + 2 sculpted 3D CAD stages NandCellStackCad3D and SiliconWaferDieCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard Fowler-Nordheim 1928 & JEDEC JESD218B; World 2 Daylight Single-Pass Live B-Roll 36.2% loopVideo=false with staggered startFromSec on all 2nd-use clips and 0 adjacent-chapter repeats; static photo 5.3%; 28 transient B-roll overlays, 17 zero-halo RGBA cutout mounts, 21 tactile v11 widgets)",
+        "4 Permanent Systemic Upgrades Shipped (tests/test_v124_preflight_gates.py episode_timer.ROOT_DIR isolation closing Ep23 timing-file pollution; ShortsParadoxHookV10.tsx split-tension 0.35->0.5 & xray-wipe [4,34] completion + clipPath:'none' eliminating 9:16 top/bottom/right-edge seams permanently; BrollOverlayKit.tsx solid #D91E36 crimson pill + #FFFFFF ink on BrollMarkerHighlight warning labels; TactileDiagramKit.tsx vertical flexDirection:'column' stacking on BlueprintCompareBeat + cardW:700 on BlueprintVersusBeat preventing 9:16 squishing and right-rail encroachment)",
+        "23-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (44.52 MB <= 45 MB Pass 1, 17x 1920x1080 daylight hardware/cleanroom/macro clips + 6x native 1080x1920 verticals, seamlessLoop=false, 0 dark/green/neon warnings, exact 2x reuse with staggered startFromSec) + 2 Daylight/SEM 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-29T11:08:23Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-29T09:24:03Z",
+        "firstDispatchedUtc": "2026-12-29T10:50:41Z",
+        "dispatchedUtc": "2026-12-29T10:50:41Z",
+        "completedUtc": "2026-12-29T11:08:23Z",
+        "totalCycleMinutes": 104.3,
+        "preProdMinutes": 86.6,
+        "cloudRenderMinutes": 16.2,
+        "cloudActiveMinutes": 16.2,
+        "cloudQueueMinutes": 0.0,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.5,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 82,
+        "criticFinalScore": 96,
+        "polishRounds": 2,
+        "reviewRounds": {
+          "gateA": 1,
+          "scriptCritic": 2,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 0.8,
+          "audio": 29.6,
+          "tsx": 6.8,
+          "stills_critic": 49.4,
+          "qa_handoff": 1.5,
+          "cloudRender": 16.2
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:25:29Z",
+            "endUtc": "2026-12-29T09:25:30Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:25:30Z",
+            "endUtc": "2026-12-29T09:25:31Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:25:29Z",
+            "endUtc": "2026-12-29T09:25:31Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 240321
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:27:51Z",
+            "endUtc": "2026-12-29T09:27:51Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:24:48Z",
+            "endUtc": "2026-12-29T09:27:52Z",
+            "durMin": 3.1,
+            "meta": {}
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:24:48Z",
+            "endUtc": "2026-12-29T09:30:10Z",
+            "durMin": 5.4,
+            "meta": {}
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:32:17Z",
+            "endUtc": "2026-12-29T09:41:15Z",
+            "durMin": 9.0,
+            "meta": {
+              "clipCount": 20,
+              "totalMB": 41.08
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-29T09:37:27Z",
+            "endUtc": "2026-12-29T09:47:11Z",
+            "durMin": 9.7,
+            "meta": {}
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-29T09:47:12Z",
+            "endUtc": "2026-12-29T09:52:52Z",
+            "durMin": 5.7,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 534.926
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T10:10:03Z",
+            "endUtc": "2026-12-29T10:10:47Z",
+            "durMin": 0.7,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 44.52
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T10:19:52Z",
+            "endUtc": "2026-12-29T10:21:25Z",
+            "durMin": 1.6,
+            "meta": {
+              "renderedCount": 97,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-29T10:22:52Z",
+            "endUtc": "2026-12-29T10:27:37Z",
+            "durMin": 4.8,
+            "meta": {}
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-29T10:27:37Z",
+            "endUtc": "2026-12-29T10:31:33Z",
+            "durMin": 3.9,
+            "meta": {}
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T10:31:56Z",
+            "endUtc": "2026-12-29T10:32:39Z",
+            "durMin": 0.7,
+            "meta": {
+              "renderedCount": 16,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T10:40:51Z",
+            "endUtc": "2026-12-29T10:41:35Z",
+            "durMin": 0.7,
+            "meta": {
+              "renderedCount": 16,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-29T10:41:36Z",
+            "endUtc": "2026-12-29T10:45:57Z",
+            "durMin": 4.3,
+            "meta": {}
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T10:47:09Z",
+            "endUtc": "2026-12-29T10:47:47Z",
+            "durMin": 0.6,
+            "meta": {
+              "renderedCount": 3,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r2",
+            "category": "authoring",
+            "startUtc": "2026-12-29T10:45:57Z",
+            "endUtc": "2026-12-29T10:47:47Z",
+            "durMin": 1.8,
+            "meta": {}
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 27.5,
+          "review": 18.8,
+          "authoring": 5.7
+        },
+        "topBottleneck": "stills_critic (49.4m across 2-round visual critic 82->96/100 + 4 permanent v10/v11 component fixes) + Wave 1 parallel audio/script/broll (29.6m, 0 quota wait); cloud 16.2m 14/14 1st-try green (0.3s expansion, 0 retries)",
+        "deltaVsPrevMinutes": -86.5
+      }
+    },
+    {
+      "id": "ep25",
+      "title": "Tokyo's 50-Meter Underground Temple Stops Floods",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "MacroPortalZoom",
+      "bgmActs": [
+        "bgm_bpe_resolve.mp3"
+      ],
+      "thumbnailFamily": "TactileEngineeringArtifact",
+      "signatureTechniques": [
+        "v12.4 MacroPortalZoom Daylight Cold Open + Living Blueprint Motion (Cycle-5 Step 2 rotated away from EP24 LiveFootageKineticSlam; 7 rapid cuts in Ch01 0-30s, Ep25Ch01_f0 mean luma 48.92 / p95-p05 spread 58.44, avgMeanLuma 86.67, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM Completing 3-Track Cross-Episode Cycle (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP24 bgm_bpe_drive.mp3 to single unbroken bgm_bpe_resolve.mp3 Arpent across all 6 chapters; bgmMode='master' across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.40 dBTP / 2.70 LU output LRA [3.60 LU input] / bgmActCount=1, Short1 -14.80 LUFS / -4.30 dBTP, Short2 -14.60 LUFS / -4.50 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.4 All-Time Studio Record 0.0 WPM Locked VO Spread + Pre-TTS Script Critic (1,622 master words; fresh-context bpe-script-reviewer R1 71 -> Delta-Only R2 88/100 APPROVED before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls locking Ch01-Ch06 to exact 188.0 WPM [0.0 WPM spread!] and Shorts to exact 176.0 WPM [51.51s & 49.41s], 12 reveal pauses, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (TactileEngineeringArtifact sunlit Kasukabe soccer pitch cutaway above 50m subterranean concrete pillar cathedral, bold 2-word 200 TONS/SEC with 0% overlap vs 48-char non-Why/How title title.py=98/100, Gate A Blind Critic R1 93/100 PASS with 0 VETO on single combined 257 KB Ep25_GateA_Sheet.jpg in 2.8m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep25Ch01-Ch06; 175-cue faster-whisper synchronized Ep25_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (World 1 56.9% cyanotype/lit-drafting/deep-lab with 4 civil/hydraulic physics sims VortexDropShaftSim, SlurryShieldTunnelSim, SurgeBuoyancyTankSim, GasTurbinePumpFlowSim + 2 sculpted 3D CAD stages GCansTempleVaultCad3D and GasTurbinePumpCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3] + borderless LogScaleRuler; World 2 Daylight Single-Pass Live B-Roll 35.3% loopVideo=false with staggered startFromSec on all 2nd-use clips and 0 adjacent-chapter repeats; static photo 2.9%; 38 transient B-roll overlays, 19 zero-halo RGBA cutout mounts, 74 tactile v11 widgets)",
+        "3 Permanent Systemic Upgrades Shipped (scripts/audit_v82_pacing.py Check #11 static anchor3D CadCalloutOverlay vertical right-rail & revealFrame linter + unit test [123/123 Python tests]; src/components/v10/siText.ts PROTECTED_SI_TOKEN_RX preserving lowercase hp/atm/m³/m²/km²/t/s/m³/s across all formatBlueprintCaps headers/pills/steppers [44/44 Node tests]; src/components/v11/TactileDiagramKit.tsx tightened BlueprintSpecCard reveal ramp + BlueprintVersusBeat staggerFrames=4 so both compare columns & corner x-slash settle crisply by frame 14)",
+        "23-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (42.59 MB <= 44.5 MB Pass 1, 18x 1920x1080 daylight river/tunnel/turbine/cityscape clips + 5x native 1080x1920 verticals, seamlessLoop=false, 0 dark/green/neon warnings, exact 2x reuse with staggered startFromSec) + 2 Daylight Architectural Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-29T14:04:28Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-29T11:45:17Z",
+        "firstDispatchedUtc": "2026-12-29T13:47:46Z",
+        "dispatchedUtc": "2026-12-29T13:47:46Z",
+        "completedUtc": "2026-12-29T14:04:29Z",
+        "totalCycleMinutes": 139.2,
+        "preProdMinutes": 122.5,
+        "cloudRenderMinutes": 14.7,
+        "cloudActiveMinutes": 14.7,
+        "cloudQueueMinutes": 0.6,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.4,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 75,
+        "criticFinalScore": 93,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 1.0,
+          "audio": 56.6,
+          "tsx": 29.4,
+          "stills_critic": 35.5,
+          "qa_handoff": 1.4,
+          "cloudRender": 14.7,
+          "cloudQueue": 0.6
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T11:46:50Z",
+            "endUtc": "2026-12-29T11:46:51Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T11:46:51Z",
+            "endUtc": "2026-12-29T11:46:53Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T11:46:50Z",
+            "endUtc": "2026-12-29T11:46:53Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 257033
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T11:49:06Z",
+            "endUtc": "2026-12-29T11:49:08Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T11:46:18Z",
+            "endUtc": "2026-12-29T11:49:08Z",
+            "durMin": 2.8,
+            "meta": {
+              "winner": "OptB",
+              "score": 93,
+              "family": "TactileEngineeringArtifact",
+              "rounds": 1
+            }
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-29T11:46:18Z",
+            "endUtc": "2026-12-29T11:49:09Z",
+            "durMin": 2.9,
+            "meta": {}
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-29T12:01:17Z",
+            "endUtc": "2026-12-29T12:14:01Z",
+            "durMin": 12.7,
+            "meta": {
+              "r1": 71,
+              "r2": 88,
+              "approved": true,
+              "rounds": 2
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T12:35:10Z",
+            "endUtc": "2026-12-29T12:35:10Z",
+            "durMin": 0.0,
+            "meta": {
+              "clipCount": 0,
+              "totalMB": 0.0
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-29T12:41:24Z",
+            "endUtc": "2026-12-29T12:42:06Z",
+            "durMin": 0.7,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 527.578
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T12:36:04Z",
+            "endUtc": "2026-12-29T12:42:32Z",
+            "durMin": 6.5,
+            "meta": {
+              "clipCount": 12,
+              "totalMB": 32.42
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T12:44:46Z",
+            "endUtc": "2026-12-29T12:48:58Z",
+            "durMin": 4.2,
+            "meta": {
+              "clipCount": 12,
+              "totalMB": 23.5
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T12:49:44Z",
+            "endUtc": "2026-12-29T12:53:45Z",
+            "durMin": 4.0,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 42.63
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T11:53:02Z",
+            "endUtc": "2026-12-29T12:55:12Z",
+            "durMin": 62.2,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 42.63
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:01:47Z",
+            "endUtc": "2026-12-29T13:02:53Z",
+            "durMin": 1.1,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 42.63
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:07:06Z",
+            "endUtc": "2026-12-29T13:08:15Z",
+            "durMin": 1.1,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 42.63
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:11:32Z",
+            "endUtc": "2026-12-29T13:12:43Z",
+            "durMin": 1.2,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 42.59
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:13:27Z",
+            "endUtc": "2026-12-29T13:16:34Z",
+            "durMin": 3.1,
+            "meta": {
+              "renderedCount": 99,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:13:26Z",
+            "endUtc": "2026-12-29T13:16:35Z",
+            "durMin": 3.1,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-29T13:17:44Z",
+            "endUtc": "2026-12-29T13:22:34Z",
+            "durMin": 4.8,
+            "meta": {
+              "score": 75,
+              "pass": false,
+              "autoFails": 3
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:33:48Z",
+            "endUtc": "2026-12-29T13:36:39Z",
+            "durMin": 2.9,
+            "meta": {
+              "renderedCount": 99,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render_r2",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:33:47Z",
+            "endUtc": "2026-12-29T13:36:40Z",
+            "durMin": 2.9,
+            "meta": {}
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-29T13:22:35Z",
+            "endUtc": "2026-12-29T13:36:41Z",
+            "durMin": 14.1,
+            "meta": {}
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-29T13:42:19Z",
+            "endUtc": "2026-12-29T13:42:32Z",
+            "durMin": 0.2,
+            "meta": {
+              "renderedCount": 2,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-29T13:43:41Z",
+            "endUtc": "2026-12-29T13:46:49Z",
+            "durMin": 3.1,
+            "meta": {
+              "score": 93,
+              "pass": true,
+              "autoFails": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 99.0,
+          "review": 20.6,
+          "authoring": 14.1
+        },
+        "topBottleneck": "Wave 1 audio+script+incremental B-roll swaps (56.6m, 0 quota wait) + Wave 3 stills/1-round polish & 3 permanent upgrades (35.5m, -28% vs EP24); cloud 14.7m 14/14 1st-try green (0.4s expansion, 0 retries)",
+        "deltaVsPrevMinutes": 34.9
+      }
+    },
+    {
+      "id": "ep26",
+      "title": "The 30-Year Crystal Flaw That Blocked Blue LEDs",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "TelemetryCountdownHook",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3"
+      ],
+      "thumbnailFamily": "ThermalMaterialReveal",
+      "signatureTechniques": [
+        "v12.4 TelemetryCountdownHook Daylight Lab Cold Open + Living Blueprint Motion (Cycle-5 Step 3 rotated away from EP25 MacroPortalZoom; 7 rapid cuts in Ch01 0-30s, Ep26Ch01_f0 mean luma 47.18 / p95-p05 spread 90.58, avgMeanLuma 80.45, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM Starting Fresh 3-Track Cross-Episode Cycle (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP25 bgm_bpe_resolve.mp3 to single unbroken bgm_bpe_anchor.mp3 Planeteer Reaction across all 6 chapters; bgmMode='master' across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -3.70 dBTP / 2.70 LU output LRA [3.60 LU input] / bgmActCount=1, Short1 -14.60 LUFS / -4.60 dBTP, Short2 -14.60 LUFS / -4.50 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.4 Near-Zero-Spread 0.6 WPM Locked VO Tempo + Pre-TTS Script Critic (1,585 master words; fresh-context bpe-script-reviewer R1 72 -> Delta-Only R2 90/100 APPROVED before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls locking Ch01-Ch06 to 187.4-188.0 WPM [0.6 WPM spread!] and Shorts to exact 176.0 WPM [49.73s & 49.39s], 12 reveal pauses, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (ThermalMaterialReveal split sapphire/GaN wafer fracture into 450 nm royal-blue luminescence, bold 3-word NO WHITE LIGHT with 0% overlap vs 47-char non-Why/How title title.py=98/100, Gate A Blind Critic R1 94/100 PASS with 0 VETO on single combined 244.6 KB Ep26_GateA_Sheet.jpg in 2.1m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep26Ch01-Ch06; 179-cue faster-whisper synchronized Ep26_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (World 1 51.5% cyanotype/lit-drafting/deep-lab with 4 semiconductor/optics physics sims CrystalLatticeMismatchSim, HydrogenPassivationAnnealSim, InGanQuantumWellSim, PhosphorWhiteSpectrumSim + 2 sculpted 3D CAD stages TwoFlowMocvdReactorCad3D and BlueLedDiePackageCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3]; World 2 Daylight Single-Pass Live B-Roll 35.4% loopVideo=false with staggered startFromSec=1.8 on all 2nd-use clips and 0 adjacent-chapter repeats; static photo 2.0%; 36 transient B-roll overlays, 19 zero-halo RGBA cutout mounts, 43 tactile v11 widgets)",
+        "3 Permanent Systemic Upgrades Shipped (scripts/audit_v82_pacing.py Check #14 static 16:9 BrollStickerCallout stamp-collision & portrait viewBox 860 right-rail SVG linter + unit tests [124/124 Python tests]; src/components/v10/siText.ts PROTECTED_SI_TOKEN_RX protecting semiconductor/phosphor/dopant/photometric/carrier notation InGaN/AlGaN/GaN/AlN/SiC/ZnSe/GaAs/GaP/Mg-H/Mg-GaN/Mg/YAG:Ce/p-GaN/n-GaN/lm/W/cm^-2/Ohm-cm/e-/+h across all formatBlueprintCaps calls [44/44 Node tests]; src/components/v11/TactileDiagramKit.tsx default V10_FONTS.body + bone-white V10_COLORS.line typography on BlueprintSpecCard direct-grid children)",
+        "23-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (37.59-37.64 MB <= 44.5 MB, 18x 1920x1080 daylight lab/wafer/optics/LED/NASA ISS Plant Habitat-04 clips + 5x native 1080x1920 verticals, seamlessLoop=false, 0 dark/green/neon/baked-caption warnings, <=2x reuse with staggered startFromSec) + 2 Daylight Architectural Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-30T00:45:17Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-29T22:40:44Z",
+        "firstDispatchedUtc": "2026-12-30T00:26:31Z",
+        "dispatchedUtc": "2026-12-30T00:26:31Z",
+        "completedUtc": "2026-12-30T00:45:18Z",
+        "totalCycleMinutes": 124.6,
+        "preProdMinutes": 105.8,
+        "cloudRenderMinutes": 16.0,
+        "cloudActiveMinutes": 16.0,
+        "cloudQueueMinutes": 0.6,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 2.2,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 85,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 0.9,
+          "audio": 60.0,
+          "tsx": 25.3,
+          "stills_critic": 19.6,
+          "qa_handoff": 2.2,
+          "cloudRender": 16.0,
+          "cloudQueue": 0.6
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T22:42:18Z",
+            "endUtc": "2026-12-29T22:42:19Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T22:42:19Z",
+            "endUtc": "2026-12-29T22:42:21Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T22:42:18Z",
+            "endUtc": "2026-12-29T22:42:21Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 244615
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T22:43:42Z",
+            "endUtc": "2026-12-29T22:43:43Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-29T22:41:40Z",
+            "endUtc": "2026-12-29T22:43:44Z",
+            "durMin": 2.1,
+            "meta": {
+              "winner": "OptA",
+              "family": "ThermalMaterialReveal",
+              "score": 94,
+              "rounds": 1
+            }
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-29T22:41:40Z",
+            "endUtc": "2026-12-29T22:44:49Z",
+            "durMin": 3.1,
+            "meta": {}
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-29T22:58:37Z",
+            "endUtc": "2026-12-29T23:10:01Z",
+            "durMin": 11.4,
+            "meta": {
+              "r1": 72,
+              "r2": 90,
+              "approved": true,
+              "rounds": 2
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-29T23:39:00Z",
+            "endUtc": "2026-12-29T23:40:07Z",
+            "durMin": 1.1,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 530.632
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T23:39:04Z",
+            "endUtc": "2026-12-29T23:45:26Z",
+            "durMin": 6.4,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 38.02
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T23:47:56Z",
+            "endUtc": "2026-12-29T23:48:53Z",
+            "durMin": 0.9,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 37.81
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T23:57:24Z",
+            "endUtc": "2026-12-29T23:58:12Z",
+            "durMin": 0.8,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 37.71
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-29T23:59:27Z",
+            "endUtc": "2026-12-30T00:00:21Z",
+            "durMin": 0.9,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 37.59
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T00:06:58Z",
+            "endUtc": "2026-12-30T00:09:35Z",
+            "durMin": 2.6,
+            "meta": {
+              "renderedCount": 97,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T00:10:15Z",
+            "endUtc": "2026-12-30T00:15:12Z",
+            "durMin": 5.0,
+            "meta": {
+              "score": 85,
+              "pass": false,
+              "autoFails": 3
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T00:15:56Z",
+            "endUtc": "2026-12-30T00:16:47Z",
+            "durMin": 0.8,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 37.64
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T00:20:34Z",
+            "endUtc": "2026-12-30T00:21:53Z",
+            "durMin": 1.3,
+            "meta": {
+              "renderedCount": 16,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T00:15:12Z",
+            "endUtc": "2026-12-30T00:21:54Z",
+            "durMin": 6.7,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T00:21:54Z",
+            "endUtc": "2026-12-30T00:24:43Z",
+            "durMin": 2.8,
+            "meta": {
+              "score": 94,
+              "pass": true,
+              "autoFails": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 20.1,
+          "review": 19.2,
+          "authoring": 6.7
+        },
+        "topBottleneck": "Wave 1 audio+script+B-roll budget retries (60.0m, 0 quota wait); Wave 3 stills+delta polish cut -44.8% vs EP25 (19.6m, 17.7s 16-tile --only delta); cloud 16.0m 14/14 1st-try green (0.5s expansion, 0 retries)",
+        "deltaVsPrevMinutes": -14.6
+      }
+    },
+    {
+      "id": "ep27",
+      "title": "What Lies Under a 100-Meter Modern Landfill",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "SplitCompareReveal",
+      "bgmActs": [
+        "bgm_bpe_drive.mp3"
+      ],
+      "thumbnailFamily": "MonumentalScaleContrast",
+      "signatureTechniques": [
+        "v12.4 SplitCompareReveal Daylight Cold Open + Living Blueprint Motion (Cycle-5 Step 4 rotated away from EP26 TelemetryCountdownHook; 9 cuts in Ch01 0-30s)",
+        "Direct Nano Banana Gate A R1 PASS 93/100 MonumentalScaleContrast Thumbnail (SEALED VAULT 2 words, 0% overlap, title.py 98/100)",
+        "Pass-1 Locked VO Tempo TIED ALL-TIME STUDIO RECORD 0.1 WPM spread (187.9-188.0 WPM ch01-ch06, 176.0 WPM Shorts, 14/14 Zubenelgenubi, 0 re-synths, 5.5m)",
+        "Single-Track Rotated Continuous CC0 Master BGM (bgm_bpe_drive.mp3, bgmActCount=1, bgmMasterApplied=true, -14.70 LUFS / -4.40 dBTP)",
+        "3 Permanent Platform Upgrades: siText.ts gas/ha/mil SI protection + audit_v82_pacing.py Check #15 DimensionLine-vs-SvgHaloText pre-still guard + white-bordered Signal Crimson statBadge pills",
+        "2 Sculpted 3D CAD Stages (CompositeLinerCellCad3D + multi-strata finned LandfillGasWellTurbineCad3D with distinct wellhead/turbine Ch05 focus rigs) + 4 Dual-Mode Geotechnical/Biogas Sims + 4-Stage SpecimenSpine + 23 Single-Pass Daylight B-Roll Clips (40.18 MB, native 1080x1920 vertical crops)",
+        "Delta-Only Gate C R2 VISUAL-ONLY PASS 94/100 (0 auto-fails, 13.9s 25-tile polish_delta_grid.jpg) + 14/14 1st-try green encrypted cloud render (17.2m, 0 ghost retries, 36/36 proof tiles spotless)"
+      ],
+      "completedUtc": "2026-12-30T02:50:51Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-30T01:06:42Z",
+        "firstDispatchedUtc": "2026-12-30T02:31:25Z",
+        "dispatchedUtc": "2026-12-30T02:31:25Z",
+        "completedUtc": "2026-12-30T02:50:51Z",
+        "totalCycleMinutes": 104.2,
+        "preProdMinutes": 84.7,
+        "cloudRenderMinutes": 17.2,
+        "cloudActiveMinutes": 17.2,
+        "cloudQueueMinutes": 0.7,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.6,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 72,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 0.5,
+          "audio": 41.6,
+          "tsx": 7.5,
+          "stills_critic": 35.1,
+          "qa_handoff": 1.6,
+          "cloudRender": 17.2,
+          "cloudQueue": 0.7
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:07:59Z",
+            "endUtc": "2026-12-30T01:08:00Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:08:00Z",
+            "endUtc": "2026-12-30T01:08:00Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:07:59Z",
+            "endUtc": "2026-12-30T01:08:01Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 284684
+            }
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:07:14Z",
+            "endUtc": "2026-12-30T01:08:53Z",
+            "durMin": 1.6,
+            "meta": {}
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:10:22Z",
+            "endUtc": "2026-12-30T01:10:23Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:07:14Z",
+            "endUtc": "2026-12-30T01:10:23Z",
+            "durMin": 3.1,
+            "meta": {
+              "winner": "OptB",
+              "family": "MonumentalScaleContrast",
+              "score": 93,
+              "rounds": 1
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:19:28Z",
+            "endUtc": "2026-12-30T01:22:42Z",
+            "durMin": 3.2,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 41.79
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:24:55Z",
+            "endUtc": "2026-12-30T01:25:37Z",
+            "durMin": 0.7,
+            "meta": {
+              "clipCount": 23,
+              "totalMB": 42.25
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-30T01:31:28Z",
+            "endUtc": "2026-12-30T01:42:32Z",
+            "durMin": 11.1,
+            "meta": {
+              "r1": 82,
+              "r2": 92,
+              "approved": true,
+              "rounds": 2
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T01:42:33Z",
+            "endUtc": "2026-12-30T01:48:02Z",
+            "durMin": 5.5,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 534.884
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T02:05:55Z",
+            "endUtc": "2026-12-30T02:07:24Z",
+            "durMin": 1.5,
+            "meta": {
+              "renderedCount": 90,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T02:07:42Z",
+            "endUtc": "2026-12-30T02:11:46Z",
+            "durMin": 4.1,
+            "meta": {
+              "score": 72,
+              "pass": false,
+              "autoFails": 4
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T02:18:57Z",
+            "endUtc": "2026-12-30T02:19:43Z",
+            "durMin": 0.8,
+            "meta": {
+              "renderedCount": 25,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T02:21:40Z",
+            "endUtc": "2026-12-30T02:22:25Z",
+            "durMin": 0.8,
+            "meta": {
+              "renderedCount": 25,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T02:11:47Z",
+            "endUtc": "2026-12-30T02:22:26Z",
+            "durMin": 10.7,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T02:22:26Z",
+            "endUtc": "2026-12-30T02:28:33Z",
+            "durMin": 6.1,
+            "meta": {
+              "score": 94,
+              "pass": true,
+              "autoFails": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 17.2,
+          "review": 21.3,
+          "authoring": 10.7
+        },
+        "topBottleneck": "Wave 1 audio+script R2 critic+platform upgrades (41.6m, 0 quota wait, 5.5m TTS); Wave 3 visual polish for vertical 1080x1920 B-roll recrop + 3D CAD focus rigs (10.7m, 13.9s 25-tile delta); cloud 17.2m 14/14 1st-try green (0.3s expansion, 0 retries)",
+        "deltaVsPrevMinutes": -20.4
+      }
+    },
+    {
+      "id": "ep28",
+      "title": "How 18,000-Ton Submarines Vanish 300m Underwater",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "bgmActs": [
+        "bgm_bpe_resolve.mp3"
+      ],
+      "thumbnailFamily": "ExtremeEnvironmentHero",
+      "signatureTechniques": [
+        "v12.4 BlueprintUnfoldStage Cold Open Completing Full Cycle-5 Rotation (rotated away from EP27 SplitCompareReveal; 8 rapid cuts in Ch01 0-30s, 0 murky tiles, 0 cream slides, 0 burned-in 16:9 subtitles)",
+        "Direct Nano Banana Gate A R1 PASS 94/100 ExtremeEnvironmentHero Thumbnail (SILENT HULL 2 words, 0% overlap vs 48-char title title.py 98/100, rotated away from last-3 families)",
+        "Pass-1 Locked VO Tempo 0.4 WPM spread (187.6-188.0 WPM ch01-ch06, exact 176.0 WPM Shorts 51.43s & 48.69s, 14/14 fail-closed Zubenelgenubi, 0 re-synths, Gate B R1 74 -> Delta-R2 91/100 APPROVED, 173-cue EN-only .en.srt)",
+        "Single-Track Rotated Continuous CC0 Master BGM (bgm_bpe_resolve.mp3 Arpent rotated away from EP27 bgm_bpe_drive.mp3; bgmActCount=1, bgmMasterApplied=true, openingSting=null on Ch02-Ch06)",
+        "4 Permanent Platform Upgrades Shipped: (1) siText.ts naval alloy & knots protection (Ni-Cr-Mo, Ni-Al-Cu, Cu-Ni, kt, kn); (2) broll_fetcher.py auto-coercing vertical=True on *_v.mp4 + height>width post-trim guard; (3) audit_v82_pacing.py Check #16 portrait B-roll & Check #17 9:16 CAD lx<=360 rail guard (+ 126/126 Python & 44/44 Node tests); (4) TactileDiagramKit.tsx BlueprintMapCanvas arc-label collision reservation eliminating pin-over-arc overlaps permanently",
+        "2 Sculpted 3D CAD Stages (SubmarinePressureHullCad3D hull/raft focus rigs + PumpJetPropulsorCad3D duct/blades focus rigs with live anchor3D & 9:16 social-rail-safe callouts) + 4 Dual-Mode Naval Physics Sims (HullBucklingPressureSim, DoubleRaftAcousticSim, PumpJetCavitationSim, ClosedLifeSupportLoopSim) + 4-Stage SpecimenSpine + 24 Single-Pass Full-HD B-Roll Clips (42.19 MB Pass 1, 18 landscape + 6 true native 1080x1920 portrait clips, 0 visual health flags)",
+        "Delta-Only Gate C R2 VISUAL-ONLY PASS 94/100 (R1 82 -> 5.4m polish + 15.1s 8-tile polish_delta_grid.jpg -> R2 94/100 PASS in 1.9m, 0 auto-fails)"
+      ],
+      "completedUtc": "2026-12-30T04:45:25Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-30T03:07:23Z",
+        "firstDispatchedUtc": "2026-12-30T04:29:44Z",
+        "dispatchedUtc": "2026-12-30T04:29:44Z",
+        "completedUtc": "2026-12-30T04:45:25Z",
+        "totalCycleMinutes": 98.0,
+        "preProdMinutes": 82.3,
+        "cloudRenderMinutes": 13.9,
+        "cloudActiveMinutes": 13.9,
+        "cloudQueueMinutes": 0.7,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.1,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 82,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 0.7,
+          "audio": 49.7,
+          "tsx": 9.3,
+          "stills_critic": 22.7,
+          "qa_handoff": 1.1,
+          "cloudRender": 13.9,
+          "cloudQueue": 0.7
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:08:37Z",
+            "endUtc": "2026-12-30T03:08:38Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:08:38Z",
+            "endUtc": "2026-12-30T03:08:39Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:08:37Z",
+            "endUtc": "2026-12-30T03:08:39Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 213355
+            }
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:08:03Z",
+            "endUtc": "2026-12-30T03:09:39Z",
+            "durMin": 1.6,
+            "meta": {}
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:11:03Z",
+            "endUtc": "2026-12-30T03:11:04Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:08:03Z",
+            "endUtc": "2026-12-30T03:11:05Z",
+            "durMin": 3.0,
+            "meta": {
+              "winner": "OptB",
+              "family": "ExtremeEnvironmentHero",
+              "score": 94,
+              "rounds": 1
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:13:22Z",
+            "endUtc": "2026-12-30T03:20:04Z",
+            "durMin": 6.7,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.19
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-30T03:28:34Z",
+            "endUtc": "2026-12-30T03:45:02Z",
+            "durMin": 16.5,
+            "meta": {
+              "r1": 74,
+              "r2": 91,
+              "approved": true,
+              "rounds": 2
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T03:45:02Z",
+            "endUtc": "2026-12-30T03:54:09Z",
+            "durMin": 9.1,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 530.089
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T04:12:00Z",
+            "endUtc": "2026-12-30T04:14:46Z",
+            "durMin": 2.8,
+            "meta": {
+              "renderedCount": 92,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T04:15:31Z",
+            "endUtc": "2026-12-30T04:19:29Z",
+            "durMin": 4.0,
+            "meta": {
+              "score": 82,
+              "pass": false,
+              "autoFails": 1
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T04:22:47Z",
+            "endUtc": "2026-12-30T04:23:57Z",
+            "durMin": 1.2,
+            "meta": {
+              "renderedCount": 8,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T04:19:29Z",
+            "endUtc": "2026-12-30T04:24:54Z",
+            "durMin": 5.4,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T04:24:54Z",
+            "endUtc": "2026-12-30T04:26:49Z",
+            "durMin": 1.9,
+            "meta": {
+              "score": 94,
+              "pass": true,
+              "autoFails": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 24.4,
+          "review": 22.4,
+          "authoring": 5.4
+        },
+        "topBottleneck": "Wave 1 audio+script R2 critic (49.7m: 16.5m R1/R2 script critic, 9.1m 14/14 TTS, 6.7m 24-clip Pass-1 B-roll); Wave 3 stills+delta polish cut -35.3% vs EP27 (22.7m, 15.1s 8-tile delta); cloud 14.0m 14/14 1st-try green (0.5s expansion, 0 retries)",
+        "deltaVsPrevMinutes": -6.2
+      }
+    },
+    {
+      "id": "ep29",
+      "title": "A Flat Dish Tracking 27,000 km/h Satellites",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3"
+      ],
+      "thumbnailFamily": "MacroStructuralCutaway",
+      "signatureTechniques": [
+        "v12.4 LiveFootageKineticSlam Alpine Rooftop Cold Open + Living Blueprint Motion (Cycle-6 Step 1 rotated away from EP28 BlueprintUnfoldStage; 7 rapid cuts in Ch01 0-30s, Ep29Ch01_f0 mean luma 84.09, avgMeanLuma 86.86, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP28 bgm_bpe_resolve.mp3 to single unbroken bgm_bpe_anchor.mp3 Planeteer Reaction across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.30 dBTP / 2.70 LU LRA / bgmActCount=1, Short1 -14.70 LUFS / -4.60 dBTP, Short2 -14.60 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo Record + Pre-TTS Script Critic (1,661 master words; 12 crisp 1.1-1.2s reveal pauses; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders; fresh-context bpe-script-reviewer R1 79 -> Delta-Only R2 91/100 APPROVED catching 20x vs 9x rifle bullet physics before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, TIED ALL-TIME STUDIO RECORD 0.1 WPM intra-episode chapter spread 187.9-188.0 WPM, Shorts 50.07s & 51.41s at 175.9-176.0 WPM, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (MacroStructuralCutaway physical cutaway white rooftop flat dish exposing hexagonal gold-copper RF patch matrix & tiny silicon beamformer dies against alpine sky, bold 2-word NO MOTORS with 0% overlap vs 43-char title title.py=98/100, Gate A Blind Critic R1 94/100 PASS with 0 VETO on single combined 229.4 KB Ep29_GateA_Sheet.jpg in 3.5m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep29Ch01-Ch06; 181-cue faster-whisper synchronized Ep29_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (102 shots: World 1 52.0% cyanotype/lit-drafting/deep-lab with 4 RF/orbital physics sims PhasedArrayBeamSteerSim, LeoOrbitHandoffSim, CosineApertureRainSim, DopplerSweepThermalSim + 2 sculpted 3D CAD stages PhasedArrayPcbCad3D and ThermalChassisRadarCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard IEEE/FCC Half-Wavelength Law & ITU-R P.838; World 2 Daylight Single-Pass Live B-Roll 35.3% loopVideo=false with staggered startFromSec + dolly-out on reused clips and 0 adjacent-chapter repeats; static photo 6.9%; 42 transient B-roll overlays, 23 zero-halo RGBA cutout mounts, 46 tactile v11 widgets)",
+        "4 Permanent Systemic Platform Upgrades Shipped & Unit-Tested (siText.ts PROTECTED_SI_TOKEN_RX preserving RF/telecom tokens λ/2, λ, θ, Ku-band, Ka-band, SiGe, dBi, dBW, kbps/Mbps/Gbps/Tbps; audit_v82_pacing.py Check #18 Ep29+ 9:16 CadCalloutOverlay center-mesh collision band & upper-rail diagonal stagger guard; render_episode_stills.py _resolve_sequence_windows exact splitBeatsToFive 50/50 longest-beat support unlocking live 3D CAD + SpecimenSpine verification in sims_audit_grid.jpg; PrimarySourceProofCard.tsx tightened vertical width=750px & sticker clearance <=860px eliminating Shorts right-rail encroachment permanently)",
+        "24-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (42.33 MB <= 45 MB Pass 1, 18x 1920x1080 daylight rooftop/orbit/ripple/PCB/weather clips + 6x native 1080x1920 verticals, seamlessLoop=false, 0 strobe/dark/neon warnings, <=2x reuse) + 4 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-30T09:30:08Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-30T05:43:27Z",
+        "firstDispatchedUtc": "2026-12-30T09:08:49Z",
+        "dispatchedUtc": "2026-12-30T09:08:49Z",
+        "completedUtc": "2026-12-30T09:30:08Z",
+        "totalCycleMinutes": 226.7,
+        "preProdMinutes": 205.4,
+        "cloudRenderMinutes": 18.6,
+        "cloudActiveMinutes": 18.6,
+        "cloudQueueMinutes": 0.9,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.8,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 85,
+        "criticFinalScore": 95,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 0.0,
+          "audio": 159.2,
+          "tsx": 16.6,
+          "stills_critic": 29.6,
+          "qa_handoff": 1.8,
+          "cloudRender": 18.6,
+          "cloudQueue": 0.9
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T05:44:02Z",
+            "endUtc": "2026-12-30T05:44:03Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T05:44:03Z",
+            "endUtc": "2026-12-30T05:44:05Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T05:44:02Z",
+            "endUtc": "2026-12-30T05:44:05Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 234856
+            }
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-30T05:44:05Z",
+            "endUtc": "2026-12-30T05:45:00Z",
+            "durMin": 0.9,
+            "meta": {}
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T05:46:59Z",
+            "endUtc": "2026-12-30T05:47:01Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T05:43:28Z",
+            "endUtc": "2026-12-30T05:47:01Z",
+            "durMin": 3.5,
+            "meta": {
+              "winner": "OptA",
+              "family": "MacroStructuralCutaway",
+              "score": 94,
+              "rounds": 1
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T05:53:16Z",
+            "endUtc": "2026-12-30T06:00:47Z",
+            "durMin": 7.5,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 44.71
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T06:03:27Z",
+            "endUtc": "2026-12-30T06:04:50Z",
+            "durMin": 1.4,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.33
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-30T05:57:16Z",
+            "endUtc": "2026-12-30T06:07:10Z",
+            "durMin": 9.9,
+            "meta": {
+              "r1": 79,
+              "r2": 91,
+              "approved": true,
+              "rounds": 2
+            }
+          },
+          {
+            "name": "tts_quota_wait",
+            "category": "wait",
+            "startUtc": "2026-12-30T06:14:19Z",
+            "endUtc": "2026-12-30T08:02:56Z",
+            "durMin": 108.6,
+            "meta": {
+              "reason": "Gemini AI Studio 10 RPD cap across 8 keys; auto-resume trigger at 08:02 UTC (00:02 PST)"
+            }
+          },
+          {
+            "name": "tts_quota_wait",
+            "category": "wait",
+            "startUtc": "2026-12-30T08:05:41Z",
+            "endUtc": "2026-12-30T08:12:24Z",
+            "durMin": 6.7,
+            "meta": {
+              "reason": "Scheduled trigger ran with restricted network egress (generativelanguage.googleapis.com blocked); awaiting interactive reply to resume TTS"
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T08:21:12Z",
+            "endUtc": "2026-12-30T08:21:31Z",
+            "durMin": 0.3,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 554.409
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T08:39:18Z",
+            "endUtc": "2026-12-30T08:42:22Z",
+            "durMin": 3.1,
+            "meta": {
+              "renderedCount": 89,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T08:42:56Z",
+            "endUtc": "2026-12-30T08:49:06Z",
+            "durMin": 6.2,
+            "meta": {}
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T08:56:46Z",
+            "endUtc": "2026-12-30T08:58:03Z",
+            "durMin": 1.3,
+            "meta": {
+              "renderedCount": 20,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T09:01:45Z",
+            "endUtc": "2026-12-30T09:03:02Z",
+            "durMin": 1.3,
+            "meta": {
+              "renderedCount": 20,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T08:49:20Z",
+            "endUtc": "2026-12-30T09:03:03Z",
+            "durMin": 13.7,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T09:03:04Z",
+            "endUtc": "2026-12-30T09:05:49Z",
+            "durMin": 2.8,
+            "meta": {}
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 19.4,
+          "review": 18.9,
+          "wait": 115.3,
+          "authoring": 13.7
+        },
+        "topBottleneck": "external Gemini AI Studio RPD reset + restricted trigger wait (115.3m wait); active cycle ~110m (Wave 1 ~25m active, Wave 2 TSX ~18m, Wave 3 Stills+2-Round Visual Critic 26.8m [95/100], Cloud 18.6m 14/14 1st-try green 0.5s expansion, Proof QA ~1.8m)",
+        "deltaVsPrevMinutes": 128.7
+      }
+    },
+    {
+      "id": "ep30",
+      "title": "A 600-Meter Steel Tower Balanced on One Ceramic Pin",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "MacroPortalZoom",
+      "bgmActs": [
+        "bgm_bpe_drive.mp3"
+      ],
+      "thumbnailFamily": "SplitFailureVsSurvival",
+      "signatureTechniques": [
+        "v12.4 MacroPortalZoom Daylight Cold Open + Living Blueprint Motion (Cycle-6 Step 2 rotated away from EP29 LiveFootageKineticSlam; 8 rapid cuts in Ch01 0-30s, avgMeanLuma 93.87, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from EP29 bgm_bpe_anchor.mp3 to single unbroken bgm_bpe_drive.mp3 Driving Concern across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.40 dBTP / 2.50 LU LRA / bgmActCount=1, Short1 -14.70 LUFS / -4.50 dBTP, Short2 -14.60 LUFS / -4.50 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,606 master words; 12 crisp 1.1-1.2s reveal pauses; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders; fresh-context bpe-script-reviewer R1 73 -> Delta-Only R2 93/100 APPROVED catching KVLY steel pin vs Warsaw porcelain separation & Leonhard Euler spelling before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, 1.8 WPM chapter spread 186.2-188.0 WPM, Shorts 49.18s & 48.84s at 176.0 WPM, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (SplitFailureVsSurvival split bolted concrete shear vs glowing ceramic ball-and-socket base pin under 600 m steel tower, bold 2-word ZERO BOLTS with 0% overlap vs 51-char title title.py=98/100, Gate A Blind Critic R1 92/100 PASS with 0 VETO on single combined 225.5 KB Ep30_GateA_Sheet.jpg in 2.4m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep30Ch01-Ch06; 167-cue faster-whisper synchronized Ep30_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (97 shots: World 1 55.7% cyanotype/lit-drafting with 4 guyed-mast physics sims GuyedMastPinPivotSim, PorcelainCompressionRfSim, GuyWireEulerCatenarySim, IceGallopingTorqueSim + 2 sculpted 3D CAD stages PorcelainBasePivotCad3D and TorqueStarAndGuyAnchorCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard ANSI/TIA-222-H & 1991 Warsaw Commission + full-canvas BlueprintVersusBeat & specimen-backed SplitFlap consoles; World 2 Daylight Single-Pass Live B-Roll 36.1% loopVideo=false with staggered startFromSec=1.4 + dolly-out on reused clips and 0 adjacent-chapter repeats; static photo 6.2%; 40 transient B-roll overlays, 18 zero-halo RGBA cutout mounts, 39 tactile v11 widgets)",
+        "5 Permanent Systemic Platform Upgrades Shipped & Unit-Tested (audit_v82_pacing.py Check #17 Ep30+ 16:9 BrollKineticStatPill/BrollStickerCallout durationFrames>=140 guard + full BlueprintVersusBeat World-1/Shorts support; render_episode_stills.py BlueprintVersusBeat audit-grid discovery; gemini_tts_pool.py check_quota_headroom() --check-headroom CLI; siText.ts Al₂O₃/SiO₂ Unicode-subscript & MN·m/kN·m/GN·m/N·m torque unit preservation; TactileDiagramKit.tsx bolder BlueprintBarChart fills/bar height, white-bordered crimson BlueprintSpecCard eyebrow pills & wider BlueprintVersusBeat cards — 44/44 Node + 130/130 Python tests PASS)",
+        "24-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (41.32 MB <= 45 MB Pass 1, 18x 1920x1080 daylight mast/truss/cable/winter clips + 6x native 1080x1920 verticals, seamlessLoop=false, 0 strobe/dark/neon warnings, <=2x reuse) + 3 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-30T11:49:35Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-30T10:10:09Z",
+        "firstDispatchedUtc": "2026-12-30T11:29:57Z",
+        "dispatchedUtc": "2026-12-30T11:29:57Z",
+        "completedUtc": "2026-12-30T11:49:35Z",
+        "totalCycleMinutes": 99.4,
+        "preProdMinutes": 79.8,
+        "cloudRenderMinutes": 16.8,
+        "cloudActiveMinutes": 16.8,
+        "cloudQueueMinutes": 0.1,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 2.7,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 75,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 2.1,
+          "audio": 41.5,
+          "tsx": 11.4,
+          "stills_critic": 24.8,
+          "qa_handoff": 2.8,
+          "cloudRender": 16.8,
+          "cloudQueue": 0.1
+        },
+        "spans": [
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:12:17Z",
+            "endUtc": "2026-12-30T10:13:08Z",
+            "durMin": 0.8,
+            "meta": {}
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:13:07Z",
+            "endUtc": "2026-12-30T10:13:08Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:13:08Z",
+            "endUtc": "2026-12-30T10:13:09Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:13:07Z",
+            "endUtc": "2026-12-30T10:13:09Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 230863
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:15:31Z",
+            "endUtc": "2026-12-30T10:15:32Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "thumb_gate_a",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:13:07Z",
+            "endUtc": "2026-12-30T10:15:32Z",
+            "durMin": 2.4,
+            "meta": {
+              "winner": "OptB",
+              "family": "SplitFailureVsSurvival",
+              "score": 92,
+              "rounds": 1
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:18:24Z",
+            "endUtc": "2026-12-30T10:18:24Z",
+            "durMin": 0.0,
+            "meta": {
+              "clipCount": 0,
+              "totalMB": 0.0
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:38:36Z",
+            "endUtc": "2026-12-30T10:42:17Z",
+            "durMin": 3.7,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.02
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:44:58Z",
+            "endUtc": "2026-12-30T10:45:32Z",
+            "durMin": 0.6,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.03
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-30T10:35:14Z",
+            "endUtc": "2026-12-30T10:47:01Z",
+            "durMin": 11.8,
+            "meta": {
+              "r1": 73,
+              "r2": 93,
+              "approved": true,
+              "rounds": 2
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:47:01Z",
+            "endUtc": "2026-12-30T10:52:44Z",
+            "durMin": 5.7,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 531.161
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T10:56:40Z",
+            "endUtc": "2026-12-30T10:57:17Z",
+            "durMin": 0.6,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 41.32
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T11:05:10Z",
+            "endUtc": "2026-12-30T11:06:32Z",
+            "durMin": 1.4,
+            "meta": {
+              "renderedCount": 87,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T11:06:59Z",
+            "endUtc": "2026-12-30T11:11:28Z",
+            "durMin": 4.5,
+            "meta": {
+              "r1": 75,
+              "pass": false
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T11:23:40Z",
+            "endUtc": "2026-12-30T11:24:02Z",
+            "durMin": 0.4,
+            "meta": {
+              "renderedCount": 28,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T11:11:52Z",
+            "endUtc": "2026-12-30T11:24:54Z",
+            "durMin": 13.0,
+            "meta": {
+              "tiles": 28
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T11:24:54Z",
+            "endUtc": "2026-12-30T11:28:26Z",
+            "durMin": 3.5,
+            "meta": {
+              "r2": 94,
+              "pass": true
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 15.6,
+          "review": 19.8,
+          "authoring": 13.0
+        },
+        "topBottleneck": "Wave 1 script+B-roll+TTS (41.5m incl. 11.8m R1/R2 Gate B + 5.7m TTS + 4.9m B-roll) & Wave 3 Stills+2-Round Gate C Critic (24.8m: 1.4m 87-still render + 4.5m R1 75/100 + 13.0m 6-fix polish + 0.4m 28-tile delta grid + 3.5m Delta-R2 94/100); Cloud 16.8m 14/14 1st-try green 0.3s expansion; Proof QA ~2.5m",
+        "deltaVsPrevMinutes": -127.3
+      }
+    },
+    {
+      "id": "ep31",
+      "title": "60,000-Ton Oil Rigs Floating Over 3km Deep Ocean",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "TelemetryCountdownHook",
+      "bgmActs": [
+        "bgm_bpe_resolve.mp3"
+      ],
+      "thumbnailFamily": "MonumentalScaleContrast",
+      "signatureTechniques": [
+        "v12.4 TelemetryCountdownHook 0 m -> 60,000 t Cold Open + Living Blueprint Motion (rotated cleanly away from Ep30 MacroPortalZoom; 7 cuts in Ch01 0-30s, Ep31Ch01_f0 mean luma 64.62 / p95-p05 spread 126.6, avgMeanLuma 88.16, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly away from Ep30 bgm_bpe_drive.mp3 to single unbroken bgm_bpe_resolve.mp3 Arpent across all 6 chapters; bgmMode='master' across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.00 dBTP / 2.40 LU LRA / bgmActCount=1, Short1 -14.80 LUFS / -4.50 dBTP, Short2 -14.90 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 cloud finals)",
+        "v12.4 Tied Studio-Record 0.1 WPM Locked VO Tempo + 5 Native Beats/Unit + Pre-TTS Script Critic (1,607 master words; 5 native [[BEAT:...]] markers authored directly in out/ep31_script.json for every chapter & Short eliminating splitBeatsToFive completely; 8 crisp 1.1-1.2s reveal pauses, 100% contractions, 0 buzzwords/cliches/-ing riders; fresh-context bpe-script-reviewer R1 75 -> Delta-Only R2 92/100 APPROVED; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls locking Ch01-Ch06 to 187.9-188.0 WPM [0.1 WPM spread!] & Shorts to exact 176.0 WPM [50.07s & 48.70s], 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (MonumentalScaleContrast sunlit deepwater TLP rig towering above glowing taut steel seabed tendons in crystal abyss, bold 2-word TENSION LEGS with 0% overlap vs 48-char non-streak title title.py=98/100, Gate A Blind Critic R1 93/100 PASS with 0 VETO on single combined 258 KB Ep31_GateA_Sheet.jpg in 2.8m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep31Ch01-Ch06; 175-cue faster-whisper synchronized Ep31_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (World 1 53.5% cyanotype/lit-drafting/deep-lab with 5 coupled offshore physics sims TensionLegBuoyancySim, ColumnBucklingDepthSim, SuctionCaissonSeabedSim, TendonResonanceWallSim, DpThrusterAcousticSim + 2 sculpted 3D CAD stages TensionLegPlatformCad3D [hull/tendons] and AzimuthThrusterCad3D [nozzle/shaft] with fast revealFrame 2/4/6 & pinpoint pipe anchors + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard API RP 2T & IMO DP3; World 2 Daylight Single-Pass Live B-Roll 35.6% loopVideo=false exact 2x reuse across all 18 landscape clips with staggered startFromSec; static photo 8.9%; 44 transient B-roll overlays, 19 museum-grade transparent RGBA cutout mounts, 35 tactile v11 widgets)",
+        "5 Permanent Systemic Studio Upgrades Shipped (scripts/prep_v3_cutouts.py automatic white_studio_to_rgba connected-component white-backdrop extraction when --transparent-alpha receives opaque renders; scripts/audit_v82_pacing.py Check #18 static cutout RGBA transparency >= 10% guard & Check #19 CadModel3D vertical prop forwarding guard + unit tests [131/131 Python, 44/44 Node]; src/components/v10/BlueprintMechanismBeat.tsx vertical SAFE_9X16.right+20 & driftScale<=1.014 rail clamp; src/components/v11/TactileDiagramKit.tsx 2px white-bordered 16px BlueprintSpecCard crimson eyebrow pill; src/components/v11/BrollOverlayKit.tsx crisp 0.72 entry opacity floor on BrollKineticStatPill)",
+        "24-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (40.83 MB <= 45 MB Pass 1, 18x 1920x1080 daylight marine/rig/crane/subsea clips + 6x native 1080x1920 portrait clips, seamlessLoop=false, 0 strobe/dark/green/neon warnings after 2-clip crane daylight swap, exact 2x reuse with staggered startFromSec) + 3 Daylight 1920x1080 Plates + 3 De-Haloed RGBA Cutouts"
+      ],
+      "completedUtc": "2026-12-30T14:09:00Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-30T12:03:44Z",
+        "firstDispatchedUtc": "2026-12-30T13:48:36Z",
+        "dispatchedUtc": "2026-12-30T13:48:36Z",
+        "completedUtc": "2026-12-30T14:10:31Z",
+        "totalCycleMinutes": 126.8,
+        "preProdMinutes": 104.9,
+        "cloudRenderMinutes": 18.2,
+        "cloudActiveMinutes": 18.2,
+        "cloudQueueMinutes": 0.7,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 3.0,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 70,
+        "criticFinalScore": 93,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": null,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 1.1,
+          "audio": 47.6,
+          "tsx": 1.8,
+          "stills_critic": 54.4,
+          "qa_handoff": 3.0,
+          "cloudRender": 18.2,
+          "cloudQueue": 0.7
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:05:54Z",
+            "endUtc": "2026-12-30T12:05:55Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:05:55Z",
+            "endUtc": "2026-12-30T12:05:57Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:05:54Z",
+            "endUtc": "2026-12-30T12:05:57Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 263661
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:08:42Z",
+            "endUtc": "2026-12-30T12:08:43Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "lane_b_thumbnail",
+            "category": "authoring",
+            "startUtc": "2026-12-30T12:05:53Z",
+            "endUtc": "2026-12-30T12:08:43Z",
+            "durMin": 2.8,
+            "meta": {
+              "winner": "OptA",
+              "family": "MonumentalScaleContrast",
+              "score": 93,
+              "rounds": 1
+            }
+          },
+          {
+            "name": "gate_b_script_critic",
+            "category": "review",
+            "startUtc": "2026-12-30T12:26:05Z",
+            "endUtc": "2026-12-30T12:38:21Z",
+            "durMin": 12.3,
+            "meta": {
+              "r1": 75,
+              "r2": 92,
+              "rounds": 2
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:39:19Z",
+            "endUtc": "2026-12-30T12:46:23Z",
+            "durMin": 7.1,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 40.78
+            }
+          },
+          {
+            "name": "lane_c_broll",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:05:54Z",
+            "endUtc": "2026-12-30T12:47:59Z",
+            "durMin": 42.1,
+            "meta": {
+              "clips": 24,
+              "totalMB": 40.78
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:51:03Z",
+            "endUtc": "2026-12-30T12:52:27Z",
+            "durMin": 1.4,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 532.6
+            }
+          },
+          {
+            "name": "tts_synth",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:38:22Z",
+            "endUtc": "2026-12-30T12:52:28Z",
+            "durMin": 14.1,
+            "meta": {
+              "calls": 14,
+              "resumedFromCache": true
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T12:51:07Z",
+            "endUtc": "2026-12-30T12:52:42Z",
+            "durMin": 1.6,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 40.83
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T13:18:07Z",
+            "endUtc": "2026-12-30T13:20:49Z",
+            "durMin": 2.7,
+            "meta": {
+              "renderedCount": 86,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T13:21:18Z",
+            "endUtc": "2026-12-30T13:24:45Z",
+            "durMin": 3.5,
+            "meta": {
+              "r1": 70,
+              "pass": false,
+              "autoFails": 5
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T13:38:40Z",
+            "endUtc": "2026-12-30T13:42:08Z",
+            "durMin": 3.5,
+            "meta": {
+              "renderedCount": 86,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T13:24:45Z",
+            "endUtc": "2026-12-30T13:43:43Z",
+            "durMin": 19.0,
+            "meta": {
+              "tiles": 27,
+              "fixes": 6
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T13:43:44Z",
+            "endUtc": "2026-12-30T13:46:09Z",
+            "durMin": 2.4,
+            "meta": {
+              "r2": 93,
+              "pass": true,
+              "autoFails": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 72.6,
+          "authoring": 21.8,
+          "review": 18.2
+        },
+        "topBottleneck": "Wave 1 script+B-roll+TTS (47.6m incl. 12.3m R1/R2 Gate B + 14.1m 14/14 TTS w/ 10m shell-timeout resume + 8.7m B-roll trim/swap) & Wave 3 Stills+2-Round Gate C Critic (54.4m incl. 2.7m 86-still render + 3.5m R1 70/100 + 19.0m 6-fix cutout/rail/CAD polish + 3.5m delta render + 2.4m Delta-R2 93/100); Cloud 18.2m 14/14 1st-try green 0.4s expansion; Proof QA ~2.5m",
+        "deltaVsPrevMinutes": 27.4
+      }
+    },
+    {
+      "id": "ep32",
+      "title": "Why Square Windows Tore 1954 Jetliners Apart Midair",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "SplitCompareReveal",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3"
+      ],
+      "thumbnailFamily": "ExtremeEnvironmentHero",
+      "runId": "52788800584",
+      "commitSha": "b924caf",
+      "cloudStats": {
+        "masterDurationSec": 528.21,
+        "masterPlainMB": 333.4,
+        "masterLufs": -14.8,
+        "masterTruePeak": -4.4,
+        "masterLra": 3.1,
+        "bgmMasterApplied": true,
+        "bgmActCount": 1,
+        "bgmTracks": [
+          "bgm_bpe_anchor.mp3"
+        ],
+        "short1DurationSec": 48.41,
+        "short1Lufs": -14.8,
+        "short1TruePeak": -4.5,
+        "short2DurationSec": 49.81,
+        "short2Lufs": -14.7,
+        "short2TruePeak": -4.6,
+        "proofBytesMB": 8.64,
+        "cloudWallSec": 1114,
+        "jobsGreen": "14/14"
+      },
+      "signatureTechniques": [
+        "v12.4 SplitCompareReveal Daylight Cold Open (rotated away from Ep31 TelemetryCountdownHook; 7 rapid cuts in Ch01 0-30s, Ep32Ch01_f0 mean luma 65.26 / spread 127.01, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated away from Ep31 bgm_bpe_resolve.mp3 to single unbroken bgm_bpe_anchor.mp3 Planeteer Reaction across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.80 LUFS / -4.40 dBTP / 3.10 LU LRA / bgmActCount=1, Short1 -14.80 LUFS / -4.50 dBTP, Short2 -14.70 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 encrypted cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,587 master words; Ch01 hookscore 72 STRONG / CURIOSITY 93, Short1 75 / 93, Short2 75 / 92; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 11 reveal pauses; fresh-context bpe-script-reviewer R1 81 -> Delta-Only R2 92/100 APPROVED sealing historical accuracy & natural Short loops; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, 2.1 WPM chapter spread 186.0-188.1 WPM with 0.1 WPM Ch02-Ch06 lock, exact 176.0 WPM Shorts 48.34s & 49.71s, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (ExtremeEnvironmentHero rotated away from last 3 families: 1954 silver jetliner fuselage high above clouds with glowing stress crack splitting a 90-degree square cabin window corner, bold 2-word CORNER CRACK with 0% overlap vs 51-char title title.py=98/100, Gate A Blind Critic R1 94/100 PASS with 0 VETO on single 231.3 KB Ep32_GateA_Sheet.jpg in 2.9m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep32Ch01-Ch06; 169-cue faster-whisper synchronized Ep32_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Autonomous Inglis-Kirsch Stress-Flow Craft Elevation (World 1 56.6% bright cyanotype with 4 parametric aerospace fracture sims HoopStressBalloonSim, WaterTankFatigueRigSim, StressConcentrationCrackSim with live Kt = 1 + 2*sqrt(a/rho) streamlines & photoelastic fringes, FatigueAndTearStopperSim with Paris-law curve + 50 cm 90-degree crack deflection + 2 sculpted 3D CAD rigs CometFuselageCad3D & WaterTankRigCad3D with anchor3D live projection + vertical={vertical} forwarding + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard 1955 RAE Farnborough Inquiry; World 2 Daylight Single-Pass Live B-Roll 35.8% across 25 Full-HD clips totaling 37.60 MB <= 44.5 MB, loopVideo=false, exact 2x staggered startFromSec reuse, static photo 6.6%, 44 B-roll overlays, 18 zero-halo RGBA cutout mounts, 26 tactile v11 widgets)",
+        "3 Permanent Systemic Studio Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v10/siText.ts preserves Greek rho (ρ) and numeric/hyphenated lowercase SI minute unit (min, 5-min); (2) src/components/v10/CadCalloutOverlay.tsx enlarges 9:16 portrait callout legibility (18/16px, 74px boxH) while preserving <= 905px safe clamping; (3) scripts/topic_scout_v2.py adds ton/tons to STOPWORDS resolving pre-existing ep35/ep31 false overlap + registers Ep32 Comet/Farnborough/Inglis dedup entities"
+      ],
+      "completedUtc": "2026-12-30T16:34:04Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-30T14:23:15Z",
+        "firstDispatchedUtc": "2026-12-30T16:12:02Z",
+        "dispatchedUtc": "2026-12-30T16:12:02Z",
+        "completedUtc": "2026-12-30T16:34:05Z",
+        "totalCycleMinutes": 130.8,
+        "preProdMinutes": 108.8,
+        "cloudRenderMinutes": 18.6,
+        "cloudActiveMinutes": 18.6,
+        "cloudQueueMinutes": 1.0,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 2.4,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 84,
+        "criticFinalScore": 93,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": 1,
+          "scriptCritic": null,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 1.0,
+          "audio": 44.0,
+          "tsx": 0.0,
+          "stills_critic": 63.8,
+          "qa_handoff": 2.4,
+          "cloudRender": 18.6,
+          "cloudQueue": 1.0
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:25:18Z",
+            "endUtc": "2026-12-30T14:25:19Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:25:19Z",
+            "endUtc": "2026-12-30T14:25:21Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:25:18Z",
+            "endUtc": "2026-12-30T14:25:21Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 236823
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:28:06Z",
+            "endUtc": "2026-12-30T14:28:08Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "review",
+            "startUtc": "2026-12-30T14:25:17Z",
+            "endUtc": "2026-12-30T14:28:08Z",
+            "durMin": 2.9,
+            "meta": {
+              "rounds": 1,
+              "winner": "OptB",
+              "score": 94,
+              "family": "ExtremeEnvironmentHero"
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:33:31Z",
+            "endUtc": "2026-12-30T14:42:58Z",
+            "durMin": 9.4,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 36.02
+            }
+          },
+          {
+            "name": "broll_search_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:25:25Z",
+            "endUtc": "2026-12-30T14:44:18Z",
+            "durMin": 18.9,
+            "meta": {
+              "clips": 24,
+              "totalMB": 36.02
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:45:30Z",
+            "endUtc": "2026-12-30T14:46:11Z",
+            "durMin": 0.7,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 36.02
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:49:39Z",
+            "endUtc": "2026-12-30T14:50:14Z",
+            "durMin": 0.6,
+            "meta": {
+              "clipCount": 21,
+              "totalMB": 30.61
+            }
+          },
+          {
+            "name": "gate_b_script",
+            "category": "review",
+            "startUtc": "2026-12-30T14:43:00Z",
+            "endUtc": "2026-12-30T14:54:22Z",
+            "durMin": 11.4,
+            "meta": {
+              "rounds": 2,
+              "r1Score": 81,
+              "r2Score": 92,
+              "approved": true
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:57:01Z",
+            "endUtc": "2026-12-30T14:58:41Z",
+            "durMin": 1.7,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 35.77
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T15:05:17Z",
+            "endUtc": "2026-12-30T15:05:37Z",
+            "durMin": 0.3,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 528.038
+            }
+          },
+          {
+            "name": "tts_synth",
+            "category": "compute",
+            "startUtc": "2026-12-30T14:54:22Z",
+            "endUtc": "2026-12-30T15:08:12Z",
+            "durMin": 13.8,
+            "meta": {
+              "calls": 14,
+              "masterSec": 528.04,
+              "cues": 169
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T15:30:35Z",
+            "endUtc": "2026-12-30T15:31:54Z",
+            "durMin": 1.3,
+            "meta": {
+              "clipCount": 25,
+              "totalMB": 37.6
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T15:33:31Z",
+            "endUtc": "2026-12-30T15:36:43Z",
+            "durMin": 3.2,
+            "meta": {
+              "renderedCount": 93,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T15:33:30Z",
+            "endUtc": "2026-12-30T15:36:44Z",
+            "durMin": 3.2,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T15:38:02Z",
+            "endUtc": "2026-12-30T15:42:25Z",
+            "durMin": 4.4,
+            "meta": {
+              "r1": 84,
+              "pass": false,
+              "autoFails": 1,
+              "p1Fixes": 6
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T15:53:44Z",
+            "endUtc": "2026-12-30T15:56:35Z",
+            "durMin": 2.9,
+            "meta": {
+              "renderedCount": 93,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T16:01:28Z",
+            "endUtc": "2026-12-30T16:04:00Z",
+            "durMin": 2.5,
+            "meta": {
+              "renderedCount": 93,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T15:42:26Z",
+            "endUtc": "2026-12-30T16:04:57Z",
+            "durMin": 22.5,
+            "meta": {
+              "tiles": 16,
+              "fixes": 6
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T16:04:58Z",
+            "endUtc": "2026-12-30T16:10:04Z",
+            "durMin": 5.1,
+            "meta": {
+              "r2": 93,
+              "pass": true,
+              "autoFails": 0,
+              "p1Fixes": 0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 58.6,
+          "review": 23.8,
+          "authoring": 22.5
+        },
+        "topBottleneck": "Wave 1 script+B-roll+TTS (44.0m incl. 11.4m R1/R2 Gate B + 13.8m 14/14 TTS w/ 10m shell-timeout resume + 18.9m B-roll search/trim) & Wave 3 Stills+2-Round Gate C Critic (63.8m incl. 3.2m 93-still render + 4.4m R1 84/100 + 22.5m 6-fix right-rail/map/CAD polish + 2x delta renders + 5.1m Delta-R2 93/100); Cloud 18.6m 14/14 1st-try green 0.5s expansion; Proof QA ~2.5m",
+        "deltaVsPrevMinutes": 4.0
+      }
+    },
+    {
+      "id": "ep33",
+      "title": "Where 500,000 Volts Actually Go When They Hit Dirt",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "bgmActs": [
+        "bgm_bpe_drive.mp3"
+      ],
+      "thumbnailFamily": "ThermalMaterialReveal",
+      "runId": "52866595557",
+      "commitSha": "d81ca9b",
+      "cloudStats": {
+        "masterDurationSec": 538.91,
+        "masterPlainMB": 353.6,
+        "masterLufs": -14.7,
+        "masterTruePeak": -4.3,
+        "masterLra": 2.7,
+        "bgmMasterApplied": true,
+        "bgmActCount": 1,
+        "bgmTracks": [
+          "bgm_bpe_drive.mp3"
+        ],
+        "short1DurationSec": 49.81,
+        "short1Lufs": -14.8,
+        "short1TruePeak": -4.6,
+        "short2DurationSec": 48.41,
+        "short2Lufs": -14.7,
+        "short2TruePeak": -4.6,
+        "proofBytesMB": 11.34,
+        "cloudWallSec": 1242,
+        "jobsGreen": "14/14"
+      },
+      "signatureTechniques": [
+        "v12.4 BlueprintUnfoldStage Daylight Cold Open (rotated away from Ep32 SplitCompareReveal; 7 rapid cuts in Ch01 0-30s, Ep33Ch01_f0 mean luma 70.26 / spread 84.78, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated away from Ep32 bgm_bpe_anchor.mp3 to single unbroken bgm_bpe_drive.mp3 Driving Concern across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.70 LUFS / -4.30 dBTP / 2.70 LU LRA / bgmActCount=1, Short1 -14.80 LUFS / -4.60 dBTP, Short2 -14.70 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 encrypted cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,605 master words; Ch01 hookscore 83 STRONG, Short1 81 STRONG, Short2 79 STRONG; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 12 reveal pauses; fresh-context bpe-script-reviewer R1 80 -> Delta-Only R2 92/100 APPROVED sealing natural causal Short loop seams before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, 3.7 WPM chapter spread 184.3-188.0 WPM, exact 176.1/176.0 WPM Shorts 49.70s & 48.35s, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (ThermalMaterialReveal rotated away from last 3 families: glowing molten fulgurite contact trench in dark wet earth beneath a 500 kV fault arc with bold 2-word NOT ABSORBED and 0% overlap vs 50-char non-streak title title.py=98/100, Gate A Blind Critic R1 68 veto -> R2 OptB 94/100 PASS with 0 VETO and 0.0% safe-zone edge clutter on 314 KB Ep33_GateA_Sheet.jpg in 7.3m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep33Ch01-Ch06; 172-cue faster-whisper synchronized Ep33_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Autonomous Tactile Crushed-Granite 3D & Tall 9:16 Simulator Craft Elevation (World 1 55.6% bright cyanotype with 4 analytical IEEE Std 80 physics sims FaultReturnCircuitSim, StepPotentialGradientSim [1/r curve + concentric boot rings], CopperGridGraniteSim [dual mode: single 30 Ω rod vs 0.5 Ω exothermic waffle stacked vertically on 9:16 + 15 cm 3,000 Ω·m granite +13 kΩ series divider], DalzielHeartbeatCurveSim [1961 I_B=116/sqrt(t) mA] + 2 sculpted 3D CAD stages StepPotentialPylonCad3D & SubstationGroundGridCad3D featuring 44 procedural faceted 3D angular crushed-granite rock meshes + anchor3D live projection + vertical={vertical} forwarding + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard IEEE Std 80-2013 & Dalziel 1961 + Pacific DC Intertie BlueprintMapCanvas; World 2 Daylight Single-Pass Live B-Roll 35.2% across 25 Full-HD clips totaling 41.54 MB <= 45 MB, loopVideo=false, exact 2x staggered startFromSec reuse, 0 adjacent-chapter repeats, static photo 7.4%, 37 B-roll overlays, 18 zero-halo RGBA cutout mounts, 42 tactile v11 widgets)",
+        "2 Permanent Systemic Studio Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v10/siText.ts preserves electrical resistivity & resistance SI tokens (Ω·m, mΩ, kΩ, MΩ) with Unicode-safe lookahead (?=\\b|[\\s.,;:)/×+\\-]|$) fixing ASCII \\b failure after Ω + unit test in tests/test_v10_components_contract.mjs; (2) scripts/topic_scout_v2.py registers Ep33 IEEE Std 80 / step potential / fulgurite / exothermic weld / Dalziel / Pacific DC Intertie dedup entities"
+      ],
+      "completedUtc": "2026-12-31T00:22:04Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-30T22:16:50Z",
+        "firstDispatchedUtc": "2026-12-30T23:59:54Z",
+        "dispatchedUtc": "2026-12-30T23:59:55Z",
+        "completedUtc": "2026-12-31T00:23:23Z",
+        "totalCycleMinutes": 126.5,
+        "preProdMinutes": 103.1,
+        "cloudRenderMinutes": 20.7,
+        "cloudActiveMinutes": 20.7,
+        "cloudQueueMinutes": 0.0,
+        "cloudRetryMinutes": 0.1,
+        "proofQaMinutes": 2.6,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 75,
+        "criticFinalScore": 92,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 1.1,
+          "audio": 50.9,
+          "tsx": 21.3,
+          "stills_critic": 29.8,
+          "qa_handoff": 2.6,
+          "cloudRender": 20.7,
+          "cloudRetry": 0.1
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:18:28Z",
+            "endUtc": "2026-12-30T22:18:28Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:18:28Z",
+            "endUtc": "2026-12-30T22:18:29Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:18:28Z",
+            "endUtc": "2026-12-30T22:18:29Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 330589
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:22:21Z",
+            "endUtc": "2026-12-30T22:22:22Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:22:22Z",
+            "endUtc": "2026-12-30T22:22:22Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:22:21Z",
+            "endUtc": "2026-12-30T22:22:23Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 314347
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:25:42Z",
+            "endUtc": "2026-12-30T22:25:44Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "thumb_gate_a",
+            "category": "review",
+            "startUtc": "2026-12-30T22:18:27Z",
+            "endUtc": "2026-12-30T22:25:44Z",
+            "durMin": 7.3,
+            "meta": {}
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:49:54Z",
+            "endUtc": "2026-12-30T22:53:19Z",
+            "durMin": 3.4,
+            "meta": {
+              "clipCount": 25,
+              "totalMB": 41.56
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-30T22:40:20Z",
+            "endUtc": "2026-12-30T22:53:31Z",
+            "durMin": 13.2,
+            "meta": {}
+          },
+          {
+            "name": "broll_fetch",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:19:00Z",
+            "endUtc": "2026-12-30T22:54:50Z",
+            "durMin": 35.8,
+            "meta": {}
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:56:09Z",
+            "endUtc": "2026-12-30T22:56:49Z",
+            "durMin": 0.7,
+            "meta": {
+              "clipCount": 25,
+              "totalMB": 41.54
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T23:03:22Z",
+            "endUtc": "2026-12-30T23:05:29Z",
+            "durMin": 2.1,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 539.039
+            }
+          },
+          {
+            "name": "tts_synth",
+            "category": "compute",
+            "startUtc": "2026-12-30T22:53:32Z",
+            "endUtc": "2026-12-30T23:05:29Z",
+            "durMin": 11.9,
+            "meta": {}
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-30T23:14:36Z",
+            "endUtc": "2026-12-30T23:14:46Z",
+            "durMin": 0.2,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 538.759
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T23:30:09Z",
+            "endUtc": "2026-12-30T23:31:52Z",
+            "durMin": 1.7,
+            "meta": {
+              "renderedCount": 92,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T23:33:42Z",
+            "endUtc": "2026-12-30T23:34:54Z",
+            "durMin": 1.2,
+            "meta": {
+              "renderedCount": 92,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-30T23:36:07Z",
+            "endUtc": "2026-12-30T23:40:56Z",
+            "durMin": 4.8,
+            "meta": {}
+          },
+          {
+            "name": "polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-30T23:40:57Z",
+            "endUtc": "2026-12-30T23:48:58Z",
+            "durMin": 8.0,
+            "meta": {}
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-30T23:51:13Z",
+            "endUtc": "2026-12-30T23:52:31Z",
+            "durMin": 1.3,
+            "meta": {
+              "renderedCount": 92,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_delta_r2",
+            "category": "compute",
+            "startUtc": "2026-12-30T23:51:12Z",
+            "endUtc": "2026-12-30T23:52:31Z",
+            "durMin": 1.3,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-30T23:54:02Z",
+            "endUtc": "2026-12-30T23:57:55Z",
+            "durMin": 3.9,
+            "meta": {
+              "round": 2,
+              "score": 92,
+              "pass": true,
+              "autoFails": 0
+            }
+          },
+          {
+            "name": "cloud_render",
+            "category": "compute",
+            "startUtc": "2026-12-31T00:00:04Z",
+            "endUtc": "2026-12-31T00:20:44Z",
+            "durMin": 20.7,
+            "meta": {
+              "runId": 52866595557,
+              "conclusion": "success",
+              "activeSec": 1242.0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 80.3,
+          "review": 29.2,
+          "authoring": 8.0
+        },
+        "topBottleneck": "Wave 1 parallel script+B-roll+TTS (50.9m incl. 7.3m R1/R2 Gate-A thumb, 13.2m R1/R2 Gate-B script critic, 35.8m B-roll fetch/trim w/ 1-pass budget retry + 1-clip swap totaling 41.54 MB, 11.9m 14/14 fail-closed Zubenelgenubi TTS) & Wave 3 Stills+2-Round Gate C Critic (29.8m incl. 1.7m+1.2m initial 92-still render, 4.8m R1 75/100, 8.0m 5-fix polish, 1.3m delta render, 3.9m Delta-R2 92/100); Cloud 20.7m 14/14 1st-try green 0.3s expansion; Proof QA ~2.5m",
+        "deltaVsPrevMinutes": -4.3
+      }
+    },
+    {
+      "id": "ep34",
+      "title": "Catapulting a 30-Ton Fighter to 260 km/h in 90m",
+      "status": "completed",
+      "pipelineVersion": "v12.4",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "bgmActs": [
+        "bgm_bpe_resolve.mp3"
+      ],
+      "thumbnailFamily": "TactileEngineeringArtifact",
+      "runId": "52885309712",
+      "commitSha": "464656b",
+      "cloudStats": {
+        "masterDurationSec": 540.21,
+        "masterPlainMB": 304.8,
+        "masterLufs": -14.6,
+        "masterTruePeak": -4.3,
+        "masterLra": 2.6,
+        "bgmMasterApplied": true,
+        "bgmActCount": 1,
+        "bgmTracks": [
+          "bgm_bpe_resolve.mp3"
+        ],
+        "short1DurationSec": 49.81,
+        "short1Lufs": -14.6,
+        "short1TruePeak": -4.0,
+        "short2DurationSec": 48.11,
+        "short2Lufs": -14.7,
+        "short2TruePeak": -4.6,
+        "proofBytesMB": 8.96,
+        "cloudWallSec": 1084,
+        "jobsGreen": "14/14"
+      },
+      "signatureTechniques": [
+        "v12.4 LiveFootageKineticSlam Daylight Flight-Deck Cold Open (rotated away from Ep33 BlueprintUnfoldStage; 7 rapid cuts in Ch01 0-30s, Ep34Ch01_f0 mean luma 100.51 / spread 165.14, avgMeanLuma 89.26, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated away from Ep33 bgm_bpe_drive.mp3 & Ep32 bgm_bpe_anchor.mp3 to single unbroken bgm_bpe_resolve.mp3 Arpent across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.60 LUFS / -4.30 dBTP / 2.60 LU LRA / bgmActCount=1, Short1 -14.60 LUFS / -4.00 dBTP, Short2 -14.70 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 AES-256-GCM encrypted cloud finals)",
+        "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,614 master words; Ch01 hookscore 72 STRONG, Short1 76 STRONG, Short2 72 STRONG; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 12 reveal pauses; fresh-context bpe-script-reviewer R1 71 -> Delta-Only R2 90/100 APPROVED catching CVN-78 Wire #2 center-of-three, saturated 250°C/40 bar steam, steel shuttle, water-cooled blast deflector & Short loop seams before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls in 7.9m, 0.6 WPM chapter spread 187.4-188.0 WPM, exact 175.9/176.0 WPM Shorts 49.73s & 48.01s, 0 manual re-synths)",
+        "v12.4 Direct Nano Banana Gate A Thumbnail (TactileEngineeringArtifact rotated away from last 3 families: forged EMALS deck catapult shuttle & coiled copper stator channel on carrier flight deck steel with bold 2-word 2.5 SECONDS and 0% overlap vs 47-char non-streak title title.py=98/100, Gate A Blind Critic R1 OptB 91/100 PASS with 0 VETO and 0.0% neon/safe-zone clutter on 261.7 KB Ep34_GateA_Sheet.jpg in 4.5m)",
+        "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep34Ch01-Ch06; 172-cue faster-whisper synchronized Ep34_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.4 2-World Bright Architectural Cyanotype + Autonomous 3D EMALS/Flywheel Cutaways & 4 Naval Electromechanical Sims (World 1 52.4% bright cyanotype with 4 custom sims LinearMotorTravelWaveSim, FlywheelEnergyStorageSim [live dynamic rpm/KE/dumped %], SteamVsDroneEnvelopeSim, ArrestingGearImpulseSim [3 wires with stretched center Wire #2 & twin spinning water-twisters] + 2 sculpted 3D CAD stages EmalsTrackShuttleCad3D & FlywheelEnergyBankCad3D with live anchor3D projection + vertical={vertical} forwarding & clean 2-callout 9:16 layout + 4-stage CVN-78 SpecimenSpine [0,1,2,3] + PrimarySourceProofCard IEEE Trans. Magnetics 1995 & NAVAIR CVN-78 Sea Trials + zoomed East Coast BlueprintMapCanvas; World 2 Daylight Single-Pass Live B-Roll 36.9% across 25 Pass-1 Full-HD clips totaling 41.34 MB <= 44 MB with 0 swaps, loopVideo=false, exact 2x staggered startFromSec reuse, 0 adjacent-chapter repeats, static photo 8.7%, 46 B-roll overlays, 16 zero-halo RGBA cutout mounts, 44 tactile v11 widgets)",
+        "4 Permanent Systemic Studio Platform Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v11/TactileDiagramKit.tsx BlueprintMapCanvas bows near-vertical arcs horizontally away from endpoint pin dots and shifts/registers flow pills cleanly (fixing Ep33 N-1); (2) src/components/v11/TactileDiagramKit.tsx StagedBlueprintChart dynamically resolves crossing-curve point label sides (higher above, lower below), evaluates 3 top callout dock slots by max vertical clearance for X-charts, pads Y-axis X-origin to 58px, and bumps legend copy to 17px; (3) src/components/v10/siText.ts preserves lowercase Greek angular velocity ω / ω² in formatBlueprintCaps(); (4) scripts/topic_scout_v2.py registers Ep34 EMALS / flywheel / cycloconverter / linear induction / water-twister AAG dedup entities"
+      ],
+      "completedUtc": "2026-12-31T02:38:30Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2026-12-31T00:52:15Z",
+        "firstDispatchedUtc": "2026-12-31T02:18:54Z",
+        "dispatchedUtc": "2026-12-31T02:18:54Z",
+        "completedUtc": "2026-12-31T02:39:44Z",
+        "totalCycleMinutes": 107.5,
+        "preProdMinutes": 86.7,
+        "cloudRenderMinutes": 18.1,
+        "cloudActiveMinutes": 18.1,
+        "cloudQueueMinutes": 0.0,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 2.7,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 79,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 1.2,
+          "audio": 41.8,
+          "tsx": 16.2,
+          "stills_critic": 27.6,
+          "qa_handoff": 2.7,
+          "cloudRender": 18.1
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T00:54:17Z",
+            "endUtc": "2026-12-31T00:54:19Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T00:54:19Z",
+            "endUtc": "2026-12-31T00:54:20Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T00:54:17Z",
+            "endUtc": "2026-12-31T00:54:20Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 267984
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2026-12-31T00:57:52Z",
+            "endUtc": "2026-12-31T00:57:54Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "thumb_gate_a",
+            "category": "review",
+            "startUtc": "2026-12-31T00:53:25Z",
+            "endUtc": "2026-12-31T00:57:54Z",
+            "durMin": 4.5,
+            "meta": {
+              "rounds": 1,
+              "winner": "OptB",
+              "score": 91,
+              "family": "TactileEngineeringArtifact"
+            }
+          },
+          {
+            "name": "broll_search",
+            "category": "compute",
+            "startUtc": "2026-12-31T00:53:25Z",
+            "endUtc": "2026-12-31T00:57:54Z",
+            "durMin": 4.5,
+            "meta": {
+              "candidates": 125
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2026-12-31T01:09:24Z",
+            "endUtc": "2026-12-31T01:15:57Z",
+            "durMin": 6.5,
+            "meta": {
+              "clipCount": 25,
+              "totalMB": 41.34
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2026-12-31T01:15:21Z",
+            "endUtc": "2026-12-31T01:26:03Z",
+            "durMin": 10.7,
+            "meta": {
+              "rounds": 2,
+              "r1Score": 71,
+              "r2Score": 90,
+              "approved": true
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2026-12-31T01:26:04Z",
+            "endUtc": "2026-12-31T01:33:57Z",
+            "durMin": 7.9,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 539.973
+            }
+          },
+          {
+            "name": "tts_synth",
+            "category": "compute",
+            "startUtc": "2026-12-31T01:26:03Z",
+            "endUtc": "2026-12-31T01:35:11Z",
+            "durMin": 9.1,
+            "meta": {
+              "calls": 14,
+              "masterSec": 539.97,
+              "cues": 172
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-31T01:51:22Z",
+            "endUtc": "2026-12-31T01:54:51Z",
+            "durMin": 3.5,
+            "meta": {
+              "renderedCount": 90,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2026-12-31T01:55:30Z",
+            "endUtc": "2026-12-31T01:59:59Z",
+            "durMin": 4.5,
+            "meta": {
+              "score": 79,
+              "pass": false,
+              "autoFails": 3
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2026-12-31T02:08:30Z",
+            "endUtc": "2026-12-31T02:09:57Z",
+            "durMin": 1.4,
+            "meta": {
+              "renderedCount": 13,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "polish_r1",
+            "category": "authoring",
+            "startUtc": "2026-12-31T01:59:59Z",
+            "endUtc": "2026-12-31T02:11:12Z",
+            "durMin": 11.2,
+            "meta": {}
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2026-12-31T02:11:13Z",
+            "endUtc": "2026-12-31T02:14:04Z",
+            "durMin": 2.9,
+            "meta": {
+              "score": 94,
+              "pass": true,
+              "autoFails": 0,
+              "p1Fixes": 0
+            }
+          },
+          {
+            "name": "cloud_render",
+            "category": "compute",
+            "startUtc": "2026-12-31T02:18:56Z",
+            "endUtc": "2026-12-31T02:37:00Z",
+            "durMin": 18.1,
+            "meta": {
+              "runId": 52885309712,
+              "conclusion": "success",
+              "activeSec": 1084.0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 51.1,
+          "review": 22.6,
+          "authoring": 11.2
+        },
+        "topBottleneck": "Wave 1 parallel script+B-roll+TTS (41.8m: 4.5m Gate-A R1 91/100, 10.7m R1/R2 Gate-B 71->90/100, 6.5m Pass-1 25-clip B-roll 41.34 MB w/ 0 swaps, 9.1m 14/14 fail-closed Zubenelgenubi TTS) & Wave 3 Stills+2-Round Gate C (27.6m: 3.5m 90-still render, 4.5m R1 79/100, 11.2m 7-fix polish + permanent StagedBlueprintChart solver, 15.1s 13-tile delta, 2.9m Delta-R2 94/100); Cloud 18.1m 14/14 1st-try green 0.4s expansion; Proof QA ~1.8m",
+        "deltaVsPrevMinutes": -19.0
+      }
+    }
+  ]
+}

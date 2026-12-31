@@ -1,0 +1,841 @@
+1
+00:00:00,650 --> 00:00:02,950
+Flip your light switch and
+daylight fills your room,
+
+2
+00:00:03,250 --> 00:00:07,210
+yet why did one crystal stop white
+LEDs for 30 years before 1993?
+
+3
+00:00:07,810 --> 00:00:09,710
+Red diodes glowed on
+factory control panels.
+
+4
+00:00:10,210 --> 00:00:11,770
+Green indicator lamps
+followed shortly after.
+
+5
+00:00:12,270 --> 00:00:14,470
+Engineers assumed the final
+primary color would show up next.
+
+6
+00:00:15,370 --> 00:00:18,730
+Instead, rich corporate labs burned
+through huge research budgets and walked away
+
+7
+00:00:18,750 --> 00:00:19,570
+empty-handed.
+
+8
+00:00:19,590 --> 00:00:22,830
+To see crisp white light at home, your
+eye needs high-energy blue light alongside
+
+9
+00:00:22,850 --> 00:00:23,850
+red and green.
+
+10
+00:00:24,070 --> 00:00:27,870
+Nick Holonyak built the first practical
+red diode back in 1962 using gallium
+
+11
+00:00:27,890 --> 00:00:28,890
+arsenide phosphide.
+
+12
+00:00:29,890 --> 00:00:31,550
+Green soon lit calculators and clocks.
+
+13
+00:00:32,030 --> 00:00:35,710
+Yet without pure blue, solid-state white
+lighting remained completely impossible.
+
+14
+00:00:36,230 --> 00:00:39,970
+For over three decades, homes, factories,
+and city streets stayed chained to glowing
+
+15
+00:00:39,990 --> 00:00:43,630
+hot metal wires that burned almost all
+their electricity as wasted room heat.
+
+16
+00:00:44,431 --> 00:00:45,751
+Why did blue refuse to cooperate?
+
+17
+00:00:46,251 --> 00:00:48,951
+Light color depends directly
+on a semiconductor's bandgap,
+
+18
+00:00:48,971 --> 00:00:51,651
+the energy cliff an electron drops
+across before firing a photon.
+
+19
+00:00:52,171 --> 00:00:54,351
+Shallow drops produce lazy,
+long-wavelength light.
+
+20
+00:00:54,731 --> 00:00:56,631
+Red light only needs
+about 1.9 electron volts.
+
+21
+00:00:57,151 --> 00:00:58,931
+Green needs around 2.2 electron volts.
+
+22
+00:00:59,351 --> 00:01:04,331
+Pure blue demands roughly 2.75 electron
+volts to emit crisp 450-nanometer light.
+
+23
+00:01:06,031 --> 00:01:09,391
+Almost no stable crystal on Earth can
+hold that steep electrical cliff without
+
+24
+00:01:09,411 --> 00:01:10,911
+cracking apart or blocking current.
+
+25
+00:01:11,251 --> 00:01:14,711
+You needed a tough wide-bandgap
+semiconductor built for brutal oven heat.
+
+26
+00:01:14,731 --> 00:01:16,951
+By the late 1980s, giant labs at RCA,
+
+27
+00:01:17,291 --> 00:01:20,171
+Bell Labs, and IBM had written off
+gallium nitride as hopeless junk.
+
+28
+00:01:20,551 --> 00:01:22,731
+Most experts bet their careers
+on zinc selenide instead.
+
+29
+00:01:23,231 --> 00:01:26,551
+Only a handful of stubborn engineers
+in Japan kept firing up their furnaces,
+
+30
+00:01:26,791 --> 00:01:30,051
+convinced the ugliest crystal in
+solid-state physics still held the winning key.
+
+31
+00:01:31,525 --> 00:01:34,085
+To understand why gallium
+nitride drove physicists crazy,
+
+32
+00:01:34,525 --> 00:01:35,525
+try melting it like silicon.
+
+33
+00:01:35,825 --> 00:01:36,565
+You can't.
+
+34
+00:01:36,585 --> 00:01:40,385
+Silicon factories pull huge cylindrical
+crystals straight out of molten vats like
+
+35
+00:01:40,405 --> 00:01:41,405
+dipped candle wax.
+
+36
+00:01:41,705 --> 00:01:44,705
+Heat gallium nitride past 1,000
+degrees Celsius at normal air pressure,
+
+37
+00:01:44,725 --> 00:01:47,045
+and it won't melt into a tidy liquid pool.
+
+38
+00:01:47,485 --> 00:01:51,405
+It simply decomposes into silvery gallium
+droplets and escaping nitrogen gas.
+
+39
+00:01:51,785 --> 00:01:55,065
+To force it into a stable melt, you'd
+need tens of thousands of atmospheres of
+
+40
+00:01:55,085 --> 00:01:57,185
+pressure inside a tiny steel anvil cell.
+
+41
+00:01:57,605 --> 00:02:00,205
+No factory on Earth could mass-produce
+cheap light bulbs that way.
+
+42
+00:02:01,405 --> 00:02:05,905
+Engineers had no choice except to grow
+razor-thin gallium nitride films from hot
+
+43
+00:02:05,925 --> 00:02:08,385
+vapor onto a completely
+foreign crystal wafer,
+
+44
+00:02:08,805 --> 00:02:10,105
+usually clear synthetic sapphire.
+
+45
+00:02:10,405 --> 00:02:12,065
+On paper, that vapor trick looked clever.
+
+46
+00:02:12,505 --> 00:02:15,225
+At the atomic scale, it triggered
+an instant structural catastrophe.
+
+47
+00:02:16,365 --> 00:02:20,145
+Picture snapping plastic Lego bricks
+onto a baseplate where every stud sits 16
+
+48
+00:02:20,165 --> 00:02:21,225
+percent too far apart.
+
+49
+00:02:21,505 --> 00:02:23,505
+You can force the first row
+down if you bend the corners.
+
+50
+00:02:24,005 --> 00:02:27,045
+By row ten, shear stress buckles
+the wall and rips it open.
+
+51
+00:02:27,625 --> 00:02:31,685
+Sapphire's hexagonal atomic spacing sits
+16 percent off from gallium nitride.
+
+52
+00:02:31,965 --> 00:02:35,925
+When scorching chemical vapor hit bare
+sapphire at 1,050 degrees Celsius,
+
+53
+00:02:36,365 --> 00:02:40,545
+the film shredded itself into roughly 10
+billion tiny vertical cracks per square
+
+54
+00:02:40,565 --> 00:02:41,565
+centimeter.
+
+55
+00:02:42,425 --> 00:02:45,565
+Slide that wafer under a microscope,
+and you didn't see a clear semiconductor
+
+56
+00:02:45,585 --> 00:02:45,765
+mirror.
+
+57
+00:02:45,785 --> 00:02:50,825
+You saw frosty, pitted gray rubble
+where electrons died as heat long before
+
+58
+00:02:50,845 --> 00:02:51,985
+firing a single photon.
+
+59
+00:02:52,445 --> 00:02:56,385
+Meanwhile, rival teams cheered for zinc
+selenide because it matched gallium arsenide
+
+60
+00:02:56,405 --> 00:02:57,365
+wafers neatly.
+
+61
+00:02:57,385 --> 00:02:59,405
+Those fragile blue diodes
+lit up for a few hours,
+
+62
+00:02:59,665 --> 00:03:02,145
+grew dark defect veins
+across their core, and died.
+
+63
+00:03:03,680 --> 00:03:07,600
+How do you bridge a 16 percent gap between
+two rigid crystals without shattering
+
+64
+00:03:07,620 --> 00:03:08,220
+both?
+
+65
+00:03:08,240 --> 00:03:12,700
+In 1986, Isamu Akasaki and Hiroshi Amano
+at Nagoya University tried a wildly
+
+66
+00:03:12,720 --> 00:03:13,840
+counterintuitive recipe.
+
+67
+00:03:14,120 --> 00:03:17,300
+Instead of blasting bare sapphire
+straight at 1,050 degrees Celsius,
+
+68
+00:03:17,700 --> 00:03:21,700
+they first misted down an ultra-thin
+aluminum nitride layer at just 500 degrees.
+
+69
+00:03:21,940 --> 00:03:24,740
+That chilly 20-nanometer film
+landed soft and disordered,
+
+70
+00:03:25,020 --> 00:03:26,880
+like wet mortar spread
+between mismatched stones.
+
+71
+00:03:27,260 --> 00:03:28,880
+Then they cranked the
+furnace right back up.
+
+72
+00:03:30,280 --> 00:03:34,260
+As heat climbed, the soft buffer
+reorganized into tiny aligned crystal islands that
+
+73
+00:03:34,280 --> 00:03:35,800
+soaked up the brutal lattice strain.
+
+74
+00:03:36,080 --> 00:03:39,880
+Above that thin cushion, fresh gallium
+nitride finally grew mirror-smooth and clear
+
+75
+00:03:39,900 --> 00:03:40,900
+as window glass.
+
+76
+00:03:40,920 --> 00:03:44,020
+Even seasoned crystal growers stared
+through their optical microscopes in disbelief
+
+77
+00:03:44,040 --> 00:03:46,040
+when that spotless wafer
+slid out of the tube.
+
+78
+00:03:46,916 --> 00:03:49,216
+Meanwhile, down on Shikoku
+island in rural Tokushima,
+
+79
+00:03:49,676 --> 00:03:53,396
+a lone engineer at a tiny phosphor company
+named Nichia took an even bolder swing.
+
+80
+00:03:53,416 --> 00:03:57,156
+Shuji Nakamura didn't own a billion-dollar
+cleanroom or a huge research staff.
+
+81
+00:03:57,416 --> 00:04:01,416
+He blew his own quartz glass reactor tubes
+over a bench torch and ran on a 3 million
+
+82
+00:04:01,436 --> 00:04:02,436
+dollar shoestring budget.
+
+83
+00:04:02,736 --> 00:04:05,536
+Standard horizontal ovens suffered
+from a maddening fluid flaw.
+
+84
+00:04:05,956 --> 00:04:09,416
+Rising thermal convection currents off the
+scorching wafer bounced incoming reactant
+
+85
+00:04:09,436 --> 00:04:11,856
+gases straight away before
+atoms could ever land.
+
+86
+00:04:13,356 --> 00:04:15,376
+Nakamura engineered a
+clever two-flow reactor.
+
+87
+00:04:15,396 --> 00:04:19,516
+A horizontal nozzle injected metal-organic
+vapor across the spinning disk,
+
+88
+00:04:19,536 --> 00:04:23,156
+while a second vertical jet blasted inert
+nitrogen and hydrogen straight down.
+
+89
+00:04:23,376 --> 00:04:27,616
+That downward gas curtain pinned chemicals
+flat onto a 510-degree gallium nitride
+
+90
+00:04:27,636 --> 00:04:28,276
+buffer.
+
+91
+00:04:28,296 --> 00:04:32,196
+He then ramped the oven to 1,050 degrees
+Celsius and measured the highest electron
+
+92
+00:04:32,216 --> 00:04:33,716
+mobility anyone had ever seen.
+
+93
+00:04:35,177 --> 00:04:38,797
+You might assume clear single crystals
+meant the blue LED race was finally finished.
+
+94
+00:04:39,297 --> 00:04:40,257
+Not even close.
+
+95
+00:04:40,277 --> 00:04:44,417
+Every LED works like a one-way atomic
+waterfall where two opposite electrical halves
+
+96
+00:04:44,437 --> 00:04:45,437
+press face to face.
+
+97
+00:04:45,777 --> 00:04:49,417
+The n-type half carries spare free
+electrons, and silicon atoms handed gallium
+
+98
+00:04:49,437 --> 00:04:51,297
+nitride plenty of those
+on the very first try.
+
+99
+00:04:51,617 --> 00:04:56,237
+The p-type half needs empty positive
+charge sites called holes so electrons can drop
+
+100
+00:04:56,257 --> 00:04:57,077
+in and fire light.
+
+101
+00:04:57,097 --> 00:05:01,617
+For twenty maddening years, whenever
+scientists baked magnesium into gallium nitride
+
+102
+00:05:01,637 --> 00:05:04,337
+to make p-type layers, the
+crystal turned into a dead brick.
+
+103
+00:05:05,537 --> 00:05:09,577
+Touch your meter probes across the wafer,
+and electrical resistance shot past 100
+
+104
+00:05:09,597 --> 00:05:11,357
+million ohm-centimeters.
+
+105
+00:05:11,377 --> 00:05:14,937
+You'd poured conductive metal dopant
+straight into a pure semiconductor and somehow
+
+106
+00:05:14,957 --> 00:05:17,997
+built an electrical insulator
+as stubborn as dry window glass.
+
+107
+00:05:19,039 --> 00:05:21,339
+Then came one of engineering's
+luckiest laboratory accidents.
+
+108
+00:05:21,759 --> 00:05:25,559
+In 1989, Amano placed a stubborn
+magnesium wafer inside a scanning electron
+
+109
+00:05:25,579 --> 00:05:27,879
+microscope just to photograph
+its smooth mirror surface.
+
+110
+00:05:28,259 --> 00:05:30,619
+Wherever the low-energy electron
+beam grazed the crystal,
+
+111
+00:05:30,979 --> 00:05:34,599
+that dead patch suddenly glowed 100 times
+brighter and started carrying current
+
+112
+00:05:34,619 --> 00:05:35,239
+cleanly.
+
+113
+00:05:35,259 --> 00:05:38,099
+Nobody understood why until Nakamura
+played chemical detective in 1992.
+
+114
+00:05:38,679 --> 00:05:40,579
+Ammonia gas fed nitrogen
+inside the hot reactor,
+
+115
+00:05:41,039 --> 00:05:44,279
+yet every ammonia molecule also
+dragged in three rogue hydrogen atoms.
+
+116
+00:05:45,819 --> 00:05:48,959
+As the wafer cooled, lone hydrogen
+atoms latched tightly onto magnesium,
+
+117
+00:05:49,259 --> 00:05:51,419
+building neutral pairs that
+handcuffed every positive hole.
+
+118
+00:05:51,679 --> 00:05:54,579
+Nakamura ditched the slow, expensive
+electron microscope completely.
+
+119
+00:05:54,899 --> 00:05:58,279
+He simply baked the finished wafer in
+pure nitrogen gas at 400 to 700 degrees
+
+120
+00:05:58,299 --> 00:05:58,559
+Celsius.
+
+121
+00:05:58,579 --> 00:06:01,099
+Heat snapped those weak
+magnesium-hydrogen bonds,
+
+122
+00:06:01,379 --> 00:06:02,799
+boiled hydrogen gas
+straight out of the crystal,
+
+123
+00:06:03,159 --> 00:06:05,479
+and slashed electrical resistance
+a million-fold in minutes.
+
+124
+00:06:07,087 --> 00:06:10,867
+Even with both electrical halves unlocked,
+pure gallium nitride still threw two
+
+125
+00:06:10,887 --> 00:06:12,167
+nasty curveballs at engineers.
+
+126
+00:06:12,687 --> 00:06:17,707
+First, its wide 3.40 electron volt bandgap
+fires invisible ultraviolet light at 365
+
+127
+00:06:17,727 --> 00:06:19,707
+nanometers, not vivid blue you can see.
+
+128
+00:06:20,007 --> 00:06:23,847
+Second, the best buffered wafers still
+hid roughly 100 million threading crystal
+
+129
+00:06:23,867 --> 00:06:25,227
+cracks per square centimeter.
+
+130
+00:06:25,667 --> 00:06:28,647
+Put that many flaws inside a
+standard red gallium arsenide LED,
+
+131
+00:06:28,667 --> 00:06:30,547
+and your chip goes
+pitch black immediately.
+
+132
+00:06:31,107 --> 00:06:34,247
+Wandering electrons hit those vertical
+defect lines like highway potholes.
+
+133
+00:06:34,527 --> 00:06:35,827
+They dump their energy as useless heat.
+
+134
+00:06:37,027 --> 00:06:40,707
+Nobody expected gallium nitride to shine
+with millions of cracks running straight
+
+135
+00:06:40,727 --> 00:06:41,587
+through its heart.
+
+136
+00:06:41,607 --> 00:06:44,347
+Yet when Nakamura mixed a dash
+of indium into the active zone,
+
+137
+00:06:44,567 --> 00:06:45,987
+quantum mechanics flipped the script.
+
+138
+00:06:46,806 --> 00:06:50,626
+He sandwiched an ultra-thin 3-nanometer
+slice of indium gallium nitride between
+
+139
+00:06:50,646 --> 00:06:51,646
+wider barrier walls.
+
+140
+00:06:51,946 --> 00:06:53,826
+That razor-thin sandwich
+formed a quantum well.
+
+141
+00:06:54,086 --> 00:06:58,326
+Mixing in about 15 to 20 percent indium
+trimmed the energy cliff by 0.65 electron
+
+142
+00:06:58,346 --> 00:06:58,986
+volts.
+
+143
+00:06:59,006 --> 00:07:03,706
+That landed cleanly at 2.75 electron
+volts and pure 450-nanometer royal blue.
+
+144
+00:07:04,046 --> 00:07:07,486
+Better still, indium atoms don't spread
+smoothly across that thin crystal slice.
+
+145
+00:07:07,866 --> 00:07:11,506
+They naturally clump into nanometer-wide
+energy valleys that act like deep tide
+
+146
+00:07:11,526 --> 00:07:12,606
+pools along a rocky coast.
+
+147
+00:07:14,086 --> 00:07:17,006
+Free electrons and holes drop straight
+into those safe little pockets and fire
+
+148
+00:07:17,026 --> 00:07:20,006
+bright blue photons long before they
+can drift toward a crystal crack.
+
+149
+00:07:20,286 --> 00:07:24,226
+In November 1993, tiny Nichia stunned
+physicists across the globe with a
+
+150
+00:07:24,246 --> 00:07:28,426
+candela-class commercial blue LED that
+outshone every rival a hundred times over.
+
+151
+00:07:29,901 --> 00:07:32,461
+Once you hold a blinding
+450-nanometer blue chip,
+
+152
+00:07:32,741 --> 00:07:35,021
+white light takes just one
+clever optical coating.
+
+153
+00:07:35,301 --> 00:07:39,621
+Engineers painted a thin yellow dome of
+cerium-doped garnet phosphor directly over
+
+154
+00:07:39,641 --> 00:07:40,641
+the semiconductor die.
+
+155
+00:07:41,021 --> 00:07:43,681
+Half the high-energy blue photons shoot
+straight through that dome untouched.
+
+156
+00:07:44,281 --> 00:07:47,581
+The other half slam into the yellow
+phosphor powder and down-convert into warm
+
+157
+00:07:47,601 --> 00:07:48,621
+yellow and red wavelengths.
+
+158
+00:07:49,221 --> 00:07:53,041
+Your human eye blends that razor-sharp
+blue spike and broad yellow glow into crisp
+
+159
+00:07:53,061 --> 00:07:54,061
+daylight white.
+
+160
+00:07:55,201 --> 00:07:57,641
+Compare that with an old-school
+glowing tungsten coil.
+
+161
+00:07:58,041 --> 00:08:02,041
+A classic 100-watt incandescent bulb
+wastes over 90 percent of its electrical power
+
+162
+00:08:02,061 --> 00:08:05,881
+as infrared heat, producing just 16 lumens
+per watt while burning hot enough to
+
+163
+00:08:05,901 --> 00:08:06,901
+blister your fingertips.
+
+164
+00:08:07,707 --> 00:08:10,387
+A modern white LED delivers
+160 lumens per watt,
+
+165
+00:08:10,407 --> 00:08:11,707
+ten times more efficient.
+
+166
+00:08:12,067 --> 00:08:16,047
+That means a cool 10-watt LED bulb pumps
+out the exact same 1,600 lumens as a
+
+167
+00:08:16,067 --> 00:08:19,507
+blistering 100-watt filament while running
+for tens of thousands of hours without
+
+168
+00:08:19,527 --> 00:08:20,187
+burning out.
+
+169
+00:08:20,207 --> 00:08:23,047
+That single blue crystal unlocked
+bright pocket smartphone screens,
+
+170
+00:08:23,447 --> 00:08:26,427
+massive outdoor stadium boards,
+deep-ultraviolet water sterilizers,
+
+171
+00:08:26,767 --> 00:08:28,427
+and huge cuts in global power grid demand.
+
+172
+00:08:28,767 --> 00:08:32,407
+Even orbital space stations now grow fresh
+food crops under tuned gallium nitride
+
+173
+00:08:32,427 --> 00:08:33,427
+light arrays.
+
+174
+00:08:34,287 --> 00:08:35,287
+In 2014, Akasaki,
+
+175
+00:08:35,767 --> 00:08:38,027
+Amano, and Nakamura shared the
+Nobel Prize in Physics in Stockholm.
+
+176
+00:08:38,047 --> 00:08:39,647
+They hadn't just finished a color wheel.
+
+177
+00:08:39,927 --> 00:08:43,747
+By cushioning mismatched sapphire atoms,
+boiling out invisible hydrogen handcuffs,
+
+178
+00:08:44,167 --> 00:08:47,867
+and trapping charge inside 3-nanometer
+wells, three stubborn engineers permanently
+
+179
+00:08:47,887 --> 00:08:49,807
+rewrote how civilization lights the dark.

@@ -1,0 +1,269 @@
+{
+  "primaryTitle": "60,000-Ton Oil Rigs Floating Over 3km Deep Ocean",
+  "thumbnailText": "TENSION LEGS",
+  "short1Title": "How 60,000-Ton Floating Oil Rigs Barely Bob 3 cm in Storms",
+  "short2Title": "Why 3km Deepwater Drillships Have Zero Anchor Chains",
+  "youtubeDescription": "Miles offshore in the Gulf of Mexico, a 60,000-ton floating oil rig stands over 1,500 to 3,000 meters of black ocean — seven Empire State Buildings stacked underwater — with zero solid seabed legs, yet its deck barely bobs three centimeters in a hurricane.\n\nInside the five interlocking ocean, geotechnical, and control engineering breakthroughs keeping floating deepwater giants pinned over three kilometers of water:\n- Why building rigid steel stilts past 500 meters hits Leonhard Euler's quadratic column-buckling wall (P_cr ∝ 1/L²): Shell's 1988 Bullwinkle platform took 77,000 tons of steel (ten Eiffel Towers) just to reach 412 meters, and stretching fixed legs to 1,500 meters would demand over half a million tons of steel that crushes its own cross-braces — while loose catenary anchor chains let floating hulls heave ±10 meters and snap live steel oil risers like bent paperclips.\n- How Tension-Leg Platforms (TLPs) like Hutton (1984), Ursa (1,200 m), and Big Foot (1,580 m) flip buoyancy upside down like a beach ball trapped underwater: four hollow steel columns and submerged ring pontoons generate 78,000 tons of upward buoyancy for a 60,000-ton rig, creating 18,000 tons of permanent upward pull split across 16 hollow steel tendons (80 cm wide, 1,125 tons each) so the hull locks vertically within < 3 cm while gliding ±25 m sideways like an inverted pendulum.\n- How 6-meter-wide, 30-meter-tall inverted hollow steel suction caissons anchor 18,000 tons of continuous upward pull into peanut-butter-soft Gulf marine clay without underwater pile hammers: a subsea ROV pumps seawater out of the top valve so 150 atmospheres (15 MPa) of ambient ocean pressure drives the bucket down, then seals the valve so reverse vacuum suction plus clay skin friction lock > 3,000 tons per caisson — while stacked steel-and-rubber elastomeric flex-joints tilt ±10° without kinking.\n- Why even steel tendons hit an elastic spring wall past 1,800 meters: longer steel pipes drop vertical stiffness until the platform's natural bounce period climbs from a safe 3.0 seconds straight into the 5-to-12-second ocean wave energy kill zone — forcing ultra-deepwater 3,000-meter drillships to ditch physical tethers completely in favor of IMO DP Class 3 active station-keeping using 4.0-second subsea acoustic pings (6 km round trip at 1,500 m/s) and 40 MW across six to eight 360° shrouded Kort-nozzle azimuth thrusters holding ±1.5 m against 3-knot currents.\n- How telescoping riser slip joints absorb ±6 m of storm heave, watertight fireproof DP3 engine rooms eliminate single-point blackouts, 45-second Emergency Disconnect Sequences (EDS) sever risers cleanly before 3% (90 m) drift snaps the subsea BOP, and why the same tension-leg physics now unlocks 80% of global offshore wind energy in deep water.\n\nChapters:\n00:00 The Floating Paradox\n01:30 Why Steel Legs Snap\n02:56 Flipping Gravity Upside Down\n04:27 Grabbing Mud 1,500 Meters Down\n05:55 The 1,800-Meter Wall\n07:23 Surviving Category 5 & Beyond\n\nEngineering Sources: API RP 2T Recommended Practice for Planning, Designing, and Constructing Tension Leg Platforms; IMO MSC.1/Circ.1580 Guidelines for Vessels and Units with Dynamic Positioning (DP) Systems (Equipment Class 3); Shell Bullwinkle (412 m, 1988), Conoco Hutton (148 m, 1984), Shell Ursa (1,200 m), and Chevron Big Foot (1,580 m) Offshore Structural Records; DNV-RP-E303 Geotechnical Design and Installation of Suction Anchors in Clay; NREL Deepwater Floating Offshore Wind Resource Assessments.",
+  "description": "How 60,000-ton floating oil platforms and ultra-deepwater drillships stay pinned over 1,500 to 3,000 meters of open ocean without rigid seabed stilts — using 78,000-ton excess-buoyancy tension legs (< 3 cm heave), 150 atm suction caisson mud anchors, ±10° elastomeric flex-joints, 4.0-second subsea acoustic DP3 thruster arrays (40 MW, ±1.5 m lock), telescoping riser slip joints, and 45-second emergency disconnects.",
+  "tags": [
+    "tension leg platform",
+    "deepwater oil rig",
+    "offshore engineering",
+    "suction caisson",
+    "dynamic positioning",
+    "dp3 drillship",
+    "azimuth thruster",
+    "euler buckling",
+    "marine engineering",
+    "floating wind turbine",
+    "engineering documentary",
+    "blueprint earth"
+  ],
+  "domain": "Marine & Offshore Engineering",
+  "thumbnailHook": "TENSION LEGS",
+  "primarySources": [
+    "API RP 2T — Recommended Practice for Planning, Designing, and Constructing Tension Leg Platforms",
+    "IMO MSC.1/Circ.1580 — Guidelines for Vessels and Units with Dynamic Positioning Systems (DP Class 3)",
+    "DNV-RP-E303 — Geotechnical Design and Installation of Suction Anchors in Clay",
+    "Shell Bullwinkle (412 m), Conoco Hutton (148 m), Shell Ursa (1,200 m), Chevron Big Foot (1,580 m) Offshore Engineering Records",
+    "NREL — Deepwater Floating Offshore Wind Resource & Tension-Leg Substructure Assessments"
+  ],
+  "episodeCode": "EP31",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "TelemetryCountdownHook",
+  "thumbnailArchetype": "MonumentalScaleContrast",
+  "thumbnailFamily": "MonumentalScaleContrast",
+  "bgmActs": [
+    "bgm_bpe_resolve.mp3"
+  ],
+  "durationSec": 532.6,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-30T12:03:44Z",
+    "firstDispatchedUtc": "2026-12-30T13:48:36Z",
+    "dispatchedUtc": "2026-12-30T13:48:36Z",
+    "completedUtc": "2026-12-30T14:10:31Z",
+    "totalCycleMinutes": 126.8,
+    "preProdMinutes": 104.9,
+    "cloudRenderMinutes": 18.2,
+    "cloudActiveMinutes": 18.2,
+    "cloudQueueMinutes": 0.7,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 3.0,
+    "phantomGapMinutes": -0.0,
+    "criticRound1Score": 70,
+    "criticFinalScore": 93,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": null,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 1.1,
+      "audio": 47.6,
+      "tsx": 1.8,
+      "stills_critic": 54.4,
+      "qa_handoff": 3.0,
+      "cloudRender": 18.2,
+      "cloudQueue": 0.7
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:05:54Z",
+        "endUtc": "2026-12-30T12:05:55Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:05:55Z",
+        "endUtc": "2026-12-30T12:05:57Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:05:54Z",
+        "endUtc": "2026-12-30T12:05:57Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 263661
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:08:42Z",
+        "endUtc": "2026-12-30T12:08:43Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "lane_b_thumbnail",
+        "category": "authoring",
+        "startUtc": "2026-12-30T12:05:53Z",
+        "endUtc": "2026-12-30T12:08:43Z",
+        "durMin": 2.8,
+        "meta": {
+          "winner": "OptA",
+          "family": "MonumentalScaleContrast",
+          "score": 93,
+          "rounds": 1
+        }
+      },
+      {
+        "name": "gate_b_script_critic",
+        "category": "review",
+        "startUtc": "2026-12-30T12:26:05Z",
+        "endUtc": "2026-12-30T12:38:21Z",
+        "durMin": 12.3,
+        "meta": {
+          "r1": 75,
+          "r2": 92,
+          "rounds": 2
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:39:19Z",
+        "endUtc": "2026-12-30T12:46:23Z",
+        "durMin": 7.1,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 40.78
+        }
+      },
+      {
+        "name": "lane_c_broll",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:05:54Z",
+        "endUtc": "2026-12-30T12:47:59Z",
+        "durMin": 42.1,
+        "meta": {
+          "clips": 24,
+          "totalMB": 40.78
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:51:03Z",
+        "endUtc": "2026-12-30T12:52:27Z",
+        "durMin": 1.4,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 532.6
+        }
+      },
+      {
+        "name": "tts_synth",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:38:22Z",
+        "endUtc": "2026-12-30T12:52:28Z",
+        "durMin": 14.1,
+        "meta": {
+          "calls": 14,
+          "resumedFromCache": true
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T12:51:07Z",
+        "endUtc": "2026-12-30T12:52:42Z",
+        "durMin": 1.6,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 40.83
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T13:18:07Z",
+        "endUtc": "2026-12-30T13:20:49Z",
+        "durMin": 2.7,
+        "meta": {
+          "renderedCount": 86,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T13:21:18Z",
+        "endUtc": "2026-12-30T13:24:45Z",
+        "durMin": 3.5,
+        "meta": {
+          "r1": 70,
+          "pass": false,
+          "autoFails": 5
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T13:38:40Z",
+        "endUtc": "2026-12-30T13:42:08Z",
+        "durMin": 3.5,
+        "meta": {
+          "renderedCount": 86,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T13:24:45Z",
+        "endUtc": "2026-12-30T13:43:43Z",
+        "durMin": 19.0,
+        "meta": {
+          "tiles": 27,
+          "fixes": 6
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T13:43:44Z",
+        "endUtc": "2026-12-30T13:46:09Z",
+        "durMin": 2.4,
+        "meta": {
+          "r2": 93,
+          "pass": true,
+          "autoFails": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 72.6,
+      "authoring": 21.8,
+      "review": 18.2
+    },
+    "topBottleneck": "Wave 1 script+B-roll+TTS (47.6m incl. 12.3m R1/R2 Gate B + 14.1m 14/14 TTS w/ 10m shell-timeout resume + 8.7m B-roll trim/swap) & Wave 3 Stills+2-Round Gate C Critic (54.4m incl. 2.7m 86-still render + 3.5m R1 70/100 + 19.0m 6-fix cutout/rail/CAD polish + 3.5m delta render + 2.4m Delta-R2 93/100); Cloud 18.2m 14/14 1st-try green 0.4s expansion; Proof QA ~2.5m",
+    "deltaVsPrevMinutes": 27.4
+  }
+}

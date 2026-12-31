@@ -1,0 +1,259 @@
+{
+  "primaryTitle": "How 5nm Quantum Traps Store Data Inside Your Phone",
+  "thumbnailText": "ZERO POWER",
+  "short1Title": "How Dead Phones Guard Photos With Zero Power",
+  "short2Title": "Why Saving Photos Slowly Scars Your Phone's Glass",
+  "youtubeDescription": "Leave your dead smartphone in a drawer for two years with zero battery, zero magnets, and zero spinning platters — yet 10,000 photos still survive untouched. Inside the real solid-state physics hidden in a fingernail-sized silicon chip: how 20 volts across 5 nanometers of solid silicon dioxide glass (40 million volts per centimeter) triggers Fowler-Nordheim quantum tunneling without melting the barrier, how triple-level cells squeeze 3 bits across 8 voltage floors using barely ~160 electrons (~20 electrons per step), why 15 nm flat scaling crashed in 2013 and pivoted to 232-layer 3D NAND skyscrapers with 80:1 plasma-etched vertical shafts, why 16 KB page writes vs 8 MB (512-page) block erases scar oxide bonds over 1,000–3,000 cycles, and how a hidden flash controller rescues your files with dynamic/static wear leveling, background garbage collection, and LDPC soft-decision error-correcting math.\n\nEngineering Sources: R. H. Fowler & L. Nordheim (1928) 'Electron Emission in Intense Electric Fields' (Proceedings of the Royal Society A 119, 173–181), Fujio Masuoka et al. (1984, Toshiba) Flash EEPROM Patent & IEDM Papers, IEEE 3D NAND Charge-Trap Vertical Channel Architecture (BiCS / V-NAND 24L–232L), and JEDEC Standard JESD218B (Solid-State Drive Requirements and Endurance Test Method).",
+  "description": "Leave your dead smartphone off for two years with zero battery and zero moving parts — yet 10,000 photos still survive. Inside the real physics of 3D NAND flash memory: Fowler-Nordheim quantum tunneling across 5 nm solid glass, 8-level TLC cells balancing ~20 electrons per step, 232-layer vertical silicon skyscrapers, oxide bond fatigue across 16 KB writes vs 8 MB erases, and the hidden flash controller running wear leveling and LDPC error-correcting math.",
+  "tags": [
+    "3d nand flash",
+    "quantum tunneling",
+    "fowler nordheim",
+    "how ssd works",
+    "smartphone storage",
+    "semiconductor engineering",
+    "charge trap flash",
+    "wear leveling",
+    "ldpc error correction",
+    "blueprint earth"
+  ],
+  "episodeCode": "EP24",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "LiveFootageKineticSlam",
+  "thumbnailArchetype": "MacroStructuralCutaway",
+  "thumbnailFamily": "MacroStructuralCutaway",
+  "bgmActs": [
+    "bgm_bpe_drive.mp3"
+  ],
+  "durationSec": 534.926,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-29T09:24:03Z",
+    "firstDispatchedUtc": "2026-12-29T10:50:41Z",
+    "dispatchedUtc": "2026-12-29T10:50:41Z",
+    "completedUtc": "2026-12-29T11:08:23Z",
+    "totalCycleMinutes": 104.3,
+    "preProdMinutes": 86.6,
+    "cloudRenderMinutes": 16.2,
+    "cloudActiveMinutes": 16.2,
+    "cloudQueueMinutes": 0.0,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.5,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 82,
+    "criticFinalScore": 96,
+    "polishRounds": 2,
+    "reviewRounds": {
+      "gateA": 1,
+      "scriptCritic": 2,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.8,
+      "audio": 29.6,
+      "tsx": 6.8,
+      "stills_critic": 49.4,
+      "qa_handoff": 1.5,
+      "cloudRender": 16.2
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:25:29Z",
+        "endUtc": "2026-12-29T09:25:30Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:25:30Z",
+        "endUtc": "2026-12-29T09:25:31Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:25:29Z",
+        "endUtc": "2026-12-29T09:25:31Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 240321
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:27:51Z",
+        "endUtc": "2026-12-29T09:27:51Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:24:48Z",
+        "endUtc": "2026-12-29T09:27:52Z",
+        "durMin": 3.1,
+        "meta": {}
+      },
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:24:48Z",
+        "endUtc": "2026-12-29T09:30:10Z",
+        "durMin": 5.4,
+        "meta": {}
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:32:17Z",
+        "endUtc": "2026-12-29T09:41:15Z",
+        "durMin": 9.0,
+        "meta": {
+          "clipCount": 20,
+          "totalMB": 41.08
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-29T09:37:27Z",
+        "endUtc": "2026-12-29T09:47:11Z",
+        "durMin": 9.7,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-29T09:47:12Z",
+        "endUtc": "2026-12-29T09:52:52Z",
+        "durMin": 5.7,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 534.926
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T10:10:03Z",
+        "endUtc": "2026-12-29T10:10:47Z",
+        "durMin": 0.7,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 44.52
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T10:19:52Z",
+        "endUtc": "2026-12-29T10:21:25Z",
+        "durMin": 1.6,
+        "meta": {
+          "renderedCount": 97,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-29T10:22:52Z",
+        "endUtc": "2026-12-29T10:27:37Z",
+        "durMin": 4.8,
+        "meta": {}
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-29T10:27:37Z",
+        "endUtc": "2026-12-29T10:31:33Z",
+        "durMin": 3.9,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T10:31:56Z",
+        "endUtc": "2026-12-29T10:32:39Z",
+        "durMin": 0.7,
+        "meta": {
+          "renderedCount": 16,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T10:40:51Z",
+        "endUtc": "2026-12-29T10:41:35Z",
+        "durMin": 0.7,
+        "meta": {
+          "renderedCount": 16,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-29T10:41:36Z",
+        "endUtc": "2026-12-29T10:45:57Z",
+        "durMin": 4.3,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-29T10:47:09Z",
+        "endUtc": "2026-12-29T10:47:47Z",
+        "durMin": 0.6,
+        "meta": {
+          "renderedCount": 3,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r2",
+        "category": "authoring",
+        "startUtc": "2026-12-29T10:45:57Z",
+        "endUtc": "2026-12-29T10:47:47Z",
+        "durMin": 1.8,
+        "meta": {}
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 27.5,
+      "review": 18.8,
+      "authoring": 5.7
+    },
+    "topBottleneck": "stills_critic (49.4m across 2-round visual critic 82->96/100 + 4 permanent v10/v11 component fixes) + Wave 1 parallel audio/script/broll (29.6m, 0 quota wait); cloud 16.2m 14/14 1st-try green (0.3s expansion, 0 retries)",
+    "deltaVsPrevMinutes": -86.5
+  }
+}

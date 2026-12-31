@@ -1,0 +1,803 @@
+1
+00:00:00,500 --> 00:00:02,720
+Your phone sits dead in
+a drawer for 2 years,
+
+2
+00:00:03,140 --> 00:00:06,060
+but how do 10,000 photos never
+fail before you recharge?
+
+3
+00:00:06,680 --> 00:00:07,680
+Pull the battery straight out.
+
+4
+00:00:07,860 --> 00:00:10,600
+You'll find zero spinning
+platters, zero magnetic tape,
+
+5
+00:00:10,800 --> 00:00:13,420
+and zero moving parts
+anywhere on the logic board.
+
+6
+00:00:14,840 --> 00:00:19,540
+Instead, your entire camera roll lives
+inside a matte black square smaller than your
+
+7
+00:00:19,560 --> 00:00:20,140
+thumbnail.
+
+8
+00:00:20,160 --> 00:00:22,380
+Crack open that black epoxy
+under a lab microscope.
+
+9
+00:00:22,940 --> 00:00:25,140
+You won't see permanent
+ink or laser-carved pits.
+
+10
+00:00:25,560 --> 00:00:30,280
+You'll see wafer-thin silicon etched into
+hundreds of billions of microscopic charge
+
+11
+00:00:30,300 --> 00:00:30,500
+vaults.
+
+12
+00:00:30,520 --> 00:00:33,900
+Most people assume digital memory
+needs steady electricity to survive,
+
+13
+00:00:34,280 --> 00:00:36,360
+like working memory that
+wipes clean when you restart.
+
+14
+00:00:36,920 --> 00:00:41,080
+Desktop drives used to dodge that by
+spinning magnetic platters at 7,200 revolutions
+
+15
+00:00:41,100 --> 00:00:41,840
+per minute.
+
+16
+00:00:41,860 --> 00:00:43,540
+Drop a spinning disk
+inside your pocket, though,
+
+17
+00:00:43,680 --> 00:00:46,280
+and its flying read head slams
+into the platter on day one.
+
+18
+00:00:46,780 --> 00:00:48,480
+Flash storage breaks both rules at once.
+
+19
+00:00:49,272 --> 00:00:53,532
+Inside each flash cell, raw electrons
+sit sealed behind a solid wall of silicon
+
+20
+00:00:53,552 --> 00:00:56,212
+dioxide glass just 5 nanometers thick.
+
+21
+00:00:56,652 --> 00:00:58,291
+That's roughly 20 silicon atoms wide.
+
+22
+00:00:58,712 --> 00:01:02,592
+Put another way, it's about 15,000
+times thinner than a single human hair.
+
+23
+00:01:04,132 --> 00:01:07,052
+Silicon dioxide is one of the best
+electrical insulators on Earth.
+
+24
+00:01:07,371 --> 00:01:09,192
+Ordinary current simply can't cross it.
+
+25
+00:01:09,552 --> 00:01:11,472
+Pause and think about the
+engineering headache that creates.
+
+26
+00:01:11,952 --> 00:01:14,871
+If that glass barrier seals
+electrons out so tightly,
+
+27
+00:01:15,252 --> 00:01:18,552
+how does your phone push electric charge
+inside whenever you snap a picture?
+
+28
+00:01:18,572 --> 00:01:20,952
+And once those electrons
+land inside the vault,
+
+29
+00:01:21,232 --> 00:01:23,352
+why don't they drain back out
+the instant your battery dies?
+
+30
+00:01:23,712 --> 00:01:26,412
+Classical electronics can't solve
+a locked room with zero doors.
+
+31
+00:01:26,832 --> 00:01:30,912
+To build pocket memory, engineers had
+to bend classical physics on purpose.
+
+32
+00:01:32,403 --> 00:01:34,263
+Picture throwing a tennis
+ball at a brick wall.
+
+33
+00:01:34,563 --> 00:01:37,923
+Classical physics says that ball bounces
+straight back unless you smash a hole
+
+34
+00:01:37,943 --> 00:01:38,863
+through the bricks.
+
+35
+00:01:38,883 --> 00:01:42,223
+Inside your phone's storage chip,
+electrons hit an even tougher wall.
+
+36
+00:01:42,583 --> 00:01:47,263
+Solid silicon dioxide presents a flat
+energy cliff of 3.1 electron volts.
+
+37
+00:01:48,363 --> 00:01:52,743
+At room temperature, an electron inside
+the silicon channel carries less than a
+
+38
+00:01:52,763 --> 00:01:54,483
+tenth of an electron
+volt of thermal energy.
+
+39
+00:01:55,103 --> 00:01:57,763
+It doesn't have remotely enough
+kick to climb over that glass wall.
+
+40
+00:01:58,223 --> 00:02:01,683
+Try shoving electrons over the top
+with brute heat or breakdown current,
+
+41
+00:02:01,923 --> 00:02:05,283
+and you'll fry a permanent short circuit
+through the chip in microseconds.
+
+42
+00:02:05,723 --> 00:02:09,123
+Early computer engineers assumed sealed
+glass insulators couldn't be rewritten
+
+43
+00:02:09,143 --> 00:02:10,143
+safely at all.
+
+44
+00:02:10,483 --> 00:02:14,603
+Then chip designers hijacked a strange
+quantum effect first modeled by Ralph Fowler
+
+45
+00:02:14,623 --> 00:02:16,843
+and Lothar Nordheim back in 1928.
+
+46
+00:02:17,668 --> 00:02:21,828
+When you tap capture, a tiny charge pump
+on the chip boosts your battery voltage up
+
+47
+00:02:21,848 --> 00:02:22,848
+to roughly 20 volts.
+
+48
+00:02:23,368 --> 00:02:26,848
+It slams that voltage onto a tungsten
+control gate right above the cell.
+
+49
+00:02:27,448 --> 00:02:32,188
+Spreading 20 volts across 5 nanometers
+creates an electric field of 40 million volts
+
+50
+00:02:32,208 --> 00:02:33,208
+per centimeter.
+
+51
+00:02:33,348 --> 00:02:37,108
+That's over 1,000 times stronger than the
+field inside a thundercloud right before
+
+52
+00:02:37,128 --> 00:02:38,128
+lightning strikes.
+
+53
+00:02:39,608 --> 00:02:43,788
+That fierce field warps the flat glass
+energy cliff into a razor-thin wedge.
+
+54
+00:02:44,488 --> 00:02:48,288
+Electrons act like quantum probability
+waves, so their wave tail pokes straight
+
+55
+00:02:48,308 --> 00:02:49,308
+through the thinned wall.
+
+56
+00:02:49,588 --> 00:02:51,908
+Without melting the glass or
+drilling any physical gap,
+
+57
+00:02:52,208 --> 00:02:53,928
+electrons vanish from the silicon channel.
+
+58
+00:02:54,408 --> 00:02:57,848
+They materialize inside a silicon
+nitride charge trap on the far side.
+
+59
+00:02:57,868 --> 00:03:01,328
+Switch the 20 volts off, and the
+energy cliff snaps flat again.
+
+60
+00:03:01,848 --> 00:03:03,388
+Trapped electrons can't climb back out.
+
+61
+00:03:03,848 --> 00:03:07,828
+Your photo stays sealed inside for 10
+years, even while your phone sits stone cold
+
+62
+00:03:07,848 --> 00:03:08,848
+in a desk drawer.
+
+63
+00:03:10,058 --> 00:03:12,378
+Trapping electrons solves
+only half the problem.
+
+64
+00:03:12,898 --> 00:03:16,938
+How does your phone read a sealed glass
+vault without cracking it open and losing
+
+65
+00:03:16,958 --> 00:03:17,938
+your photo?
+
+66
+00:03:17,958 --> 00:03:19,078
+You don't open the cage at all.
+
+67
+00:03:19,378 --> 00:03:23,738
+Instead, you apply a gentle sensing
+voltage to the tungsten control gate above.
+
+68
+00:03:24,298 --> 00:03:27,238
+Then you test whether current flows
+through the silicon channel underneath.
+
+69
+00:03:28,778 --> 00:03:32,558
+Trapped electrons carry negative charge,
+so they push back against the positive
+
+70
+00:03:32,578 --> 00:03:33,658
+field coming from the gate.
+
+71
+00:03:34,178 --> 00:03:37,398
+An empty trap lets the channel
+switch on at a low threshold voltage.
+
+72
+00:03:38,018 --> 00:03:40,198
+Your phone reads that
+low threshold as a 1.
+
+73
+00:03:40,218 --> 00:03:44,798
+A crowded trap shields the channel and
+forces a higher gate voltage before current
+
+74
+00:03:44,818 --> 00:03:46,978
+flows, which reads as a 0.
+
+75
+00:03:46,998 --> 00:03:50,938
+Your phone reads that voltage threshold in
+millionths of a second without disturbing
+
+76
+00:03:50,958 --> 00:03:52,578
+a single trapped electron.
+
+77
+00:03:53,410 --> 00:03:57,030
+Early flash drives stored just 1 bit
+per cell across 2 wide voltage states.
+
+78
+00:03:57,370 --> 00:03:58,830
+Engineers called those single-level cells.
+
+79
+00:03:59,270 --> 00:04:02,710
+They were blazing fast and rugged,
+yet far too bulky and expensive for a
+
+80
+00:04:02,730 --> 00:04:03,930
+512-gigabyte smartphone.
+
+81
+00:04:04,510 --> 00:04:07,190
+So designers stopped asking whether
+the vault was empty or full.
+
+82
+00:04:07,610 --> 00:04:09,710
+They started measuring
+exactly how full it was.
+
+83
+00:04:11,230 --> 00:04:14,710
+Modern smartphones rely on triple-level
+cells that pack 3 bits into 8 distinct
+
+84
+00:04:14,730 --> 00:04:15,410
+voltage floors.
+
+85
+00:04:15,430 --> 00:04:19,630
+High-capacity solid-state drives go even
+further with quadruple-level cells that
+
+86
+00:04:19,650 --> 00:04:22,030
+squeeze 4 bits into 16 razor-thin floors.
+
+87
+00:04:22,050 --> 00:04:25,570
+Look at the actual electron budget
+inside one modern triple-level cell.
+
+88
+00:04:25,950 --> 00:04:28,090
+It holds only about
+160 electrons in total.
+
+89
+00:04:28,610 --> 00:04:32,750
+Divide 160 electrons across 8 voltage
+floors, and barely 20 stray electrons separate
+
+90
+00:04:32,770 --> 00:04:35,090
+one pixel of your photo
+from random static.
+
+91
+00:04:35,470 --> 00:04:38,690
+Think of sorting buckets of rain in the
+dark when each bucket holds barely a
+
+92
+00:04:38,710 --> 00:04:39,710
+teaspoon of drops.
+
+93
+00:04:39,770 --> 00:04:43,230
+You're balancing an entire photo library
+on microscopic static electricity.
+
+94
+00:04:44,754 --> 00:04:47,954
+Fujio Masuoka invented flash
+memory at Toshiba in 1984.
+
+95
+00:04:48,374 --> 00:04:51,474
+For nearly thirty years after that,
+engineers followed one proven rule.
+
+96
+00:04:51,874 --> 00:04:55,314
+They shrank flat cells smaller on a single
+silicon floor to double your storage
+
+97
+00:04:55,334 --> 00:04:56,334
+every two years.
+
+98
+00:04:56,434 --> 00:05:00,194
+By 2013, around 15 nanometers,
+physics slammed the brakes hard.
+
+99
+00:05:01,694 --> 00:05:04,734
+At 15 nanometers wide, a flat cell
+could barely hold a dozen electrons.
+
+100
+00:05:04,754 --> 00:05:09,214
+Worse still, neighboring floating gates
+sat so tight that charging one cell
+
+101
+00:05:09,234 --> 00:05:11,654
+electrically nudged the threshold
+voltage right next door.
+
+102
+00:05:11,674 --> 00:05:14,574
+Try packing 8 voltage floors
+into a dozen shaky electrons,
+
+103
+00:05:14,594 --> 00:05:17,134
+and ordinary pocket warmth
+flips your files overnight.
+
+104
+00:05:17,754 --> 00:05:19,474
+Flat scaling hit a hard physical ceiling.
+
+105
+00:05:19,894 --> 00:05:22,914
+For the first time in thirty years,
+shrinking flat cells stopped working.
+
+106
+00:05:23,627 --> 00:05:25,567
+Instead of shrinking sideways
+into electrical noise,
+
+107
+00:05:25,587 --> 00:05:29,327
+chipmakers flipped the blueprint 90
+degrees and built silicon skyscrapers.
+
+108
+00:05:29,487 --> 00:05:33,687
+You stop fighting microscopic neighbors by
+relaxing each cell back up to a roomy 35
+
+109
+00:05:33,707 --> 00:05:34,647
+nanometers wide.
+
+110
+00:05:34,667 --> 00:05:37,887
+Then you stack alternating tungsten
+and glass layers straight into the sky.
+
+111
+00:05:39,367 --> 00:05:41,627
+The first vertical chips
+stacked 24 floors in 2013.
+
+112
+00:05:42,307 --> 00:05:44,847
+Today's 3D NAND stacks
+climb past 200 layers,
+
+113
+00:05:44,867 --> 00:05:48,767
+reaching 232 floors and higher
+inside a sliver thinner than paper.
+
+114
+00:05:48,987 --> 00:05:52,567
+To wire every floor, plasma etchers drill
+billions of vertical shafts roughly 100
+
+115
+00:05:52,587 --> 00:05:55,067
+nanometers wide and 8,000 nanometers deep.
+
+116
+00:05:55,387 --> 00:05:56,947
+That's an 80 to 1 height-to-width ratio.
+
+117
+00:05:57,167 --> 00:06:00,907
+Picture drilling a 10-centimeter posthole
+straight down 8 meters through 200 sheets
+
+118
+00:06:00,927 --> 00:06:02,787
+of steel and glass without
+drifting a millimeter.
+
+119
+00:06:03,047 --> 00:06:06,267
+Inside each shaft, an insulating silicon
+nitride sleeve wraps every floor.
+
+120
+00:06:06,567 --> 00:06:09,327
+One vertical pillar now acts
+like 200 stacked quantum traps.
+
+121
+00:06:10,932 --> 00:06:15,872
+Firing 20 volts across 5 nanometers of
+solid glass comes with a brutal hidden bill.
+
+122
+00:06:16,212 --> 00:06:20,692
+Every time you save or erase a file,
+high-energy electrons slam into silicon-oxygen
+
+123
+00:06:20,712 --> 00:06:23,552
+bonds inside the tunnel
+barrier and snap them apart.
+
+124
+00:06:23,992 --> 00:06:26,952
+You can't repair broken silica
+bonds inside a sealed phone.
+
+125
+00:06:28,532 --> 00:06:32,352
+Those snapped bonds leave permanent atomic
+traps parked right inside the glass wall.
+
+126
+00:06:32,952 --> 00:06:36,572
+Over hundreds of write cycles, those tiny
+scars line up like stepping stones across
+
+127
+00:06:36,592 --> 00:06:37,572
+the barrier.
+
+128
+00:06:37,592 --> 00:06:41,632
+Electrons that should stay sealed for 10
+years start hopping from scar to scar.
+
+129
+00:06:41,972 --> 00:06:45,072
+Soon they leak back into the silicon
+channel in weeks instead of years.
+
+130
+00:06:45,592 --> 00:06:47,292
+High heat makes that escape even worse.
+
+131
+00:06:47,932 --> 00:06:50,352
+Leave an unpowered flash
+drive baking inside a hot car,
+
+132
+00:06:50,372 --> 00:06:53,532
+and charge drains far faster
+than inside a cool desk drawer.
+
+133
+00:06:54,277 --> 00:06:58,177
+Flash memory also fights a stubborn
+wiring quirk that surprises almost every
+
+134
+00:06:58,197 --> 00:06:59,457
+engineer who first studies it.
+
+135
+00:06:59,617 --> 00:07:02,617
+Your chip writes fresh data
+one 16-kilobyte page at a time.
+
+136
+00:07:02,877 --> 00:07:04,917
+Yet it can't erase a single page alone.
+
+137
+00:07:04,937 --> 00:07:07,697
+Because thousands of cells
+share one common erase well,
+
+138
+00:07:07,997 --> 00:07:12,317
+clearing old data requires reversing the
+20-volt blast across an entire 8-megabyte
+
+139
+00:07:12,337 --> 00:07:14,117
+block of 512 pages at once.
+
+140
+00:07:15,817 --> 00:07:20,177
+Imagine fixing one typo on a notebook page
+when the rules force you to copy 511 good
+
+141
+00:07:20,197 --> 00:07:23,317
+pages into a new notebook and
+burn the old 512-page book.
+
+142
+00:07:23,337 --> 00:07:25,997
+That extra copying multiplies
+physical wear fast.
+
+143
+00:07:26,417 --> 00:07:30,797
+On a dense triple-level chip, each block
+survives roughly 1,000 to 3,000 full erase
+
+144
+00:07:30,817 --> 00:07:31,537
+cycles.
+
+145
+00:07:31,557 --> 00:07:34,637
+Beyond that point, its 5-nanometer
+glass leaks too badly to trust.
+
+146
+00:07:36,045 --> 00:07:38,565
+If a storage block wears
+out after 3,000 erases,
+
+147
+00:07:38,965 --> 00:07:42,325
+why doesn't your phone's storage crash
+within six months of daily scrolling?
+
+148
+00:07:42,845 --> 00:07:47,205
+Tucked right beside those stacked 3D
+NAND dies sits a tiny dedicated processor
+
+149
+00:07:47,225 --> 00:07:48,225
+called the flash controller.
+
+150
+00:07:48,865 --> 00:07:50,185
+It works nonstop behind your back.
+
+151
+00:07:51,665 --> 00:07:55,765
+First, it runs dynamic and static wear
+leveling across a hidden translation table.
+
+152
+00:07:56,065 --> 00:07:58,945
+Whenever your operating system
+updates the same app cache repeatedly,
+
+153
+00:07:59,525 --> 00:08:03,225
+the controller secretly routes each
+write onto a fresh block elsewhere on the
+
+154
+00:08:03,245 --> 00:08:04,065
+silicon die.
+
+155
+00:08:04,085 --> 00:08:06,905
+It even relocates your oldest
+untouched photos from time to time.
+
+156
+00:08:07,225 --> 00:08:11,325
+That way cold blocks share the heavy
+workload, and no single 5-nanometer glass wall
+
+157
+00:08:11,345 --> 00:08:12,345
+burns out early.
+
+158
+00:08:12,692 --> 00:08:14,952
+Second, while your phone
+rests on a charger at night,
+
+159
+00:08:15,192 --> 00:08:18,892
+background garbage collection sweeps
+valid pages out of cluttered blocks and
+
+160
+00:08:18,912 --> 00:08:20,552
+pre-erases clean space for morning.
+
+161
+00:08:20,872 --> 00:08:24,782
+Third, and most clever of all, the
+controller wraps every page in low-density
+
+162
+00:08:24,802 --> 00:08:25,852
+parity-check math.
+
+163
+00:08:26,252 --> 00:08:30,532
+Oxide scars and stray heat constantly
+knock dozens of electrons loose and flip raw
+
+164
+00:08:30,552 --> 00:08:32,132
+bits across those 8 voltage floors.
+
+165
+00:08:32,532 --> 00:08:36,192
+When that happens, the controller reads
+soft voltage probabilities and rebuilds your
+
+166
+00:08:36,212 --> 00:08:38,792
+exact original file before
+your screen even lights up.
+
+167
+00:08:40,172 --> 00:08:42,432
+Next time you snap a picture and
+drop your phone into your pocket,
+
+168
+00:08:42,452 --> 00:08:45,032
+remember what happens inside
+one millimeter of silicon.
+
+169
+00:08:45,052 --> 00:08:50,092
+Twenty volts bend solid glass, quantum
+waves slip past 20 atoms of silica,
+
+170
+00:08:50,112 --> 00:08:54,032
+and a 200-story skyscraper locks
+your memories down with zero power.

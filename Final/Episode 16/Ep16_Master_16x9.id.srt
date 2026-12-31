@@ -1,0 +1,781 @@
+1
+00:00:00,450 --> 00:00:03,330
+Pada pukul 01.51 pagi tanggal 15 Februari,
+
+2
+00:00:03,810 --> 00:00:08,790
+2021, detak jantung listrik
+Texas turun di bawah 59,4 Hz—
+
+3
+00:00:08,810 --> 00:00:13,744
+mencapai titik terendah beberapa
+menit kemudian di 59,304
+
+4
+00:00:13,764 --> 00:00:15,210
+Hz.
+
+5
+00:00:15,230 --> 00:00:18,570
+Penurunan kecil, nyaris
+1% di bawah normal,
+
+6
+00:00:18,930 --> 00:00:24,030
+memicu hitung mundur 9 menit
+otomatis di dalam 17.000 MW
+
+7
+00:00:24,050 --> 00:00:25,050
+pembangkit listrik.
+
+8
+00:00:25,490 --> 00:00:29,790
+Operator menghabiskan 4 menit
+23 detik dengan panik memutus
+
+9
+00:00:29,810 --> 00:00:32,050
+seluruh lingkungan ke
+dalam kegelapan beku,
+
+10
+00:00:32,550 --> 00:00:36,610
+menarik frekuensi kembali ke atas
+batas dengan sisa waktu 4 menit
+
+11
+00:00:36,630 --> 00:00:37,990
+37 detik.
+
+12
+00:00:38,930 --> 00:00:43,710
+Mengapa insinyur sengaja memadamkan
+4 juta rumah demi mencegah
+
+13
+00:00:43,730 --> 00:00:44,730
+jaringan mencapai nol?
+
+14
+00:00:45,210 --> 00:00:48,330
+Karena inilah rahasia
+mengerikan peradaban modern:
+
+15
+00:00:49,080 --> 00:00:51,990
+jika seluruh jaringan
+listrik runtuh total,
+
+16
+00:00:52,650 --> 00:00:55,650
+pembangkit listrik itu sendiri
+tidak bisa menyala kembali.
+
+17
+00:00:57,260 --> 00:01:01,680
+Kita melihat betapa hebatnya jaringan
+kontinental terurai pada 14 Agustus,
+
+18
+00:01:02,480 --> 00:01:03,480
+2003.
+
+19
+00:01:03,920 --> 00:01:06,180
+Konflik alarm perangkat lunak di Akron,
+
+20
+00:01:06,440 --> 00:01:08,940
+Ohio membutakan ruang kendali
+saat kabel 345 kV yang panas
+
+21
+00:01:09,420 --> 00:01:14,220
+dan melengkung menyentuh
+pohon rimbun dan terputus
+
+22
+00:01:14,240 --> 00:01:15,240
+dari jaringan.
+
+23
+00:01:15,720 --> 00:01:18,120
+Pada pukul 16.10 lewat 38 detik sore hari,
+
+24
+00:01:18,840 --> 00:01:23,280
+lonjakan daya 3.500 MW yang tiba-tiba
+menghantam ke arah timur menuju
+
+25
+00:01:23,300 --> 00:01:23,780
+New York.
+
+26
+00:01:23,800 --> 00:01:25,680
+Dalam 6 detik,
+
+27
+00:01:26,260 --> 00:01:28,120
+saluran penghubung regional terputus.
+
+28
+00:01:28,840 --> 00:01:33,668
+Frekuensi di New York timur
+anjlok melewati 59 Hz hingga 57,5
+
+29
+00:01:33,688 --> 00:01:37,280
+Hz, secara otomatis memutus
+beban lebih dari 7.000 MW
+
+30
+00:01:37,980 --> 00:01:42,600
+saat 50 juta orang di 8 negara
+bagian dan Ontario jatuh dalam
+
+31
+00:01:42,620 --> 00:01:46,020
+keheningan—menyebabkan
+kerugian 6 miliar dolar.
+
+32
+00:01:46,820 --> 00:01:51,360
+Untuk memahami mengapa menyalakan
+kembali jaringan mati adalah manuver
+
+33
+00:01:51,380 --> 00:01:56,380
+teknik tersulit, kita harus melihat
+mesin tak terlihat yang berdengung
+
+34
+00:01:56,400 --> 00:01:57,400
+di balik setiap stopkontak.
+
+35
+00:02:00,190 --> 00:02:04,770
+Kebanyakan orang membayangkan jaringan
+listrik seperti pipa air kota raksasa
+
+36
+00:02:04,790 --> 00:02:06,590
+menara bertekanan di belakangnya.
+
+37
+00:02:07,350 --> 00:02:10,190
+Buka keran, pasokan tersimpan mengalir.
+
+38
+00:02:11,070 --> 00:02:15,830
+Kenyataannya, jaringan listrik AC
+
+39
+00:02:15,850 --> 00:02:18,210
+hampir nol penyimpanan energi.
+
+40
+00:02:19,330 --> 00:02:21,750
+Setiap watt yang dipakai pemanggang,
+
+41
+00:02:22,270 --> 00:02:27,430
+kereta, atau pemindai rumah sakit harus
+
+42
+00:02:27,610 --> 00:02:29,190
+dihasilkan ratusan km jauhnya.
+
+43
+00:02:30,030 --> 00:02:31,790
+Di seluruh benua,
+
+44
+00:02:32,330 --> 00:02:33,330
+ribuan pembangkit batu bara,
+
+45
+00:02:33,930 --> 00:02:38,570
+gas, air, dan nuklir terkunci secara
+
+46
+00:02:39,210 --> 00:02:44,290
+elektromagnetik seolah terikat poros
+
+47
+00:02:44,310 --> 00:02:49,090
+baja yang berputar 60 kali per detik—
+
+48
+00:02:49,590 --> 00:02:50,910
+3.000 RPM di Eropa.
+
+49
+00:02:52,640 --> 00:02:55,900
+Kecepatan putar itu adalah frekuensi.
+
+50
+00:02:57,120 --> 00:03:01,200
+Saat badai atau gangguan membuat
+
+51
+00:03:01,820 --> 00:03:06,520
+permintaan melebihi pasokan, turbin
+
+52
+00:03:06,540 --> 00:03:07,800
+uap 500 ton melambat,
+
+53
+00:03:08,420 --> 00:03:13,340
+menyumbang energi kinetik rotor untuk
+
+54
+00:03:13,360 --> 00:03:14,360
+membeli waktu bagi operator.
+
+55
+00:03:14,720 --> 00:03:18,460
+Insinyur menyebutnya inersia rotasi.
+
+56
+00:03:19,280 --> 00:03:24,240
+Tapi bilah turbin uap bertekanan rendah
+
+57
+00:03:24,260 --> 00:03:28,280
+disetel untuk kecepatan harmonik.
+
+58
+00:03:29,080 --> 00:03:32,420
+Jika frekuensi di bawah 59,4 Hz,
+
+59
+00:03:32,680 --> 00:03:37,620
+getaran resonan akan mematahkan bilah
+
+60
+00:03:37,640 --> 00:03:39,900
+baja bernilai jutaan dolar.
+
+61
+00:03:40,780 --> 00:03:44,820
+Relai pelindung memutus pembangkit
+
+62
+00:03:44,840 --> 00:03:49,940
+otomatis, memicu keruntuhan domino
+
+63
+00:03:49,960 --> 00:03:50,960
+hingga jaringan mati total.
+
+64
+00:03:53,470 --> 00:03:55,050
+Saat frekuensi mencapai nol,
+
+65
+00:03:55,690 --> 00:03:57,550
+pertanyaan muncul di benak semua orang:
+
+66
+00:03:58,530 --> 00:04:01,350
+pembangkit punya banyak batu bara,
+
+67
+00:04:01,890 --> 00:04:06,610
+gas, dan turbin yang masih utuh.
+
+68
+00:04:07,410 --> 00:04:10,790
+Mengapa tidak menyalakan boiler,
+
+69
+00:04:10,870 --> 00:04:13,490
+memutar poros, dan mengalirkan daya?
+
+70
+00:04:14,430 --> 00:04:16,670
+Inilah jebakan lingkaran yang kejam.
+
+71
+00:04:17,370 --> 00:04:21,590
+Pembangkit listrik termal 1.000 MW
+
+72
+00:04:21,610 --> 00:04:24,210
+lumpuh total tanpa listrik sendiri.
+
+73
+00:04:25,050 --> 00:04:27,590
+Sebelum bisa menyalurkan
+satu watt pun ke rumah Anda,
+
+74
+00:04:28,150 --> 00:04:32,850
+ia butuh 40 MW daya layanan—cukup
+
+75
+00:04:32,870 --> 00:04:37,430
+untuk 30.000 rumah—hanya
+untuk menyalakan mesinnya.
+
+76
+00:04:39,210 --> 00:04:43,750
+Di dalamnya, motor listrik
+raksasa menggerakkan pompa
+
+77
+00:04:43,770 --> 00:04:47,110
+air pengisi boiler bertekanan 200 bar.
+
+78
+00:04:47,970 --> 00:04:50,810
+Kipas raksasa memasok udara ke tungku,
+
+79
+00:04:51,370 --> 00:04:56,130
+kompresor menekan gas alam,
+pompa oli menjaga bantalan
+
+80
+00:04:56,150 --> 00:04:57,790
+turbin agar tidak meleleh,
+
+81
+00:04:58,330 --> 00:05:02,150
+dan sistem kontrol mengatur
+ribuan katup bertekanan tinggi.
+
+82
+00:05:02,890 --> 00:05:07,630
+Reaktor nuklir pun harus segera
+menurunkan batang kendali
+
+83
+00:05:07,650 --> 00:05:08,650
+saat listrik padam,
+
+84
+00:05:08,990 --> 00:05:12,410
+mengalihkan diesel cadangan
+hanya untuk pendinginan.
+
+85
+00:05:12,430 --> 00:05:16,950
+Lebih parah, generator utilitas
+tak punya magnet permanen.
+
+86
+00:05:17,730 --> 00:05:21,990
+Rotornya butuh arus listrik
+pada kumparan eksitasi
+
+87
+00:05:22,010 --> 00:05:25,390
+sebelum lilitan tembaga bisa
+menghasilkan satu volt pun.
+
+88
+00:05:26,210 --> 00:05:27,530
+Tanpa listrik dari luar,
+
+89
+00:05:28,070 --> 00:05:31,190
+pembangkit miliaran dolar
+hanyalah monumen baja bisu.
+
+90
+00:05:32,030 --> 00:05:36,050
+Untuk menyalakannya, insinyur
+harus memantik api di kegelapan.
+
+91
+00:05:39,190 --> 00:05:44,190
+Menghidupkan grid dari
+nol disebut Black Start,
+
+92
+00:05:44,630 --> 00:05:49,030
+prosedur rahasia yang dijaga
+ketat demi keamanan nasional.
+
+93
+00:05:50,050 --> 00:05:53,870
+Langkah awal sebelum
+menghasilkan satu kilowatt pun:
+
+94
+00:05:54,650 --> 00:05:59,430
+operator membuka ribuan pemutus
+arus di seluruh wilayah,
+
+95
+00:05:59,850 --> 00:06:04,690
+mengisolasi area hingga
+hanya tersisa kerangka
+
+96
+00:06:04,710 --> 00:06:05,070
+kabel tegangan tinggi yang kosong.
+
+97
+00:06:05,090 --> 00:06:06,090
+Selanjutnya,
+
+98
+00:06:06,930 --> 00:06:11,990
+mereka menyalakan unit Black
+Start langka yang dirancang
+
+99
+00:06:12,010 --> 00:06:15,010
+untuk hidup tanpa listrik
+eksternal sama sekali.
+
+100
+00:06:15,930 --> 00:06:17,870
+Jauh di dalam bendungan hidroelektrik,
+
+101
+00:06:18,430 --> 00:06:23,550
+baterai stasiun menggerakkan
+katup hidrolik untuk membuka
+
+102
+00:06:23,570 --> 00:06:24,770
+pintu air baja yang masif.
+
+103
+00:06:26,350 --> 00:06:28,210
+Gravitasi langsung mengambil alih.
+
+104
+00:06:29,130 --> 00:06:33,870
+Jutaan liter air waduk meluncur
+deras melalui pipa pesat,
+
+105
+00:06:34,210 --> 00:06:38,630
+memutar turbin 50 MW
+hingga mencapai 60 Hz.
+
+106
+00:06:39,330 --> 00:06:43,730
+Di tempat tanpa sungai, generator
+diesel bertenaga baterai memicu
+
+107
+00:06:43,750 --> 00:06:46,890
+turbin gas jet ringkas sebagai gantinya.
+
+108
+00:06:47,910 --> 00:06:51,770
+Setelah percikan kecil
+itu stabil di 60 Hz,
+
+109
+00:06:52,470 --> 00:06:56,390
+operator menyalakan satu koridor
+transmisi isolasi—jalur penyalaan—
+
+110
+00:06:56,410 --> 00:07:00,870
+dengan cermat menetralkan kapasitansi
+jalur agar kabel tegangan tinggi
+
+111
+00:07:00,890 --> 00:07:05,570
+tanpa beban tidak melonjak berbahaya
+akibat efek Ferranti sebelum
+
+112
+00:07:05,590 --> 00:07:07,230
+mencapai pembangkit uap yang mati.
+
+113
+00:07:07,250 --> 00:07:10,390
+40 MW mengalir masuk melalui gerbang.
+
+114
+00:07:11,090 --> 00:07:12,930
+Pompa pengisi boiler menderu hidup.
+
+115
+00:07:13,690 --> 00:07:18,590
+Berjam-jam kemudian, raksasa
+1.000 MW menyala—hanya untuk
+
+116
+00:07:18,610 --> 00:07:22,110
+menghadapi dua jebakan paling mematikan.
+
+117
+00:07:25,490 --> 00:07:30,010
+Bayangkan pulau listrik
+Anda kini stabil di 60 Hz.
+
+118
+00:07:30,730 --> 00:07:34,890
+Mengapa tidak menutup sakelar gardu
+dan menghidupkan seluruh kota gelap
+
+119
+00:07:34,910 --> 00:07:35,910
+sekaligus?
+
+120
+00:07:36,010 --> 00:07:41,090
+Lakukan itu, dan jaringan baru Anda
+runtuh ke nol di bawah 2 detik.
+
+121
+00:07:42,130 --> 00:07:45,450
+Pada hari biasa, kota
+mengandalkan keragaman beban:
+
+122
+00:07:46,510 --> 00:07:50,450
+kulkas, AC, dan pemanas air
+menyala serta mati secara acak,
+
+123
+00:07:50,990 --> 00:07:54,010
+sehingga hanya sepertiga motor
+menarik arus di saat bersamaan.
+
+124
+00:07:54,030 --> 00:07:56,130
+Setelah berjam-jam padam,
+
+125
+00:07:56,890 --> 00:08:00,970
+semua kulkas menghangat dan tiap
+termostat meminta daya penuh.
+
+126
+00:08:01,790 --> 00:08:06,130
+Aliri listrik lagi, dan 100%
+motor kompresor menyala serentak
+
+127
+00:08:06,150 --> 00:08:07,150
+pada detik yang sama,
+
+128
+00:08:07,710 --> 00:08:10,290
+menarik arus 4 hingga
+6 kali puncak normal.
+
+129
+00:08:11,470 --> 00:08:13,030
+Insinyur menyebut lonjakan dahsyat ini
+
+130
+00:08:13,630 --> 00:08:14,630
+Cold Load Pickup.
+
+131
+00:08:16,220 --> 00:08:20,280
+Untuk bertahan, ruang kendali
+memulihkan kota secara presisi
+
+132
+00:08:20,300 --> 00:08:21,800
+dalam blok-blok 5 MW,
+
+133
+00:08:22,340 --> 00:08:27,040
+menambah satu jalur permukiman tiap
+tahap dan menjaga frekuensi stabil
+
+134
+00:08:27,060 --> 00:08:28,060
+sebelum naik lagi,
+
+135
+00:08:28,540 --> 00:08:30,540
+jam demi jam dengan penuh kehati-hatian.
+
+136
+00:08:31,060 --> 00:08:35,760
+Lebih menegangkan lagi adalah
+menjahit dua pulau listrik aktif
+
+137
+00:08:35,780 --> 00:08:38,540
+kembali menjadi satu jaringan benua.
+
+138
+00:08:39,200 --> 00:08:43,320
+Kedua pulau berosilasi 60
+kali per detik—satu gelombang
+
+139
+00:08:43,340 --> 00:08:48,440
+penuh 360 derajat tiap
+16,7 milidetik—sehingga
+
+140
+00:08:48,460 --> 00:08:53,240
+puncak tegangan AC keduanya
+harus sejajar sempurna.
+
+141
+00:08:53,260 --> 00:08:56,320
+Operator memantau dial sinkroskop,
+
+142
+00:08:56,880 --> 00:09:00,789
+mengatur governor turbin hingga celah fase
+
+143
+00:09:00,809 --> 00:09:04,580
+di bawah 10 derajat—kurang dari 0,5 ms.
+
+144
+00:09:05,390 --> 00:09:09,160
+Tutup pemutus arus meski
+meleset 45 derajat,
+
+145
+00:09:09,800 --> 00:09:14,940
+torsi hubung singkat bisa mematahkan poros
+
+146
+00:09:14,960 --> 00:09:16,660
+rotor 200 ton dari koplingnya.
+
+147
+00:09:19,760 --> 00:09:24,460
+Software abad ke-21 tak
+menjamin bebas mati lampu.
+
+148
+00:09:25,680 --> 00:09:27,620
+Lalu tibalah 28 April 2025.
+
+149
+00:09:28,920 --> 00:09:32,900
+Pukul 12.33, osilasi antar-area 0,2 Hz
+
+150
+00:09:32,920 --> 00:09:37,820
+dan lonjakan tegangan
+melanda Spanyol-Portugal,
+
+151
+00:09:38,460 --> 00:09:42,560
+memutus tautan tegangan tinggi ke Prancis
+
+152
+00:09:42,580 --> 00:09:46,140
+dan memadamkan 55 juta warga Eropa.
+
+153
+00:09:47,140 --> 00:09:51,300
+Ini tantangan teknik energi modern.
+
+154
+00:09:52,160 --> 00:09:56,900
+Saat PLTU pensiun, rotor baja 500 ton
+
+155
+00:09:56,920 --> 00:10:01,280
+hilang, diganti inverter surya dan angin
+
+156
+00:10:01,300 --> 00:10:02,880
+tanpa massa fisik.
+
+157
+00:10:03,680 --> 00:10:06,240
+Kehilangan 500 MW pada grid berputar,
+
+158
+00:10:06,260 --> 00:10:09,460
+frekuensi bergeser 0,2 Hz per detik.
+
+159
+00:10:09,480 --> 00:10:14,440
+Pada grid inersia
+rendah, turun 1 Hz/detik—
+
+160
+00:10:14,460 --> 00:10:17,080
+5 kali lebih cepat dari katup uap.
+
+161
+00:10:18,770 --> 00:10:23,290
+Inverter grid-following hanya meniru
+
+162
+00:10:23,310 --> 00:10:25,690
+gelombang tegangan—jika detak hilang,
+
+163
+00:10:26,290 --> 00:10:29,990
+array surya gigawatt akan mati total.
+
+164
+00:10:30,910 --> 00:10:34,010
+Insinyur kini memasang dua pelindung.
+
+165
+00:10:35,150 --> 00:10:36,730
+Pertama, kondensor sinkron:
+
+166
+00:10:37,210 --> 00:10:42,150
+roda gila baja 100 ton yang berputar
+
+167
+00:10:42,170 --> 00:10:47,110
+selaras jaringan, memberi inersia rotasi
+
+168
+00:10:47,130 --> 00:10:48,130
+tanpa bahan bakar.
+
+169
+00:10:48,250 --> 00:10:51,519
+Kedua, baterai
+grid-forming—seperti fasilitas
+
+170
+00:10:51,539 --> 00:10:56,430
+Kapolei 135 MW di Hawaii dan baterai
+
+171
+00:10:56,450 --> 00:10:57,450
+Dalrymple di Australia Selatan.
+
+172
+00:10:57,670 --> 00:10:59,690
+Alih-alih mengikuti gelombang eksternal,
+
+173
+00:11:00,210 --> 00:11:04,390
+elektronika daya menjaga fasor tegangan,
+
+174
+00:11:04,410 --> 00:11:08,290
+memberi inersia sintetis dalam 250 ms,
+
+175
+00:11:08,310 --> 00:11:11,730
+bahkan melakukan black-start mandiri.
+
+176
+00:11:12,550 --> 00:11:15,050
+Setiap detik lampu Anda tetap stabil,
+
+177
+00:11:15,450 --> 00:11:20,250
+seluruh benua meniti tali 60 Hz—satu
+
+178
+00:11:20,270 --> 00:11:22,510
+detak jantung dari kegelapan total.

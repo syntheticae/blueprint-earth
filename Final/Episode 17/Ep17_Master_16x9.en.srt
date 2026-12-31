@@ -1,0 +1,751 @@
+1
+00:00:00,550 --> 00:00:05,110
+Picture a fully loaded semi-truck dropping
+down a steep Colorado mountain pass.
+
+2
+00:00:05,490 --> 00:00:08,050
+White smoke starts pouring
+off the rear axles.
+
+3
+00:00:08,590 --> 00:00:11,970
+The driver pushes the brake pedal
+to the floor, and nothing happens.
+
+4
+00:00:12,490 --> 00:00:14,710
+Every curve ahead drops
+sharper toward the valley,
+
+5
+00:00:14,730 --> 00:00:17,150
+and steel guardrails won't
+hold that much weight.
+
+6
+00:00:19,990 --> 00:00:23,710
+Right beside the highway sits an exit
+lane filled with loose gray stones.
+
+7
+00:00:24,270 --> 00:00:26,510
+It doesn't look strong enough
+to catch a runaway rig.
+
+8
+00:00:26,990 --> 00:00:30,810
+You'd expect a massive truck to blast
+straight through a shallow pit of gravel and
+
+9
+00:00:30,830 --> 00:00:31,550
+launch off the mountain.
+
+10
+00:00:31,570 --> 00:00:35,630
+Yet drivers steer into these pits
+on purpose every single month,
+
+11
+00:00:35,650 --> 00:00:37,430
+and they walk out without a scratch.
+
+12
+00:00:38,030 --> 00:00:41,870
+Even wilder, state highway agencies
+don't charge a dollar to use them,
+
+13
+00:00:41,890 --> 00:00:45,390
+because the math behind those
+pebbles saves lives every week.
+
+14
+00:00:46,196 --> 00:00:50,736
+On Interstate 70 west of Denver, one busy
+ramp at Lower Straight Creek caught 75
+
+15
+00:00:50,756 --> 00:00:53,016
+runaway trucks in just five years.
+
+16
+00:00:53,536 --> 00:00:57,536
+Across Colorado alone, mountain escape
+ramps stopped 44 rigs in a single year.
+
+17
+00:00:57,836 --> 00:00:59,976
+Here's the brutal physics
+waiting on those slopes.
+
+18
+00:01:00,516 --> 00:01:05,136
+A 40-ton truck rolling at 130 kilometers
+per hour carries 23 megajoules of kinetic
+
+19
+00:01:05,156 --> 00:01:06,156
+energy.
+
+20
+00:01:06,236 --> 00:01:09,736
+That's enough raw punch to launch a
+standard pickup truck a full kilometer straight
+
+21
+00:01:09,756 --> 00:01:10,756
+into the air.
+
+22
+00:01:13,016 --> 00:01:15,576
+You can't erase 23 megajoules
+with luck or prayer.
+
+23
+00:01:15,596 --> 00:01:20,336
+Something has to steal every single joule
+of motion and dump it safely without
+
+24
+00:01:20,356 --> 00:01:21,356
+crushing the driver.
+
+25
+00:01:21,676 --> 00:01:25,056
+So why do heavy truck brakes fail
+so completely on steep grades,
+
+26
+00:01:25,076 --> 00:01:29,316
+and how does a simple trench of loose
+pebbles defeat all that unstoppable fury?
+
+27
+00:01:30,716 --> 00:01:35,096
+A modern 18-wheeler relies on ten heavy
+cast-iron brake drums bolted inside its
+
+28
+00:01:35,116 --> 00:01:35,716
+wheels.
+
+29
+00:01:35,736 --> 00:01:39,336
+Every time the driver taps the pedal,
+compressed air shoves a steel pushrod forward.
+
+30
+00:01:39,796 --> 00:01:44,436
+That rod twists an S-shaped cam, pressing
+two curved friction shoes outward against
+
+31
+00:01:44,456 --> 00:01:45,456
+the spinning iron drum.
+
+32
+00:01:45,836 --> 00:01:48,716
+On flat highways, that hardware
+stops smoothly all day long.
+
+33
+00:01:49,096 --> 00:01:51,216
+But on a long seven-percent
+mountain downgrade,
+
+34
+00:01:51,756 --> 00:01:54,216
+gravity feeds energy into the rig nonstop.
+
+35
+00:01:54,236 --> 00:01:57,676
+A fully loaded trailer descending ten
+kilometers dumps hundreds of megajoules
+
+36
+00:01:57,696 --> 00:01:58,916
+straight into those iron drums.
+
+37
+00:01:58,936 --> 00:02:01,856
+If a driver misses a downshift
+or rides the pedal too long,
+
+38
+00:02:02,176 --> 00:02:04,656
+drum temperatures rocket
+past 300 degrees Celsius,
+
+39
+00:02:04,676 --> 00:02:07,416
+and two deadly failures strike
+at the exact same moment.
+
+40
+00:02:08,155 --> 00:02:12,355
+First, the resin binders inside the brake
+linings begin to cook and boil off hot
+
+41
+00:02:12,375 --> 00:02:13,195
+gas.
+
+42
+00:02:13,215 --> 00:02:16,875
+A microscopic vapor cushion forms
+right between the shoe and the iron,
+
+43
+00:02:17,095 --> 00:02:19,115
+slashing friction the
+harder the driver presses.
+
+44
+00:02:21,875 --> 00:02:26,255
+Second, and even sneakier, the glowing
+cast-iron drum physically grows wider.
+
+45
+00:02:27,035 --> 00:02:30,775
+Highway testing in Colorado showed a hot
+drum expands outward enough to demand a
+
+46
+00:02:30,795 --> 00:02:34,775
+full centimeter of extra pushrod
+travel at 315 degrees Celsius.
+
+47
+00:02:35,295 --> 00:02:39,095
+Under federal safety rules, a standard
+air chamber only gets five centimeters of
+
+48
+00:02:39,115 --> 00:02:40,115
+total stroke.
+
+49
+00:02:40,255 --> 00:02:44,555
+If a brake started slightly worn, that
+thermal growth steals its last millimeter of
+
+50
+00:02:44,575 --> 00:02:45,215
+reach.
+
+51
+00:02:45,235 --> 00:02:46,855
+The pushrod bottoms out
+against solid steel.
+
+52
+00:02:47,295 --> 00:02:49,035
+The driver isn't pressing
+weak brakes anymore.
+
+53
+00:02:49,595 --> 00:02:50,955
+They're pushing against empty air.
+
+54
+00:02:52,337 --> 00:02:55,276
+Once a 40-ton truck becomes
+an unguided missile,
+
+55
+00:02:55,776 --> 00:02:58,256
+your first instinct might be to
+put something massive in its path.
+
+56
+00:02:58,696 --> 00:03:01,656
+What about a reinforced crash
+wall or rows of water barrels?
+
+57
+00:03:02,176 --> 00:03:04,796
+Run the physics on a drafting
+pad and it fails instantly.
+
+58
+00:03:05,516 --> 00:03:10,456
+Stopping from 130 kilometers per hour in
+one and a half meters creates 44 Gs of
+
+59
+00:03:10,476 --> 00:03:11,476
+deceleration.
+
+60
+00:03:11,496 --> 00:03:12,616
+Even if the concrete wall survives,
+
+61
+00:03:13,176 --> 00:03:14,676
+nobody inside the cab walks away.
+
+62
+00:03:17,296 --> 00:03:21,436
+Okay, so what if you just pave a long,
+steep uphill exit lane and let mountain
+
+63
+00:03:21,457 --> 00:03:22,616
+gravity bleed off the speed?
+
+64
+00:03:22,636 --> 00:03:25,096
+Engineers actually built
+pure gravity ramps,
+
+65
+00:03:25,536 --> 00:03:27,656
+and they trigger a terrifying second trap.
+
+66
+00:03:28,016 --> 00:03:30,436
+The instant the truck hits
+zero speed on steep asphalt,
+
+67
+00:03:30,897 --> 00:03:32,636
+its cooked brakes can't hold it there.
+
+68
+00:03:33,352 --> 00:03:37,212
+Gravity immediately drags the 40-ton
+trailer backward down the ramp,
+
+69
+00:03:37,232 --> 00:03:39,232
+straight into oncoming highway traffic.
+
+70
+00:03:39,732 --> 00:03:42,572
+So highway engineers turned to
+loose aggregate beds instead.
+
+71
+00:03:43,012 --> 00:03:45,352
+Here's the twist that fooled
+early road builders for years.
+
+72
+00:03:48,132 --> 00:03:50,933
+If you fill an escape trench with
+ordinary crushed quarry rock,
+
+73
+00:03:51,272 --> 00:03:52,272
+it performs terribly.
+
+74
+00:03:52,772 --> 00:03:57,032
+Crushed stone has sharp, jagged faces
+that jam together like tiny puzzle pieces
+
+75
+00:03:57,053 --> 00:03:58,053
+under heavy axles.
+
+76
+00:03:58,373 --> 00:04:01,972
+Instead of sinking down, the tires
+squeeze the sharp chips into a solid
+
+77
+00:04:01,993 --> 00:04:04,412
+pavement-like crust and
+skate straight over the top.
+
+78
+00:04:04,433 --> 00:04:06,352
+In early sandpile ramps in Pennsylvania,
+
+79
+00:04:06,952 --> 00:04:11,172
+speeding rigs even vaulted over compacted
+mounds and snapped their front axles right
+
+80
+00:04:11,192 --> 00:04:11,812
+off.
+
+81
+00:04:11,832 --> 00:04:13,053
+To catch a runaway semi gently,
+
+82
+00:04:13,553 --> 00:04:16,112
+engineers needed a stone
+that refuses to lock.
+
+83
+00:04:17,543 --> 00:04:21,183
+Walk onto a modern truck escape ramp
+and scoop up a handful of stones.
+
+84
+00:04:21,683 --> 00:04:23,703
+They aren't jagged quarry chips at all.
+
+85
+00:04:24,023 --> 00:04:28,223
+They're smooth, rounded quartz river
+pebbles about one to two centimeters wide,
+
+86
+00:04:28,243 --> 00:04:32,943
+washed clean and screened to one uniform
+size with zero fine sand mixed in.
+
+87
+00:04:33,223 --> 00:04:35,283
+Because smooth river
+pebbles have no sharp edges,
+
+88
+00:04:35,703 --> 00:04:37,923
+they can't lock into
+rigid chains under load.
+
+89
+00:04:38,363 --> 00:04:42,023
+They slip past each other like a
+giant bathtub full of glass marbles.
+
+90
+00:04:42,463 --> 00:04:47,143
+The instant a runaway truck leaves the
+asphalt, its heavy tires sink straight down
+
+91
+00:04:47,163 --> 00:04:48,663
+through half a meter of loose stone.
+
+92
+00:04:49,103 --> 00:04:53,683
+Engineers carefully taper the entry bed
+from 75 millimeters down to one full meter
+
+93
+00:04:53,703 --> 00:04:56,863
+deep so the steer axle eases
+in smoothly without flipping.
+
+94
+00:04:57,698 --> 00:05:02,318
+Now every spinning tire turns into a
+plow shoving a heavy bow wave of pebbles
+
+95
+00:05:02,338 --> 00:05:03,378
+forward and outward.
+
+96
+00:05:03,738 --> 00:05:08,178
+Throwing tons of stone into the air steals
+kinetic energy on every single meter of
+
+97
+00:05:08,198 --> 00:05:09,198
+travel.
+
+98
+00:05:11,058 --> 00:05:13,178
+Compare the federal highway
+numbers side by side.
+
+99
+00:05:13,658 --> 00:05:17,718
+Smooth asphalt produces a tiny rolling
+resistance of just 1.2 percent.
+
+100
+00:05:17,738 --> 00:05:20,838
+Jagged crushed quarry rock
+barely reaches 5 percent.
+
+101
+00:05:20,858 --> 00:05:24,888
+Smooth rounded pea gravel
+explodes to 25 percent,
+
+102
+00:05:24,908 --> 00:05:26,258
+twenty times higher than pavement!
+
+103
+00:05:29,238 --> 00:05:32,598
+Rolling flat across loose pea gravel
+feels like driving straight up a brutal
+
+104
+00:05:32,618 --> 00:05:34,178
+25-percent mountain cliff.
+
+105
+00:05:34,598 --> 00:05:38,887
+Pair that with a ten-percent uphill slope,
+and a rig entering at 130 kilometers per
+
+106
+00:05:38,907 --> 00:05:41,998
+hour halts in under 190
+meters at a calm half G.
+
+107
+00:05:42,298 --> 00:05:44,118
+Better yet, once the
+axles bury themselves,
+
+108
+00:05:44,758 --> 00:05:46,518
+the rig stays pinned with zero rollback.
+
+109
+00:05:47,851 --> 00:05:52,511
+As brilliant as river pea gravel is,
+winter weather can sabotage the whole bed
+
+110
+00:05:52,531 --> 00:05:53,431
+overnight.
+
+111
+00:05:53,451 --> 00:05:57,171
+Rainwater washes fine road dust down
+into the air gaps between pebbles.
+
+112
+00:05:57,631 --> 00:06:00,291
+If that damp layer freezes
+solid on a cold mountain night,
+
+113
+00:06:00,671 --> 00:06:03,951
+the fluid energy sponge turns
+into a rigid skating rink.
+
+114
+00:06:04,351 --> 00:06:08,951
+A runaway rig hitting frozen gravel can
+hydroplane right across the crust and slam
+
+115
+00:06:08,971 --> 00:06:09,971
+into the far wall.
+
+116
+00:06:10,191 --> 00:06:13,531
+That's why modern arrestor beds hide
+an unseen plumbing system underneath.
+
+117
+00:06:14,271 --> 00:06:16,811
+Perforated drain pipes pull
+rainwater out through the floor,
+
+118
+00:06:17,131 --> 00:06:21,491
+while highway crews spray anti-icing
+salt brine before storms and drag heavy
+
+119
+00:06:21,511 --> 00:06:23,871
+scarifier rakes through
+the stone every two weeks.
+
+120
+00:06:24,311 --> 00:06:27,911
+After every catch, loaders have to
+re-fluff the entire trough from scratch.
+
+121
+00:06:28,938 --> 00:06:33,118
+Still, plenty of narrow mountain passes
+simply don't have land for a massive gravel
+
+122
+00:06:33,138 --> 00:06:33,898
+trench.
+
+123
+00:06:33,918 --> 00:06:35,058
+If a ramp has to run downhill,
+
+124
+00:06:35,698 --> 00:06:38,098
+gravel needs more than 500
+meters of clear ground,
+
+125
+00:06:38,418 --> 00:06:42,378
+which doesn't exist along sheer cliffs
+like Wyoming's Teton Pass or Connecticut's
+
+126
+00:06:42,398 --> 00:06:43,398
+Avon Mountain.
+
+127
+00:06:45,478 --> 00:06:49,178
+So engineers built a mechanical backup
+called a Dragnet arrestor system.
+
+128
+00:06:49,498 --> 00:06:53,418
+Across a narrow paved lane hang eight
+to ten stainless-steel chain-link nets.
+
+129
+00:06:53,878 --> 00:06:57,958
+Both ends of each cable anchor inside
+steel boxes holding a coiled alloy metal
+
+130
+00:06:57,978 --> 00:07:00,278
+ribbon threaded between
+staggered steel pins.
+
+131
+00:07:00,758 --> 00:07:04,098
+When a runaway truck catches the net, it
+yanks that ribbon straight through the
+
+132
+00:07:04,118 --> 00:07:07,998
+offset pins, bending and straightening
+solid steel over and over.
+
+133
+00:07:08,358 --> 00:07:12,838
+Plastic metal deformation absorbs 23
+megajoules smoothly in just 150 meters,
+
+134
+00:07:12,858 --> 00:07:14,138
+one-third the distance.
+
+135
+00:07:15,541 --> 00:07:18,841
+Leave the mountain highway and walk to
+the end of a crowded city airport runway,
+
+136
+00:07:19,381 --> 00:07:21,941
+and engineers face the
+exact same geometry crisis.
+
+137
+00:07:22,461 --> 00:07:24,341
+Older runways at LaGuardia, JFK,
+
+138
+00:07:24,901 --> 00:07:28,601
+and Boston Logan end right beside
+deep bay water or busy freeways.
+
+139
+00:07:28,941 --> 00:07:32,281
+There's zero room left to pour a
+standard 300-meter safety overrun.
+
+140
+00:07:32,741 --> 00:07:35,481
+You can't dump loose pea gravel
+behind a landing jetliner either,
+
+141
+00:07:35,841 --> 00:07:39,541
+because roaring turbine exhaust would
+blast rocks straight into engines and shred
+
+142
+00:07:39,561 --> 00:07:40,481
+fan blades.
+
+143
+00:07:40,501 --> 00:07:44,861
+So aviation engineers invented a solid
+cousin of the truck gravel pit called EMAS,
+
+144
+00:07:44,881 --> 00:07:47,441
+the Engineered Material Arresting System.
+
+145
+00:07:47,841 --> 00:07:52,301
+Each bed locks together more than 3,000
+lightweight blocks of cellular cement packed
+
+146
+00:07:52,321 --> 00:07:53,701
+with microscopic air bubbles.
+
+147
+00:07:54,575 --> 00:07:58,515
+A tough top skin lets airport fire
+trucks drive across the bed cleanly.
+
+148
+00:07:58,835 --> 00:08:02,855
+Yet the instant a heavy airliner
+overshoots at up to 130 kilometers per hour,
+
+149
+00:08:03,255 --> 00:08:06,475
+its landing gear punches straight through
+the crust and crushes those airy blocks
+
+150
+00:08:06,495 --> 00:08:07,515
+right down to dust.
+
+151
+00:08:10,455 --> 00:08:14,755
+Collapsing each millimeter of cellular
+concrete drains massive kinetic energy
+
+152
+00:08:14,775 --> 00:08:17,675
+smoothly without snapping the
+landing gear struts off the wings.
+
+153
+00:08:18,355 --> 00:08:19,935
+Across 121 U.S.
+
+154
+00:08:19,955 --> 00:08:21,595
+runway ends at 70 airports,
+
+155
+00:08:22,055 --> 00:08:26,335
+these crushable beds have already
+caught 26 overrunning aircraft carrying
+
+156
+00:08:26,355 --> 00:08:28,455
+497 crew and passengers.
+
+157
+00:08:31,095 --> 00:08:34,235
+Whether you're stopping a 40-ton
+semi in smooth river pebbles,
+
+158
+00:08:34,515 --> 00:08:38,895
+bending steel ribbons in a tight canyon,
+or crumbling concrete under a Boeing 737,
+
+159
+00:08:39,615 --> 00:08:42,995
+the smartest way to beat unstoppable
+momentum isn't a stronger wall.
+
+160
+00:08:43,355 --> 00:08:45,195
+It's a surface engineered to give way.

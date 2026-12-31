@@ -1,0 +1,814 @@
+1
+00:00:00,650 --> 00:00:05,330
+How do you actually hide an
+18,750-ton submarine carrying 155
+
+2
+00:00:05,350 --> 00:00:07,970
+sailors when sonar never stops listening?
+
+3
+00:00:09,490 --> 00:00:13,310
+Picture a dark steel hull longer than a
+city skyscraper laid flat on its side.
+
+4
+00:00:13,710 --> 00:00:16,430
+Inside that sealed tube, pressurized
+steam spins heavy turbines,
+
+5
+00:00:16,790 --> 00:00:19,030
+pumps drive coolant, and
+a full naval crew eats,
+
+6
+00:00:19,050 --> 00:00:20,890
+sleeps, and stands watch around the clock.
+
+7
+00:00:21,270 --> 00:00:23,470
+On dry land, you'd hear a power
+plant like that from blocks away.
+
+8
+00:00:23,770 --> 00:00:25,170
+Down at 300 meters below the waves,
+
+9
+00:00:25,670 --> 00:00:26,730
+physics turns far less forgiving.
+
+10
+00:00:27,330 --> 00:00:30,430
+Sound races through cold seawater
+at 1,500 meters per second.
+
+11
+00:00:30,450 --> 00:00:32,470
+That's more than four
+times faster than in air.
+
+12
+00:00:32,750 --> 00:00:36,530
+Worse yet, low-frequency rumble travels
+across entire ocean basins without fading
+
+13
+00:00:36,550 --> 00:00:37,350
+fast.
+
+14
+00:00:37,370 --> 00:00:40,530
+A merchant cargo ship blasts roughly
+180 decibels straight into the sea.
+
+15
+00:00:40,930 --> 00:00:43,210
+Even empty open ocean isn't truly quiet.
+
+16
+00:00:43,590 --> 00:00:46,950
+Breaking waves, rain squalls, and snapping
+shrimp fill the water with roughly 100
+
+17
+00:00:46,970 --> 00:00:49,130
+decibels of constant natural hiss.
+
+18
+00:00:49,856 --> 00:00:53,316
+Yet a modern ballistic submarine glides
+through that same sea at roughly 95
+
+19
+00:00:53,336 --> 00:00:54,276
+decibels.
+
+20
+00:00:54,296 --> 00:00:56,456
+It's literally quieter
+than the ocean around you.
+
+21
+00:00:57,886 --> 00:01:00,486
+Passive sonar operators don't
+hunt for a roaring engine anymore.
+
+22
+00:01:00,886 --> 00:01:04,626
+Instead, they scan their waterfall
+displays for an eerie acoustic shadow,
+
+23
+00:01:05,066 --> 00:01:08,427
+a moving blind spot where normal ocean
+background noise suddenly drops away.
+
+24
+00:01:08,886 --> 00:01:12,927
+How do naval engineers hide 170
+meters of welded steel in plain sight?
+
+25
+00:01:13,286 --> 00:01:15,546
+You can't just wrap a boat in
+thicker armor and hope for silence.
+
+26
+00:01:15,947 --> 00:01:19,606
+Solid metal rings in seawater like
+an enormous submerged bronze bell.
+
+27
+00:01:19,626 --> 00:01:24,286
+To vanish at patrol depth, engineers had
+to solve four interlocking physics traps at
+
+28
+00:01:24,306 --> 00:01:26,846
+once: crushing water
+pressure, a vibrating hull,
+
+29
+00:01:27,166 --> 00:01:30,867
+boiling propeller blades, and keeping a
+crew breathing sealed shut for 90 days.
+
+30
+00:01:32,429 --> 00:01:33,969
+Start with the ocean's sheer weight.
+
+31
+00:01:34,349 --> 00:01:37,769
+Every 10 meters you dive adds one
+full atmosphere of hydrostatic load,
+
+32
+00:01:38,149 --> 00:01:40,889
+which puts 10 metric tons
+against each square meter.
+
+33
+00:01:41,289 --> 00:01:45,209
+At 300 meters down, seawater
+squeezes inward at 3 megapascals.
+
+34
+00:01:45,589 --> 00:01:48,909
+That parks 300 metric tons on each
+square meter of your pressure hull.
+
+35
+00:01:50,439 --> 00:01:54,099
+Imagine balancing 200 family cars
+on top of one wooden kitchen table,
+
+36
+00:01:54,459 --> 00:01:57,899
+then wrapping your entire warship in
+those loaded tables from bow to stern.
+
+37
+00:01:58,239 --> 00:01:59,859
+Your first instinct makes intuitive sense:
+
+38
+00:02:00,419 --> 00:02:02,999
+roll thicker steel plates and
+weld a brute-force hollow pipe.
+
+39
+00:02:03,439 --> 00:02:07,479
+Yet naval engineers learned the hard way
+that deep hulls rarely fail by squashing
+
+40
+00:02:07,499 --> 00:02:08,839
+metal straight to its yield strength.
+
+41
+00:02:09,299 --> 00:02:13,119
+Long before steel hits its breaking
+stress, an unstiffened cylinder snaps inward
+
+42
+00:02:13,139 --> 00:02:14,739
+through elastic lobar buckling.
+
+43
+00:02:15,019 --> 00:02:18,839
+It folds abruptly into wavy lobes at
+barely a third of its theoretical crush load
+
+44
+00:02:19,099 --> 00:02:21,119
+and flattens a round hull
+into scrap in milliseconds.
+
+45
+00:02:22,302 --> 00:02:26,022
+Submarine architects beat buckling by
+pairing tough metallurgy with internal ring
+
+46
+00:02:26,042 --> 00:02:26,922
+geometry.
+
+47
+00:02:26,942 --> 00:02:30,362
+First, steel mills forge
+quenched-and-tempered nickel-chromium-molybdenum alloys
+
+48
+00:02:30,382 --> 00:02:32,522
+called H Y 80 and H Y 100 steel.
+
+49
+00:02:32,882 --> 00:02:36,882
+Those forged plates hold 550 to
+690 megapascals of yield strength.
+
+50
+00:02:37,282 --> 00:02:41,222
+Better still, they stay tough and ductile
+in freezing deep water so hull welds won't
+
+51
+00:02:41,242 --> 00:02:42,742
+shatter like brittle glass under shock.
+
+52
+00:02:43,062 --> 00:02:45,062
+Next, instead of casting
+an impossibly heavy slab,
+
+53
+00:02:45,482 --> 00:02:49,462
+shipyards roll a 50-millimeter steel shell
+and weld circular T-frame stiffener rings
+
+54
+00:02:49,482 --> 00:02:51,102
+inside the tube roughly every meter.
+
+55
+00:02:52,252 --> 00:02:54,632
+Those deep ribs lock the
+curved wall into short,
+
+56
+00:02:54,652 --> 00:02:56,892
+ultra-stiff bays that
+refuse to fold inward.
+
+57
+00:02:57,372 --> 00:02:59,432
+Even then, the pressure hull
+breathes like a giant spring.
+
+58
+00:02:59,792 --> 00:03:03,732
+On a deep dive, the entire 13-meter-wide
+steel cylinder shrinks elastically by
+
+59
+00:03:03,752 --> 00:03:05,712
+roughly 15 millimeters
+across its diameter,
+
+60
+00:03:06,172 --> 00:03:07,432
+then pops straight back out as you ascend.
+
+61
+00:03:07,912 --> 00:03:09,432
+Surviving the crush is only round one.
+
+62
+00:03:10,934 --> 00:03:14,614
+A rigid ring-stiffened steel tube
+underwater creates an immediate stealth headache:
+
+63
+00:03:15,014 --> 00:03:17,354
+it works like a 170-meter acoustic drum.
+
+64
+00:03:17,654 --> 00:03:21,274
+Bolt a spinning reduction gear or a
+60-hertz steam turbine straight to those
+
+65
+00:03:21,294 --> 00:03:22,294
+internal stiffener frames,
+
+66
+00:03:22,754 --> 00:03:27,154
+and tiny mechanical shakes radiate
+directly into seawater at roughly 130 decibels.
+
+67
+00:03:28,724 --> 00:03:31,004
+Drop one steel wrench onto
+a bare metal deck plate,
+
+68
+00:03:31,024 --> 00:03:34,384
+and listening hydrophones miles away
+can register the sharp metallic ping.
+
+69
+00:03:34,704 --> 00:03:38,364
+You can't quiet that rattle by cranking
+anchor bolts down tighter or welding heavier
+
+70
+00:03:38,384 --> 00:03:39,384
+steel brackets.
+
+71
+00:03:39,484 --> 00:03:42,844
+Stiffer metal connections only build a
+cleaner highway for vibration to jump
+
+72
+00:03:42,864 --> 00:03:43,864
+straight into the sea.
+
+73
+00:03:44,204 --> 00:03:47,864
+So submarine designers pull off an
+audacious mechanical illusion inside the stern.
+
+74
+00:03:48,204 --> 00:03:50,384
+In the main machinery compartment,
+the roaring steam turbines,
+
+75
+00:03:50,824 --> 00:03:54,344
+heavy gears, and coolant pumps don't
+physically touch the outer pressure hull at
+
+76
+00:03:54,364 --> 00:03:55,364
+all.
+
+77
+00:03:55,405 --> 00:03:59,525
+Instead, shipyard crews bolt the entire
+100-ton propulsion plant onto a floating
+
+78
+00:03:59,545 --> 00:04:01,245
+steel cradle called a double raft.
+
+79
+00:04:01,825 --> 00:04:05,585
+Multi-stage vulcanized rubber isolation
+mounts suspend that massive raft inside the
+
+80
+00:04:05,605 --> 00:04:09,165
+hull, while flexible corrugated metal
+bellows bridge steam and cooling pipes across
+
+81
+00:04:09,185 --> 00:04:10,185
+the air gap.
+
+82
+00:04:11,155 --> 00:04:14,855
+Those elastomer springs soak up vibration
+before it reaches outer steel and cut
+
+83
+00:04:14,875 --> 00:04:16,895
+structure-borne noise by 35 decibels.
+
+84
+00:04:17,096 --> 00:04:19,736
+That single break drops
+130 decibels down to 95,
+
+85
+00:04:19,955 --> 00:04:21,995
+right below the ocean's
+100-decibel natural floor.
+
+86
+00:04:22,015 --> 00:04:26,375
+Outside on the wet skin, technicians bond
+more than 30,000 matte-black polyurethane
+
+87
+00:04:26,395 --> 00:04:30,255
+rubber tiles, each 50 millimeters thick
+and packed with tuned micro-cavities.
+
+88
+00:04:30,275 --> 00:04:33,716
+When enemy active sonar pings strike your
+boat, those tiny air pockets flex and
+
+89
+00:04:33,736 --> 00:04:36,795
+convert incoming sound waves into
+trace fractions of a degree of heat,
+
+90
+00:04:37,015 --> 00:04:38,895
+slashing reflected echoes by 15 decibels.
+
+91
+00:04:40,383 --> 00:04:44,243
+Silence your entire engine room, and one
+spinning component outside the hull still
+
+92
+00:04:44,263 --> 00:04:45,563
+betrays you: the propeller.
+
+93
+00:04:45,923 --> 00:04:49,643
+As a heavy metal blade slices through
+seawater, fast flow over its curved suction
+
+94
+00:04:49,663 --> 00:04:51,783
+face drags local water
+pressure sharply downward.
+
+95
+00:04:53,373 --> 00:04:55,673
+If local pressure dips below
+seawater's vapor pressure,
+
+96
+00:04:55,913 --> 00:04:58,373
+just 0.8 kilopascals
+in icy 4-degree water,
+
+97
+00:04:58,633 --> 00:05:01,013
+the cold sea boils right off
+the blade with zero heat.
+
+98
+00:05:01,533 --> 00:05:04,953
+Millions of microscopic vacuum vapor
+bubbles tear open along the fast blade tips.
+
+99
+00:05:05,393 --> 00:05:08,933
+Milliseconds later, those pockets drift
+into higher-pressure water and slam shut
+
+100
+00:05:08,953 --> 00:05:09,173
+violently.
+
+101
+00:05:09,193 --> 00:05:13,693
+Each tiny implosion fires a sharp acoustic
+shockwave hard enough to pit solid
+
+102
+00:05:13,713 --> 00:05:15,513
+nickel-aluminum-bronze blades over time.
+
+103
+00:05:15,813 --> 00:05:18,713
+Together they roar like loose
+gravel rattling inside a steel pipe,
+
+104
+00:05:18,733 --> 00:05:22,573
+and enemy passive sonar arrays can track
+a cavitating propeller from 50 kilometers
+
+105
+00:05:22,593 --> 00:05:23,593
+away.
+
+106
+00:05:23,897 --> 00:05:26,857
+Submarine commanders fight cavitation
+with two clear physics levers.
+
+107
+00:05:27,517 --> 00:05:28,517
+First, dive deeper.
+
+108
+00:05:28,617 --> 00:05:31,537
+At the surface, atmospheric air
+pushes down with only 100 kilopascals.
+
+109
+00:05:31,757 --> 00:05:36,837
+Down at 300 meters, seawater piles on
+3,000 kilopascals for 3,100 kilopascals
+
+110
+00:05:36,857 --> 00:05:37,477
+total.
+
+111
+00:05:37,497 --> 00:05:41,057
+That crushing ambient squeeze lets your
+blade tips spin far faster before local
+
+112
+00:05:41,077 --> 00:05:42,657
+pressure can drop anywhere
+near boiling point.
+
+113
+00:05:43,217 --> 00:05:46,537
+Second, modern attack and ballistic boats
+replace exposed open propellers with a
+
+114
+00:05:46,557 --> 00:05:47,897
+shrouded pump-jet propulsor.
+
+115
+00:05:49,287 --> 00:05:52,887
+A sculpted circular metal duct wraps
+tightly around fixed stator vanes and heavily
+
+116
+00:05:52,907 --> 00:05:53,667
+skewed rotor blades.
+
+117
+00:05:53,687 --> 00:05:57,547
+That outer ring slows incoming tip flow,
+raises static pressure inside the duct,
+
+118
+00:05:57,967 --> 00:06:00,467
+and traps swirling tip vortices
+before they escape into the wake.
+
+119
+00:06:00,887 --> 00:06:03,687
+You gain real extra stealth knots
+without boiling a single bubble.
+
+120
+00:06:05,193 --> 00:06:08,753
+All that acoustic stealth falls apart the
+moment you climb upward for air or diesel
+
+121
+00:06:08,773 --> 00:06:09,313
+fuel.
+
+122
+00:06:09,333 --> 00:06:12,553
+Conventional diesel-electric submarines
+must poke a snorkel mast above the waves
+
+123
+00:06:12,573 --> 00:06:14,713
+every few days to feed air-hungry engines.
+
+124
+00:06:15,213 --> 00:06:19,193
+That wet mast lights up radar screens and
+pours loud exhaust rumble straight into
+
+125
+00:06:19,213 --> 00:06:19,813
+the sea.
+
+126
+00:06:19,833 --> 00:06:21,893
+A nuclear propulsion plant
+cuts that leash completely.
+
+127
+00:06:22,433 --> 00:06:26,053
+Inside a heavily shielded reactor vessel,
+enriched uranium splits atoms to heat
+
+128
+00:06:26,073 --> 00:06:27,073
+pressurized water.
+
+129
+00:06:27,173 --> 00:06:31,173
+That heat drives steam turbines for 30
+years without burning one molecule of oxygen.
+
+130
+00:06:32,783 --> 00:06:35,523
+Yet infinite power hands you an
+even tougher life-support challenge:
+
+131
+00:06:35,543 --> 00:06:37,683
+keeping 155 sailors breathing,
+
+132
+00:06:38,163 --> 00:06:41,743
+hydrated, and alert inside a welded
+steel thermos for 90 days straight.
+
+133
+00:06:42,652 --> 00:06:45,852
+You can't haul enough fresh water tanks
+or bottled oxygen for three months
+
+134
+00:06:45,872 --> 00:06:46,672
+underwater.
+
+135
+00:06:46,692 --> 00:06:49,473
+Instead, the submarine manufactures
+both straight from the ocean outside.
+
+136
+00:06:49,493 --> 00:06:53,512
+Reverse-osmosis membranes and vacuum flash
+evaporators strip salt out of seawater,
+
+137
+00:06:53,692 --> 00:06:57,732
+distilling roughly 40,000 liters of
+ultra-pure fresh water every day for reactor
+
+138
+00:06:57,752 --> 00:06:59,072
+cooling, drinking, and showers.
+
+139
+00:06:59,092 --> 00:07:02,052
+High-pressure electrolysis stacks then
+drive electric current through distilled
+
+140
+00:07:02,072 --> 00:07:02,732
+water.
+
+141
+00:07:02,752 --> 00:07:05,652
+Liquid molecules split cleanly into
+fresh breathable oxygen for the crew,
+
+142
+00:07:05,993 --> 00:07:08,592
+while waste hydrogen dissolves
+overboard in tiny silent bubbles.
+
+143
+00:07:10,102 --> 00:07:13,363
+Meanwhile, liquid amine scrubbers strip
+exhaled carbon dioxide out of cabin air.
+
+144
+00:07:13,383 --> 00:07:17,762
+Hot 350-degree catalytic burners then
+oxidize stray hydrogen and toxic carbon
+
+145
+00:07:17,782 --> 00:07:20,842
+monoxide into water vapor and trace
+carbon dioxide for the scrubbers.
+
+146
+00:07:21,122 --> 00:07:23,243
+The recycled air inside stays
+cleaner than most city blocks.
+
+147
+00:07:24,905 --> 00:07:26,365
+Even with all that engineering discipline,
+
+148
+00:07:26,865 --> 00:07:29,225
+the deep ocean never
+forgives one sloppy joint.
+
+149
+00:07:29,665 --> 00:07:34,685
+On April 10, 1963, U S S Thresher ran
+deep dive trials near 300 meters off New
+
+150
+00:07:34,705 --> 00:07:35,345
+England.
+
+151
+00:07:35,365 --> 00:07:39,525
+Inside the engine compartment, a
+silver-brazed seawater pipe joint gave way under 3
+
+152
+00:07:39,545 --> 00:07:40,605
+megapascals of pressure.
+
+153
+00:07:42,325 --> 00:07:44,525
+A violent spray drenched
+vital electrical panels.
+
+154
+00:07:45,025 --> 00:07:48,665
+That short tripped an automatic reactor
+shutdown and cut main shaft thrust right
+
+155
+00:07:48,685 --> 00:07:49,845
+when the boat needed power most.
+
+156
+00:07:50,205 --> 00:07:53,205
+When the crew cracked open high-pressure
+air flasks to blow water out of the main
+
+157
+00:07:53,225 --> 00:07:57,425
+ballast tanks, rapidly expanding air
+cooled across tiny pipe strainers until trapped
+
+158
+00:07:57,445 --> 00:07:59,865
+moisture froze solid and
+choked the blow lines shut.
+
+159
+00:08:00,265 --> 00:08:04,005
+Without propulsion or upward buoyancy,
+Thresher sank past crush depth in minutes,
+
+160
+00:08:04,365 --> 00:08:06,305
+losing all 129 souls aboard.
+
+161
+00:08:07,202 --> 00:08:10,802
+That tragedy forced the U S Navy to
+rebuild submarine construction from scratch
+
+162
+00:08:10,822 --> 00:08:13,562
+under a relentless audit
+standard called Sub-Safe.
+
+163
+00:08:13,902 --> 00:08:17,942
+Every pressurized seawater boundary now
+requires full-penetration welds verified by
+
+164
+00:08:17,962 --> 00:08:19,302
+ultrasound and X-ray scans.
+
+165
+00:08:19,642 --> 00:08:23,202
+Every bolt, pipe, and valve crossing your
+pressure hull carries documented alloy
+
+166
+00:08:23,222 --> 00:08:25,142
+traceability all the way
+back to the steel mill.
+
+167
+00:08:25,462 --> 00:08:28,262
+Engineers also added wide-bore,
+dry-air emergency blow systems.
+
+168
+00:08:28,662 --> 00:08:31,922
+In a crisis, they blast hundreds of
+tons of seawater out of ballast tanks in
+
+169
+00:08:31,942 --> 00:08:36,462
+seconds, surging an 18,750-ton boat
+skyward even with dead turbines.
+
+170
+00:08:37,612 --> 00:08:40,972
+Today, a stealth submarine doesn't
+surface because its steel tires,
+
+171
+00:08:41,512 --> 00:08:43,652
+its air fouls, or its
+nuclear fuel runs dry.
+
+172
+00:08:43,952 --> 00:08:47,632
+When you vanish 300 meters below the
+waves, the only real limit left is how much
+
+173
+00:08:47,652 --> 00:08:49,332
+fresh food fits inside the galley.

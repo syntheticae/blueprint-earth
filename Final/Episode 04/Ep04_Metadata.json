@@ -1,0 +1,25 @@
+{
+  "episodeCode": "EP04",
+  "primaryTitle": "How Stealth Bombers Hide From Radar \u2014 The Impossible Physics of Invisibility",
+  "abTitles": [
+    "How a 150-Ton Stealth Bomber Shrinks to the Size of a Bumblebee on Radar",
+    "The Impossible Physics Making Stealth Bombers Vanish From Radar"
+  ],
+  "openingArchetype": "LiveFootageKineticSlam",
+  "durationSec": 848.4,
+  "youtubeDescription": "A B-2 Spirit stealth bomber spans 52 meters and weighs 150 metric tons\u2014yet on enemy air-defense radar, it shrinks to roughly 0.001 square meters: the exact electromagnetic echo of a bumblebee.\n\nIn this Blueprint Earth v6 engineering deep dive, we break down the real physics of radar invisibility: the 1962 Soviet edge-wave equation that turned sharp angles into deflection mirrors, quarter-wavelength iron-ferrite RAM coatings that convert radio waves into silent heat, serpentine S-ducts hiding spinning titanium turbofans past -38 dB attenuation, dorsal infrared exhaust troughs, quad-redundant 40 Hz flight computers stabilizing a tailless wing, and the fourth-root radar range war leading into the B-21 Raider.\n\nCHAPTERS:\n00:00 The Flying Wing Paradox\n02:07 The Soviet Equation That Broke Radar\n04:33 Paint That Eats Electricity\n06:53 Hiding Four Jet Engines In Plain Sight\n09:26 Flying Without A Tail\n11:53 The Physics War That Never Ends\n\n#BlueprintEarth #StealthBomber #RadarPhysics #AerospaceEngineering #B2Spirit #B21Raider #HowItWorks",
+  "youtubeTags": [
+    "how stealth bombers hide from radar",
+    "B-2 Spirit stealth physics",
+    "radar cross section explained",
+    "S-duct jet intake stealth",
+    "radar absorbent material RAM",
+    "B-21 Raider engineering",
+    "tailless flying wing fly by wire",
+    "Blueprint Earth",
+    "aerospace engineering documentary"
+  ],
+  "facebookLongCaption": "A 52-meter, 150-ton stealth bomber reflects less radar energy than a single bumblebee (0.001 m\u00b2). It isn't black paint\u2014it is a 1962 Soviet edge-wave equation, serpentine S-ducts trapping radio waves past -38 dB, iron-ball ferrite coatings turning microwaves into silent heat, and 40 Hz flight computers balancing an aircraft with no tail. Open the full blueprint on Blueprint Earth. #BlueprintEarth #AerospaceEngineering #StealthPhysics #B2Spirit",
+  "facebookReelsCaption1": "How does a 150-ton stealth bomber shrink to the radar echo of a bumblebee? Deflection geometry + iron-ball radar-eating coatings + serpentine S-ducts dropping engine echoes past -38 dB! Watch the full physics breakdown on Blueprint Earth. #BlueprintEarth #StealthBomber #Engineering #Physics",
+  "facebookReelsCaption2": "Why do stealth bombers have NO tailfin? Because 90-degree vertical tails act like giant radar mirrors\u2014but deleting the tail makes a flying wing flip in 0.4 seconds without 4 voting computers firing 40 times per second! Full breakdown on Blueprint Earth. #BlueprintEarth #Aerospace #Stealth #Engineering"
+}

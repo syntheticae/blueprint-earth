@@ -1,0 +1,277 @@
+{
+  "primaryTitle": "The 30-Year Crystal Flaw That Blocked Blue LEDs",
+  "thumbnailText": "NO WHITE LIGHT",
+  "short1Title": "Why Blue LED Crystals Sat Dead for 20 Years",
+  "short2Title": "Your 10-Watt White LED Bulb Hides a Blue Chip",
+  "youtubeDescription": "For 31 years after engineers built the first practical red LED in 1962 (and green by 1968), solid-state white lighting remained impossible because nobody could grow a bright blue diode. Without a high-energy 2.75 eV blue photon at 450 nm, screens and bulbs stayed trapped in 100-watt incandescent tungsten coils that wasted over 90% of their electricity as heat at just 16 lm/W.\n\nInside the three atomic breakthroughs that finally broke the blue LED wall — earning Isamu Akasaki, Hiroshi Amano, and Shuji Nakamura the 2014 Nobel Prize in Physics:\n- Why gallium nitride (GaN) decomposes above 1,000°C before it can melt, forcing vapor-phase epitaxy onto mismatched sapphire substrates whose 16% atomic spacing gap shattered films into 10¹⁰ threading dislocations per square centimeter.\n- How Akasaki and Amano's low-temperature AlN buffer (1986) and Nakamura's homemade 1,050°C two-flow MOCVD reactor with a 20 nm GaN cushion grown at 510°C (1991) absorbed lattice strain to yield mirror-clear single crystals.\n- Why magnesium-doped GaN sat as a dead 10⁸ Ω·cm insulator for 20 years until Amano's 1989 electron-microscope accident boosted luminescence 100× — and Nakamura traced the culprit to rogue hydrogen atoms from ammonia (NH3) gas forming neutral Mg-H pairs, then boiled the H2 out in a plain 400–700°C nitrogen (N2) oven (1992) to slash resistivity a million-fold to ~2 Ω·cm.\n- How a 3 nm indium gallium nitride (InGaN) quantum well trimmed pure GaN's 3.40 eV ultraviolet bandgap by 0.65 eV down to 2.75 eV (450 nm royal blue), while nanoscale indium pockets trapped electrons and holes safely clear of the remaining 10⁸ cm⁻² cracks.\n- How coating a 450 nm blue die with yellow cerium-doped yttrium aluminum garnet (YAG:Ce) phosphor turned half the blue photons into warm yellow-red light that blends into bright white at 160 lm/W — matching a 100 W tungsten bulb's 1,600 lumens on just 10 W.\n\nChapters:\n00:00 The Missing Third Color\n01:31 The 16 Percent Atomic Mismatch\n03:03 Two Gases and a 510-Degree Cushion\n04:35 The Invisible Hydrogen Handcuff\n06:06 Trapping Photons in 3-Nanometer Wells\n07:29 How One Blue Chip Rebuilt Modern Light\n\nEngineering Sources: The Nobel Committee for Physics (2014), Scientific Background on the Nobel Prize in Physics 2014 — Efficient Blue Light-Emitting Diodes Leading to Bright and Energy-Saving White Light Sources; S. Nakamura, Jpn. J. Appl. Phys. 30, L1705 (1991) (GaN Growth Using GaN Buffer Layer & Two-Flow MOCVD); S. Nakamura et al., Jpn. J. Appl. Phys. 31, 1258 (1992) (Thermal Annealing Effects on P-Type Mg-Doped GaN Films); H. Amano, M. Kito, K. Hiramatsu & I. Akasaki, Jpn. J. Appl. Phys. 28, L2112 (1989) (P-Type Conduction in Mg-Doped GaN Treated with Low-Energy Electron Beam Irradiation).",
+  "description": "Why solid-state white lighting stayed blocked for 31 years between the 1962 red LED and Shuji Nakamura's 1993 blue GaN breakthrough — and how three atomic locks (a 510°C 20 nm buffer cushion, a 400–700°C nitrogen anneal breaking neutral Mg-H handcuffs, and 3 nm InGaN quantum tide pools coated with YAG:Ce yellow phosphor) turned 10 W into the 1,600-lumen brightness of a 100 W tungsten bulb.",
+  "tags": [
+    "blue led",
+    "gallium nitride",
+    "shuji nakamura",
+    "isamu akasaki",
+    "hiroshi amano",
+    "nobel prize physics 2014",
+    "semiconductor engineering",
+    "mocvd reactor",
+    "ingan quantum well",
+    "hydrogen passivation",
+    "yag phosphor white led",
+    "blueprint earth"
+  ],
+  "episodeCode": "EP26",
+  "pipelineVersion": "v12.4",
+  "openingArchetype": "TelemetryCountdownHook",
+  "thumbnailArchetype": "ThermalMaterialReveal",
+  "thumbnailFamily": "ThermalMaterialReveal",
+  "bgmActs": [
+    "bgm_bpe_anchor.mp3"
+  ],
+  "durationSec": 530.632,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-29T22:40:44Z",
+    "firstDispatchedUtc": "2026-12-30T00:26:31Z",
+    "dispatchedUtc": "2026-12-30T00:26:31Z",
+    "completedUtc": "2026-12-30T00:45:18Z",
+    "totalCycleMinutes": 124.6,
+    "preProdMinutes": 105.8,
+    "cloudRenderMinutes": 16.0,
+    "cloudActiveMinutes": 16.0,
+    "cloudQueueMinutes": 0.6,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 2.2,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 85,
+    "criticFinalScore": 94,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.9,
+      "audio": 60.0,
+      "tsx": 25.3,
+      "stills_critic": 19.6,
+      "qa_handoff": 2.2,
+      "cloudRender": 16.0,
+      "cloudQueue": 0.6
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T22:42:18Z",
+        "endUtc": "2026-12-29T22:42:19Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T22:42:19Z",
+        "endUtc": "2026-12-29T22:42:21Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T22:42:18Z",
+        "endUtc": "2026-12-29T22:42:21Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 244615
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T22:43:42Z",
+        "endUtc": "2026-12-29T22:43:43Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-29T22:41:40Z",
+        "endUtc": "2026-12-29T22:43:44Z",
+        "durMin": 2.1,
+        "meta": {
+          "winner": "OptA",
+          "family": "ThermalMaterialReveal",
+          "score": 94,
+          "rounds": 1
+        }
+      },
+      {
+        "name": "broll_search",
+        "category": "compute",
+        "startUtc": "2026-12-29T22:41:40Z",
+        "endUtc": "2026-12-29T22:44:49Z",
+        "durMin": 3.1,
+        "meta": {}
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-29T22:58:37Z",
+        "endUtc": "2026-12-29T23:10:01Z",
+        "durMin": 11.4,
+        "meta": {
+          "r1": 72,
+          "r2": 90,
+          "approved": true,
+          "rounds": 2
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-29T23:39:00Z",
+        "endUtc": "2026-12-29T23:40:07Z",
+        "durMin": 1.1,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 530.632
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T23:39:04Z",
+        "endUtc": "2026-12-29T23:45:26Z",
+        "durMin": 6.4,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 38.02
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T23:47:56Z",
+        "endUtc": "2026-12-29T23:48:53Z",
+        "durMin": 0.9,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 37.81
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T23:57:24Z",
+        "endUtc": "2026-12-29T23:58:12Z",
+        "durMin": 0.8,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 37.71
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-29T23:59:27Z",
+        "endUtc": "2026-12-30T00:00:21Z",
+        "durMin": 0.9,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 37.59
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T00:06:58Z",
+        "endUtc": "2026-12-30T00:09:35Z",
+        "durMin": 2.6,
+        "meta": {
+          "renderedCount": 97,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2026-12-30T00:10:15Z",
+        "endUtc": "2026-12-30T00:15:12Z",
+        "durMin": 5.0,
+        "meta": {
+          "score": 85,
+          "pass": false,
+          "autoFails": 3
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-30T00:15:56Z",
+        "endUtc": "2026-12-30T00:16:47Z",
+        "durMin": 0.8,
+        "meta": {
+          "clipCount": 23,
+          "totalMB": 37.64
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2026-12-30T00:20:34Z",
+        "endUtc": "2026-12-30T00:21:53Z",
+        "durMin": 1.3,
+        "meta": {
+          "renderedCount": 16,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_polish_r1",
+        "category": "authoring",
+        "startUtc": "2026-12-30T00:15:12Z",
+        "endUtc": "2026-12-30T00:21:54Z",
+        "durMin": 6.7,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2026-12-30T00:21:54Z",
+        "endUtc": "2026-12-30T00:24:43Z",
+        "durMin": 2.8,
+        "meta": {
+          "score": 94,
+          "pass": true,
+          "autoFails": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 20.1,
+      "review": 19.2,
+      "authoring": 6.7
+    },
+    "topBottleneck": "Wave 1 audio+script+B-roll budget retries (60.0m, 0 quota wait); Wave 3 stills+delta polish cut -44.8% vs EP25 (19.6m, 17.7s 16-tile --only delta); cloud 16.0m 14/14 1st-try green (0.5s expansion, 0 retries)",
+    "deltaVsPrevMinutes": -14.6
+  }
+}

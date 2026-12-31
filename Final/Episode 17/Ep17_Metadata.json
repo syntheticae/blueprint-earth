@@ -1,0 +1,51 @@
+{
+  "episodeCode": "EP17",
+  "pipelineVersion": "v10",
+  "openingArchetype": "SplitCompareReveal",
+  "thumbnailArchetype": "XRayGlowCutaway",
+  "primaryTitle": "How Loose Gravel Stops a 40-Ton Truck Without Brakes",
+  "abTitles": [
+    "Why Smooth Pebbles Stop a 40-Ton Truck Faster Than Rock",
+    "How a Pit of Pea Gravel Catches a 130 km/h Runaway Truck"
+  ],
+  "youtubeDescription": "Imagine a 40-ton semi-truck losing its brakes on a steep Colorado mountain pass at 130 km/h—carrying 23 megajoules of unstoppable kinetic energy. A concrete wall would crush the cab at 44 Gs, and jagged crushed quarry rock compacts into a hard crust that tires skip right over. So how does a shallow trench of smooth, marble-like river pebbles stop the entire rig gently at half a G—with zero rollback?\n\nIn this Blueprint Earth v10 engineering documentary, we open the complete mechanical and geotechnical blueprint of runaway truck arrestor beds: how S-cam cast-iron brake drums physically expand outward at 315°C until the air pushrod bottoms out against its 5 cm stroke wall, why AASHTO highway standards specify uniform rounded pea gravel (R = 0.25, 20x asphalt rolling resistance vs 0.05 for crushed rock) in a 1-meter tapered trough, how underground drain pipes and scarifier rakes defeat winter ice crusts, how Dragnet coiled steel-tape pin benders stop rigs in one-third the distance in tight mountain canyons, and how the exact same sacrificial energy-sponge physics powers FAA EMAS crushable cellular concrete beds that have already caught 26 overrunning aircraft across 121 U.S. runway ends.\n\nCHAPTERS:\n00:00 The Mountain Trap\n01:30 Why Truck Brakes Vanish\n02:52 Why Hard Walls and Crushed Rock Fail\n04:17 The Physics of Smooth Pea Gravel\n05:47 Frozen Crusts and Steel Catch-Nets\n07:15 The Same Trick Stops Jumbo Jets\n\n#BlueprintEarth #RunawayTruckRamp #CivilEngineering #Physics #GranularPhysics #EMAS #EngineeringDocumentary",
+  "youtubeTags": [
+    "how runaway truck ramps work",
+    "why pea gravel stops runaway trucks",
+    "semi truck brake fade drum expansion explained",
+    "runaway truck ramp rolling resistance physics",
+    "pea gravel vs crushed rock arrester bed",
+    "dragnet catch net truck escape ramp",
+    "faa emas crushable concrete runway",
+    "colorado i70 runaway truck ramp",
+    "Blueprint Earth",
+    "civil engineering documentary"
+  ],
+  "facebookLongCaption": "HOW DOES A TRENCH OF LOOSE PEBBLES STOP A 40-TON SEMI-TRUCK WITH ZERO BRAKES?! At 130 km/h, a runaway rig carries 23 megajoules of energy. Crushed quarry rock locks solid like pavement, but smooth round river pebbles part like a fluid—sinking the axles half a meter deep for 20x the rolling drag of asphalt! From expanding 315°C iron brake drums and steel-tape catch nets to crushable airport EMAS concrete catching 26 airliners—open the full blueprint on Blueprint Earth! #BlueprintEarth #RunawayTruckRamp #CivilEngineering #Engineering",
+  "short1Title": "Why Semi-Truck Brakes Literally Outgrow Their Own Shoes",
+  "short1Caption": "SLAMMING A RUNAWAY TRUCK'S BRAKE PEDAL CAN PUSH STRAIGHT INTO EMPTY AIR! Above 300°C on steep mountain passes, cast-iron brake drums don't just glaze—they physically expand outward past the 5 cm air-chamber pushrod stroke limit! #BlueprintEarth #TruckBrakes #MechanicalEngineering #Physics",
+  "short2Title": "Why Smooth Round Pebbles Stop a 40-Ton Truck Better Than Rock",
+  "short2Caption": "SMOOTH ROUND PEBBLES STOP A 40-TON TRUCK 5X HARDER THAN JAGGED CRUSHED ROCK! Angular rock locks into a hard crust (5% drag), while marble-like river pebbles let tires sink 50 cm deep (25% rolling resistance)—the same sacrificial physics behind airport EMAS beds catching 26 overrunning jets! #BlueprintEarth #RunawayTruckRamp #CivilEngineering #EMAS",
+  "durationSec": 525.95,
+  "productionTiming": {
+    "startedUtc": "2026-12-27T02:50:21Z",
+    "dispatchedUtc": "2026-12-27T04:29:33Z",
+    "completedUtc": "2026-12-27T05:04:13Z",
+    "totalCycleMinutes": 133.9,
+    "preProdMinutes": 99.2,
+    "cloudRenderMinutes": 11.4,
+    "proofQaMinutes": 5.5,
+    "criticRound1Score": 75,
+    "criticFinalScore": 94,
+    "polishRounds": 2,
+    "phaseBreakdownMinutes": {
+      "bootstrap": 2.8,
+      "audio": 43.7,
+      "stills_critic": 52.7,
+      "qa_handoff": 22.4,
+      "cloudRender": 11.4
+    },
+    "topBottleneck": "3-unit TTS WPM/duration delta + B-roll 2-batch trim + R1 Critic 75->94 polish + cloud proof ForceVector re-render (12.3m + 11.5m)",
+    "deltaVsPrevMinutes": -89.0
+  }
+}

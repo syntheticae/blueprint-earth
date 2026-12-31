@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "channel": "Blueprint Earth",
+  "domains": [
+    {
+      "id": "Aerospace & Naval",
+      "role": "High-visual-paradox flight, hull, propulsion, and structural fatigue physics"
+    },
+    {
+      "id": "Everyday Infrastructure",
+      "role": "Broad mass-appeal mechanisms hiding inside familiar towers, landfills, and cooling structures"
+    },
+    {
+      "id": "Compute, Space & Telecom",
+      "role": "High-RPM silicon, orbital timing, RF spectrum, and satellite phased-array engineering"
+    },
+    {
+      "id": "Civil & Megastructures",
+      "role": "Geotechnical, flood-control, seismic isolation, and extreme foundation feats"
+    },
+    {
+      "id": "Energy, Grid & Materials",
+      "role": "High-RPM power grids, offshore platforms, semiconductors, and containment megaprojects"
+    },
+    {
+      "id": "Mechanical & Motorsport",
+      "role": "Fluid-dynamic downforce and peak mechanical-limit explainers"
+    }
+  ],
+  "queue": [
+    {
+      "episode": "ep20",
+      "mode": "curated",
+      "domain": "Aerospace & Naval",
+      "title": "The Mach 3.2 Jet Built to Leak Fuel on Runways",
+      "thumbnailHook": "SEALS AT 300C",
+      "primarySourceHint": "NASA Dryden SR-71 Flight Research Reports + Lockheed Skunk Works titanium thermal expansion & JP-7 specs",
+      "visualArtifact": "Titanium skin panel gap thermal-seal cutaway + Mach 3.2 shock cone inlet",
+      "simConcept": "ThermalExpansionSealSim",
+      "targetScore": 96
+    },
+    {
+      "episode": "ep21",
+      "mode": "curated",
+      "domain": "Everyday Infrastructure",
+      "title": "Why 200m Cooling Towers Beat an Eggshell in Thinness",
+      "thumbnailHook": "20CM CONCRETE",
+      "primarySourceHint": "ASCE / ACI 334.2R reinforced concrete hyperbolic shell standards + natural-draft chimney thermodynamics",
+      "visualArtifact": "Hyperboloid double-curved shell vs eggshell thickness ratio caliper + buoyant updraft plume",
+      "simConcept": "HyperboloidShellDraftSim",
+      "targetScore": 95
+    },
+    {
+      "episode": "ep22",
+      "mode": "curated",
+      "domain": "Compute, Space & Telecom",
+      "title": "38 Microseconds Would Break GPS by 11km Daily",
+      "thumbnailHook": "EINSTEIN'S FIX",
+      "primarySourceHint": "IS-GPS-200 interface spec + Ashby (2003) Relativity in the Global Positioning System (Living Reviews)",
+      "visualArtifact": "20,200 km orbital trilateration spheres + +45us general vs -7us special relativity clock offset",
+      "simConcept": "RelativisticClockDriftSim",
+      "targetScore": 95
+    },
+    {
+      "episode": "ep23",
+      "mode": "curated",
+      "domain": "Civil & Megastructures",
+      "title": "10 Million Wood Logs Still Hold Up Venice Today",
+      "thumbnailHook": "NO OXYGEN",
+      "primarySourceHint": "UNESCO / CNR Venice lagoon geotechnical boring reports + anaerobic mineralization of alder/oak piles",
+      "visualArtifact": "Submerged caranto clay strata + mineralized vertical alder pile forest supporting stone palazzo",
+      "simConcept": "AnaerobicPileBearingSim",
+      "targetScore": 94
+    },
+    {
+      "episode": "ep24",
+      "mode": "curated",
+      "domain": "Compute, Space & Telecom",
+      "title": "How 5nm Quantum Traps Store Data Inside Your Phone",
+      "thumbnailHook": "NO MOVING PARTS",
+      "primarySourceHint": "IEEE 3D NAND charge-trap flash architecture papers + Fowler-Nordheim quantum tunneling oxide specs",
+      "visualArtifact": "3D NAND vertical stack cutaway + floating-gate / charge-trap oxide barrier trapping electrons",
+      "simConcept": "QuantumTunnelTrapSim",
+      "targetScore": 94
+    },
+    {
+      "episode": "ep25",
+      "mode": "curated",
+      "domain": "Civil & Megastructures",
+      "title": "Tokyo's 50-Meter Underground Temple Stops Floods",
+      "thumbnailHook": "200 TONS/SEC",
+      "primarySourceHint": "MLIT Edogawa River Office G-Cans technical specs (5 silos, 6.4km tunnel, 59 pillars, 200 m^3/s pumps)",
+      "visualArtifact": "50m subterranean surge tank pillars + gas-turbine 200 ton/sec discharge to Edo River",
+      "simConcept": "SurgeSiloPumpFlowSim",
+      "targetScore": 93
+    },
+    {
+      "episode": "ep26",
+      "mode": "curated",
+      "domain": "Energy, Grid & Materials",
+      "title": "The 30-Year Crystal Flaw That Blocked Blue LEDs",
+      "thumbnailHook": "1,000C FAIL",
+      "primarySourceHint": "2014 Nobel Physics Committee scientific background (Akasaki, Amano, Nakamura) + GaN/p-type Mg-H passivation",
+      "visualArtifact": "Sapphire-GaN lattice mismatch dislocations + two-flow MOCVD reactor & thermal annealing activation",
+      "simConcept": "CrystalLatticeMismatchSim",
+      "targetScore": 93
+    },
+    {
+      "episode": "ep27",
+      "mode": "curated",
+      "domain": "Everyday Infrastructure",
+      "title": "What Lies Under a 100-Meter Modern Landfill",
+      "thumbnailHook": "SEALED VAULT",
+      "primarySourceHint": "US EPA Subtitle D 40 CFR 258 composite liner specs (HDPE geomembrane + compacted clay + leachate + methane wells)",
+      "visualArtifact": "Multi-layer composite barrier cross-section + leachate sump & landfill gas turbine pipes",
+      "simConcept": "CompositeLinerBarrierSim",
+      "targetScore": 92
+    },
+    {
+      "episode": "ep28",
+      "mode": "curated",
+      "domain": "Aerospace & Naval",
+      "title": "How 18,000-Ton Submarines Vanish 300m Underwater",
+      "thumbnailHook": "SILENT HULL",
+      "primarySourceHint": "US Navy / ONR HY-80/HY-100 pressure hull metallurgy + pump-jet cavitation suppression & seawater electrolysis",
+      "visualArtifact": "Ring-stiffened steel pressure hull + double-raft machinery sound isolation & silent propulsor shroud",
+      "simConcept": "HullPressureCavitationSim",
+      "targetScore": 92
+    },
+    {
+      "episode": "ep29",
+      "mode": "curated",
+      "domain": "Compute, Space & Telecom",
+      "title": "A Flat Dish Tracking 27,000 km/h Satellites",
+      "thumbnailHook": "NO MOTORS",
+      "primarySourceHint": "FCC SpaceX phased-array filings + IEEE constructive/destructive RF phase-shifter beam steering",
+      "visualArtifact": "PCB antenna grid phase-delay wavefront steering + 550 km LEO satellite handoff arc",
+      "simConcept": "PhasedArrayBeamSteerSim",
+      "targetScore": 92
+    },
+    {
+      "episode": "ep30",
+      "mode": "curated",
+      "domain": "Everyday Infrastructure",
+      "title": "A 600-Meter Steel Tower Balanced on One Ceramic Pin",
+      "thumbnailHook": "ZERO BOLTS",
+      "primarySourceHint": "TIA-222 guyed broadcast mast engineering + porcelain compression base insulator & guy-wire tension geometry",
+      "visualArtifact": "600m triangular lattice mast pivoting on a single cone-shaped base pin + tensioned guy anchors",
+      "simConcept": "GuyedMastPinPivotSim",
+      "targetScore": 91
+    },
+    {
+      "episode": "ep31",
+      "mode": "curated",
+      "domain": "Energy, Grid & Materials",
+      "title": "60,000-Ton Oil Rigs Floating Over 3km Deep Ocean",
+      "thumbnailHook": "TENSION LEGS",
+      "primarySourceHint": "API RP 2T Tension-Leg Platform design + dynamic positioning thruster/acoustic transponder station-keeping",
+      "visualArtifact": "Buoyant hull pulled down by vertical steel tendons under constant tension + seabed suction piles",
+      "simConcept": "TensionLegBuoyancySim",
+      "targetScore": 91
+    },
+    {
+      "episode": "ep32",
+      "mode": "curated",
+      "domain": "Aerospace & Naval",
+      "title": "Why Square Windows Tore 1954 Jetliners Apart Midair",
+      "thumbnailHook": "CORNER CRACK",
+      "primarySourceHint": "1955 RAE Farnborough De Havilland Comet Inquiry report + stress concentration factor (Kt) at sharp corners",
+      "visualArtifact": "Fuselage pressurization hoop-stress contours around square vs oval window corners + water-tank fatigue rig",
+      "simConcept": "StressConcentrationCrackSim",
+      "targetScore": 91
+    },
+    {
+      "episode": "ep33",
+      "mode": "curated",
+      "domain": "Energy, Grid & Materials",
+      "title": "Where 500,000 Volts Actually Go When They Hit Dirt",
+      "thumbnailHook": "NOT ABSORBED",
+      "primarySourceHint": "IEEE Std 80 substation grounding guide + soil resistivity hemisphere voltage gradient (step & touch potential)",
+      "visualArtifact": "High-voltage fault current spreading in concentric voltage rings across soil + copper ground-grid mesh",
+      "simConcept": "StepPotentialGradientSim",
+      "targetScore": 90
+    },
+    {
+      "episode": "ep34",
+      "mode": "curated",
+      "domain": "Aerospace & Naval",
+      "title": "Catapulting a 30-Ton Fighter to 260 km/h in 90m",
+      "thumbnailHook": "2.0 SECONDS",
+      "primarySourceHint": "US Navy NAVAIR EMALS linear induction motor + flywheel energy storage + hydraulic arresting gear specs",
+      "visualArtifact": "90m deck catapult shuttle acceleration curve + 121 MJ flywheel discharge & 3-wire arrestor dampener",
+      "simConcept": "LinearCatapultImpulseSim",
+      "targetScore": 90
+    },
+    {
+      "episode": "ep35",
+      "mode": "curated",
+      "domain": "Civil & Megastructures",
+      "title": "Floating a 100,000-Ton Hospital on 300 Rubber Pads",
+      "thumbnailHook": "M9.0 PROOF",
+      "primarySourceHint": "ASCE 7 seismic base isolation standards + lead-rubber bearing (LRB) & friction pendulum hysteresis curves",
+      "visualArtifact": "Laminated steel-rubber isolator with central lead core decoupling shaking ground from rigid superstructure",
+      "simConcept": "BaseIsolationPeriodShiftSim",
+      "targetScore": 90
+    },
+    {
+      "episode": "ep36",
+      "mode": "curated",
+      "domain": "Compute, Space & Telecom",
+      "title": "Bluetooth Dodges 50 Signals 1,600 Times a Second",
+      "thumbnailHook": "BLIND HOPS",
+      "primarySourceHint": "Bluetooth SIG Core Spec 2.4 GHz ISM band (79 channels, 1,600 hops/s Adaptive Frequency Hopping)",
+      "visualArtifact": "2.4 GHz spectrum waterfall showing Wi-Fi walls vs synchronized pseudo-random frequency hops",
+      "simConcept": "AdaptiveFreqHoppingSim",
+      "targetScore": 90
+    },
+    {
+      "episode": "ep37",
+      "mode": "curated",
+      "domain": "Mechanical & Motorsport",
+      "title": "At 160 km/h, an F1 Car Can Drive Upside Down",
+      "thumbnailHook": "5G SUCTION",
+      "primarySourceHint": "FIA technical aerodynamic regulations + Venturi underfloor ground-effect pressure differential & diffuser stall",
+      "visualArtifact": "Underfloor Venturi throat low-pressure suction zone vs vehicle mass vector inverted on tunnel ceiling",
+      "simConcept": "VenturiDownforceFlipSim",
+      "targetScore": 89
+    },
+    {
+      "episode": "ep38",
+      "mode": "curated",
+      "domain": "Civil & Megastructures",
+      "title": "The $20B Airport Sinking 13 Meters Into Osaka Bay",
+      "thumbnailHook": "900 JACKS",
+      "primarySourceHint": "Kansai Airports geotechnical settlement logs (Holocene/Pleistocene clay consolidation) + 900 column jacking system",
+      "visualArtifact": "Artificial island seawall & sand-drain consolidation layers + hydraulic column jack + steel shim plates",
+      "simConcept": "ClayConsolidationJackSim",
+      "targetScore": 89
+    },
+    {
+      "episode": "ep39",
+      "mode": "curated",
+      "domain": "Energy, Grid & Materials",
+      "title": "Sliding a 36,000-Ton Arch Over a Melting Reactor",
+      "thumbnailHook": "TEFLON SKIDS",
+      "primarySourceHint": "EBRD / Novarka Chernobyl New Safe Confinement engineering reports (36,000t, 108m tall, PTFE skidding pads)",
+      "visualArtifact": "Off-site arch assembly 327m clear of radiation + synchronized hydraulic jacks gliding on PTFE Teflon rails",
+      "simConcept": "PtfeArchSkiddingSim",
+      "targetScore": 89
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "episodeCode": "EP11",
+  "pipelineVersion": "v7.5",
+  "openingArchetype": "TelemetryCountdownHook",
+  "primaryTitle": "How Jet Engine Blades Survive 1,700\u00b0C \u2014 Hotter Than Melting Metal",
+  "abTitles": [
+    "300\u00b0C Above Melting: The Insane Single-Crystal Physics Inside Modern Jet Engines",
+    "How One Palm-Sized Turbine Blade Holds 18 Tons Inside a 1,700\u00b0C Blast Furnace"
+  ],
+  "durationSec": 613.73,
+  "youtubeDescription": "Inside a modern high-bypass airliner turbofan like the GE9X or Rolls-Royce Trent XWB, combustion gas blasts past the high-pressure turbine at 1,700\u00b0C\u2014more than 300\u00b0C hotter than the melting point of the nickel superalloy blades spinning directly inside that fire, while every blade pulls 15 to 18 metric tons of centrifugal force.\n\nIn this Blueprint Earth v7.5 propulsion and metallurgy documentary, we animate every layer of physics keeping modern jet engines solid at 35,000 feet: why Brayton thermodynamics and 60:1 overall pressure ratios force hotter cores driving colossal 3.4-meter 10:1 bypass carbon fans, how Bridgman vacuum casting and a corkscrew spiral grain selector grow CMSX-4 nickel-rhenium superalloy blades as one unbroken [001] single crystal with zero grain boundaries and 70% gamma-prime cubic precipitates, how 600\u00b0C compressor bleed air races through hollow serpentine mazes and erupts from 300 to 400 laser-drilled 0.3-millimeter film-cooling micro-holes to wrap the blade in an invisible half-millimeter air blanket, how electron-beam vapor-deposited 200-micron columnar YSZ ceramic coatings and 1,300\u00b0C silicon-carbide ceramic matrix composites slash thermal load, and why FAA FAR 33.94 forces manufacturers to blow a fan blade off with explosives at 100% redline inside a braided composite or ribbed titanium containment case.\n\nCHAPTERS:\n00:00 The Melting-Point Paradox\n01:28 Why Hotter Cores Burn Less Fuel\n03:01 Growing One Unbroken Metal Crystal\n04:52 The Invisible Air Blanket\n06:38 The 200-Micron Ceramic Shield\n08:21 The Explosive Blade-Off Test\n\n#BlueprintEarth #JetEngine #AerospaceEngineering #SingleCrystal #GE9X #MaterialsScience",
+  "youtubeTags": [
+    "how jet engine blades survive 1700 C",
+    "single crystal turbine blade CMSX-4",
+    "jet engine film cooling holes explained",
+    "GE9X 60 to 1 pressure ratio bypass",
+    "thermal barrier coating YSZ ceramic",
+    "FAR 33.94 fan blade off containment test",
+    "ceramic matrix composites jet engine",
+    "why jet engines dont melt",
+    "Blueprint Earth",
+    "aerospace engineering documentary"
+  ],
+  "facebookLongCaption": "1,700\u00b0C combustion gas\u2014300\u00b0C HOTTER than the nickel superalloy's own melting point\u2014while every palm-sized blade holds 18 metric tons of centrifugal force at 11,000 RPM. Inside single-crystal spiral casting, 400 laser-drilled air-blanket micro-holes, 200-micron columnar ceramic armor, and the explosive FAR 33.94 blade-off test on Blueprint Earth! #BlueprintEarth #JetEngine #AerospaceEngineering #Metallurgy #ExtremeEngineering",
+  "facebookReelsCaption1": "300\u00b0C ABOVE MELTING\u2014HOW JET BLADES STAY SOLID! Every high-pressure turbine blade pulls 18 tons inside a 1,700\u00b0C inferno\u2014saved by growing one unbroken nickel crystal, 400 laser air jets, and a 200-micron ceramic shield on Blueprint Earth. #BlueprintEarth #JetEngine #Engineering",
+  "facebookReelsCaption2": "WHY ENGINEERS BLOW UP A 40-MILLION-DOLLAR JET ENGINE ON PURPOSE! Under FAR 33.94, an explosive charge severs a supersonic fan blade at redline\u2014caught inside 10 milliseconds by an armored composite containment ring on Blueprint Earth. #BlueprintEarth #Aviation #AerospaceEngineering"
+}

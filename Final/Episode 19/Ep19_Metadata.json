@@ -1,0 +1,50 @@
+{
+  "episodeCode": "EP19",
+  "pipelineVersion": "v12",
+  "openingArchetype": "LiveFootageKineticSlam",
+  "thumbnailArchetype": "VisualParadoxSplit",
+  "primaryTitle": "The Hidden 1982 Pipe Keeping Lake Bled Alive",
+  "thumbnailHeadline": "DEAD BELOW",
+  "short1Title": "Why 4°C Water Traps Dead Lakes From the Bottom Up",
+  "short1Caption": "Lake Bled looks crystal clear at 24°C on top—yet every summer, a 3 kg/m³ density gap at 4°C seals its 30.1-meter floor airtight. Once oxygen hits zero, iron-three rust dissolves and unleashes decades of buried phosphorus in a self-fertilizing blood-algae cycle. #engineering #physics #lakebled #limnology #science",
+  "short2Title": "Why Gravity Siphons Hit a Hard Wall at 10.3 Meters",
+  "short2Caption": "In 1982, Slovenia pulled 300 liters per second from the bottom of Lake Bled with zero pumps and zero electricity—using outside atmospheric pressure pushing over a low crest into a valley 5 meters lower. Why does every water siphon on Earth hit a hard vacuum ceiling at 10.3 meters? #engineering #physics #hydraulics #lakebled #fluidmechanics",
+  "youtubeDescription": "Every summer, Slovenia's postcard-perfect Lake Bled hides an engineered life-support system beneath 25.3 meters of icy darkness. In the late 1960s and 1970s, bright crimson clouds of Burgundy blood algae choked the lake until visibility dropped below a single meter—even after engineers piped in 500 liters per second of glacial Radovna River water.\n\nWhy did adding fresh alpine river water actually nudge bottom nutrients upward, and how did a 1981–1982 twin-pipe Olszewski gravity siphon move 7.17 million cubic meters of stagnant bottom water every year with zero electric pumps, zero motors, and a single throttle valve?\n\nCHAPTERS:\n00:00 The Dying Fairytale Lake\n01:27 The 4-Degree Density Wall\n02:55 The Sediment Phosphorus Bomb\n04:21 Why the Obvious Fixes Failed\n05:40 The Pump-Free Gravity Siphon\n07:32 The 40-Year Engineering Limit\n\nSOURCES & ENGINEERING PAPERS:\n- Nürnberg, G.K. (2007). Lake responses to long-term hypolimnetic withdrawal treatments. Lake and Reservoir Management, 23(4), 388–409.\n- Rekar, Š. & Hindák, F. (2002). Aphanizomenon flos-aquae and Planktothrix rubescens blooms in Lake Bled (Slovenia): long-term restoration by Olszewski hypolimnetic withdrawal and Radovna inflow.\n\n#BlueprintEarth #Engineering #LakeBled #Hydraulics #Physics #Limnology #CivilEngineering",
+  "tags": [
+    "Lake Bled",
+    "Olszewski tube",
+    "gravity siphon",
+    "hypolimnetic withdrawal",
+    "fluid mechanics",
+    "barometric limit 10.3 meters",
+    "water density 4 degrees",
+    "thermocline",
+    "limnology",
+    "civil engineering",
+    "Blueprint Earth"
+  ],
+  "durationSec": 539.85,
+  "srtEnFile": "Ep19_Master_16x9.en.srt",
+  "productionTiming": {
+    "startedUtc": "2026-12-27T23:22:27Z",
+    "dispatchedUtc": "2026-12-28T01:45:58Z",
+    "completedUtc": "2026-12-28T02:30:02Z",
+    "totalCycleMinutes": 187.6,
+    "preProdMinutes": 143.5,
+    "cloudRenderMinutes": 16.6,
+    "proofQaMinutes": 28.5,
+    "criticRound1Score": 66,
+    "criticFinalScore": 95,
+    "polishRounds": 2,
+    "phaseBreakdownMinutes": {
+      "bootstrap": 3.5,
+      "audio": 26.2,
+      "tsx": 20.8,
+      "stills_critic": 93.0,
+      "qa_handoff": 28.5,
+      "cloudRender": 16.6
+    },
+    "topBottleneck": "R1 66->89->95 visual polish + 3x un-sampled Short SVG overlap cloud re-render (15.0m + 16.6m)",
+    "deltaVsPrevMinutes": -24.2
+  }
+}
