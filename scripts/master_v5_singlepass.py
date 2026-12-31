@@ -367,7 +367,7 @@ def synthesize_continuous_bgm_wav(
 def measure_loudnorm(
     inputs: list[Path],
     target_i: float = -14.0,
-    target_tp: float = -2.0,
+    target_tp: float = -1.8,
     target_lra: float = 11.0,
     bgm_wav: Path | None = None,
 ) -> dict:
@@ -425,7 +425,7 @@ def single_pass_encode(
     measured: dict,
     preset: str = "youtube",
     target_i: float = -14.0,
-    target_tp: float = -2.0,
+    target_tp: float = -1.8,
     target_lra: float = 11.0,
     x264_preset: str = "medium",
     bgm_wav: Path | None = None,
@@ -470,11 +470,12 @@ def single_pass_encode(
         f":offset={measured['target_offset']}"
         f":linear=true:print_format=summary"
     )
+    # Transparent 4x-oversampled true-peak ceiling without crushing dialogue dynamics (parity with NBE 0e7cac9)
     parts.append(
         f"{a_src}{ln},aresample=192000,"
-        "alimiter=limit=0.58:attack=5:release=50:level=disabled:latency=1,"
+        "alimiter=limit=0.80:attack=5:release=60:level=disabled:latency=1,"
         "aresample=48000,"
-        "alimiter=limit=0.70:attack=2:release=40:level=disabled:latency=1[aout]"
+        "alimiter=limit=0.85:attack=2:release=40:level=disabled:latency=1[aout]"
     )
 
     crf = "18" if preset == "youtube" else "19"
@@ -566,13 +567,13 @@ def run_qa_if_available(output: Path, preset: str, qa_sheet: Path | None) -> dic
 
 def rescue_audio_true_peak(output: Path, measured_tp: float) -> dict[str, str | None]:
     """Fast -c:v copy audio-only trim + dual-stage lookahead limiter retry."""
-    trim_db = min(-1.5, round(-2.4 - measured_tp, 2))
+    trim_db = min(-1.2, round(-2.0 - measured_tp, 2))
     tmp_out = output.with_suffix(".tpfix.mp4")
     af = (
         f"volume={trim_db}dB,aresample=192000,"
-        "alimiter=limit=0.55:attack=5:release=60:level=disabled:latency=1,"
+        "alimiter=limit=0.76:attack=5:release=60:level=disabled:latency=1,"
         "aresample=48000,"
-        "alimiter=limit=0.66:attack=2:release=40:level=disabled:latency=1"
+        "alimiter=limit=0.82:attack=2:release=40:level=disabled:latency=1"
     )
     run_capture([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",

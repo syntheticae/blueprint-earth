@@ -88,6 +88,12 @@ CLOSER_CLICHE_RX = re.compile(
     r"\bnext\s+time\s+you\s+(?:watch|look|see|fly|ride|walk\s+past|step)\b",
     re.IGNORECASE,
 )
+# v12.6 Shorts 0-2s anti-swipe, Option 1A micro-pointer & mid-video open-loop escalations (EP36+)
+RELATED_POINTER_RX = re.compile(r"\blinked\s+(?:right\s+)?below\b", re.IGNORECASE)
+MID_ESCALATION_RX = re.compile(
+    r"(?:\?|\b(?:except|until|backfires?|shatters?|fails?|worse|trapped|hidden\s+flaw|turns\s+out)\b)",
+    re.IGNORECASE,
+)
 
 
 def strip_control_tags(text: str) -> str:
@@ -321,8 +327,9 @@ def audit_script_craft(
     pv = str(spec_or_timeline.get("pipelineVersion") or "").lower()
     enforce_strict = (ep_num >= 19) if strict is None else bool(strict)
     enforce_v12_diversity = enforce_strict and (ep_num >= 20)
-    enforce_v124 = enforce_strict and (ep_num >= 23 or pv in {"v12.4", "v12.5"})
-    enforce_v125 = enforce_strict and (ep_num >= 35 or pv == "v12.5")
+    enforce_v124 = enforce_strict and (ep_num >= 23 or pv in {"v12.4", "v12.5", "v12.6"})
+    enforce_v125 = enforce_strict and (ep_num >= 35 or pv in {"v12.5", "v12.6"})
+    enforce_v126 = enforce_strict and (ep_num >= 36 or pv == "v12.6")
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -341,6 +348,12 @@ def audit_script_craft(
 
     def _flag_v125(msg: str) -> None:
         if enforce_v125:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
+
+    def _flag_v126(msg: str) -> None:
+        if enforce_v126:
             errors.append(msg)
         else:
             warnings.append(msg)
@@ -387,7 +400,22 @@ def audit_script_craft(
         nums = NUM_TOKEN_RX.findall(stxt)
         seam_tail = " ".join(toks[-12:]) if toks else ""
         seam_head = " ".join(toks[:12]) if toks else ""
-        if wc > max_short_words:
+        if enforce_v126:
+            if wc > 125:
+                _flag_v126(f"{sid}: {wc} spoken words > 125 v12.6 30-38s Short cap (target 90-115w)")
+            elif wc < 75:
+                _flag_v126(f"{sid}: {wc} spoken words < 75 v12.6 floor (target 90-115w)")
+            elif wc < 90 or wc > 115:
+                warnings.append(f"{sid}: {wc} spoken words outside ideal 90-115w v12.6 Short sweet spot")
+            sh_open_wc = len(sh_open.split())
+            sh_open_nums = NUM_TOKEN_RX.findall(sh_open)
+            if sh_open_wc > 14:
+                _flag_v126(f"{sid}: Short opener has {sh_open_wc}w > 14w v12.6 0-2s anti-swipe cap (target <= 11w)")
+            elif sh_open_wc > 11:
+                warnings.append(f"{sid}: Short opener has {sh_open_wc}w > 11w target (tighten for 0-2s scroll stop)")
+            if len(sh_open_nums) >= 2:
+                warnings.append(f"{sid}: Short opener packs {len(sh_open_nums)} numbers (keep <= 1 for 0-2s punch)")
+        elif wc > max_short_words:
             _flag(f"{sid}: {wc} spoken words > {max_short_words} v11.3 crisp Short cap (target 135-160w)")
         elif wc < min_short_words:
             _flag_v124(f"{sid}: {wc} spoken words < {min_short_words} floor (target 135-160w for 50-58s runtime)")
@@ -402,10 +430,12 @@ def audit_script_craft(
             _flag_v124(
                 f"{sid}: found {len(micro_pauses)} Short micro-pause(s) in 0.45-0.70s (need 2-4 [[PAUSE:0.50..0.65]] beats)"
             )
+        has_related_pointer = bool(RELATED_POINTER_RX.search(" ".join(toks[-16:])))
         short_reports[sid] = {
             "words": wc,
             "numberCount": len(nums),
             "microPauseCount": len(micro_pauses),
+            "hasRelatedPointer": has_related_pointer,
             "loopSeam": f"{seam_tail}  -->  {seam_head}",
         }
 
@@ -557,11 +587,22 @@ def audit_script_craft(
             f"(counts={ch_word_counts}; vary act pacing with a brisk Ch01/Ch06 and deeper climax Ch03/Ch04)"
         )
 
+    # 13. v12.6 Mid-video open-loop escalation check (Ch02-Ch04 anti-slide)
+    mid_chs = [chapters[k] for k in ("ch02", "ch03", "ch04") if k in chapters]
+    mid_escalation_hits = sum(len(MID_ESCALATION_RX.findall(t)) for t in mid_chs)
+    if mid_chs and mid_escalation_hits == 0:
+        warnings.append(
+            "v12.6 mid-video slide risk: 0 open-loop escalation pivots found across ch02-ch04 "
+            "(plant at least 2 nested mysteries/reversals to hold 0:30 -> 4:30 retention)"
+        )
+
     report = {
         "episodeNum": ep_num,
         "strict": enforce_strict,
         "v124Strict": enforce_v124,
         "v125Strict": enforce_v125,
+        "v126Strict": enforce_v126,
+        "midEscalationHits": mid_escalation_hits,
         "hooks": hooks,
         "ingRiderCount": len(ing_hits),
         "ingRiderSamples": ing_hits[:6],

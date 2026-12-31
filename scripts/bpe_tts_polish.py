@@ -108,7 +108,7 @@ def polish_bpe_narration(
             "equalizer=f=150:width_type=q:w=1.0:g=1.2,"
             "equalizer=f=280:width_type=q:w=1.2:g=-1.4,"
             "equalizer=f=3200:width_type=q:w=1.2:g=1.6,"
-            "alimiter=limit=0.95,"
+            "alimiter=limit=0.92:attack=5:release=50:level=disabled:latency=1,"
             f"apad=pad_dur={PAD_DUR_SEC:.2f}"
         )
         _run_ffmpeg(

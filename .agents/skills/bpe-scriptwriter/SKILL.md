@@ -9,7 +9,7 @@ description: >-
   verify logical Short loops.
 ---
 
-# Blueprint Earth Scriptwriter (`v12.5`)
+# Blueprint Earth Scriptwriter (`v12.6`)
 
 Write scripts people finish listening to — never museum audioguides or textbook abstracts. Every draft MUST clear strict deterministic pre-flight checks AND an independent `bpe-script-reviewer` audit (`<= 2` passes) **before spending a single Gemini TTS call**.
 
@@ -29,7 +29,8 @@ Never settle for the first opening sentence. For **each** of `Ch01`, `Short1`, a
    - **Strict Single-Track BGM (`Ep21+`):** Declare top-level `bgmActs` with **strictly `1` continuous track across all 6 chapters** (`MAX_EPISODE_BGM_TRACKS = 1`) rotated away from the prior episode across `bgm_bpe_anchor.mp3` (*Planeteer Reaction*) → `bgm_bpe_drive.mp3` (*Driving Concern*) → `bgm_bpe_resolve.mp3` (*Arpent*), plus 1 `bgmTrack` per Short.
 
 ## 3. Long-Form Structure (`6` Chapters, `~1,580–1,680` Words, `9m15s–10m15s` @ `188 WPM`)
-- **Dynamic Act Rhythm & End-Screen Bridge (`v12.5`):** Vary chapter weights instead of flat `1.50m × 6` metronomic blocks (`Ch01` brisk `~1.1–1.3m`, climax `Ch03/Ch04` deep `~1.8–2.1m`, `Ch06` crisp payoff + **10s End-Screen curiosity bridge**). **BAN** closed poetic wraps (`"Next time you watch/look/see..."`) in `Ch06` (`EP35+` hard ERROR).
+- **Dynamic Act Rhythm, Mid-Video Open Loops & End-Screen Bridge (`v12.6`):** Vary chapter weights instead of flat `1.50m × 6` metronomic blocks (`Ch01` brisk `~1.1–1.3m`, climax `Ch03/Ch04` deep `~1.8–2.1m`, `Ch06` crisp payoff + **10s End-Screen curiosity bridge**). Plant **at least 2 nested open-loop escalations / reversals inside `Ch02` and `Ch03/Ch04`** (before viewers hit the `0:30 → 4:30` slide) so curiosity re-arms mid-video. **BAN** closed poetic wraps (`"Next time you watch/look/see..."`) in `Ch06` (`EP35+` hard ERROR).
+- **Engagement Metadata (`v12.6`):** Emit a crisp 1-line debate question in `pinnedComment` inside the episode metadata pack (`EpXX_Metadata.json`) so every upload ships ready to pin.
 - **2 continuous TTS segments/chapter (`12` calls)** with `4–6` `[[BEAT:role]]` markers (*Paradox → Failed Naive Idea → Mechanism → Human-Scale Analogy → Failure Stakes → Bridge*) and **`>= 6` crisp visual beat pauses `[[PAUSE:1.0]]`–`[[PAUSE:1.4]]`** (never `> 1.6s`).
 - **Spoken Rhythm & Anti-Slop Invariants (Enforced Deterministically):**
   - Sentence average `12–18w` (`<= 19.0w` ceiling), contractions `>= 60%`, `<= 6` em-dashes (`—`).
@@ -40,10 +41,10 @@ Never settle for the first opening sentence. For **each** of `Ch01`, `Short1`, a
   - **Spell out ALL scientific symbols & abbreviated units in narration text** (`chapters` AND `shorts`) so `Zubenelgenubi` speaks naturally and word counts stay accurate: write `"microseconds"`, `"megahertz"`, `"gigahertz"`, `"kilometers per hour"`, `"degrees Celsius"`, `"nanoseconds"`, `"4-digit years"` — **NEVER raw `μ`, `°C`, `Ω`, `Δ`, `MHz`, `GHz`, `km/h`, `_` subscripts, or `4.46E-10` in spoken narration!**
   - **Exact Arithmetic Consistency:** Whenever narration states parts `A`, `B`, and net `C` (across chapters AND Shorts), verify `|B ± A| == C` to the exact spoken decimal place (e.g., `-7.21 + 45.85 = +38.64`, NEVER `-7.2 + 45.9 = 38.6`!).
 
-## 4. Standalone Shorts Craft (`2` Shorts, `135–160` Words Each, `50–58s` @ `176 WPM`)
-- **One concrete physical paradox per Short** (`<= 6` number tokens, `leadSec: 0.0`, `deliveryPreset: "hook"`, opening sentence `<= 16w` & `<= 2` numbers, zero promo outro, zero `"Part 1 / Part 2"`).
-- Embed **`2–4` crisp micro-pauses `[[PAUSE:0.50]]`–`[[PAUSE:0.65]]`** at story turns.
-- **Mandatory Logical Loop Test:** Read `[last 12 words] + [first 12 words]` aloud as ONE grammatically smooth, factually true sentence (zero lazy `"which still makes you wonder"` / `"leaving one question"` connectors).
+## 4. Standalone Shorts Craft (`2` Shorts, `90–115` Words Each, `30–38s` @ `176 WPM`, `v12.6`)
+- **Anti-Swipe `0–2s` Hook (`v12.6`, `EP36+`):** First sentence strictly **`<= 11w` (`6–9w` target, `<= 1` number)** with immediate physical tension on Frame 1 (`> 14w` hard ERROR). Keep **`<= 6` number tokens**, `leadSec: 0.0`, `deliveryPreset: "hook"`, zero `"Part 1 / Part 2"`, zero spammy `"subscribe"` / `"link in bio"` outros.
+- **Embed `2–4` crisp micro-pauses `[[PAUSE:0.50]]`–`[[PAUSE:0.65]]`** at story turns.
+- **Option 1A Closing Choice (Pick One):** Either end with ONE natural 2-second cliffhanger pointer to the Related Video (`"linked right below"`) **OR** end on a seamless open loop where `[last 12 words] + [first 12 words]` reads aloud as ONE grammatically smooth, factually true sentence (zero lazy `"which still makes you wonder"` / `"leaving one question"` connectors).
 
 ## 5. Mandatory `< 1s` Pre-Review Verification Gate
 Pass BOTH deterministic commands with `0` errors BEFORE calling `bpe-script-reviewer`:

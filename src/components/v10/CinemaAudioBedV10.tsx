@@ -83,12 +83,38 @@ export const CinemaAudioBedV10: React.FC<CinemaAudioBedV10Props> = ({
       {bgmMode !== "master" && bgmFile && <Audio src={staticFile(bgmFile)} volume={getBgmVol} />}
       {openingSting && (
         <Sequence from={0} durationInFrames={42}>
-          <Audio src={staticFile(openingSting)} volume={0.32} />
+          <Audio
+            src={staticFile(openingSting)}
+            volume={(localFrame) =>
+              Number(
+                (
+                  0.26 *
+                  Math.min(
+                    interpolate(localFrame, [0, 2], [0, 1], CLAMP),
+                    interpolate(localFrame, [38, 42], [1, 0], CLAMP),
+                  )
+                ).toFixed(4),
+              )
+            }
+          />
         </Sequence>
       )}
       {sparseTriggers.map((tr, idx) => (
         <Sequence key={`v10-sfx-${idx}`} from={tr} durationInFrames={36}>
-          <Audio src={staticFile(macroSfxFiles[idx % macroSfxFiles.length])} volume={0.28} />
+          <Audio
+            src={staticFile(macroSfxFiles[idx % macroSfxFiles.length])}
+            volume={(localFrame) =>
+              Number(
+                (
+                  0.22 *
+                  Math.min(
+                    interpolate(localFrame, [0, 2], [0, 1], CLAMP),
+                    interpolate(localFrame, [32, 36], [1, 0], CLAMP),
+                  )
+                ).toFixed(4),
+              )
+            }
+          />
         </Sequence>
       ))}
       {normalizedCues.map((cue, idx) => (

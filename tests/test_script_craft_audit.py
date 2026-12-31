@@ -140,6 +140,45 @@ class TestScriptCraftAudit(unittest.TestCase):
         self.assertFalse(any("unnatural hardware possessive" in e for e in errs34), errs34)
         self.assertTrue(any("unnatural hardware possessive" in w for w in warns34), warns34)
 
+    def test_v126_shorts_30_38s_opener_pointer_and_mid_open_loop(self) -> None:
+        spec36 = _make_clean_ep19_spec()
+        spec36["episode"] = "ep36"
+        spec36["pipelineVersion"] = "v12.6"
+        # Ensure ch06 has no closer cliché and shorts have crisp 90-115w + <=11w opener + 2 micro-pauses
+        spec36["shorts"][0]["text"] = (
+            "[[BEAT:hook]] Why doesn't a 600-meter steel tower bolt into rock? "
+            "[[PAUSE:0.55]] You picture giant steel anchors bolted deep into bedrock, yet rigid foundations crack under storm torque. "
+            "Engineers leave steel pins free to pivot instead of locking them down flat against wind gusts. "
+            "Think of a broom balanced on your palm: controlled movement cancels the snap before steel plates fatigue. "
+            "[[PAUSE:0.55]] That loose bottom carries crushing weight safely through brutal hurricanes every winter, "
+            "and the hidden roof counterweight gets even weirder in the full breakdown linked right below."
+        )
+        spec36["shorts"][1]["text"] = (
+            "[[BEAT:hook]] Why does rigid concrete crack first during earthquakes? "
+            "[[PAUSE:0.55]] You stack massive weight onto stiff pillars, yet sideways bedrock shear tears rebar apart within seconds. "
+            "Three hundred laminated rubber pads bend smoothly instead of fighting the shaking ground beneath your feet. "
+            "Lead cores inside absorb energy like giant shock springs while utility pipes flex safely on tracks. "
+            "[[PAUSE:0.55]] Even hospital operating rooms stay steady while streets outside buckle sideways, "
+            "proving how one loose floor keeps power and lights on when rigid towers snap—"
+        )
+        errs_ok, _, rep_ok = sc.audit_script_craft(spec36, strict=True, min_hook_score=40)
+        self.assertTrue(rep_ok["v126Strict"])
+        self.assertTrue(rep_ok["shorts"]["short1"]["hasRelatedPointer"])
+        self.assertFalse(any("v12.6" in e for e in errs_ok), errs_ok)
+
+        # Sluggish >14w Short opener + >125w Short must FAIL v12.6
+        spec36_bad = _make_clean_ep19_spec()
+        spec36_bad["episode"] = "ep36"
+        spec36_bad["pipelineVersion"] = "v12.6"
+        spec36_bad["shorts"][0]["text"] = (
+            "[[BEAT:hook]] Whenever engineers try to build a very tall steel tower on soft ground in windstorms it breaks. "
+            "[[PAUSE:0.55]] [[PAUSE:0.55]] " + " ".join(["Steel carries heavy vertical wind load fast."] * 22)
+        )
+        errs_bad, _, _ = sc.audit_script_craft(spec36_bad, strict=True, min_hook_score=40)
+        joined = "\n".join(errs_bad)
+        self.assertIn("v12.6 30-38s Short cap", joined)
+        self.assertIn("v12.6 0-2s anti-swipe cap", joined)
+
 
 if __name__ == "__main__":
     unittest.main()

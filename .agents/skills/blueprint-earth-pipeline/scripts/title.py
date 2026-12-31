@@ -14,7 +14,7 @@ tail, a mobile one can lose the subject.
 """
 import json, re, sys, os
 
-DESKTOP, MOBILE, HARD = 60, 40, 100
+DESKTOP, MOBILE, MOBILE_WARN, HARD = 60, 40, 44, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
          "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
@@ -29,7 +29,9 @@ def check(title, thumb=None):
     if n > HARD: issues.append(("length", f"{n} characters - YouTube's hard limit is {HARD}"))
     elif n > DESKTOP: issues.append(("length", f"{n} characters - desktop search cuts near {DESKTOP}"))
     else: good.append(f"{n} characters, inside the {DESKTOP}-character desktop cut")
-    if n > MOBILE:
+    if n > MOBILE_WARN:
+        issues.append(("mobile-heavy", f"{n} characters > {MOBILE_WARN}c mobile target - tighten under 40-44c so the payoff survives mobile Home feed"))
+    elif n > MOBILE:
         head = t[:MOBILE].rsplit(" ", 1)[0]
         issues.append(("mobile", f'a mobile feed shows about "{head}..." - check the subject survives'))
     caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
@@ -38,7 +40,9 @@ def check(title, thumb=None):
     v = [w for w in words(t) if w in VAGUE]
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
     nums = re.findall(r"\d[\d,.]*%?", t)
-    if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
+    if len(nums) >= 3:
+        issues.append(("spec-stack", f"{len(nums)} stacked figures ({', '.join(nums[:4])}) - reads like a spec sheet; keep 1-2 anchor figures max"))
+    elif nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
     else: issues.append(("no-number", "no number, date or name - the most reliable single fix"))
     if t.endswith("?"): good.append("open question in the title")
     front = [w for w in words(t)[:3] if w not in STOP]
@@ -53,7 +57,10 @@ def check(title, thumb=None):
             good.append("thumbnail and title carry different words")
         if len(words(thumb)) > 4:
             issues.append(("thumb-length", f"{len(words(thumb))} words on the thumbnail - three is the ceiling at feed size"))
-    score = max(0, min(100, 100 - 14 * len(issues) + 4 * len(good)))
+    score = max(0, min(100, 100 - 14 * len(issues) + (4 * len(good) if not issues else min(4, len(good)))))
+    cap_keys = {"mobile-heavy", "spec-stack", "duplicate", "vague", "shouting", "length"}
+    if any(k in cap_keys for k, _ in issues):
+        score = min(score, 84)
     return {"title": t, "chars": n, "score": score, "issues": issues, "good": good}
 
 def show(r):

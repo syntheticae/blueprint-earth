@@ -162,6 +162,29 @@ class TestBpeV123AudioAndTempo(unittest.TestCase):
             self.assertIn("jump", joined.lower(), v_errs)
             self.assertIn("176-200", joined, v_errs)
 
+    def test_v126_audio_headroom_and_title_mobile_spec_cap(self) -> None:
+        ms_txt = (ROOT / "scripts" / "master_v5_singlepass.py").read_text(encoding="utf-8")
+        self.assertIn("alimiter=limit=0.80:attack=5:release=60:level=disabled:latency=1", ms_txt)
+        self.assertNotIn("alimiter=limit=0.58", ms_txt)
+        pol_txt = (ROOT / "scripts" / "bpe_tts_polish.py").read_text(encoding="utf-8")
+        self.assertIn("alimiter=limit=0.92:attack=5:release=50:level=disabled:latency=1", pol_txt)
+
+        import importlib.util
+
+        t_spec = importlib.util.spec_from_file_location(
+            "bpe_title_py",
+            ROOT / ".agents" / "skills" / "blueprint-earth-pipeline" / "scripts" / "title.py",
+        )
+        t_mod = importlib.util.module_from_spec(t_spec)
+        t_spec.loader.exec_module(t_mod)
+        bad = t_mod.check("Catapulting a 30-Ton Fighter to 260 km/h in 90m", "2.5 SECONDS")
+        self.assertLessEqual(bad["score"], 84, f"Expected >44c spec-stack title capped <= 84, got {bad}")
+        issue_keys = {k for k, _ in bad["issues"]}
+        self.assertIn("mobile-heavy", issue_keys)
+        self.assertIn("spec-stack", issue_keys)
+        good = t_mod.check("Launching a 30-Ton Fighter Jet in 90m", "2.5 SECONDS")
+        self.assertGreaterEqual(good["score"], 95, f"Expected <=40c 2-number title >= 95, got {good}")
+
 
 if __name__ == "__main__":
     unittest.main()

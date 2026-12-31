@@ -8,7 +8,7 @@ description: >-
   zero template repetition.
 ---
 
-# Blueprint Earth — Bespoke Engineering Thumbnail Art Direction (`v12.5`)
+# Blueprint Earth — Bespoke Engineering Thumbnail Art Direction (`v12.6`)
 
 ## 1. Core Principle, Channel Firewall & Abstract-Physics Physical-Analog Law
 - **Channel Firewall:** Blueprint Earth owns **Cinematic Engineering Documentary & Extreme Physical Materiality** — sunlit/atmospheric documentary photography, real titanium/steel/concrete/water/heat/space-hardware textures, dramatic structural cutaways, Warm Off-White (`#F2EDE4`) + Signal Crimson (`#D91E36`), Oxidized Brass (`#D99B26`), or Electric Cyan (`#2FB7FF`) accent.
@@ -19,7 +19,7 @@ description: >-
   - Cartoon 3D stickers, plastic clipart, or **glowing neon laser cones / sci-fi beams / holographic HUD slop**.
 - **Abstract-Physics Physical-Analog Law (`v12.4`, Fixes EP22 R1 Laser Slop):** When the episode covers invisible physics (relativity, radio frequency, gravity, magnetic fields, voltage, software drift), **NEVER ask Nano Banana to draw "signals", "beams", "waves", or "lasers"** — it defaults to glowing neon-cyan/red sci-fi laser cones! Instead, translate the invisible phenomenon into ONE **unmistakable physical mechanical analog** directly attached to real hardware (e.g., an oversized physical white analog clock face mounted inside a gold-foil GPS satellite bus above Earth's limb; a real brushed-steel gauge needle slamming past redline; cracked glass/bent steel showing the physical consequence).
 - **Start from the Physical Paradox:** Distill the engineering contradiction into ONE tactile physical scene readable in `< 0.3 seconds` at `160×90` without reading the title.
-- **0–3 Bold Words & 0% Title Overlap:** Keep thumbnail copy to `0–3` punchy words (`0%` overlap with the title — verified deterministically by `qa_thumbnail.py --title ... --thumb ...`).
+- **0–3 Bold Words, Zero-Jargon Consumer Hook & 0% Title Overlap (`v12.6`):** Keep thumbnail copy to `0–3` punchy words (`0%` overlap with the title — verified by `qa_thumbnail.py --title ... --thumb ...`). **BAN** dry textbook/engineering jargon labels (`TENSION LEGS`, `SEALED VAULT`, `NOT ABSORBED`, `SILENT HULL`, `M9.0 PROOF`) — translate them into instant human tension/consequence, and pair with mobile-safe **`<= 40–44c` titles (`<= 2` anchor figures, never spec-sheet stacks)**.
 
 ## 2. The 6 Non-Repeating Engineering Visual Families
 Read the last 3 episodes in `data/episode_registry.json` (`thumbnailFamily`) and pick families NOT used in the last 3 episodes:
