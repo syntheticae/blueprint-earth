@@ -9,7 +9,7 @@ description: >-
   verify logical Short loops.
 ---
 
-# Blueprint Earth Scriptwriter (`v12.4`)
+# Blueprint Earth Scriptwriter (`v12.5`)
 
 Write scripts people finish listening to — never museum audioguides or textbook abstracts. Every draft MUST clear strict deterministic pre-flight checks AND an independent `bpe-script-reviewer` audit (`<= 2` passes) **before spending a single Gemini TTS call**.
 
@@ -21,13 +21,15 @@ Read `.agents/skills/blueprint-earth-pipeline/references/voice.md` first.
 Never settle for the first opening sentence. For **each** of `Ch01`, `Short1`, and `Short2`:
 1. Draft **5 distinct opening sentences** (`9–22` spoken words, concrete physical object before specs, `<= 2` numbers) across different formulas (*The Warning*, *The Impossible Claim*, *The Paradox*, *The Question*, *The Contrarian Bet*).
 2. Score all 5 via `python3 .agents/skills/blueprint-earth-pipeline/scripts/hookscore.py --hook "<candidate>" --json`.
-3. Pick ONLY a hook with total **`>= 65`** (target `>= 72`), **`CURIOSITY >= 70` (target `>= 80`)**, early `"you"` address, and **ZERO self-answering pivots in line 1** (ban `"because"`, `"so that"`, `"which means"`, `"and that's why"` inside sentence 1!).
+3. Pick ONLY a hook with total **`>= 65`** (target `>= 72`), **`CURIOSITY >= 70` (target `>= 80`)**, and **ZERO self-answering pivots in line 1** (ban `"because"`, `"so that"`, `"which means"`, `"and that's why"` inside sentence 1!).
+   - **Natural Address Rule (`v12.5`):** Use `"you"` only on viewer-touched hardware (phones, GPS, LEDs, cars). On heavy military/industrial/aerospace hardware, write vivid third-person physical scale/action (`hookscore.py` grants physical immersion credit automatically) — **NEVER force absurd possessives** like `"your twin afterburners"`, `"your submarine"`, `"your carrier deck"`, or `"your oil rig"` (hard ERROR on `EP35+`).
 4. **Hard Anti-Template Gates (`Ep20+`):**
    - Never extend a `>= 3`-ep consecutive `"Why ..."` / `"How ..."` title streak against `data/episode_registry.json`.
    - Never clone the previous episode's `Ch01` opening syntax AND never give `Short1` and `Short2` identical clause stems or both `Why/Would/Could/What` questions.
    - **Strict Single-Track BGM (`Ep21+`):** Declare top-level `bgmActs` with **strictly `1` continuous track across all 6 chapters** (`MAX_EPISODE_BGM_TRACKS = 1`) rotated away from the prior episode across `bgm_bpe_anchor.mp3` (*Planeteer Reaction*) → `bgm_bpe_drive.mp3` (*Driving Concern*) → `bgm_bpe_resolve.mp3` (*Arpent*), plus 1 `bgmTrack` per Short.
 
 ## 3. Long-Form Structure (`6` Chapters, `~1,580–1,680` Words, `9m15s–10m15s` @ `188 WPM`)
+- **Dynamic Act Rhythm & End-Screen Bridge (`v12.5`):** Vary chapter weights instead of flat `1.50m × 6` metronomic blocks (`Ch01` brisk `~1.1–1.3m`, climax `Ch03/Ch04` deep `~1.8–2.1m`, `Ch06` crisp payoff + **10s End-Screen curiosity bridge**). **BAN** closed poetic wraps (`"Next time you watch/look/see..."`) in `Ch06` (`EP35+` hard ERROR).
 - **2 continuous TTS segments/chapter (`12` calls)** with `4–6` `[[BEAT:role]]` markers (*Paradox → Failed Naive Idea → Mechanism → Human-Scale Analogy → Failure Stakes → Bridge*) and **`>= 6` crisp visual beat pauses `[[PAUSE:1.0]]`–`[[PAUSE:1.4]]`** (never `> 1.6s`).
 - **Spoken Rhythm & Anti-Slop Invariants (Enforced Deterministically):**
   - Sentence average `12–18w` (`<= 19.0w` ceiling), contractions `>= 60%`, `<= 6` em-dashes (`—`).

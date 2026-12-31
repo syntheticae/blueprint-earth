@@ -25,8 +25,22 @@ VAGUE = {"amazing","incredible","insane","crazy","huge","massive","game","change
          "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable"}
 CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|m|h)?|\$\d|\d+\s?(second|minute|hour|day|week|month|year)s?)\b", re.I)
 YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
-STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
-CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
+STAKE = re.compile(
+    r"\b(lose|lost|wasting|waste|quit|fail|fails|broke|cost|costs|risk|risks|before|stop|stops|never|"
+    r"die|dying|dead|kill|kills|sink|sinks|sinking|plunge|plunges|crash|crashes|collapse|collapses|"
+    r"snap|snaps|melt|melts|explode|explodes|crush|crushes|flood|floods|stall|stalls|shear|shears|"
+    r"buckle|buckles|shatter|shatters|burn|burns|drop|drops|tear|tears)\b",
+    re.I,
+)
+CURIOSITY = re.compile(
+    r"\b(why|how|what|which|until|unless|but|nobody|almost|except|reason|yet|without|still|while|even\s+(?:though|when|if))\b",
+    re.I,
+)
+SCENE_IMMERSION = re.compile(
+    r"\b(?:midair|underwater|underground|runway|deck|ocean|orbit|bridge|tunnel|tower|"
+    r"fighter|jetliner|submarine|rig|dam|volts?|tons?|meters?|kilometers?|seconds?|degrees?)\b",
+    re.I,
+)
 
 def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
 
@@ -43,12 +57,17 @@ def specificity(t):
 
 def address(t):
     n = len(YOU.findall(t))
-    first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
-    return max(0, min(100, 26 + n * 20 + first))
+    if n > 0:
+        first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
+        return max(0, min(100, 26 + n * 20 + first))
+    # Third-person documentary hardware hooks stay natural without forced "your submarine"
+    if CONCRETE.search(t) and SCENE_IMMERSION.search(t):
+        return 66
+    return 26
 
 def stakes(t):
     n = len(STAKE.findall(t))
-    return max(0, min(100, 22 + n * 26 + (14 if CONCRETE.search(t) else 0)))
+    return max(0, min(100, 22 + n * 26 + (18 if CONCRETE.search(t) else 0)))
 
 def curiosity(t):
     n = len(CURIOSITY.findall(t))

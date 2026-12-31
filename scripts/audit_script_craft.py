@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Blueprint Earth v11.3 — Zero-Quota Spoken Script Craft & Pre-TTS Anti-Slop Auditor.
+"""Blueprint Earth v12.5 — Zero-Quota Spoken Script Craft & Pre-TTS Anti-Slop Auditor.
 
 Scores Long-Form (Ch01-Ch06) and Standalone Shorts (Short1, Short2) scripts BEFORE
 spending Gemini TTS quota. Reusable across channels via `--voice-profile`.
@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import statistics
 import subprocess
 import sys
 from collections import Counter
@@ -76,6 +77,17 @@ NUM_TOKEN_RX = re.compile(
     re.IGNORECASE,
 )
 PAUSE_TAG_RX = re.compile(r"\[\[PAUSE:([0-9]+(?:\.[0-9]+)?)\]\]")
+# v12.5 natural engineering voice & anti-template closer guards (EP35+)
+FORCED_YOUR_HARDWARE_RX = re.compile(
+    r"\byour\s+(?:twin\s+afterburners?|afterburners?|submarine|oil\s+rig|nuclear\s+reactor|"
+    r"carrier\s+deck|fighter(?:\s+jet)?|super\s+hornet|jetliner|substation|mega-?dam|"
+    r"aircraft\s+carrier|turbine\s+blade)\b",
+    re.IGNORECASE,
+)
+CLOSER_CLICHE_RX = re.compile(
+    r"\bnext\s+time\s+you\s+(?:watch|look|see|fly|ride|walk\s+past|step)\b",
+    re.IGNORECASE,
+)
 
 
 def strip_control_tags(text: str) -> str:
@@ -309,7 +321,8 @@ def audit_script_craft(
     pv = str(spec_or_timeline.get("pipelineVersion") or "").lower()
     enforce_strict = (ep_num >= 19) if strict is None else bool(strict)
     enforce_v12_diversity = enforce_strict and (ep_num >= 20)
-    enforce_v124 = enforce_strict and (ep_num >= 23 or pv == "v12.4")
+    enforce_v124 = enforce_strict and (ep_num >= 23 or pv in {"v12.4", "v12.5"})
+    enforce_v125 = enforce_strict and (ep_num >= 35 or pv == "v12.5")
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -322,6 +335,12 @@ def audit_script_craft(
 
     def _flag_v124(msg: str) -> None:
         if enforce_v124:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
+
+    def _flag_v125(msg: str) -> None:
+        if enforce_v125:
             errors.append(msg)
         else:
             warnings.append(msg)
@@ -507,10 +526,42 @@ def audit_script_craft(
                 f"(stems='{two1}' vs '{two2}', interrogative={inter1}/{inter2})"
             )
 
+    # 12. v12.5 Natural Hardware Possessive, Closer Cliché & Anti-Metronome Chapter Rhythm Guards (EP35+)
+    forced_your_hits: list[str] = []
+    opener_units: list[tuple[str, str]] = ([(first_ch_id, chapters[first_ch_id])] if first_ch_id else []) + list(shorts.items())
+    for uid_k, utxt in opener_units:
+        for fm in FORCED_YOUR_HARDWARE_RX.finditer(utxt):
+            forced_your_hits.append(f"{uid_k}: '{fm.group(0)}'")
+    if forced_your_hits:
+        _flag_v125(
+            f"v12.5 unnatural hardware possessive ('your <heavy system>'): {forced_your_hits[:4]} "
+            "(use third-person physical immersion instead of forcing 'your' onto military/industrial hardware)"
+        )
+
+    closer_cliche_hits: list[str] = []
+    if chapters:
+        last_ch_id = list(chapters.keys())[-1]
+        tail55 = " ".join(chapters[last_ch_id].split()[-55:])
+        closer_cliche_hits = [cm.group(0) for cm in CLOSER_CLICHE_RX.finditer(tail55)]
+        if closer_cliche_hits:
+            _flag_v125(
+                f"v12.5 closing cliché in {last_ch_id}: {closer_cliche_hits} "
+                "(replace 'Next time you...' wrap with a 10s End-Screen curiosity bridge)"
+            )
+
+    ch_word_counts = [len(txt.split()) for txt in chapters.values()]
+    ch_word_stdev = round(statistics.stdev(ch_word_counts), 2) if len(ch_word_counts) >= 2 else 0.0
+    if len(ch_word_counts) >= 6 and min(ch_word_counts) >= 100 and ch_word_stdev < 16.0:
+        warnings.append(
+            f"v12.5 metronomic chapter rhythm: 6-chapter word-count stdev {ch_word_stdev} < 16.0 "
+            f"(counts={ch_word_counts}; vary act pacing with a brisk Ch01/Ch06 and deeper climax Ch03/Ch04)"
+        )
+
     report = {
         "episodeNum": ep_num,
         "strict": enforce_strict,
         "v124Strict": enforce_v124,
+        "v125Strict": enforce_v125,
         "hooks": hooks,
         "ingRiderCount": len(ing_hits),
         "ingRiderSamples": ing_hits[:6],
@@ -526,6 +577,9 @@ def audit_script_craft(
         "titleTemplateStreak": title_streak,
         "prevOpenerClone": prev_opener_clone,
         "duplicateShortOpener": dup_short_opener,
+        "forcedYourHardwareHits": forced_your_hits,
+        "closerClicheHits": closer_cliche_hits,
+        "chapterWordStdev": ch_word_stdev,
         "shorts": short_reports,
     }
     return errors, warnings, report

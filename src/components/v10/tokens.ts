@@ -23,15 +23,16 @@ export const V10_COLORS = {
   deskGrid: "rgba(20, 86, 166, 0.10)",
 } as const;
 
-export type BlueprintTone = "cyanotype" | "deep-lab" | "lit-drafting";
+export type BlueprintTone = "cyanotype" | "deep-lab" | "lit-drafting" | "obsidian-lab";
 
 /**
- * Blueprint Earth v11.2 — Bright Architectural Cyanotype 3-Tone Blueprint Family.
- * Calibrated directly to classic cyanotype blueprints (#1456A6 / #1A67B8) so frames
- * feel vivid, sunlit, and crisp with borderless white/gold/red linework drawn directly on the grid:
+ * Blueprint Earth v12.5 — Architectural Cyanotype + High-Contrast Obsidian Lab 4-Tone Blueprint Family.
+ * Calibrated directly to classic cyanotype blueprints (#1456A6 / #1A67B8) plus high-contrast graphite obsidian (#121A26)
+ * so frames break monotonous blue-slide rhythm while maintaining 100% firewall away from NBE cream paper:
  *  - cyanotype: classic #1456A6 -> #0E4185 architectural drafting blue (diagrams, maps, primary charts)
  *  - lit-drafting: brighter #1A67B8 -> #125096 luminous cerulean cyanotype (comparisons & reveals)
  *  - deep-lab: deeper #0F3E7E -> #0A2D60 royal blueprint (3D CAD cutaways & peak stress tension)
+ *  - obsidian-lab: dark #121A26 -> #090E16 technical graphite lab with cyan blueprint hairlines (high-contrast stress/CAD/thermal reveals)
  */
 export const V10_BLUEPRINT_TONES: Record<
   BlueprintTone,
@@ -54,6 +55,12 @@ export const V10_BLUEPRINT_TONES: Record<
     edge: "#125096",
     gridMajor: "rgba(255, 255, 255, 0.22)",
     gridMinor: "rgba(255, 255, 255, 0.095)",
+  },
+  "obsidian-lab": {
+    center: "#121A26",
+    edge: "#090E16",
+    gridMajor: "rgba(96, 178, 255, 0.16)",
+    gridMinor: "rgba(96, 178, 255, 0.065)",
   },
 };
 

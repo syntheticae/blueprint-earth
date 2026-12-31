@@ -1010,6 +1010,68 @@ class TestV124PreflightGates(unittest.TestCase):
             self.assertEqual(stats2["cutoutAlphaIssues"], [])
             self.assertEqual(stats2["cadVerticalIssues"], [])
 
+    def test_v125_ep35_obsidian_lab_and_svg_micro_text_guards(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = pathlib.Path(td)
+            for ep_slug, ep_code, expect_hard in (("ep34", "EP34", False), ("ep35", "EP35", True)):
+                ep_dir = td_p / "src" / "episodes" / ep_slug
+                ep_dir.mkdir(parents=True)
+                (ep_dir / f"{ep_slug.capitalize()}Chapter01.tsx").write_text(
+                    """
+                    export const DemoCh = () => (
+                      <BlueprintMechanismBeat tone="cyanotype" eyebrow="TEST" headline="SAFE HEADLINE">
+                        <svg viewBox="0 0 1200 600">
+                          <text x={40} y={80} fontSize={12}>UNREADABLE MICRO LABEL</text>
+                          <text x={40} y={120} fontSize={11}>0.5s</text>
+                        </svg>
+                      </BlueprintMechanismBeat>
+                    );
+                    """,
+                    encoding="utf-8",
+                )
+                tl = {
+                    "episodeCode": ep_code,
+                    "pipelineVersion": "v12.5" if expect_hard else "v12.4",
+                    "chapters": [{"id": "ch01", "beats": [{"id": "b1", "startFrame": 0, "durationFrames": 180}]}],
+                    "shorts": {"short1": {"beats": [{"id": "s1", "startFrame": 0, "durationFrames": 120}]}},
+                }
+                errs, stats = audit.audit_pre_still_static(tl, ep_dir, allow_blueprint_navy=True, v11_mode=True)
+                self.assertEqual(stats["obsidianToneCount"], 0)
+                self.assertEqual(len(stats["svgMicroTextIssues"]), 1, "Short 4-char axis tick '0.5s' must be exempt")
+                if expect_hard:
+                    self.assertTrue(any("high-contrast surface rhythm guard" in e for e in errs), errs)
+                    self.assertTrue(any("mobile SVG text floor guard" in e for e in errs), errs)
+                else:
+                    self.assertFalse(any("high-contrast surface rhythm guard" in e for e in errs), errs)
+                    self.assertFalse(any("mobile SVG text floor guard" in e for e in errs), errs)
+
+            # Fix EP35 with obsidian-lab tone and >= 15px SVG text -> clears both Check #20 and #21
+            ep35_dir = td_p / "src" / "episodes" / "ep35"
+            (ep35_dir / "Ep35Chapter01.tsx").write_text(
+                """
+                export const DemoCh = () => (
+                  <BlueprintMechanismBeat tone="obsidian-lab" eyebrow="TEST" headline="SAFE HEADLINE">
+                    <svg viewBox="0 0 1200 600">
+                      <text x={40} y={80} fontSize={16}>LEGIBLE MOBILE LABEL</text>
+                      <text x={40} y={120} fontSize={11}>0.5s</text>
+                    </svg>
+                  </BlueprintMechanismBeat>
+                );
+                """,
+                encoding="utf-8",
+            )
+            tl35 = {
+                "episodeCode": "EP35",
+                "pipelineVersion": "v12.5",
+                "chapters": [{"id": "ch01", "beats": [{"id": "b1", "startFrame": 0, "durationFrames": 180}]}],
+                "shorts": {"short1": {"beats": [{"id": "s1", "startFrame": 0, "durationFrames": 120}]}},
+            }
+            errs_ok, stats_ok = audit.audit_pre_still_static(tl35, ep35_dir, allow_blueprint_navy=True, v11_mode=True)
+            self.assertEqual(stats_ok["obsidianToneCount"], 1)
+            self.assertEqual(stats_ok["obsidianToneIssues"], [])
+            self.assertEqual(stats_ok["svgMicroTextIssues"], [])
+            self.assertFalse(any("v12.5" in e for e in errs_ok), errs_ok)
+
 
 if __name__ == "__main__":
     unittest.main()

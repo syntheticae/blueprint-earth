@@ -193,3 +193,10 @@ test("v12.4 SvgPrimitives, BlueprintPaper parallax, startFromSec/trimBefore, and
   );
 });
 
+test("v12.5 tokens.ts exposes obsidian-lab high-contrast BlueprintTone while keeping NBE firewall", () => {
+  const tokSrc = fs.readFileSync(path.join(V10_DIR, "tokens.ts"), "utf-8");
+  assert.ok(tokSrc.includes('"obsidian-lab"'), "BlueprintTone & V10_BLUEPRINT_TONES must define obsidian-lab");
+  assert.ok(tokSrc.includes("#121A26") && tokSrc.includes("#090E16"), "obsidian-lab must define #121A26 -> #090E16 graphite lab stops");
+  assert.equal(/#FAFAF7\b/i.test(tokSrc), false, "Blueprint tokens must never leak NBE warm cream paper (#FAFAF7)");
+});
+

@@ -87,6 +87,59 @@ class TestScriptCraftAudit(unittest.TestCase):
         self.assertIn("spoken words >", joined)
         self.assertGreaterEqual(report["ingRiderCount"], 5)
 
+    def test_v125_natural_hardware_hookscore_and_ep35_forced_your_closer_guards(self) -> None:
+        import importlib.util
+
+        hs_spec = importlib.util.spec_from_file_location(
+            "bpe_hookscore",
+            ROOT / ".agents" / "skills" / "blueprint-earth-pipeline" / "scripts" / "hookscore.py",
+        )
+        hs_mod = importlib.util.module_from_spec(hs_spec)
+        hs_spec.loader.exec_module(hs_mod)
+
+        # 1. Third-person physical engineering hook passes >= 72 STRONG without forced "your"
+        nat_hook = "A 30-ton fighter jet hits full afterburner on a 90-meter deck, yet still plunges into the sea without one hidden burst."
+        parts, verdict, _, _ = hs_mod.score(nat_hook)
+        self.assertGreaterEqual(parts["ADDRESS"], 62)
+        self.assertGreaterEqual(verdict, 72, f"Expected natural hardware hook >= 72 STRONG, got {verdict} ({parts})")
+
+        # 2. "actually" gives zero curiosity boost (and lowers specificity); "before" does not boost curiosity
+        base_line = "A 30-ton fighter jet rolls down a 90-meter steel deck."
+        act_line = "A 30-ton fighter jet actually rolls down a 90-meter steel deck."
+        bef_line = "A 30-ton fighter jet stalls on a 90-meter steel deck before launch."
+        self.assertEqual(hs_mod.curiosity(base_line), hs_mod.curiosity(act_line))
+        self.assertLess(hs_mod.specificity(act_line), hs_mod.specificity(base_line))
+        self.assertEqual(hs_mod.curiosity(base_line), hs_mod.curiosity(bef_line))
+
+        # 3. EP35+ flags forced "your twin afterburners" and "next time you watch" closer cliché; EP34 is warn-only
+        spec35 = _make_clean_ep19_spec()
+        spec35["episode"] = "ep35"
+        spec35["pipelineVersion"] = "v12.5"
+        spec35["chapters"][0]["segments"][0]["text"] = (
+            "Why can't your twin afterburners lift a 30-ton fighter jet off a 90-meter deck without one hidden burst? "
+            + " ".join(["Steel cables absorb brutal kinetic load quickly."] * 5)
+        )
+        spec35["chapters"][5]["segments"][0]["text"] = (
+            "Next time you watch a fighter launch off a carrier, listen for the steam release valve."
+        )
+        spec35["shorts"][0]["text"] = spec35["shorts"][0]["text"].replace(
+            "[[PAUSE:0.55]]", "[[PAUSE:0.55]] [[PAUSE:0.55]]", 1
+        )
+        spec35["shorts"][1]["text"] = spec35["shorts"][1]["text"].replace(
+            "If you pour solid concrete", "Pour solid concrete", 1
+        ).replace("[[PAUSE:0.55]]", "[[PAUSE:0.55]] [[PAUSE:0.55]]", 1)
+
+        errs35, _, rep35 = sc.audit_script_craft(spec35, strict=True, min_hook_score=60)
+        joined35 = "\n".join(errs35)
+        self.assertIn("unnatural hardware possessive", joined35)
+        self.assertIn("closing cliché", joined35)
+        self.assertTrue(rep35["v125Strict"])
+
+        spec34 = dict(spec35, episode="ep34", pipelineVersion="v12.4")
+        errs34, warns34, _ = sc.audit_script_craft(spec34, strict=True, min_hook_score=60)
+        self.assertFalse(any("unnatural hardware possessive" in e for e in errs34), errs34)
+        self.assertTrue(any("unnatural hardware possessive" in w for w in warns34), warns34)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,7 +8,7 @@ description: >-
   zero template repetition.
 ---
 
-# Blueprint Earth — Bespoke Engineering Thumbnail Art Direction (`v12.4`)
+# Blueprint Earth — Bespoke Engineering Thumbnail Art Direction (`v12.5`)
 
 ## 1. Core Principle, Channel Firewall & Abstract-Physics Physical-Analog Law
 - **Channel Firewall:** Blueprint Earth owns **Cinematic Engineering Documentary & Extreme Physical Materiality** — sunlit/atmospheric documentary photography, real titanium/steel/concrete/water/heat/space-hardware textures, dramatic structural cutaways, Warm Off-White (`#F2EDE4`) + Signal Crimson (`#D91E36`), Oxidized Brass (`#D99B26`), or Electric Cyan (`#2FB7FF`) accent.
@@ -35,7 +35,7 @@ Invoke `generate_image` / `image-generator` in **Wave 1 IN PARALLEL with Script 
 - **Orthogonal R1 Diversity Rule:** `OptA` and `OptB` MUST use **2 DIFFERENT Engineering Visual Families AND 2 DIFFERENT Layout Geometries** (NEVER two minor wording tweaks of the same composition — prevents EP22's duplicate R1 laser failure!).
 - **Rotate 4 Layout Geometries** (never repeat back-to-back): `Z-Depth Breakthrough`, `Diagonal Close-Up`, `Asymmetric Split`, `Macro Edge-to-Edge`.
 - **Materiality & Active Verb:** Specify real photographic lenses, natural/industrial key lighting, cast shadows, brushed metal/concrete/water/gold-foil MLI textures, real physical gravity, and an active verb (`dripping`, `glowing`, `sinking`, `slicing`, `imploding`, `cracking`, `ticking`).
-- **Massive Straight Solid Typography:** Exact `1–3` words in double quotes, ultra-heavy straight condensed sans-serif, Warm Off-White (`#F2EDE4`) + ONE solid accent block (`#D91E36`, `#D99B26`, or `#2FB7FF`).
+- **Massive Straight Solid Typography & Text-Zone Rotation (`v12.5`):** Exact `1–3` words in double quotes, ultra-heavy straight condensed sans-serif, Warm Off-White (`#F2EDE4`) + ONE solid accent block (`#D91E36`, `#D99B26`, or `#2FB7FF`). Rotate text placement across **`Top-Left`**, **`Top-Center Banner`**, **`Left-Side Stack`**, and **`Top-Right`** — **NEVER place typography in the exact same quadrant for `> 2` consecutive episodes**.
 - **Bottom-Right Safe Zone (`140x44`):** Keep the bottom-right `15% × 15%` calm and clear of text or focal action so YouTube's duration pill never collides.
 
 ## 4. Deterministic `< 1s` Pre-Flight & Single-Sheet Gate A Blind Critic

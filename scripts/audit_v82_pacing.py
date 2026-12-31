@@ -1212,6 +1212,53 @@ def audit_pre_still_static(
         else:
             warnings.append(msg)
 
+    # 20. v12.5 Ep35+ High-Contrast Surface Rhythm Guard (requires >= 1 tone="obsidian-lab" beat across 16:9 chapters)
+    obsidian_tone_count = 0
+    obsidian_tone_issues: list[str] = []
+    enforce_v125_hard = ep_num >= 35
+    obsidian_rx = re.compile(r"""\btone\s*=\s*(?:["']obsidian-lab["']|\{\s*["']obsidian-lab["']\s*\})""")
+    if ch_files_ordered:
+        for ch_f in ch_files_ordered:
+            csrc = ch_f.read_text(encoding="utf-8")
+            obsidian_tone_count += len(obsidian_rx.findall(csrc))
+        if obsidian_tone_count < 1:
+            obsidian_tone_issues.append(
+                f"0 tone=\"obsidian-lab\" beats across {len(ch_files_ordered)} 16:9 chapter(s) "
+                "(add >= 1 dark obsidian-lab surface beat to break wall-to-wall medium blue)"
+            )
+    for ob_msg in obsidian_tone_issues:
+        msg = f"v12.5 high-contrast surface rhythm guard: {ob_msg}"
+        if enforce_v125_hard:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
+
+    # 21. v12.5 Ep35+ Mobile-First SVG Micro-Text Floor (>= 15px for literal labels >= 6 chars in 16:9 files)
+    svg_micro_text_issues: list[str] = []
+    svg_text_tag_rx = re.compile(r"<text\b([^>]*)>([^<{]+)</text>", re.S)
+    for tsx_f in sorted(episode_dir.glob("*.tsx")):
+        if "Short" in tsx_f.name:
+            continue
+        tsrc = tsx_f.read_text(encoding="utf-8")
+        for tm in svg_text_tag_rx.finditer(tsrc):
+            attrs, inner = tm.group(1), " ".join(tm.group(2).split())
+            if len(inner) < 6:
+                continue
+            fsm = re.search(r"\bfontSize\s*=\s*(?:\{\s*(\d+(?:\.\d+)?)\s*\}|[\"'](\d+(?:\.\d+)?)[\"'])", attrs)
+            if not fsm:
+                continue
+            fs_val = float(fsm.group(1) or fsm.group(2))
+            if fs_val < 15.0:
+                svg_micro_text_issues.append(
+                    f"{tsx_f.name}: <text fontSize={fs_val:g}>\"{inner[:32]}\"</text> < 15px mobile legibility floor"
+                )
+    for sm_msg in svg_micro_text_issues:
+        msg = f"v12.5 mobile SVG text floor guard: {sm_msg}"
+        if enforce_v125_hard:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
+
     return errors, {
         "thumbnailWordCounts": thumb_word_counts,
         "devJargonLeaks": dev_leaks,
@@ -1236,6 +1283,9 @@ def audit_pre_still_static(
         "shortBrollOverlayIssues": short_broll_overlay_issues,
         "cutoutAlphaIssues": cutout_alpha_issues,
         "cadVerticalIssues": cad_vertical_issues,
+        "obsidianToneCount": obsidian_tone_count,
+        "obsidianToneIssues": obsidian_tone_issues,
+        "svgMicroTextIssues": svg_micro_text_issues,
         "warnings": warnings,
     }
 
