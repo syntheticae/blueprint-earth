@@ -1072,6 +1072,50 @@ class TestV124PreflightGates(unittest.TestCase):
             self.assertEqual(stats_ok["svgMicroTextIssues"], [])
             self.assertFalse(any("v12.5" in e for e in errs_ok), errs_ok)
 
+    def test_v126_short_length_gate_alignment(self):
+        """v12.6 Shorts (ep >= 36/37) accept 75-125w (25-46s) across episode_audio_builder & audit_v82_pacing."""
+        import episode_audio_builder as eab
+        import audit_v82_pacing as audit
+
+        # 98-word v12.6 Short must pass episode_audio_builder lint for ep37 (no 130w legacy floor clash)
+        short_98w = " ".join(["air"] * 98)
+        spec = {
+            "episode": "ep37",
+            "pipelineVersion": "v12.6",
+            "voice": "Zubenelgenubi",
+            "bgmActs": [{"chapters": ["ch01"], "track": "bgm_bpe_resolve.mp3"}],
+            "chapters": [{"id": "ch01", "title": "T", "text": " ".join(["word"] * 220)}],
+            "shorts": [
+                {"id": "short1", "title": "S1", "bgmTrack": "bgm_bpe_resolve.mp3", "text": short_98w},
+            ],
+        }
+        # Only check Short word-count error absence (full chapter count is separate)
+        errs, _ = eab.lint_episode_script_spec(spec)
+        self.assertFalse(
+            any("short1" in e and "word" in e.lower() for e in errs),
+            f"v12.6 98-word Short must pass episode_audio_builder lint: {errs}",
+        )
+        # Verify audit_v82_pacing accepts 34.5s Short for ep37
+        tl = {
+            "episode": "ep37",
+            "episodeCode": "EP37",
+            "pipelineVersion": "v12.6",
+            "chapters": [],
+            "shorts": {"short1": {"durationSec": 34.5, "beats": [{"id": "b1", "startFrame": 0, "durationFrames": 1035}]}},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            ep_dir = pathlib.Path(td)
+            (ep_dir / "Ep37Short1Vertical.tsx").write_text(
+                "export const Ep37Short1Vertical = () => (<BlueprintCompareBeat vertical />);\n",
+                encoding="utf-8",
+            )
+            p_errs, _ = audit.audit_v9_craft(tl, ep_dir, ep_dir)
+            self.assertFalse(
+                any("short1" in e and "duration" in e.lower() for e in p_errs),
+                f"v12.6 34.5s Short must pass audit_v82_pacing: {p_errs}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
+
