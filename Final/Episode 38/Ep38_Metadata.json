@@ -1,0 +1,322 @@
+{
+  "primaryTitle": "The $20B Airport Sinking Into the Ocean",
+  "thumbnailText": "900 JACKS",
+  "short1Title": "Why 900 Giant Jacks Hold Up Japan's Sinking Airport",
+  "short2Title": "How Wet Bay Mud Saved Kansai Airport From a M6.9 Quake",
+  "youtubeDescription": "Japan spent twenty billion dollars building Kansai International Airport on two artificial islands five kilometers out in Osaka Bay — and it has already sunk more than 11.5 meters into the ocean floor, nearly four stories lower than its builders first projected for fifty years. So why hasn't the 1.7-kilometer terminal snapped in half or vanished beneath the waves?\n\nInside the geotechnical physics, active hydraulic jacking, seismic damping, and typhoon coastal armor keeping Kansai flying:\n- Why Osaka had to escape inland Itami Airport's strict 9:00 PM jet-noise curfew by moving 5 km offshore into 18 meters of water — directly over 20 meters of 70%-water Holocene alluvial clay and 400 meters of deep Pleistocene marine clay.\n- How engineers solved the top 20-meter mud layer before dumping a single boulder: marine pile-driver barges punched 1,000,000 vertical coarse-sand drains (40 cm wide on a 2.5 m grid), cutting pore-water drainage distance from 20 m vertically to 1.25 m sideways. Because Terzaghi consolidation time scales with drainage distance squared (T ∝ H²), a century-long squeeze shrank to 5 years under 180 million m³ (360 million metric tons) of rock shaved from three coastal mountains.\n- Why Island 1 blew past its 50-year settlement cap (5.7–7.5 m) in just 6 years: 360 million tons of overburden crossed the preconsolidation pressure of the 400-meter-deep Pleistocene clay stack 150 m down, collapsing ancient clay platelets permanently and driving > 11.5 m of settlement on Island 1 and 17.5 m on deeper Island 2 (2007).\n- How Renzo Piano's 1.7-kilometer airfoil-roofed terminal survives differential center sag: 900 adjustable basement steel columns sit over automated laser tilt sensors, allowing crews to clamp four yellow hydraulic jacks around any dipping pier, lift hundreds of tons by millimeters, and slide brushed-steel shims underneath to hold the concourse flat within ±2 mm ($150M+ spent over three decades).\n- The January 17, 1995 seismic paradox: just four months after opening, the Magnitude 6.9 Kobe earthquake struck 20 km away and collapsed rigid elevated expressways on the mainland — yet Kansai suffered zero cracked windows or structural breaks because 20 meters of soft bay clay damped high-frequency seismic shockwaves while the flexible jacked piers absorbed the sway.\n- How sinking eroded flood freeboard to 2.70 m above mean tide until Typhoon Jebi's +3.29 m storm surge on September 4, 2018 overtopped the wall by 59 cm, flooded Runway A and power vaults, and slammed a 2,591-ton tanker into the 3.75 km Sky Gate Bridge — triggering a $500 million defense overhaul that added a +2.70 m curved concrete parapet (5.40 m crest above mean tide), wave-breaking tetrapods, and submarine-grade watertight bulkhead doors.\n- Why Kansai is NOT doomed to vanish: geotechnical logs show settlement decaying exponentially as packed clay platelets stiffen — dropping 88% on Island 1 from ~50 cm/year in 1994 to ~6 cm/year today (~21 cm/year on younger Island 2).\n\nChapters:\n00:00 The Sinking Ocean Island\n01:25 One Million Sand Pipes\n03:01 The 400-Meter Deep Clay Twist\n04:41 900 Jacks and the 1995 Quake\n06:13 Typhoon Jebi and the Seawall Race\n07:33 The Slowing Curve\n\nEngineering Sources: Kansai Airports Official Settlement Monitoring Telemetry (1994–2026); Takeshi Furudoi, \"The Second Phase Construction of Kansai International Airport\" (Soils and Foundations, 2010); Gholamreza Mesri & James R. Funk, \"Settlement of the Kansai International Airport Islands\" (ASCE Journal of Geotechnical and Geoenvironmental Engineering, 2015); Japan Ministry of Land, Infrastructure, Transport and Tourism (MLIT) 2018 Typhoon Jebi Inundation & Seawall Raising Committee Report; Renzo Piano Building Workshop (RPBW) / Ove Arup Kansai Terminal Structural Jacking Archive.",
+  "pinnedComment": "Would you green-light a $20B offshore airport on 420 meters of sinking clay to kill city jet noise — or live with a 9 PM mainland curfew? Drop your take below (and stay tuned for how engineers slid a 36,000-ton steel arch on Teflon straight over Chernobyl)!",
+  "description": "How Japan's $20 billion Kansai International Airport sank more than 11.5 meters into Osaka Bay — covering 1,000,000 Terzaghi sand drains, the 400-meter deep Pleistocene clay preconsolidation trap, 900 hydraulic jacking piers holding a 1.7 km terminal flat within ±2 mm, its 1995 M6.9 Kobe earthquake survival, and the $500M post-Typhoon Jebi 5.40 m seawall rebuild.",
+  "tags": [
+    "kansai airport",
+    "kansai international airport",
+    "sinking airport",
+    "osaka bay",
+    "geotechnical engineering",
+    "sand drains",
+    "terzaghi consolidation",
+    "pleistocene clay",
+    "hydraulic jacks",
+    "typhoon jebi",
+    "kobe earthquake",
+    "megastructures",
+    "civil engineering",
+    "blueprint earth"
+  ],
+  "domain": "Civil & Megastructures",
+  "thumbnailHook": "900 JACKS",
+  "primarySources": [
+    "Kansai Airports Official Settlement Monitoring Telemetry (1994–2026) — Island 1 (>11.5 m, ~50 cm/yr to ~6 cm/yr) & Island 2 (17.5 m, ~21 cm/yr)",
+    "Gholamreza Mesri & James R. Funk (2015) — \"Settlement of the Kansai International Airport Islands\", ASCE Journal of Geotechnical and Geoenvironmental Engineering",
+    "Takeshi Furudoi (2010) — \"The Second Phase Construction of Kansai International Airport\", Soils and Foundations (1M Sand Drains, Preconsolidation & Deep Pleistocene Clay)",
+    "Japan MLIT Committee Report (2018–2021) — Typhoon Jebi +3.29 m Storm Surge Overtopping, 2,591-Ton Tanker Sky Gate Bridge Impact & $500M 5.40 m Parapet Upgrade",
+    "Renzo Piano Building Workshop / Ove Arup Structural Archive — 1.7 km Terminal 900 Adjustable Hydraulic-Jacked Steel Pier Columns (±2 mm Laser Tolerance)"
+  ],
+  "episodeCode": "EP38",
+  "pipelineVersion": "v12.6",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "thumbnailArchetype": "TactileEngineeringArtifact",
+  "thumbnailFamily": "TactileEngineeringArtifact",
+  "bgmActs": [
+    "bgm_bpe_anchor.mp3"
+  ],
+  "durationSec": 534.0,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2026-12-31T22:09:15Z",
+    "firstDispatchedUtc": "2027-01-01T04:26:22Z",
+    "dispatchedUtc": "2027-01-01T04:26:22Z",
+    "completedUtc": "2027-01-01T04:45:57Z",
+    "totalCycleMinutes": 396.7,
+    "preProdMinutes": 377.1,
+    "cloudRenderMinutes": 16.8,
+    "cloudActiveMinutes": 16.8,
+    "cloudQueueMinutes": 2.8,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 0.0,
+    "phantomGapMinutes": -0.0,
+    "criticRound1Score": 75,
+    "criticFinalScore": 95,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": 1,
+      "scriptCritic": 2,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.9,
+      "audio": 324.7,
+      "stills_critic": 51.5,
+      "qa_handoff": 0.0,
+      "cloudRender": 16.8,
+      "cloudQueue": 2.8
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:10:45Z",
+        "endUtc": "2026-12-31T22:10:46Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:10:46Z",
+        "endUtc": "2026-12-31T22:10:46Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:10:45Z",
+        "endUtc": "2026-12-31T22:10:47Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 264375
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:13:37Z",
+        "endUtc": "2026-12-31T22:13:38Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "wave1_thumb",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:10:44Z",
+        "endUtc": "2026-12-31T22:13:38Z",
+        "durMin": 2.9,
+        "meta": {}
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:27:55Z",
+        "endUtc": "2026-12-31T22:30:58Z",
+        "durMin": 3.0,
+        "meta": {
+          "clipCount": 20,
+          "totalMB": 39.24
+        }
+      },
+      {
+        "name": "wave1_broll",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:10:45Z",
+        "endUtc": "2026-12-31T22:30:58Z",
+        "durMin": 20.2,
+        "meta": {}
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2026-12-31T22:27:55Z",
+        "endUtc": "2026-12-31T22:38:59Z",
+        "durMin": 11.1,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2026-12-31T22:38:59Z",
+        "endUtc": "2026-12-31T22:41:23Z",
+        "durMin": 2.4,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2027-01-01T03:29:18Z",
+        "endUtc": "2027-01-01T03:33:41Z",
+        "durMin": 4.4,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 533.972
+        }
+      },
+      {
+        "name": "tts_whisper_resume",
+        "category": "compute",
+        "startUtc": "2027-01-01T03:29:17Z",
+        "endUtc": "2027-01-01T03:33:42Z",
+        "durMin": 4.4,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T03:57:41Z",
+        "endUtc": "2027-01-01T03:59:03Z",
+        "durMin": 1.4,
+        "meta": {
+          "renderedCount": 73,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T03:57:41Z",
+        "endUtc": "2027-01-01T03:59:03Z",
+        "durMin": 1.4,
+        "meta": {}
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2027-01-01T03:59:37Z",
+        "endUtc": "2027-01-01T04:03:42Z",
+        "durMin": 4.1,
+        "meta": {
+          "round": 1,
+          "score": 75,
+          "pass": false,
+          "autoFails": 4,
+          "p1Fixes": 5
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T04:13:20Z",
+        "endUtc": "2027-01-01T04:13:20Z",
+        "durMin": 0.0,
+        "meta": {
+          "renderedCount": 0,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render_r2",
+        "category": "compute",
+        "startUtc": "2027-01-01T04:13:20Z",
+        "endUtc": "2027-01-01T04:13:21Z",
+        "durMin": 0.0,
+        "meta": {}
+      },
+      {
+        "name": "polish_r1",
+        "category": "authoring",
+        "startUtc": "2027-01-01T04:03:42Z",
+        "endUtc": "2027-01-01T04:13:21Z",
+        "durMin": 9.7,
+        "meta": {
+          "fixesClosed": 5
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T04:14:49Z",
+        "endUtc": "2027-01-01T04:15:04Z",
+        "durMin": 0.2,
+        "meta": {
+          "renderedCount": 15,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_delta_r2",
+        "category": "compute",
+        "startUtc": "2027-01-01T04:14:49Z",
+        "endUtc": "2027-01-01T04:15:04Z",
+        "durMin": 0.2,
+        "meta": {}
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T04:16:26Z",
+        "endUtc": "2027-01-01T04:16:40Z",
+        "durMin": 0.2,
+        "meta": {
+          "renderedCount": 15,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T04:20:58Z",
+        "endUtc": "2027-01-01T04:21:03Z",
+        "durMin": 0.1,
+        "meta": {
+          "renderedCount": 1,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2027-01-01T04:16:40Z",
+        "endUtc": "2027-01-01T04:23:22Z",
+        "durMin": 6.7,
+        "meta": {
+          "round": 2,
+          "score": 95,
+          "pass": true,
+          "autoFails": 0,
+          "p1Fixes": 0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 40.8,
+      "review": 21.9,
+      "authoring": 9.7
+    },
+    "topBottleneck": "paused_4.5h_for_e34bf61_tts_rpm_fix (324.7m wall) + stills_critic_and_r1_polish (51.5m)",
+    "deltaVsPrevMinutes": 266.3
+  }
+}
