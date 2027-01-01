@@ -120,6 +120,61 @@ class TestV10AudioPolishAndVoiceLock(unittest.TestCase):
                 meta = gemini_tts_pool.synthesize_segment(text="Legacy test.", dst_wav=dst, prefer_gemini=False)
         self.assertTrue(meta["engine"].startswith("edge-tts:"))
 
+    def test_rpm_429_backs_off_without_marking_key_exhausted(self) -> None:
+        self.assertEqual(
+            gemini_tts_pool.classify_rate_limit_error(
+                "HTTP 429: quotaId GenerateRequestsPerMinutePerProjectPerModel-FreeTier retryDelay 18s"
+            ),
+            "rpm",
+        )
+        self.assertEqual(
+            gemini_tts_pool.classify_rate_limit_error(
+                "HTTP 429: quotaId GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+            ),
+            "rpd",
+        )
+        self.assertEqual(
+            gemini_tts_pool.classify_rate_limit_error("HTTP 429: RESOURCE_EXHAUSTED quota exceeded"),
+            "rpd",
+        )
+        self.assertEqual(
+            gemini_tts_pool.classify_rate_limit_error("HTTP 503 UNAVAILABLE high demand"),
+            "transient",
+        )
+
+        attempts: list[str] = []
+
+        def fake_synth(api_key: str, text: str, voice: str, style: str, model: str, vertex_mode: bool):
+            attempts.append(api_key)
+            if len(attempts) == 1:
+                raise RuntimeError(
+                    "HTTP 429: RESOURCE_EXHAUSTED quotaId GenerateRequestsPerMinutePerProjectPerModel-FreeTier retryDelay 20s"
+                )
+            with tempfile.TemporaryDirectory() as td:
+                tw = pathlib.Path(td) / "ok.wav"
+                _write_tone_with_silence(tw, lead_s=0.05, tone_s=0.4, gap_s=0.05)
+                return tw.read_bytes(), "audio/wav"
+
+        with tempfile.TemporaryDirectory() as td:
+            dst = pathlib.Path(td) / "rpm_retry.wav"
+            state_box = {"date": gemini_tts_pool._today_pacific(), "exhausted": {}, "calls": {}, "vertex_mode": None}
+            with (
+                mock.patch.object(gemini_tts_pool, "_load_keys", return_value=["fake_k1"]),
+                mock.patch.object(gemini_tts_pool, "_load_quota_state", return_value=state_box),
+                mock.patch.object(gemini_tts_pool, "_update_quota_state", side_effect=lambda fn: (fn(state_box), state_box)[1]),
+                mock.patch.object(gemini_tts_pool, "_synthesize_gemini_tts_once", side_effect=fake_synth),
+                mock.patch.object(gemini_tts_pool, "align_words_acoustic", return_value=([{"word": "ok", "startSec": 0.0, "endSec": 0.3}], "weighted", 0.0)),
+                mock.patch("time.sleep", return_value=None),
+            ):
+                meta = gemini_tts_pool.synthesize_segment(
+                    text="Retry RPM test.",
+                    dst_wav=dst,
+                    strict_single_voice=True,
+                )
+        self.assertEqual(attempts, ["fake_k1", "fake_k1"])
+        self.assertEqual(state_box["exhausted"], {})
+        self.assertEqual(meta["account"], "acct_1")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -304,7 +304,7 @@ def _synthesize_gemini_tts_once(
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as he:
-            err_body = he.read().decode("utf-8", errors="replace")[:400]
+            err_body = he.read().decode("utf-8", errors="replace")[:1600]
             raise RuntimeError(f"HTTP {he.code}: {err_body}") from he
 
         out_audio = data.get("output_audio")
@@ -835,6 +835,35 @@ def _weighted_word_timestamps(text: str, total_dur_sec: float) -> list[dict[str,
     return out
 
 
+def classify_rate_limit_error(err_str: str) -> str:
+    """Classify Gemini API errors into 'rpm' (retryable), 'rpd' (daily exhausted), 'transient', or 'other'."""
+    low = (err_str or "").lower()
+    if any(tok in low for tok in ("429", "resource_exhausted", "quota", "rate limit", "too many requests")):
+        has_day = any(tok in low for tok in ("perday", "per_day", "requests_per_day", "daily"))
+        has_min = any(
+            tok in low
+            for tok in (
+                "perminute",
+                "per_minute",
+                "requests_per_minute",
+                "tokens_per_minute",
+                "per_second",
+                "per second",
+                "retrydelay",
+                "retry in",
+                "rpm",
+                "tpm",
+                "rate limit",
+            )
+        )
+        if has_min and not has_day:
+            return "rpm"
+        return "rpd"
+    if any(tok in low for tok in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded", "timed out")):
+        return "transient"
+    return "other"
+
+
 def synthesize_segment(
     text: str,
     dst_wav: Path,
@@ -875,12 +904,12 @@ def synthesize_segment(
             if backoff_sec > 0:
                 import time as _time
                 print(
-                    f"[gemini_tts_pool] Transient 5xx spike on {primary_model}; "
+                    f"[gemini_tts_pool] Transient 5xx/RPM spike on {primary_model}; "
                     f"retrying round {attempt_idx + 1}/{len(transient_backoffs)} in {backoff_sec}s...",
                     flush=True,
                 )
                 _time.sleep(backoff_sec)
-            saw_transient_5xx = False
+            saw_retryable = False
             start_idx = int(state.get("rr_index", 0)) % len(keys)
             ordered_indices = [(start_idx + offset) % len(keys) for offset in range(len(keys))]
             for model in models_to_try:
@@ -935,9 +964,10 @@ def synthesize_segment(
                             return out_meta
                         except Exception as exc:
                             err_str = str(exc)
-                            last_errors.append(f"{key_id}/{model}/v={vmode}: {err_str[:160]}")
+                            last_errors.append(f"{key_id}/{model}/v={vmode}: {err_str[:220]}")
                             low = err_str.lower()
-                            if "429" in low or "resource_exhausted" in low or "quota" in low:
+                            err_kind = classify_rate_limit_error(err_str)
+                            if err_kind == "rpd":
                                 def _record_exhausted(st: dict[str, Any]) -> None:
                                     if is_primary:
                                         st.setdefault("exhausted", {})[key_id] = True
@@ -945,12 +975,12 @@ def synthesize_segment(
 
                                 state = _update_quota_state(_record_exhausted)
                                 break
-                            if any(tok in low for tok in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded", "timed out")):
-                                saw_transient_5xx = True
+                            if err_kind in ("rpm", "transient"):
+                                saw_retryable = True
                                 break
                             if "api key not valid" in low or "invalid_argument" in low or "permission_denied" in low:
                                 continue
-            if not saw_transient_5xx:
+            if not saw_retryable:
                 break
 
     if strict_single_voice:
