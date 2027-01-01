@@ -1,0 +1,279 @@
+{
+  "primaryTitle": "36,000 Tons Slid Over Chernobyl's Core",
+  "thumbnailText": "ON TEFLON",
+  "short1Title": "Why 36,000 Tons Slid Over Chernobyl on Teflon",
+  "short2Title": "How Chernobyl's 108m Steel Arch Blocks Rust Without Paint",
+  "youtubeDescription": "In November 2016, engineers pushed a 36,000-ton steel arch taller than the Statue of Liberty 327 meters straight across Ukrainian ground — without a single wheel, crane, or railcar underneath it — to seal Chernobyl's ruined Reactor 4 for the next 100 years. Why didn't bare steel friction tear the concrete guide rails clean out of the earth?\n\nInside the friction physics, inverted top-down assembly, pressurized dry-air corrosion control, and robotic deconstruction engineering behind the Chernobyl New Safe Confinement (NSC):\n- Why crews couldn't build directly over Reactor 4: roughly 200 tons of melted nuclear fuel (corium) and 30 tons of radioactive dust still sit beneath the emergency 1986 Object Shelter — hastily built in 206 days from 400,000 m³ of concrete and 7,300 tons of unbolted steel with a 20–30 year life limit, underscored by the 2006 Axis 50 stabilization brace and February 2013 collapse of 600 m² of turbine hall roof.\n- How Novarka built a 108 m tall, 257 m wide, 162 m long fortress 327 meters west on a clean shielded concrete pad: heavy rigs drilled 1-meter piles 25 meters deep to anchor twin millimeter-leveled concrete skid rails, while inverted top-down strand-jacking hoisted the arch crown in three stages so welders worked near ground shielding — completing the eastern half first (slid 112 m into a staging bay) before joining both halves in 2015.\n- Why wheels failed and frying-pan polymer won: curved steel wheels would concentrate 36,000 tons onto razor-thin contact lines and crush bearings, while dragging bare steel on steel (μ ≈ 0.70) demanded 25,200 tons of sideways shove. Heavy-lift specialists at Mammoet placed 116 hydraulic skid shoes (rated 700 t each) fitted with thick white PTFE (Teflon) pads gliding on mirror-polished stainless steel plates — slashing μ to ~0.04 and collapsing push force nearly 18-fold from 25,200 tons to just 1,440 tons (erasing 23,760 tons of drag).\n- How 224 computer-synchronized hydraulic inchworm jacks kept the 257-meter span from twisting and jamming: firing in unison from a shielded control bunker, the jacks nudged both north and south feet forward 60 cm per stroke under millimeter laser tracking across 33 hours of active pushing (November 14–29, 2016).\n- How 25,000 tons of bare carbon steel resist rust for 100 years when lethal radiation bans human painters: two completely separate shells (86,000 m² of triple-layer outer stainless cladding + polycarbonate-lined interior panels) form a 12-meter hollow annular cavity. Rotating desiccant dehumidifiers warm and circulate bone-dry air below 40% relative humidity (starving steel of the water film needed to oxidize) at +50 Pa positive pressure so any microscopic leak pushes clean air inward.\n- Why the arch is a living robotic demolition factory — not a dead concrete lid: twin 96-meter automated overhead bridge cranes (50-ton lift each) carry a remotely operated mobile tool platform armed with hydraulic shears, drills, and crushers to dismantle the unstable 1986 Mammoth Beam safely from outside — and why restoring the pressurized double-skin air seal after the February 2025 15 m² external breach became an urgent 2026 international engineering priority.\n\nChapters:\n00:00 The Impossible Slide\n01:09 A Crumbling 1986 Tomb\n02:33 Building Half an Arch at a Time\n04:23 Teflon Pads and 224 Jacks\n06:16 The 100-Year Dry-Air Skin\n07:46 Robotic Surgery Inside the Arch\n\nEngineering Sources: European Bank for Reconstruction and Development (EBRD) / Chernobyl Shelter Fund New Safe Confinement Technical Archive (2016–2026); Novarka Consortium (VINCI Construction Grands Projets & Bouygues Travaux Publics) NSC Structural & Annular Ventilation Specification; Mammoet Heavy Lifting Technical Case Study — Chernobyl Arch 36,000-Ton PTFE Skidding System (116 Skid Shoes, 224 Synchronized Hydraulic Jacks, 327 m Slide); International Atomic Energy Agency (IAEA) Chornobyl Unit 4 Object Shelter & NSC Confinement Integrity Reports (2019–2026).",
+  "pinnedComment": "Would you trust frying-pan Teflon and 40% dry air to seal 200 tons of melted nuclear fuel for 100 years — or pour another concrete tomb? Drop your take below!",
+  "description": "How engineers built a 36,000-ton, 108-meter steel arch 327 meters away from Chernobyl Reactor 4 and slid it into place on PTFE Teflon pads — covering the failing 1986 sarcophagus, top-down strand-jacking, 116 Teflon skid shoes & 224 synchronized hydraulic jacks cutting drag from 25,200 t to 1,440 t, the 12 m <40% RH / +50 Pa rust-blocking double skin, and twin 50-ton robotic demolition cranes.",
+  "tags": [
+    "chernobyl",
+    "chernobyl arch",
+    "new safe confinement",
+    "chernobyl sarcophagus",
+    "ptfe teflon",
+    "teflon skid pads",
+    "mammoet",
+    "novarka",
+    "hydraulic jacks",
+    "friction physics",
+    "nuclear engineering",
+    "corrosion prevention",
+    "megastructures",
+    "structural engineering",
+    "blueprint earth"
+  ],
+  "domain": "Civil & Megastructures",
+  "thumbnailHook": "ON TEFLON",
+  "primarySources": [
+    "EBRD / Chernobyl Shelter Fund Technical Archive (2016–2026) — New Safe Confinement Dimensions (108 m × 257 m × 162 m, 36,000 t), 100-Year Design Envelope & 2025–2026 Containment Repair Program",
+    "Mammoet Engineering Case Study — Chernobyl Arch 327 m Skidding Operation (116 PTFE Skid Shoes Rated 700 t Each, 224 Synchronized Hydraulic Jacks, 60 cm/Stroke, Nov 14–29, 2016)",
+    "Novarka Consortium (VINCI / Bouygues) Structural & HVAC Specification — Top-Down 3-Stage Strand-Jacking, 12 m Hollow Double-Skin Annulus (<40% RH Desiccant Loop, +50 Pa Overpressure) & Twin 96 m 50 t Automated Bridge Cranes",
+    "IAEA Chornobyl Unit 4 Safety Reports (1986–2026) — 1986 Object Shelter (206 Days, 400,000 m³ Concrete, Axis 50 / Mammoth Beam / 2006 DSSS Brace / 2013 600 m² Roof Collapse) & 200 t Corium / 30 t Dust Inventory"
+  ],
+  "episodeCode": "EP39",
+  "pipelineVersion": "v12.6",
+  "openingArchetype": "LiveFootageKineticSlam",
+  "thumbnailArchetype": "SplitFailureVsSurvival",
+  "thumbnailFamily": "SplitFailureVsSurvival",
+  "bgmActs": [
+    "bgm_bpe_drive.mp3"
+  ],
+  "durationSec": 541.25,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2027-01-01T05:25:12Z",
+    "firstDispatchedUtc": "2027-01-01T06:58:59Z",
+    "dispatchedUtc": "2027-01-01T06:58:59Z",
+    "completedUtc": "2027-01-01T07:19:18Z",
+    "totalCycleMinutes": 114.1,
+    "preProdMinutes": 93.8,
+    "cloudRenderMinutes": 19.0,
+    "cloudActiveMinutes": 19.0,
+    "cloudQueueMinutes": 0.0,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.3,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 80,
+    "criticFinalScore": 92,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 1.1,
+      "audio": 47.4,
+      "tsx": 8.3,
+      "stills_critic": 37.0,
+      "qa_handoff": 1.3,
+      "cloudRender": 19.0
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-01T05:26:57Z",
+        "endUtc": "2027-01-01T05:26:58Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-01T05:26:58Z",
+        "endUtc": "2027-01-01T05:26:58Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-01T05:26:57Z",
+        "endUtc": "2027-01-01T05:26:59Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 259975
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-01T05:30:20Z",
+        "endUtc": "2027-01-01T05:30:21Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "wave1_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-01T05:26:18Z",
+        "endUtc": "2027-01-01T05:30:21Z",
+        "durMin": 4.0,
+        "meta": {}
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-01T05:43:59Z",
+        "endUtc": "2027-01-01T05:49:29Z",
+        "durMin": 5.5,
+        "meta": {
+          "clipCount": 22,
+          "totalMB": 41.18
+        }
+      },
+      {
+        "name": "wave1_broll",
+        "category": "compute",
+        "startUtc": "2027-01-01T05:26:18Z",
+        "endUtc": "2027-01-01T05:49:29Z",
+        "durMin": 23.2,
+        "meta": {}
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2027-01-01T05:54:49Z",
+        "endUtc": "2027-01-01T06:04:45Z",
+        "durMin": 9.9,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2027-01-01T06:04:45Z",
+        "endUtc": "2027-01-01T06:11:53Z",
+        "durMin": 7.1,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 541.245
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-01T06:28:22Z",
+        "endUtc": "2027-01-01T06:29:03Z",
+        "durMin": 0.7,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 44.25
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T06:37:10Z",
+        "endUtc": "2027-01-01T06:38:17Z",
+        "durMin": 1.1,
+        "meta": {
+          "renderedCount": 80,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r1",
+        "category": "review",
+        "startUtc": "2027-01-01T06:40:15Z",
+        "endUtc": "2027-01-01T06:44:53Z",
+        "durMin": 4.6,
+        "meta": {
+          "round": 1,
+          "score": 80,
+          "pass": false,
+          "autoFails": 3,
+          "p1Fixes": 7
+        }
+      },
+      {
+        "name": "polish_r1",
+        "category": "authoring",
+        "startUtc": "2027-01-01T06:44:53Z",
+        "endUtc": "2027-01-01T06:50:05Z",
+        "durMin": 5.2,
+        "meta": {
+          "fixesClosed": 8
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T06:50:32Z",
+        "endUtc": "2027-01-01T06:50:42Z",
+        "durMin": 0.2,
+        "meta": {
+          "renderedCount": 14,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T06:52:33Z",
+        "endUtc": "2027-01-01T06:52:45Z",
+        "durMin": 0.2,
+        "meta": {
+          "renderedCount": 14,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-01T06:53:54Z",
+        "endUtc": "2027-01-01T06:54:06Z",
+        "durMin": 0.2,
+        "meta": {
+          "renderedCount": 14,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2027-01-01T06:54:46Z",
+        "endUtc": "2027-01-01T06:57:10Z",
+        "durMin": 2.4,
+        "meta": {
+          "round": 2,
+          "score": 92,
+          "pass": true,
+          "autoFails": 0,
+          "p1Fixes": 1
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 42.2,
+      "review": 16.9,
+      "authoring": 5.2
+    },
+    "topBottleneck": "wave1_broll_retrim_and_script_critic (47.4m audio wall) + pre_still_broll_remap_and_r1_polish (37.0m stills_critic)",
+    "deltaVsPrevMinutes": -282.6
+  }
+}

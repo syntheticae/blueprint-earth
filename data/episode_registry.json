@@ -5434,6 +5434,285 @@
         "topBottleneck": "paused_4.5h_for_e34bf61_tts_rpm_fix (324.7m wall) + stills_critic_and_r1_polish (51.5m)",
         "deltaVsPrevMinutes": 266.3
       }
+    },
+    {
+      "id": "ep39",
+      "title": "36,000 Tons Slid Over Chernobyl's Core",
+      "status": "completed",
+      "pipelineVersion": "v12.6",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "bgmActs": [
+        "bgm_bpe_drive.mp3"
+      ],
+      "thumbnailFamily": "SplitFailureVsSurvival",
+      "runId": "53103857332",
+      "commitSha": "9623f94",
+      "signatureTechniques": [
+        "v12.6 LiveFootageKineticSlam Daylight Cold Open (rotated away from Ep38 BlueprintUnfoldStage; 11 rapid cuts in Ch01 0-30s, Ep39Ch01_f0 mean luma 88.14 / p95-p05 144.99, avgMeanLuma 67.34, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.6 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated away from Ep38 bgm_bpe_anchor.mp3 to single unbroken bgm_bpe_drive.mp3 across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed; post-mastered Master -15.20 LUFS / -2.40 dBTP / 3.00 LU LRA / bgmActCount=1, Short1 36.61s -14.00 LUFS / -1.90 dBTP, Short2 36.31s -14.10 LUFS / -1.90 dBTP, bgmMasterApplied=true across all 3 AES-256-GCM encrypted cloud finals)",
+        "v12.6 Two-Sided Locked VO Tempo + 36s Standalone Shorts (1,611 master words; 13 reveal pauses; fresh-context bpe-script-reviewer R1 83 -> Delta-Only R2 91/100 APPROVED; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls in 7.1m with 5.7 WPM chapter spread 183.2-188.9 WPM & 176.0/176.0 WPM Shorts 36.56s/36.22s, 0 manual re-synths)",
+        "v12.6 Direct Nano Banana Gate A Thumbnail (SplitFailureVsSurvival + Top-Center Banner ON TEFLON rotated away from Ep36-38 families and Ep38 Top-Left: asymmetric split comparing glowing-red seized bare-steel tracks vs giant silver Chernobyl arch gliding smoothly on pure white PTFE Teflon skids, 0% overlap vs 38-char mobile-safe title title.py=100/100, Gate A Blind Critic R1 OptB 92/100 PASS with 0 VETO)",
+        "v12.6 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep39Ch01-Ch06; 179-cue faster-whisper synchronized Ep39_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.6 Autonomous ChernobylTeflonSkidSim + Border-Flood-Fill RGBA 2.5D Hardware Cutaways (World 1 59.8% Bright Cyanotype + 30 obsidian-lab shifts with 4 dual-orientation friction/structural/HVAC/crane sims ChernobylTeflonSkidSim [friction + sync modes], SarcophagusCollapseRiskSim, AnnulusDryAirCorrosionSim, RemoteDeconstructionCraneSim + 3 photoreal 2.5D transparent RGBA cutaway stages ChernobylArchCutawayCad3D, ChernobylPtfeSkidCad3D, ChernobylAnnulusWallCad3D preserving solid white PTFE & specular steel via border BFS flood-fill alpha + 4-stage SpecimenSpine [0,1,2,3] + zoomed scale=145000 Chernobyl Exclusion Zone BlueprintMapCanvas + rail-safe 860px >=24px vertical Shorts sims; World 2 Daylight Single-Pass Live B-Roll 36.6% across 24 Full-HD clips totaling 44.25 MB <= 45 MB w/ <=2x staggered reuse & 0 adjacent-chapter repeats + 1 plate <=3x + 24 extracted poster fallbacks; Gate C Visual Critic R1 80 -> Delta-Only R2 92/100 PASS with 0 auto-fails)"
+      ],
+      "completedUtc": "2027-01-01T07:19:17Z",
+      "cloudStats": {
+        "masterDurationSec": 541.41,
+        "masterPlainMB": 302.2,
+        "masterLufs": -15.2,
+        "masterTruePeak": -2.4,
+        "masterLra": 3.0,
+        "bgmMasterApplied": true,
+        "bgmActCount": 1,
+        "bgmTracks": [
+          "bgm_bpe_drive.mp3"
+        ],
+        "short1DurationSec": 36.61,
+        "short1Lufs": -14.0,
+        "short1TruePeak": -1.9,
+        "short2DurationSec": 36.31,
+        "short2Lufs": -14.1,
+        "short2TruePeak": -1.9,
+        "proofBytesMB": 9.67,
+        "cloudWallSec": 1139,
+        "jobsGreen": "14/14"
+      },
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2027-01-01T05:25:12Z",
+        "firstDispatchedUtc": "2027-01-01T06:58:59Z",
+        "dispatchedUtc": "2027-01-01T06:58:59Z",
+        "completedUtc": "2027-01-01T07:19:18Z",
+        "totalCycleMinutes": 114.1,
+        "preProdMinutes": 93.8,
+        "cloudRenderMinutes": 19.0,
+        "cloudActiveMinutes": 19.0,
+        "cloudQueueMinutes": 0.0,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.3,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 80,
+        "criticFinalScore": 92,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 1.1,
+          "audio": 47.4,
+          "tsx": 8.3,
+          "stills_critic": 37.0,
+          "qa_handoff": 1.3,
+          "cloudRender": 19.0
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-01T05:26:57Z",
+            "endUtc": "2027-01-01T05:26:58Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-01T05:26:58Z",
+            "endUtc": "2027-01-01T05:26:58Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-01T05:26:57Z",
+            "endUtc": "2027-01-01T05:26:59Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 259975
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-01T05:30:20Z",
+            "endUtc": "2027-01-01T05:30:21Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "wave1_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-01T05:26:18Z",
+            "endUtc": "2027-01-01T05:30:21Z",
+            "durMin": 4.0,
+            "meta": {}
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-01T05:43:59Z",
+            "endUtc": "2027-01-01T05:49:29Z",
+            "durMin": 5.5,
+            "meta": {
+              "clipCount": 22,
+              "totalMB": 41.18
+            }
+          },
+          {
+            "name": "wave1_broll",
+            "category": "compute",
+            "startUtc": "2027-01-01T05:26:18Z",
+            "endUtc": "2027-01-01T05:49:29Z",
+            "durMin": 23.2,
+            "meta": {}
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2027-01-01T05:54:49Z",
+            "endUtc": "2027-01-01T06:04:45Z",
+            "durMin": 9.9,
+            "meta": {}
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2027-01-01T06:04:45Z",
+            "endUtc": "2027-01-01T06:11:53Z",
+            "durMin": 7.1,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 541.245
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-01T06:28:22Z",
+            "endUtc": "2027-01-01T06:29:03Z",
+            "durMin": 0.7,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 44.25
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-01T06:37:10Z",
+            "endUtc": "2027-01-01T06:38:17Z",
+            "durMin": 1.1,
+            "meta": {
+              "renderedCount": 80,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r1",
+            "category": "review",
+            "startUtc": "2027-01-01T06:40:15Z",
+            "endUtc": "2027-01-01T06:44:53Z",
+            "durMin": 4.6,
+            "meta": {
+              "round": 1,
+              "score": 80,
+              "pass": false,
+              "autoFails": 3,
+              "p1Fixes": 7
+            }
+          },
+          {
+            "name": "polish_r1",
+            "category": "authoring",
+            "startUtc": "2027-01-01T06:44:53Z",
+            "endUtc": "2027-01-01T06:50:05Z",
+            "durMin": 5.2,
+            "meta": {
+              "fixesClosed": 8
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-01T06:50:32Z",
+            "endUtc": "2027-01-01T06:50:42Z",
+            "durMin": 0.2,
+            "meta": {
+              "renderedCount": 14,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-01T06:52:33Z",
+            "endUtc": "2027-01-01T06:52:45Z",
+            "durMin": 0.2,
+            "meta": {
+              "renderedCount": 14,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-01T06:53:54Z",
+            "endUtc": "2027-01-01T06:54:06Z",
+            "durMin": 0.2,
+            "meta": {
+              "renderedCount": 14,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2027-01-01T06:54:46Z",
+            "endUtc": "2027-01-01T06:57:10Z",
+            "durMin": 2.4,
+            "meta": {
+              "round": 2,
+              "score": 92,
+              "pass": true,
+              "autoFails": 0,
+              "p1Fixes": 1
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 42.2,
+          "review": 16.9,
+          "authoring": 5.2
+        },
+        "topBottleneck": "wave1_broll_retrim_and_script_critic (47.4m audio wall) + pre_still_broll_remap_and_r1_polish (37.0m stills_critic)",
+        "deltaVsPrevMinutes": -282.6
+      }
     }
   ]
 }
