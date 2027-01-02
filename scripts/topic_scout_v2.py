@@ -225,6 +225,7 @@ DISTINCTIVE_ENTITIES = {
     "chernobyl", "chornobyl", "new safe confinement", "chernobyl arch", "chernobyl sarcophagus", "object shelter", "prypiat", "pripyat", "reactor 4", "reactor four", "mammoth beam", "axis 50", "elena lid", "corium", "novarka", "mammoet", "skid shoes", "teflon pads", "ptfe skids", "224 jacks", "annular cavity", "ebrd",
     "mems", "mems gyro", "mems gyroscope", "phone gyro", "phone gyroscope", "spinning gyros", "spinning gyroscopes", "tuning fork gyro", "coriolis gyro", "draper laboratory", "interdigitated comb", "comb fingers", "attofarad", "bosch drie", "deep reactive ion etching", "squeeze-film damping", "titanium getter", "ring laser gyroscope", "zerodur", "piezo dither", "hemispherical resonator", "wine-glass gyro", "george bryan",
     "pressure regulator", "pressure regulators", "scuba regulator", "scuba tank", "200 bar", "200-bar", "diaphragm regulator", "balanced poppet", "supply-pressure effect", "joule-thomson", "joule thomson", "free-flow", "merrimack valley", "columbia gas", "sensing line", "worker monitor", "slam-shut", "dome-loaded", "barotrauma", "en 250",
+    "icebreaker", "icebreakers", "polar icebreaker", "nuclear icebreaker", "spoon bow", "stem angle", "forefoot notch", "heeling tank", "heeling tanks", "air bubbler", "air-bubbler", "inerta 160", "intershield 163", "double-acting ship", "double acting ship", "azipod", "christophe de margerie", "yamalmax", "arc7", "uikku", "lunni", "arktika", "yermak", "polar class", "kara sea", "sea ice flexure",
 }
 
 

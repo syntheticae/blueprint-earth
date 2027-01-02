@@ -1266,6 +1266,37 @@ def audit_pre_still_static(
         else:
             warnings.append(msg)
 
+    # 22. v12.6 Ep42+ Static Chart Callout & Map Pin Tag Length Guard (prevents pill/Y-axis overflows reaching Gate C)
+    chart_map_label_issues: list[str] = []
+    enforce_ep42_hard = ep_num >= 42
+    for tsx_f in sorted(episode_dir.glob("*.tsx")):
+        tsrc = tsx_f.read_text(encoding="utf-8")
+        for cm in re.finditer(r"<StagedBlueprintChart\b([^>]*)/?>", tsrc, re.S):
+            c_attrs = cm.group(1)
+            ctm = re.search(r'\bcalloutText\s*=\s*["\']([^"\']+)["\']', c_attrs)
+            if ctm and len(ctm.group(1).strip()) > 32:
+                val = ctm.group(1).strip()
+                chart_map_label_issues.append(
+                    f"{tsx_f.name}: <StagedBlueprintChart calloutText> is {len(val)}c > 32c ('{val[:40]}')"
+                )
+        for mm in re.finditer(r"<BlueprintMapCanvas\b([\s\S]*?)/>", tsrc):
+            m_attrs = mm.group(1)
+            pins_m = re.search(r"\bpins\s*=\s*\{\s*\[([\s\S]*?)\]\s*\}", m_attrs)
+            if not pins_m:
+                continue
+            for tag_m in re.finditer(r'\btag\s*:\s*["\']([^"\']+)["\']', pins_m.group(1)):
+                tval = tag_m.group(1).strip()
+                if len(tval) > 22:
+                    chart_map_label_issues.append(
+                        f"{tsx_f.name}: <BlueprintMapCanvas> pin tag is {len(tval)}c > 22c ('{tval[:32]}')"
+                    )
+    for cml_msg in chart_map_label_issues:
+        msg = f"v12.6 chart/map pill length guard: {cml_msg}"
+        if enforce_ep42_hard:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
+
     return errors, {
         "thumbnailWordCounts": thumb_word_counts,
         "devJargonLeaks": dev_leaks,
@@ -1293,6 +1324,7 @@ def audit_pre_still_static(
         "obsidianToneCount": obsidian_tone_count,
         "obsidianToneIssues": obsidian_tone_issues,
         "svgMicroTextIssues": svg_micro_text_issues,
+        "chartMapLabelIssues": chart_map_label_issues,
         "warnings": warnings,
     }
 

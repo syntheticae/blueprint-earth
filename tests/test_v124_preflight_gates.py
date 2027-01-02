@@ -1115,7 +1115,67 @@ class TestV124PreflightGates(unittest.TestCase):
                 f"v12.6 34.5s Short must pass audit_v82_pacing: {p_errs}",
             )
 
+    def test_v126_ep42_chart_and_map_label_length_guards(self):
+        """v12.6 Check #22 flags StagedBlueprintChart calloutText > 32c and BlueprintMapCanvas pin tag > 22c on ep42+."""
+        with tempfile.TemporaryDirectory() as td:
+            td_p = pathlib.Path(td)
+            for ep_slug, ep_code, expect_hard in (("ep41", "EP41", False), ("ep42", "EP42", True)):
+                ep_dir = td_p / "src" / "episodes" / ep_slug
+                ep_dir.mkdir(parents=True)
+                (ep_dir / f"{ep_slug.capitalize()}Chapter01.tsx").write_text(
+                    """
+                    export const DemoCh = () => (
+                      <BlueprintMechanismBeat tone="obsidian-lab" eyebrow="TEST" headline="SAFE">
+                        <StagedBlueprintChart
+                          calloutText="THIS CALLOUT IS WAY TOO LONG FOR THE CHART HEADER PILL"
+                          series={[]}
+                        />
+                        <BlueprintMapCanvas
+                          pins={[{ label: "Murmansk", tag: "WAY TOO LONG PORT TAG FOR PIN BADGE" }]}
+                        />
+                      </BlueprintMechanismBeat>
+                    );
+                    """,
+                    encoding="utf-8",
+                )
+                tl = {
+                    "episodeCode": ep_code,
+                    "pipelineVersion": "v12.6",
+                    "chapters": [{"id": "ch01", "beats": [{"id": "b1", "startFrame": 0, "durationFrames": 180}]}],
+                    "shorts": {"short1": {"beats": [{"id": "s1", "startFrame": 0, "durationFrames": 120}]}},
+                }
+                errs, stats = audit.audit_pre_still_static(tl, ep_dir, allow_blueprint_navy=True, v11_mode=True)
+                self.assertEqual(len(stats["chartMapLabelIssues"]), 2)
+                if expect_hard:
+                    self.assertEqual(sum(1 for e in errs if "chart/map pill length guard" in e), 2)
+                else:
+                    self.assertFalse(any("chart/map pill length guard" in e for e in errs))
+
+            # Trim both within caps -> 0 errors
+            ep42_dir = td_p / "src" / "episodes" / "ep42"
+            (ep42_dir / "Ep42Chapter01.tsx").write_text(
+                """
+                export const DemoCh = () => (
+                  <BlueprintMechanismBeat tone="obsidian-lab" eyebrow="TEST" headline="SAFE">
+                    <StagedBlueprintChart calloutText="-55% SNOW DRAG WITH AIR BUBBLES" series={[]} />
+                    <BlueprintMapCanvas pins={[{ label: "Sabetta", tag: "45 MW ARC7 LNG PORT" }]} />
+                  </BlueprintMechanismBeat>
+                );
+                """,
+                encoding="utf-8",
+            )
+            tl42 = {
+                "episodeCode": "EP42",
+                "pipelineVersion": "v12.6",
+                "chapters": [{"id": "ch01", "beats": [{"id": "b1", "startFrame": 0, "durationFrames": 180}]}],
+                "shorts": {"short1": {"beats": [{"id": "s1", "startFrame": 0, "durationFrames": 120}]}},
+            }
+            errs2, stats2 = audit.audit_pre_still_static(tl42, ep42_dir, allow_blueprint_navy=True, v11_mode=True)
+            self.assertEqual(stats2["chartMapLabelIssues"], [])
+            self.assertFalse(any("chart/map pill length guard" in e for e in errs2))
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

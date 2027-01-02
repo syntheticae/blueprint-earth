@@ -148,12 +148,12 @@ export const BlueprintMapCanvas: React.FC<BlueprintMapCanvasProps> = ({
     });
 
     const pPins = rawPins.map((pin, selfIdx) => {
-      const boxH = pin.tag ? 64 : 42;
+      const boxH = pin.tag ? 70 : 44;
       const preferLeft = pin.labelSide === "left" || (pin.labelSide !== "right" && pin.x > mapW * 0.66);
       const baseRight: [number, number] = [24, -Math.round(boxH / 2)];
       const baseLeft: [number, number] = [-boxW - 24, -Math.round(boxH / 2)];
-      const baseTop: [number, number] = [-Math.round(boxW / 2), -boxH - 32];
-      const baseBot: [number, number] = [-Math.round(boxW / 2), 32];
+      const baseTop: [number, number] = [-Math.round(boxW / 2), -boxH - 36];
+      const baseBot: [number, number] = [-Math.round(boxW / 2), 48];
 
       const orderedCandidates: Array<[number, number]> = [];
       if (pin.labelSide === "top") orderedCandidates.push(baseTop);
@@ -333,9 +333,9 @@ export const BlueprintMapCanvas: React.FC<BlueprintMapCanvasProps> = ({
                   />
                   <text
                     x={14}
-                    y={24}
+                    y={26}
                     fontFamily={V10_FONTS.mono}
-                    fontSize={vertical ? 14 : 15}
+                    fontSize={vertical ? 16 : 17}
                     fontWeight={700}
                     fill={isBlueprint ? V10_COLORS.line : V10_COLORS.deskInk}
                   >
@@ -346,17 +346,17 @@ export const BlueprintMapCanvas: React.FC<BlueprintMapCanvasProps> = ({
                       <g data-map-pin-crimson-pill="true">
                         <rect
                           x={10}
-                          y={32}
+                          y={35}
                           width={Math.max(88, boxW - 20)}
-                          height={24}
+                          height={26}
                           rx={3}
                           fill={V10_COLORS.crimsonPillBg}
                         />
                         <text
                           x={18}
-                          y={49}
+                          y={54}
                           fontFamily={V10_FONTS.condensed}
-                          fontSize={vertical ? 16 : 18}
+                          fontSize={vertical ? 18 : 20}
                           fontWeight={700}
                           letterSpacing="0.03em"
                           fill={V10_COLORS.crimsonPillText}
@@ -367,7 +367,7 @@ export const BlueprintMapCanvas: React.FC<BlueprintMapCanvasProps> = ({
                     ) : (
                       <text
                         x={14}
-                        y={50}
+                        y={55}
                         fontFamily={V10_FONTS.condensed}
                         fontSize={vertical ? 19 : 21}
                         fontWeight={700}

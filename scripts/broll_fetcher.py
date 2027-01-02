@@ -1178,6 +1178,20 @@ def run_trim_mode(
             shutil.move(str(sp), str(target))
 
         all_ep_clips = [media_dir / Path(c["file"]).name for c in manifest_clips]
+        # Auto-emit frame-0 *_poster.jpg fallback JPEGs for every trimmed clip (v12.6 Ep42 upgrade)
+        for clip_p in all_ep_clips:
+            if not clip_p.exists():
+                continue
+            poster_p = clip_p.with_name(f"{clip_p.stem}_poster.jpg")
+            if clip_p.name in trimmed_names or not poster_p.exists():
+                subprocess.run(
+                    [
+                        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                        "-ss", "0.20", "-i", str(clip_p),
+                        "-frames:v", "1", "-q:v", "4", str(poster_p),
+                    ],
+                    check=False,
+                )
         vertical_clips = [media_dir / Path(c["file"]).name for c in manifest_clips if c.get("vertical")]
         landscape_clips = [media_dir / Path(c["file"]).name for c in manifest_clips if not c.get("vertical")]
         meta_by_name = {Path(c["file"]).name: c for c in manifest_clips}
