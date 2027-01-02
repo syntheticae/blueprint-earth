@@ -6752,6 +6752,218 @@
         "topBottleneck": "cloud proof re-render (46.8m cloud wall: Run1 15.2m + 15.9m Short2 \\u00A0 & siText 300+ m fix + Run2 15.7m) + audio/wave1 (42.6m incl. 00:00 PST TTS rollover wait) + stills_critic (40.0m incl. shared DepthLayeredHero.tsx 79/79 R2 rebuild)",
         "deltaVsPrevMinutes": 60.4
       }
+    },
+    {
+      "id": "ep44",
+      "title": "Why 10,000-Ton Trains Have Zero Steering",
+      "status": "completed",
+      "pipelineVersion": "v12.6",
+      "openingArchetype": "LiveFootageKineticSlam",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3"
+      ],
+      "thumbnailFamily": "TactileEngineeringArtifact",
+      "thumbTextZone": "Top-Right",
+      "signatureTechniques": [
+        "v12.6 LiveFootageKineticSlam Daylight Cold Open + Living Blueprint Motion (Cycle-6 Step 1 rotated away from Ep43 BlueprintUnfoldStage; 8 cuts in Ch01 0-30s, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
+        "v12.6 Strict Single-Track Continuous Master qsin BGM + Ep43 N-1 4x-Oversampled Pre-Loudnorm Headroom Limiter (MAX_EPISODE_BGM_TRACKS=1; rotated cleanly from Ep43 bgm_bpe_resolve.mp3 to bgm_bpe_anchor.mp3 Planeteer Reaction Cycle Step 1; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06; Ep43 N-1 pre-loudnorm limiter hit dead-on -14.00 LUFS / -1.80 dBTP / 3.30 LU LRA on Master 16:9 [530.01s, 335.0 MB, input -2.16 dBTP vs Ep43 -0.13 dBTP pullback], Short1 -14.10 LUFS / -1.80 dBTP [39.61s], Short2 -14.00 LUFS / -1.90 dBTP [38.61s], bgmMasterApplied=true, bgmActCount=1 across all 3 cloud finals)",
+        "v12.6 Two-Sided Locked VO Tempo + Delta-Only Pre-TTS Script Critic (1,595 master words; 9 reveal pauses; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders; fresh-context bpe-script-reviewer R1 82 -> Delta-Only R2 93/100 APPROVED catching outward rim-to-rim cone geometry, 1,400 m curve radius math & 1.3 cm² < dime scale before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, 0.5 WPM chapter spread 188.0-188.5 WPM, exact 176.0 WPM Shorts [39.48s & 38.47s], 0 re-synths, 167-cue EN-only Ep44_Master_16x9.en.srt, 0 .id.srt)",
+        "v12.6 Direct Nano Banana Gate A Thumbnail (TactileEngineeringArtifact Top-Right rotated away from Ep41-43 families/quadrants; sunlit steel rail + forged conical solid-axle wheelset artifact, bold 2-word WELDED SOLID with 0% overlap vs 40-char title title.py=100/100, Gate A Blind Critic R1 OptA 94/100 PASS with 0 VETO on single combined 271.5 KB Ep44_GateA_Sheet.jpg in 3.5m)",
+        "v12.6 2-World Bright Architectural Cyanotype + 3 Border-BFS Photoreal 2.5D Hardware Cutaways & 4 Dual-Orientation Rail Physics Sims (106 directed 16:9 shots: World 1 60.4% with ConicalTaperSteeringSim [flat_fail vs conical_steer], HertzianContactPatchSim [dime_stress vs leaf_glaze], KlingelHuntingStabilitySim [hunting_wild vs yaw_damped], ContinuousWeldedRailSim [neutral_lock vs sun_kink], ConicalWheelsetAxleCad3D, HighSpeedBogieDamperCad3D, PandrolClipRailFootCad3D, full 5-stage monotonic SpecimenSpine [0,1,2,3,4], Tokaido Shinkansen Tokyo-Shin-Osaka BlueprintMapCanvas, AAR M-107/EN 13715 & FRA 49 CFR §213.119 PrimarySourceProofCards; World 2 36.8% live B-roll exact 2x staggered startFromSec=1.2 reuse across 18/21 clips + 1x on 3 clips with 0 adjacent-chapter repeats, 2.8% static plates, 41 transient B-roll overlays, 29 obsidian-lab contrast beats, 12 cutout mounts + 54 tactile v11 widgets; Gate C R1 78 -> Delta-Only R2 95/100 PASS [19/19/19/19/19] with 0 auto-fails & 0 P1 fixes)",
+        "2 Permanent Ep43 N-1 Platform Upgrades Shipped & Unit-Tested (scripts/master_v5_singlepass.py 4x-oversampled pre-loudnorm true-peak limiter aresample=192000,alimiter=limit=0.78:level=disabled:latency=1,aresample=48000 closing Ep43 -15.4 LUFS pullback permanently -> verified -14.00 LUFS on Ep44 Cloud Run 53298634886 + test_bpe_v123_audio_text.py; formatBlueprintCaps SI-safe replacement of raw CSS textTransform uppercase in BlueprintPrimitives.tsx, MechanismSimKit.tsx & DraftingDeskCompareBeat.tsx + permanent static grep guard in tests/test_v10_components_contract.mjs)",
+        "24-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (42.91 MB <= 45 MB Pass 1, 21x 1920x1080 6.2s + 3x native 1080x1920 5.6s, 24/24 auto-emitted *_poster.jpg, loopVideo=false, <=2x reuse) + 3 Daylight 1920x1080 Plates + 5 Border-BFS Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2027-01-02T13:01:00Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2027-01-02T11:24:12Z",
+        "firstDispatchedUtc": "2027-01-02T12:39:43Z",
+        "dispatchedUtc": "2027-01-02T12:39:43Z",
+        "completedUtc": "2027-01-02T13:01:19Z",
+        "totalCycleMinutes": 97.1,
+        "preProdMinutes": 75.5,
+        "cloudRenderMinutes": 18.1,
+        "cloudActiveMinutes": 18.1,
+        "cloudQueueMinutes": 0.0,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 3.5,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 78,
+        "criticFinalScore": 95,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": 1,
+          "scriptCritic": 2,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 0.6,
+          "audio": 33.4,
+          "tsx": 6.3,
+          "stills_critic": 35.2,
+          "qa_handoff": 3.5,
+          "cloudRender": 18.1
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:25:32Z",
+            "endUtc": "2027-01-02T11:25:33Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:25:33Z",
+            "endUtc": "2027-01-02T11:25:34Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:25:32Z",
+            "endUtc": "2027-01-02T11:25:34Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 277978
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:28:16Z",
+            "endUtc": "2027-01-02T11:28:16Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "wave1_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:24:46Z",
+            "endUtc": "2027-01-02T11:28:17Z",
+            "durMin": 3.5,
+            "meta": {
+              "winner": "OptA",
+              "score": 94,
+              "round": 1,
+              "family": "TactileEngineeringArtifact",
+              "textZone": "Top-Right"
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:45:33Z",
+            "endUtc": "2027-01-02T11:50:09Z",
+            "durMin": 4.6,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.91
+            }
+          },
+          {
+            "name": "wave1_broll",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:24:46Z",
+            "endUtc": "2027-01-02T11:52:42Z",
+            "durMin": 27.9,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.91
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:50:46Z",
+            "endUtc": "2027-01-02T11:56:25Z",
+            "durMin": 5.7,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 530.157
+            }
+          },
+          {
+            "name": "tts_build",
+            "category": "compute",
+            "startUtc": "2027-01-02T11:50:45Z",
+            "endUtc": "2027-01-02T11:56:25Z",
+            "durMin": 5.7,
+            "meta": {}
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2027-01-02T12:21:59Z",
+            "endUtc": "2027-01-02T12:22:08Z",
+            "durMin": 0.1,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 529.857
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T12:24:33Z",
+            "endUtc": "2027-01-02T12:25:51Z",
+            "durMin": 1.3,
+            "meta": {
+              "renderedCount": 78,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T12:34:50Z",
+            "endUtc": "2027-01-02T12:36:03Z",
+            "durMin": 1.2,
+            "meta": {
+              "renderedCount": 79,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "cloud_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T12:39:45Z",
+            "endUtc": "2027-01-02T12:57:52Z",
+            "durMin": 18.1,
+            "meta": {
+              "runId": 53298634886,
+              "conclusion": "success",
+              "activeSec": 1087.0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 68.1
+        },
+        "topBottleneck": "stills_critic (35.2m incl. pre-still ch04 1.74s silence trim + 25 >42c headline trims + R1->R2 95/100 polish) + audio/wave1 (33.4m incl. 24-clip 4K broll_trim CRF 24 re-pass -> 42.91 MB + Gate B 82->93/100) + cloudRender (18.1m 14/14 1st-try green)",
+        "deltaVsPrevMinutes": -57.6
+      }
     }
   ]
 }

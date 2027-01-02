@@ -42,5 +42,226 @@
   "bgmActs": [
     "bgm_bpe_anchor.mp3"
   ],
-  "durationSec": 529.86
+  "durationSec": 529.86,
+  "cloudProof": {
+    "status": "qa_approved",
+    "runId": 53298634886,
+    "headSha": "9e894465608e156b45916f3bbc33bcd9e158258c",
+    "qaApprovedUtc": "2027-01-02T13:01:00Z",
+    "masterDurationSec": 530.01,
+    "masterPlainMB": 335.0,
+    "masterEncryptedBytes": 351238429,
+    "masterLoudnessLufs": -14.0,
+    "masterTruePeakDbtp": -1.8,
+    "masterLraLu": 3.3,
+    "short1DurationSec": 39.61,
+    "short1EncryptedBytes": 19730524,
+    "short1LoudnessLufs": -14.1,
+    "short1TruePeakDbtp": -1.8,
+    "short1LraLu": 1.8,
+    "short2DurationSec": 38.61,
+    "short2EncryptedBytes": 22486862,
+    "short2LoudnessLufs": -14.0,
+    "short2TruePeakDbtp": -1.9,
+    "short2LraLu": 2.4,
+    "proofBytesMB": 9.58,
+    "bgmActCount": 1,
+    "bgmMasterApplied": true,
+    "cipher": "AES-256-GCM",
+    "videoCodec": "h264",
+    "pixFmt": "yuv420p",
+    "colorPrimaries": "bt709",
+    "audioCodec": "aac",
+    "jobsGreen": "14/14"
+  },
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2027-01-02T11:24:12Z",
+    "firstDispatchedUtc": "2027-01-02T12:39:43Z",
+    "dispatchedUtc": "2027-01-02T12:39:43Z",
+    "completedUtc": "2027-01-02T13:01:19Z",
+    "totalCycleMinutes": 97.1,
+    "preProdMinutes": 75.5,
+    "cloudRenderMinutes": 18.1,
+    "cloudActiveMinutes": 18.1,
+    "cloudQueueMinutes": 0.0,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 3.5,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 78,
+    "criticFinalScore": 95,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": 1,
+      "scriptCritic": 2,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 0.6,
+      "audio": 33.4,
+      "tsx": 6.3,
+      "stills_critic": 35.2,
+      "qa_handoff": 3.5,
+      "cloudRender": 18.1
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:25:32Z",
+        "endUtc": "2027-01-02T11:25:33Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:25:33Z",
+        "endUtc": "2027-01-02T11:25:34Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:25:32Z",
+        "endUtc": "2027-01-02T11:25:34Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 277978
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:28:16Z",
+        "endUtc": "2027-01-02T11:28:16Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "wave1_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:24:46Z",
+        "endUtc": "2027-01-02T11:28:17Z",
+        "durMin": 3.5,
+        "meta": {
+          "winner": "OptA",
+          "score": 94,
+          "round": 1,
+          "family": "TactileEngineeringArtifact",
+          "textZone": "Top-Right"
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:45:33Z",
+        "endUtc": "2027-01-02T11:50:09Z",
+        "durMin": 4.6,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.91
+        }
+      },
+      {
+        "name": "wave1_broll",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:24:46Z",
+        "endUtc": "2027-01-02T11:52:42Z",
+        "durMin": 27.9,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.91
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:50:46Z",
+        "endUtc": "2027-01-02T11:56:25Z",
+        "durMin": 5.7,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 530.157
+        }
+      },
+      {
+        "name": "tts_build",
+        "category": "compute",
+        "startUtc": "2027-01-02T11:50:45Z",
+        "endUtc": "2027-01-02T11:56:25Z",
+        "durMin": 5.7,
+        "meta": {}
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2027-01-02T12:21:59Z",
+        "endUtc": "2027-01-02T12:22:08Z",
+        "durMin": 0.1,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 529.857
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T12:24:33Z",
+        "endUtc": "2027-01-02T12:25:51Z",
+        "durMin": 1.3,
+        "meta": {
+          "renderedCount": 78,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T12:34:50Z",
+        "endUtc": "2027-01-02T12:36:03Z",
+        "durMin": 1.2,
+        "meta": {
+          "renderedCount": 79,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "cloud_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T12:39:45Z",
+        "endUtc": "2027-01-02T12:57:52Z",
+        "durMin": 18.1,
+        "meta": {
+          "runId": 53298634886,
+          "conclusion": "success",
+          "activeSec": 1087.0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 68.1
+    },
+    "topBottleneck": "stills_critic (35.2m incl. pre-still ch04 1.74s silence trim + 25 >42c headline trims + R1->R2 95/100 polish) + audio/wave1 (33.4m incl. 24-clip 4K broll_trim CRF 24 re-pass -> 42.91 MB + Gate B 82->93/100) + cloudRender (18.1m 14/14 1st-try green)",
+    "deltaVsPrevMinutes": -57.6
+  }
 }
