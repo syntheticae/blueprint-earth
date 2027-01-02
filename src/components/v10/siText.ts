@@ -49,8 +49,8 @@ const PROTECTED_SI_TOKEN_RX = new RegExp(
     String.raw`\((?:pm|nm|mm|cm|km|fm|ms|ns|ps|fs|aF|fF|pF|nF|Hz|kHz|MHz|GHz|THz|mbar|bar|Pa|kPa|MPa|GPa|eV|keV|MeV|GeV|dB|ppm|ppb|rpm)\)`,
     // Temperature units
     String.raw`°[CFK]\b`,
-    // Numeric-adjacent single/short lowercase units (e.g. 0.06 g, ±14 m, 5 min, 5-min, 10⁻⁹ s, 200 m, 80 mil, 1 ha, 3 bar, 20 kt; excludes ambiguous am/pm clock suffixes)
-    String.raw`(?<=[\d⁰¹²³⁴⁵⁶⁷⁸⁹][\s\-]?)(?:min|fm|dm|hm|ha|mil|bar|atm|hp|mol|kt|kn|[mgsht])\b`,
+    // Numeric-adjacent single/short lowercase units (e.g. 0.06 g, ±14 m, 300+ m, 5 min, 5-min, 10⁻⁹ s, 200 m, 80 mil, 1 ha, 3 bar, 20 kt; excludes ambiguous am/pm clock suffixes)
+    String.raw`(?<=[\d⁰¹²³⁴⁵⁶⁷⁸⁹]\+?[\s\-]?)(?:min|fm|dm|hm|ha|mil|bar|atm|hp|mol|kt|kn|[mgsht])\b`,
     // Slash-preceded single-letter denominator (e.g. "30 cm / ns" or "11.4 km / d" or "299,792 km / s")
     String.raw`(?<=\/\s?)(?:ns|ms|ps|s|d|h|m|g)\b`,
   ].join("|"),

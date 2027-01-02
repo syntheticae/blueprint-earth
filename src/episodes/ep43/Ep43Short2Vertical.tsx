@@ -505,7 +505,7 @@ export const Ep43Short2Vertical: React.FC = () => {
                         revealStartFrame={0}
                         staggerFrames={0}
                       >
-                        See how one hydraulic ram lifts an unbolted 80-ton crane 3.5\u00A0m mid-air and locks 8 pins home.
+                        {"See how one hydraulic ram lifts an unbolted 80-ton crane 3.5\u00A0m mid-air and locks 8 pins home."}
                       </BlueprintSpecCard>
                     </div>
                   </BlueprintCompareBeat>

@@ -184,6 +184,8 @@ test("v12.4 SvgPrimitives, BlueprintPaper parallax, startFromSec/trimBefore, and
   assert.equal(formatBlueprintCaps("coriolis shift (pm) · 0.01 nm · 100 aF · 0.1 fF · 1 mbar · 10 °/h · 90 °/s · SF6 · C4F8 · He-Ne"), "CORIOLIS SHIFT (pm) · 0.01 nm · 100 aF · 0.1 fF · 1 mbar · 10 °/h · 90 °/s · SF6 · C4F8 · He-Ne");
   assert.equal(formatBlueprintCaps("10 bar = 1.0 N/mm² · 15 L/min diver · 0.25 °C/bar chill"), "10 bar = 1.0 N/mm² · 15 L/min DIVER · 0.25 °C/bar CHILL");
   assert.equal(formatBlueprintCaps("200-bar tank drains < 3 min"), "200-bar TANK DRAINS < 3 min");
+  assert.equal(formatBlueprintCaps("100\u00A0m street rig → 300+\u00A0m towers"), "100\u00A0m STREET RIG → 300+\u00A0m TOWERS");
+  assert.equal(formatBlueprintCaps("300+ m cities · 10+ MN·m · 80+ t · 200+ bar"), "300+ m CITIES · 10+ MN·m · 80+ t · 200+ bar");
 
   const bpPrimSrc = fs.readFileSync(path.join(ROOT, "src", "components", "BlueprintPrimitives.tsx"), "utf-8");
   assert.ok(

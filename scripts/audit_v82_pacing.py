@@ -1297,6 +1297,29 @@ def audit_pre_still_static(
         else:
             warnings.append(msg)
 
+    # 23. v12.6 Literal JSX Unicode Escape Guard (bare JSX text & plain string props never interpret \uXXXX!)
+    literal_jsx_unicode_issues: list[str] = []
+    jsx_bare_u_rx = re.compile(r'(?<!=)>([^<{}"`]*\\u[0-9a-fA-F]{4}[^<{}"`]*)<(?:/|[A-Za-z])', re.S)
+    jsx_attr_u_rx = re.compile(
+        r'<[A-Za-z][A-Za-z0-9_.]*\b(?:[^>{}]|\{[^{}]*\})*?\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*"([^"]*\\u[0-9a-fA-F]{4}[^"]*)"',
+        re.S,
+    )
+    for tsx_f in sorted(episode_dir.glob("*.tsx")):
+        tsrc = tsx_f.read_text(encoding="utf-8")
+        for um in jsx_bare_u_rx.finditer(tsrc):
+            snippet = " ".join(um.group(1).split())[:64]
+            literal_jsx_unicode_issues.append(
+                f"{tsx_f.name}: bare JSX text contains literal unicode escape ('{snippet}') — wrap in {{\"...\"}}"
+            )
+        for am in jsx_attr_u_rx.finditer(tsrc):
+            attr_name = am.group(1)
+            attr_val = " ".join(am.group(2).split())[:56]
+            literal_jsx_unicode_issues.append(
+                f"{tsx_f.name}: plain JSX attribute {attr_name}=\"...\" contains literal unicode escape ('{attr_val}') — use {attr_name}={{\"...\"}}"
+            )
+    for ju_msg in literal_jsx_unicode_issues:
+        errors.append(f"v12.6 literal JSX unicode escape guard: {ju_msg}")
+
     return errors, {
         "thumbnailWordCounts": thumb_word_counts,
         "devJargonLeaks": dev_leaks,
@@ -1325,6 +1348,7 @@ def audit_pre_still_static(
         "obsidianToneIssues": obsidian_tone_issues,
         "svgMicroTextIssues": svg_micro_text_issues,
         "chartMapLabelIssues": chart_map_label_issues,
+        "literalJsxUnicodeIssues": literal_jsx_unicode_issues,
         "warnings": warnings,
     }
 

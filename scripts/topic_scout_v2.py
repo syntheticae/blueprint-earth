@@ -226,6 +226,7 @@ DISTINCTIVE_ENTITIES = {
     "mems", "mems gyro", "mems gyroscope", "phone gyro", "phone gyroscope", "spinning gyros", "spinning gyroscopes", "tuning fork gyro", "coriolis gyro", "draper laboratory", "interdigitated comb", "comb fingers", "attofarad", "bosch drie", "deep reactive ion etching", "squeeze-film damping", "titanium getter", "ring laser gyroscope", "zerodur", "piezo dither", "hemispherical resonator", "wine-glass gyro", "george bryan",
     "pressure regulator", "pressure regulators", "scuba regulator", "scuba tank", "200 bar", "200-bar", "diaphragm regulator", "balanced poppet", "supply-pressure effect", "joule-thomson", "joule thomson", "free-flow", "merrimack valley", "columbia gas", "sensing line", "worker monitor", "slam-shut", "dome-loaded", "barotrauma", "en 250",
     "icebreaker", "icebreakers", "polar icebreaker", "nuclear icebreaker", "spoon bow", "stem angle", "forefoot notch", "heeling tank", "heeling tanks", "air bubbler", "air-bubbler", "inerta 160", "intershield 163", "double-acting ship", "double acting ship", "azipod", "christophe de margerie", "yamalmax", "arc7", "uikku", "lunni", "arktika", "yermak", "polar class", "kara sea", "sea ice flexure",
+    "tower crane", "tower cranes", "self-climbing crane", "climbing collar", "jacking collar", "climbing cage", "slewing ring", "free-slew", "free slew", "weathervaning", "counter-jib", "counterjib", "luffing jib", "luffing-jib", "one57", "hurricane sandy crane", "kangaroo crane", "recovery derrick", "en 14439", "fem 1.001", "overturning moment", "mast section",
 }
 
 

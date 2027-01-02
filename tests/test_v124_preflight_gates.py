@@ -1328,6 +1328,50 @@ class TestV124PreflightGates(unittest.TestCase):
             [row["id"] for row in rep["denseNumericSegments"]],
         )
 
+    def test_v126_ep43_literal_jsx_unicode_escape_guard(self) -> None:
+        """v12.6 Check #23 fails literal \\uXXXX escapes in bare JSX text and plain string props, allowing braced JS strings."""
+        with tempfile.TemporaryDirectory() as td:
+            ep_dir = pathlib.Path(td) / "src" / "episodes" / "ep43"
+            ep_dir.mkdir(parents=True)
+            (ep_dir / "Ep43Short2Vertical.tsx").write_text(
+                """
+                export const DemoShort = () => (
+                  <BlueprintCompareBeat tone="obsidian-lab" eyebrow="TEST" headline="SAFE" vertical>
+                    <BlueprintSpecCard title="80\\u00A0t UNBOLTED" statBadge="LINKED">
+                      It's lifting an 80-ton crane 3.5\\u00A0m mid-air.
+                    </BlueprintSpecCard>
+                  </BlueprintCompareBeat>
+                );
+                """,
+                encoding="utf-8",
+            )
+            tl = {
+                "episodeCode": "EP43",
+                "pipelineVersion": "v12.6",
+                "chapters": [{"id": "ch01", "beats": [{"id": "b1", "startFrame": 0, "durationFrames": 180}]}],
+                "shorts": {"short2": {"beats": [{"id": "s2", "startFrame": 0, "durationFrames": 120}]}},
+            }
+            errs, stats = audit.audit_pre_still_static(tl, ep_dir, allow_blueprint_navy=True, v11_mode=True)
+            self.assertEqual(len(stats["literalJsxUnicodeIssues"]), 2, stats["literalJsxUnicodeIssues"])
+            self.assertEqual(sum(1 for e in errs if "literal JSX unicode escape guard" in e), 2, errs)
+
+            # Wrapping both in JSX expression braces {"..."} clears Check #23 cleanly
+            (ep_dir / "Ep43Short2Vertical.tsx").write_text(
+                """
+                export const DemoShort = () => (
+                  <BlueprintCompareBeat tone="obsidian-lab" eyebrow="TEST" headline="SAFE" vertical>
+                    <BlueprintSpecCard title={"80\\u00A0t UNBOLTED"} statBadge="LINKED">
+                      {"It's lifting an 80-ton crane 3.5\\u00A0m mid-air."}
+                    </BlueprintSpecCard>
+                  </BlueprintCompareBeat>
+                );
+                """,
+                encoding="utf-8",
+            )
+            errs2, stats2 = audit.audit_pre_still_static(tl, ep_dir, allow_blueprint_navy=True, v11_mode=True)
+            self.assertEqual(stats2["literalJsxUnicodeIssues"], [])
+            self.assertFalse(any("literal JSX unicode escape guard" in e for e in errs2), errs2)
+
 
 if __name__ == "__main__":
     unittest.main()
