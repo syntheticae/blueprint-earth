@@ -1174,8 +1174,163 @@ class TestV124PreflightGates(unittest.TestCase):
             self.assertEqual(stats2["chartMapLabelIssues"], [])
             self.assertFalse(any("chart/map pill length guard" in e for e in errs2))
 
+    def test_v126_ep43_hyphenated_spoken_word_tokenization_and_whisper_verify(self) -> None:
+        """Ep42 N-1 fix: count_spoken_words & verify_tts_transcript split hyphenated compounds symmetrically."""
+        sample = (
+            "[[BEAT:a]] The 299-meter hull runs three 15-megawatt pods in 1.5-meter ice, "
+            "using 80-ton 360-degree free-slew rings and 200-meter-tall towers. [[PAUSE:1.1]] "
+            "You'll see 19.5 knots, 1,760 meters, -60 degrees, and 6–8 bolts before steel—not rock—snaps—"
+        )
+        toks = builder.tokenize_spoken_words(sample)
+        self.assertIn("299", toks)
+        self.assertIn("meter", toks)
+        self.assertIn("1.5", toks)
+        self.assertIn("15", toks)
+        self.assertIn("megawatt", toks)
+        self.assertIn("80", toks)
+        self.assertIn("ton", toks)
+        self.assertIn("360", toks)
+        self.assertIn("degree", toks)
+        self.assertIn("free", toks)
+        self.assertIn("slew", toks)
+        self.assertIn("200", toks)
+        self.assertIn("tall", toks)
+        self.assertIn("You'll", toks)
+        self.assertIn("19.5", toks)
+        self.assertIn("1,760", toks)
+        self.assertIn("-60", toks)
+        # 299-meter(2), 15-megawatt(2), 1.5-meter(2), 80-ton(2), 360-degree(2), free-slew(2),
+        # 200-meter-tall(3), 6-8(2), steel-not-rock-snaps(4): 38 total spoken tokens vs 27 raw whitespace words
+        self.assertEqual(builder.count_spoken_words(sample), len(toks))
+        self.assertEqual(craft.count_spoken_words(sample), len(toks))
+        self.assertGreater(len(toks), len(builder.strip_control_tags(sample).split()))
+
+        # Verify verify_tts_transcript passes symmetrically whether Whisper splits or keeps hyphens
+        class _FakeWord:
+            def __init__(self, word: str) -> None:
+                self.word = word
+
+        class _FakeSeg:
+            def __init__(self, words: list[str]) -> None:
+                self.words = [_FakeWord(w) for w in words]
+
+        class _FakeWhisper:
+            def __init__(self, emitted: list[str]) -> None:
+                self._emitted = emitted
+
+            def transcribe(self, *args, **kwargs):
+                return [_FakeSeg(self._emitted)], None
+
+        seg_text = (
+            "Today the 299-meter vessel clears 1.5-meter ice with three 15-megawatt pods, "
+            "80-ton cranes, and 360-degree free-slew thrusters."
+        )
+        exp_wc = builder.count_spoken_words(seg_text)
+        self.assertEqual(exp_wc, 23)
+
+        with tempfile.TemporaryDirectory() as td:
+            wav_p = pathlib.Path(td) / "seg.wav"
+            _make_wav_with_gaps(wav_p, [(True, 1.0)])
+            fake_audio = np.zeros(16000, dtype=np.float32)
+
+            # Case 1: Whisper splits compounds into separate words (the Ep42 ch05_seg2 failure mode)
+            split_heard = [
+                "Today", "the", "299", "meter", "vessel", "clears", "1.5", "meter", "ice", "with",
+                "three", "15", "megawatt", "pods,", "80", "ton", "cranes,", "and", "360", "degree",
+                "free", "slew", "thrusters.",
+            ]
+            with (
+                mock.patch.object(builder, "_get_faster_whisper_model", return_value=_FakeWhisper(split_heard)),
+                mock.patch.object(builder, "_load_wav_16k_float32", return_value=fake_audio),
+            ):
+                ver_split = builder.verify_tts_transcript(wav_p, exp_wc)
+            self.assertTrue(ver_split["ok"], ver_split)
+            self.assertEqual(ver_split["ratio"], 1.0)
+            self.assertEqual(ver_split["heardWords"], 23)
+
+            # Case 2: Whisper keeps hyphenated forms intact -> symmetric tokenizer still yields 1.0
+            hyphen_heard = builder.strip_control_tags(seg_text).split()
+            with (
+                mock.patch.object(builder, "_get_faster_whisper_model", return_value=_FakeWhisper(hyphen_heard)),
+                mock.patch.object(builder, "_load_wav_16k_float32", return_value=fake_audio),
+            ):
+                ver_hyph = builder.verify_tts_transcript(wav_p, exp_wc)
+            self.assertTrue(ver_hyph["ok"], ver_hyph)
+            self.assertEqual(ver_hyph["ratio"], 1.0)
+            self.assertEqual(ver_hyph["heardWords"], 23)
+
+            # Case 3: Genuine truncation or literal tag leak still fails closed
+            with (
+                mock.patch.object(builder, "_get_faster_whisper_model", return_value=_FakeWhisper(split_heard[:15])),
+                mock.patch.object(builder, "_load_wav_16k_float32", return_value=fake_audio),
+            ):
+                ver_trunc = builder.verify_tts_transcript(wav_p, exp_wc)
+            self.assertFalse(ver_trunc["ok"])
+            self.assertLess(ver_trunc["ratio"], 0.88)
+
+            leak_heard = split_heard[:-2] + ["short-pause", "thrusters."]
+            with (
+                mock.patch.object(builder, "_get_faster_whisper_model", return_value=_FakeWhisper(leak_heard)),
+                mock.patch.object(builder, "_load_wav_16k_float32", return_value=fake_audio),
+            ):
+                ver_leak = builder.verify_tts_transcript(wav_p, exp_wc)
+            self.assertFalse(ver_leak["ok"])
+            self.assertTrue(ver_leak["literalTagLeak"])
+
+    def test_v126_ep43_dense_numeric_cluster_prelint_warning(self) -> None:
+        """Ep42 N-1 fix: audit_script_craft & lint_episode_script_spec warn on segments with >= 8 numeric compounds."""
+        spec = _make_clean_ep23_spec()
+        spec["episode"] = "ep43"
+        spec["pipelineVersion"] = "v12.6"
+
+        # Clean baseline has 0 dense numeric segment warnings
+        _, base_warns, base_rep = craft.audit_script_craft(spec, strict=False)
+        self.assertEqual(base_rep["denseNumericSegments"], [])
+        self.assertFalse(any("dense numeric cluster" in w for w in base_warns))
+
+        # Inject Ep42 ch05_seg2-style numeric clump (>= 8 hyphenated/multi-digit/decimal tokens) in one chapter segment
+        spec["chapters"][4]["segments"][1]["text"] = (
+            "[[BEAT:c]] Today the 299-meter carrier cruises at 19.5 knots, spins 180 degrees during 2017 trials "
+            "in 1.5-meter ice, shifts from 2.5 to 7.2 knots inside a 1,760 meter circle beating its 3,000-meter spec "
+            "with three 15-megawatt pods delivering 45 megawatts through 2.1-meter ridges. [[BEAT:d]] "
+            + " ".join(["Steel carries steady torque cleanly."] * 8)
+        )
+        # Also test threshold boundary: 7 tokens in ch02_s2 must NOT trigger, 8 tokens in short1 MUST trigger
+        spec["chapters"][1]["segments"][1]["text"] = (
+            "[[BEAT:c]] Crews bolted 200-meter masts with 80-ton ballast, 360-degree rings, 45 bolts, "
+            "12.5 kilonewtons, 1,200 steel pins, and 90 tons of concrete. [[BEAT:d]]"
+        )
+        spec["shorts"][0]["text"] = (
+            "[[BEAT:hook]] Why doesn't a 200-meter crane topple over mid-lift? "
+            "[[PAUSE:0.55]] [[BEAT:a]] You hang 80-ton steel ballast beside a 360-degree turntable, "
+            "jack up 4.5-meter mast cages with 300-bar rams, pin 16 high-tensile bolts across 1,400 square meters, "
+            "and test 2.5-meter gusts at 75 kilometers per hour. [[PAUSE:0.55]] [[BEAT:b]]"
+        )
+
+        _, warns, rep = craft.audit_script_craft(spec, strict=False)
+        dense_ids = {row["id"]: row["count"] for row in rep["denseNumericSegments"]}
+        self.assertIn("ch05_s2", dense_ids)
+        self.assertGreaterEqual(dense_ids["ch05_s2"], 12)
+        self.assertIn("short1", dense_ids)
+        self.assertGreaterEqual(dense_ids["short1"], 8)
+        self.assertNotIn("ch02_s2", dense_ids, "7 numeric compounds (< 8 threshold) must not trigger warning")
+        self.assertTrue(any("ch05_s2: dense numeric cluster" in w for w in warns), warns)
+        self.assertTrue(any("short1: dense numeric cluster" in w for w in warns), warns)
+
+        # Verify warning surfaces through episode_audio_builder.lint_episode_script_spec() stats
+        _, lint_stats = builder.lint_episode_script_spec(spec)
+        self.assertTrue(
+            any("ch05_s2: dense numeric cluster" in w for w in lint_stats["warnings"]),
+            lint_stats["warnings"],
+        )
+        self.assertEqual(
+            [row["id"] for row in lint_stats["scriptCraft"]["denseNumericSegments"]],
+            [row["id"] for row in rep["denseNumericSegments"]],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
+
 
 

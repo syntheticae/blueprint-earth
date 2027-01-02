@@ -94,12 +94,27 @@ MID_ESCALATION_RX = re.compile(
     r"(?:\?|\b(?:except|until|backfires?|shatters?|fails?|worse|trapped|hidden\s+flaw|turns\s+out)\b)",
     re.IGNORECASE,
 )
+SPOKEN_COMPOUND_SEP_RX = re.compile(r"(?<=[A-Za-z0-9])[\-\u2010\u2011\u2012\u2013\u2014/]+(?=[A-Za-z0-9])")
+DENSE_NUMERIC_COMPOUND_RX = re.compile(
+    r"(?:\$?\b\d[\d,\.]*(?:[\-\u2010\u2011\u2012\u2013\u2014][A-Za-z0-9]+)+"
+    r"|\$?\b\d+\.\d+\b"
+    r"|\$?\b\d{1,3}(?:,\d{3})+\b"
+    r"|\$?\b\d{2,}\b)"
+)
 
 
 def strip_control_tags(text: str) -> str:
     clean = re.sub(r"\[\[BEAT:[^\]]+\]\]", " ", text or "")
     clean = re.sub(r"\[\[PAUSE:[^\]]+\]\]", " ", clean)
     return re.sub(r"\s+", " ", clean).strip()
+
+
+def count_spoken_words(text: str) -> int:
+    clean = strip_control_tags(text)
+    if not clean:
+        return 0
+    expanded = SPOKEN_COMPOUND_SEP_RX.sub(" ", clean)
+    return len([w for w in expanded.split() if re.search(r"[A-Za-z0-9]", w)])
 
 
 def first_sentence(text: str) -> str:
@@ -275,6 +290,64 @@ def _detect_arithmetic_rounding_warnings(chapters: dict[str, str]) -> list[str]:
     return warns
 
 
+def _extract_segments_from_spec(spec_or_timeline: dict[str, Any]) -> list[tuple[str, str]]:
+    """Return [(segment_id, clean_text), ...] for every chapter segment and Short."""
+    units: list[tuple[str, str]] = []
+    for idx, ch in enumerate(spec_or_timeline.get("chapters") or [], start=1):
+        cid = str(ch.get("id") or f"ch{idx:02d}")
+        segs = ch.get("segments") or []
+        if segs and any(seg.get("text") for seg in segs):
+            for s_idx, seg in enumerate(segs, start=1):
+                sid = str(seg.get("id") or f"{cid}_seg{s_idx}")
+                units.append((sid, strip_control_tags(str(seg.get("text") or ""))))
+        elif segs and ch.get("words") and all(seg.get("startSec") is not None and seg.get("endSec") is not None for seg in segs):
+            words = ch.get("words") or []
+            for s_idx, seg in enumerate(segs, start=1):
+                sid = str(seg.get("id") or f"{cid}_seg{s_idx}")
+                s0 = float(seg["startSec"])
+                s1 = float(seg["endSec"])
+                stxt = " ".join(
+                    str(w.get("word", "")).strip()
+                    for w in words
+                    if s0 - 0.05 <= float(w.get("startSec", -1.0)) <= s1 + 0.05
+                )
+                units.append((sid, strip_control_tags(stxt)))
+        else:
+            words = ch.get("words") or []
+            txt = strip_control_tags(str(ch.get("text") or " ".join(str(w.get("word", "")) for w in words)))
+            units.append((cid, txt))
+
+    raw_shorts = spec_or_timeline.get("shorts") or {}
+    if isinstance(raw_shorts, list):
+        for idx, sh in enumerate(raw_shorts, start=1):
+            sid = str(sh.get("id") or f"short{idx}")
+            units.append((sid, strip_control_tags(str(sh.get("text") or ""))))
+    elif isinstance(raw_shorts, dict):
+        for sid, sh in raw_shorts.items():
+            words = sh.get("words") or []
+            txt = strip_control_tags(str(sh.get("text") or " ".join(str(w.get("word", "")) for w in words)))
+            units.append((str(sid), txt))
+    return units
+
+
+def _detect_dense_numeric_segments(
+    spec_or_timeline: dict[str, Any],
+    threshold: int = 8,
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Warn when any single chapter/short segment packs >= threshold hyphenated/multi-digit/decimal numeric tokens."""
+    warns: list[str] = []
+    hits: list[dict[str, Any]] = []
+    for seg_id, txt in _extract_segments_from_spec(spec_or_timeline):
+        matches = DENSE_NUMERIC_COMPOUND_RX.findall(txt)
+        if len(matches) >= threshold:
+            hits.append({"id": seg_id, "count": len(matches), "samples": matches[:8]})
+            warns.append(
+                f"{seg_id}: dense numeric cluster ({len(matches)} >= {threshold} hyphenated/multi-digit numeric tokens: "
+                f"{matches[:6]}) — spread figures across segments or spell out small numbers to avoid Whisper ratio drift"
+            )
+    return warns, hits
+
+
 def _load_prev_episode_ch01_opener(registry_path: Path | None, cur_ep_num: int) -> tuple[str | None, str | None]:
     if registry_path is None or not registry_path.exists():
         return None, None
@@ -321,6 +394,7 @@ def audit_script_craft(
     min_short_words: int = 130,
     max_short_numbers: int = 8,
     min_curiosity_score: int = 70,
+    dense_numeric_threshold: int = 8,
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     ep_num, chapters, shorts = extract_units_from_spec(spec_or_timeline)
     short_raw = _extract_short_raw_texts(spec_or_timeline)
@@ -396,7 +470,7 @@ def audit_script_craft(
             _flag_v124(f"{sid} opening hook answers itself ('{SELF_ANSWERING_HOOK_RX.search(sh_open).group(0)}')")
 
         toks = stxt.split()
-        wc = len([w for w in toks if re.search(r"[A-Za-z0-9]", w)])
+        wc = count_spoken_words(stxt)
         nums = NUM_TOKEN_RX.findall(stxt)
         seam_tail = " ".join(toks[-12:]) if toks else ""
         seam_head = " ".join(toks[:12]) if toks else ""
@@ -486,6 +560,11 @@ def audit_script_craft(
         )
     arith_warnings = _detect_arithmetic_rounding_warnings(chapters)
     warnings.extend(arith_warnings)
+    dense_numeric_warnings, dense_numeric_hits = _detect_dense_numeric_segments(
+        spec_or_timeline,
+        threshold=dense_numeric_threshold,
+    )
+    warnings.extend(dense_numeric_warnings)
 
     # 9. v12 Anti-Template Title Streak (>=3 consecutive completed 'Why/How' titles + current)
     title_streak = 0
@@ -615,6 +694,7 @@ def audit_script_craft(
         "monotonyHits": monotony_hits,
         "ttsSymbolHits": sorted(set(tts_symbol_hits)),
         "arithmeticWarnings": arith_warnings,
+        "denseNumericSegments": dense_numeric_hits,
         "titleTemplateStreak": title_streak,
         "prevOpenerClone": prev_opener_clone,
         "duplicateShortOpener": dup_short_opener,

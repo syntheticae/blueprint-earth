@@ -1,0 +1,40 @@
+{
+  "primaryTitle": "How 200m Tower Cranes Build Themselves",
+  "thumbnailText": "UNBOLTED MID-AIR",
+  "thumbnailHook": "UNBOLTED MID-AIR",
+  "short1Title": "How 80-Ton Tower Cranes Unbolt Themselves Mid-Air",
+  "short2Title": "Why Engineers Unlock Tower Cranes Before Hurricanes",
+  "domain": "Structural & Heavy Machinery Engineering",
+  "pinnedComment": "Would you rather step onto a climbing collar 200 meters up while 80 tons sits unbolted on one hydraulic ram, or ride out a 150 km/h storm watching the boom spin free-slew? Drop your pick below!",
+  "description": "How an 80-ton skyscraper tower crane climbs 200 meters midair without a helicopter — covering the 400-ton bedrock footing and backward counter-jib pre-load, unbolting midair on a single 300-bar hydraulic climbing collar, 2-meter cross-roller slewing rings and hurricane free-slew weathervaning (plus NYC One57 in Hurricane Sandy), internal elevator-shaft core climbing, and the recursive rooftop derrick step-down.",
+  "youtubeDescription": "How can an 80-ton tower crane climb 60 stories midair without a helicopter, yet never collapse while unbolted? No street crane reaches 200 meters up a tight downtown core, and even the world's largest cargo helicopters top out near 20 tons. Instead, top-slewing skyscraper cranes grow their own steel spine from the inside out.\n\nInside the counterintuitive mechanics that let tower cranes climb, survive 150 km/h hurricanes, and vanish down a finished building's freight elevator:\n- The 400-ton footing and backward pre-load: an 8 m × 8 m × 2.5 m (160 m³) reinforced concrete pad pinned into bedrock resists combined wind and lift overturning moments past 10 MN·m. Engineers bolt ~20 tons of concrete slabs onto the shorter rear counter-jib so the empty crane intentionally pulls 1.5 MN·m backward — swinging cleanly from -1.5 to +1.5 MN·m under a 3 MN·m working lift to cut peak lifting torque in half along those slender steel mast legs — while rigid steel tie-in collars anchor the mast to cured concrete floors every 40 m above the ~60 m free-standing limit.\n- Unbolted mid-air on one 300-bar piston: to climb without pitching backward, crews first park one fresh 3.5 m lattice mast section on the collar's side rail, then the operator trolleys a second 4-ton section out to ~38 m on the 70 m jib, creating 1.5 MN·m forward to zero the rear moment. Crews knock out the 4 corner pins while a single ~20 cm (dinner-plate diameter) 300-bar hydraulic ram (~96 tons max thrust) jacks the entire 80-ton upper crane up 3.5 m, opens a void in the spine, slides the parked section off the side rail into the gap, and hammers home 8 tapered steel pins (4 bottom + 4 top) — repeating up to five times on a calm afternoon (~17.5 m).\n- Cross-roller slewing rings and hurricane free-slew: a 2 m forged slewing ring with alternating 90-degree criss-cross cylindrical rollers handles 80 tons of vertical load, wind shear, and tilting moments at once. Because wind force scales with speed squared, locking brakes in a 150 km/h storm turns the 70 m jib into a broadside sail. Releasing brakes into free-slew weathervaning aligns the boom downwind like a wind sock and cuts lateral torque by ~75% — whereas tight urban sites like Midtown Manhattan's 74-floor One57 tower (300 m) forced steep luffing-jib cranes that couldn't lower flat and flipped backward during Hurricane Sandy in October 2012.\n- Internal elevator-shaft climbing and recursive rooftop teardown: supertall towers above 300 m drop a short 25 m crane mast straight down an empty elevator shaft on two hydraulic floor collars. Once topped out, the 80-ton crane hoists a 15-ton recovery derrick -> the derrick dismantles the 80-ton crane -> a 2-ton portable roof hoist dismantles the derrick -> hand wrenches break down the portable hoist to ride down the freight elevator.\n\nChapters:\n00:00 The Skyscraper Paradox\n01:13 The 400-Ton Footing and Backward Pre-Load\n02:43 Unbolted Mid-Air: The Climbing Collar\n04:33 The Slewing Ring and Hurricane Free-Slew\n06:18 Inside the Core and the Rooftop Escape\n07:51 Self-Bootstrapping Steel and the Wind Ahead\n\nEngineering Sources: Liebherr EC-H / Potain MD Top-Slewing Tower Crane Erection & Telescoping Climbing Manuals (hydraulic climbing collar, moment-zeroing balance radius, 4+4 tapered mast pinning); CPA TCIG 1101 Technical Information Note — Climbing of Tower Cranes (External Telescoping & Internal Floor-Collar Climbing); EN 14439 / FEM 1.001 Tower Crane Wind Action & Out-of-Service Free-Slew Weathervaning Standards; Liebherr Large-Diameter Cross-Roller Slewing Bearings Technical Catalogue; NYC DOB / ENR Engineering Reports on the One57 Luffing-Jib Tower Crane Failure during Hurricane Sandy (October 29, 2012, 74th floor / ~300 m).",
+  "tags": [
+    "tower crane",
+    "how tower cranes build themselves",
+    "self climbing crane",
+    "skyscraper construction",
+    "telescoping climbing collar",
+    "slewing ring bearing",
+    "free slew weathervaning",
+    "one57 crane hurricane sandy",
+    "derrick crane",
+    "structural engineering",
+    "mechanical engineering",
+    "civil engineering",
+    "how it works",
+    "engineering explained",
+    "blueprint earth"
+  ],
+  "primarySources": [
+    "Liebherr EC-H / Potain MD Top-Slewing Tower Crane Telescoping & Climbing Manuals (Hydraulic Climbing Collar, Moment-Zeroing Radius, 300-Bar Ram & 4+4 Tapered Mast Pinning)",
+    "Construction Plant-hire Association (CPA) TCIG 1101 — Climbing of Tower Cranes (External Telescoping Cage, Building Tie-In Collars & Internal Elevator-Shaft Floor Climbing)",
+    "EN 14439 & FEM 1.001 Tower Crane Structural Wind Standards — Out-of-Service Free-Slew Weathervaning (~75% Lateral Torque Reduction) & Cross-Roller Slewing Bearing Load Paths",
+    "NYC Department of Buildings / ENR Engineering Reports — One57 Midtown Manhattan Luffing-Jib Crane Back-Flip Failure during Hurricane Sandy (October 29, 2012, 74th Floor / ~300 m)"
+  ],
+  "episodeCode": "EP43",
+  "pipelineVersion": "v12",
+  "openingArchetype": "BlueprintUnfoldStage",
+  "thumbnailArchetype": "MonumentalScaleContrast",
+  "thumbnailFamily": "MonumentalScaleContrast",
+  "durationSec": 545.79
+}

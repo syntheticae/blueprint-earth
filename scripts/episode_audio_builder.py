@@ -71,6 +71,7 @@ PROMO_OUTRO_RX = re.compile(
 RAW_SUBSCRIPT_TEXT_RX = re.compile(r"\b[A-Za-z]{1,4}_[A-Za-z0-9]{1,5}\b")
 BAD_MARKUP_RX = re.compile(r"(\*\*|##|```|(?<!\[)\[BEAT:)")
 NUM_TOKEN_RX = re.compile(r"(\$\d[\d,\.]*|\b\d[\d,\.]*%?\b|\b(?:billion|million|trillion|thousand|hundred|percent|kilometers?|meters?|degrees?)\b)", re.I)
+SPOKEN_COMPOUND_SEP_RX = re.compile(r"(?<=[A-Za-z0-9])[\-\u2010\u2011\u2012\u2013\u2014/]+(?=[A-Za-z0-9])")
 
 
 def is_v12_mode(
@@ -216,15 +217,21 @@ def verify_tts_transcript(wav_path: Path, expected_words: int) -> dict[str, Any]
     if model is None or audio_16k is None:
         return {"ok": True, "ratio": 1.0, "literalTagLeak": False, "heardWords": None, "engine": "skipped"}
     segments, _ = model.transcribe(audio_16k, language="en", word_timestamps=True, vad_filter=True, beam_size=1)
-    heard_words = [str(w.word).strip() for s in segments for w in (s.words or []) if str(w.word).strip()]
-    transcript = " ".join(heard_words).lower()
-    ratio = round(len(heard_words) / float(expected_words), 3)
-    leak = ("short pause" in transcript) or ("long pause" in transcript)
+    raw_heard_words = [str(w.word).strip() for s in segments for w in (s.words or []) if str(w.word).strip()]
+    transcript = " ".join(raw_heard_words).lower()
+    heard_count = count_spoken_words(transcript)
+    ratio = round(heard_count / float(expected_words), 3)
+    leak = (
+        ("short pause" in transcript)
+        or ("long pause" in transcript)
+        or ("short-pause" in transcript)
+        or ("long-pause" in transcript)
+    )
     return {
         "ok": (0.88 <= ratio <= 1.12) and not leak,
         "ratio": ratio,
         "literalTagLeak": leak,
-        "heardWords": len(heard_words),
+        "heardWords": heard_count,
         "engine": "faster-whisper",
     }
 
@@ -327,9 +334,23 @@ def strip_control_tags(text: str) -> str:
     return re.sub(r"\s+", " ", clean).strip()
 
 
-def count_spoken_words(text: str) -> int:
+def tokenize_spoken_words(text: str) -> list[str]:
+    """Split narration text into spoken-word tokens matching faster-whisper ASR word boundaries.
+
+    Hyphenated/dash-joined compounds (e.g. '299-meter', '1.5-meter', '80-ton',
+    '360-degree', 'free-slew') split into separate spoken tokens while keeping
+    contractions ('don't'), decimals ('19.5'), comma-grouped numbers ('1,760'),
+    and leading negative signs ('-60') intact.
+    """
     clean = strip_control_tags(text)
-    return len([w for w in clean.split() if re.search(r"[A-Za-z0-9]", w)])
+    if not clean:
+        return []
+    expanded = SPOKEN_COMPOUND_SEP_RX.sub(" ", clean)
+    return [w for w in expanded.split() if re.search(r"[A-Za-z0-9]", w)]
+
+
+def count_spoken_words(text: str) -> int:
+    return len(tokenize_spoken_words(text))
 
 
 def extract_pause_durations(text: str) -> list[float]:
@@ -995,7 +1016,8 @@ def build_episode_audio(
             if seg_speech_sec > 0.05
             else max(0.01, ch_dur_sec - sum(float(p["durationSec"]) for p in pause_anchors))
         )
-        ch_wpm = round(len(words_local) / (active_speech_sec / 60.0), 1)
+        ch_spoken_words = count_spoken_words(" ".join(w["word"] for w in words_local)) if words_local else 0
+        ch_wpm = round((ch_spoken_words or len(words_local)) / (active_speech_sec / 60.0), 1)
 
         chapter_records.append(
             {
@@ -1161,7 +1183,7 @@ def build_episode_audio(
             "voice": info.get("voice", u_voice),
             "deliveryPreset": u_preset,
             "musicMood": u_mood if use_v10 else None,
-            "wpm": info.get("wpm") or round(len(info["words"]) / max(0.01, dur / 60.0), 1),
+            "wpm": info.get("wpm") or round((count_spoken_words(" ".join(w["word"] for w in info["words"])) or len(info["words"])) / max(0.01, dur / 60.0), 1),
             "trimWpm": info.get("trimWpm"),
             "polishTempo": info.get("polishTempo"),
             "narrationFile": f"audio/{ep}/{uid}_narration.mp3",

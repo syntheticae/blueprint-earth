@@ -11,6 +11,7 @@ import {
 } from "remotion";
 import { EDITORIAL, FONTS } from "../design/tokens";
 import type { LightingMode } from "./CinemaCameraRig";
+import { formatBlueprintCaps } from "./v10/siText";
 
 const CLAMP = {
   extrapolateLeft: "clamp" as const,
@@ -185,13 +186,12 @@ export const DepthLayeredHero: React.FC<{
             lineHeight: 0.88,
             letterSpacing: -4,
             color: giantBackColor,
-            textTransform: "uppercase",
             fontVariantNumeric: "tabular-nums",
             textShadow: "0 20px 60px rgba(0,0,0,0.65)",
             whiteSpace: "nowrap",
           }}
         >
-          {giantBackText}
+          {formatBlueprintCaps(giantBackText)}
         </span>
       </div>
 
@@ -271,11 +271,10 @@ export const DepthLayeredHero: React.FC<{
                       : topAccentColor.toUpperCase() === "#C81E1E" || topAccentColor.toUpperCase() === "#D91E36"
                         ? "#F05252"
                         : topAccentColor,
-                  textTransform: "uppercase",
                   textShadow: "0 4px 18px rgba(0,0,0,0.85)",
                 }}
               >
-                {topHeadline}
+                {formatBlueprintCaps(topHeadline)}
               </div>
             )}
             {topEyebrow && (
@@ -287,11 +286,10 @@ export const DepthLayeredHero: React.FC<{
                   fontWeight: 700,
                   letterSpacing: 3.4,
                   color: lightingMode === "moody" ? EDITORIAL.boneWhite : EDITORIAL.oxidizedBrass,
-                  textTransform: "uppercase",
                   textShadow: "0 3px 12px rgba(0,0,0,0.88)",
                 }}
               >
-                {topEyebrow}
+                {formatBlueprintCaps(topEyebrow)}
               </div>
             )}
           </div>

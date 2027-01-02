@@ -1,0 +1,792 @@
+1
+00:00:00,650 --> 00:00:05,110
+How can an 80-ton tower crane climb 60
+stories midair without a helicopter,
+
+2
+00:00:05,130 --> 00:00:07,410
+yet never collapse while unbolted?
+
+3
+00:00:07,670 --> 00:00:11,690
+Look up at any busy city skyline and
+you'll spot that yellow steel giant perched
+
+4
+00:00:11,710 --> 00:00:13,190
+high above the concrete core.
+
+5
+00:00:13,470 --> 00:00:14,950
+Nothing taller stands beside it.
+
+6
+00:00:15,230 --> 00:00:17,050
+No bigger rig reaches up to set it there.
+
+7
+00:00:17,390 --> 00:00:21,030
+Yet week after week, as fresh
+concrete floors harden underneath,
+
+8
+00:00:21,390 --> 00:00:24,250
+that crane somehow climbs higher
+into the clouds on its own.
+
+9
+00:00:24,590 --> 00:00:28,790
+Your first guess might be heavy lift
+aircraft or a monster truck crane parked down
+
+10
+00:00:28,810 --> 00:00:29,250
+on the street.
+
+11
+00:00:29,270 --> 00:00:33,150
+Both ideas fail fast once a rising
+tower pushes past 200 meters.
+
+12
+00:00:34,376 --> 00:00:38,056
+Even the largest cargo helicopter
+on Earth tops out near 20 tons,
+
+13
+00:00:38,396 --> 00:00:40,876
+barely a quarter of the
+crane's 80-ton upper deck.
+
+14
+00:00:41,496 --> 00:00:46,036
+Flying fierce rotor wash between packed
+glass towers isn't legal or safe anyway.
+
+15
+00:00:46,656 --> 00:00:50,836
+Street mobile cranes hit a hard ceiling
+near 100 meters and need wide open city
+
+16
+00:00:50,856 --> 00:00:52,616
+blocks just to plant their outriggers.
+
+17
+00:00:52,856 --> 00:00:55,136
+So how does all that steel beat gravity?
+
+18
+00:00:56,836 --> 00:00:58,876
+It builds its own spine
+from the inside out.
+
+19
+00:00:59,336 --> 00:01:03,596
+High above the street, crews deliberately
+unbolt the entire upper crane right off
+
+20
+00:01:03,616 --> 00:01:06,896
+its tower, jack it straight
+into open sky on hydraulic oil,
+
+21
+00:01:06,916 --> 00:01:08,656
+and slide fresh steel underneath.
+
+22
+00:01:09,216 --> 00:01:11,656
+To see why it doesn't tip over
+first, we have to start underground.
+
+23
+00:01:13,371 --> 00:01:17,731
+Stand beneath a rising skyscraper crane
+and its narrow lattice mast looks impossibly
+
+24
+00:01:17,751 --> 00:01:19,351
+skinny, barely 2 meters wide.
+
+25
+00:01:19,731 --> 00:01:24,031
+Yet sticking off the top sits a horizontal
+steel boom stretching 70 meters across
+
+26
+00:01:24,051 --> 00:01:24,871
+city air.
+
+27
+00:01:24,891 --> 00:01:27,171
+Stack a heavy steel lift
+onto a fierce crosswind,
+
+28
+00:01:27,191 --> 00:01:31,451
+and total overturning torque down at the
+base surges past 10 meganewton meters.
+
+29
+00:01:31,771 --> 00:01:33,851
+Keeping that lever upright
+starts deep in the dirt.
+
+30
+00:01:33,871 --> 00:01:38,791
+Crews pour a reinforced concrete footing 8
+meters on each side and 2.5 meters thick.
+
+31
+00:01:39,231 --> 00:01:42,571
+That single 160 cubic
+meter pad weighs 400 tons,
+
+32
+00:01:42,591 --> 00:01:44,951
+pinned straight into bedrock
+with thick anchor bolts.
+
+33
+00:01:45,411 --> 00:01:48,891
+You might assume engineers balance an
+empty crane dead level over that pad so the
+
+34
+00:01:48,911 --> 00:01:49,991
+steel stands stress free.
+
+35
+00:01:50,431 --> 00:01:53,711
+That obvious choice would actually
+double peak lifting torque on the mast.
+
+36
+00:01:54,759 --> 00:01:58,799
+Instead, they stack 20 tons of precast
+concrete blocks onto the shorter rear
+
+37
+00:01:58,819 --> 00:01:59,659
+counter-jib.
+
+38
+00:01:59,679 --> 00:02:03,628
+When the hook hangs empty, those slabs
+deliberately pull the tower backward by 1.5
+
+39
+00:02:03,648 --> 00:02:05,539
+meganewton meters.
+
+40
+00:02:05,559 --> 00:02:09,819
+It looks wrong until the crane lifts a
+full 3 meganewton meter load out front.
+
+41
+00:02:11,519 --> 00:02:14,219
+Bending torque doesn't slam
+from zero straight to 3.
+
+42
+00:02:14,239 --> 00:02:17,319
+It swings smoothly from 1.5
+backward, through dead center,
+
+43
+00:02:17,339 --> 00:02:22,039
+to 1.5 forward, cutting peak lift stress
+in half along those slender steel mast
+
+44
+00:02:22,059 --> 00:02:22,899
+legs.
+
+45
+00:02:22,919 --> 00:02:27,179
+Even so, a slender tower only stands
+free up to roughly 60 meters before wind
+
+46
+00:02:27,199 --> 00:02:28,319
+buckling wins.
+
+47
+00:02:28,339 --> 00:02:32,379
+Past that mark, crews bolt steel tie-in
+collars into cured concrete floors every 40
+
+48
+00:02:32,399 --> 00:02:33,039
+meters.
+
+49
+00:02:33,059 --> 00:02:34,539
+Except that sets a brutal trap.
+
+50
+00:02:35,019 --> 00:02:37,659
+If the mast is pinned solid and
+the empty crane leans backward,
+
+51
+00:02:38,019 --> 00:02:41,839
+how do you open its spine midair without
+pitching 80 tons backward into the street?
+
+52
+00:02:43,424 --> 00:02:47,264
+Right underneath the operator's glass
+cab wraps a heavy painted steel sleeve
+
+53
+00:02:47,504 --> 00:02:49,104
+slightly wider than the tower itself.
+
+54
+00:02:49,664 --> 00:02:52,624
+Engineers call it a telescoping
+hydraulic climbing collar.
+
+55
+00:02:53,044 --> 00:02:56,644
+From the street it looks like extra
+framing, yet it's the crane's entire climbing
+
+56
+00:02:56,664 --> 00:02:57,364
+engine.
+
+57
+00:02:57,384 --> 00:03:00,544
+Step one solves that dangerous backward
+lean from the tail counterweights.
+
+58
+00:03:01,064 --> 00:03:04,264
+Crews first park one fresh mast
+section on the collar's side rail.
+
+59
+00:03:04,784 --> 00:03:08,624
+Then the operator hangs a second 4-ton
+section out 38 meters along the boom.
+
+60
+00:03:08,944 --> 00:03:13,904
+At 38 meters, 4 tons of hanging steel
+pulls forward by 1.5 meganewton meters.
+
+61
+00:03:14,524 --> 00:03:17,884
+That cancels the 1.5 meganewton
+meters backward down to zero.
+
+62
+00:03:18,444 --> 00:03:21,844
+Now the whole 80-ton head balances like
+a playground seesaw on a knife edge.
+
+63
+00:03:23,044 --> 00:03:27,744
+Ironworkers step onto the collar catwalk
+and knock out all 4 corner pins locking the
+
+64
+00:03:27,764 --> 00:03:28,944
+slewing deck to the mast below.
+
+65
+00:03:29,384 --> 00:03:31,544
+The crane isn't bolted
+to its own tower anymore.
+
+66
+00:03:32,391 --> 00:03:36,451
+For the next twenty minutes, that entire
+unbolted crane head rests purely on one
+
+67
+00:03:36,471 --> 00:03:37,751
+vertical hydraulic cylinder.
+
+68
+00:03:38,331 --> 00:03:42,271
+Pressurized to 300 bar, hydraulic oil
+drives a chrome piston barely twenty
+
+69
+00:03:42,291 --> 00:03:44,791
+centimeters wide, roughly
+the width of a dinner plate.
+
+70
+00:03:45,031 --> 00:03:49,011
+That single dinner-plate ram delivers
+nearly 96 tons of upward thrust,
+
+71
+00:03:49,411 --> 00:03:52,111
+plenty to hoist the whole upper
+deck cleanly off the mast.
+
+72
+00:03:52,731 --> 00:03:56,691
+Stroke by stroke, steel climbing lugs
+latch onto ladder rungs along the tower while
+
+73
+00:03:56,711 --> 00:03:59,071
+the ram jacks the cab up 3.5 meters.
+
+74
+00:04:00,851 --> 00:04:04,711
+Right beneath the operator's boots, an
+empty void yawns open straight through the
+
+75
+00:04:04,731 --> 00:04:05,731
+crane's steel spine.
+
+76
+00:04:06,091 --> 00:04:10,291
+Crews slide that parked mast section
+horizontally off the side rail into the open
+
+77
+00:04:10,311 --> 00:04:11,111
+gap.
+
+78
+00:04:11,131 --> 00:04:13,691
+The ram eases the upper deck
+gently onto the fresh steel,
+
+79
+00:04:14,131 --> 00:04:16,791
+and ironworkers hammer
+home 8 tapered steel pins,
+
+80
+00:04:16,811 --> 00:04:19,391
+4 across the bottom corners and 4 on top.
+
+81
+00:04:19,891 --> 00:04:23,451
+On a calm afternoon, you can repeat that
+cycle five times and jack the crane nearly
+
+82
+00:04:23,471 --> 00:04:24,691
+18 meters higher.
+
+83
+00:04:25,111 --> 00:04:29,511
+Except when a 150 kilometer per hour
+hurricane hits that exposed steel lever,
+
+84
+00:04:29,531 --> 00:04:32,511
+locking the brakes turns into
+the fastest way to snap it.
+
+85
+00:04:33,918 --> 00:04:37,798
+Everything above the climbing collar
+pivots on a single forged steel donut 2 meters
+
+86
+00:04:37,818 --> 00:04:39,198
+wide called the slewing ring.
+
+87
+00:04:39,478 --> 00:04:42,438
+Ordinary wheel bearings would
+crush or bind here within hours.
+
+88
+00:04:43,158 --> 00:04:46,318
+A crane slewing ring has to absorb
+80 tons pushing straight down,
+
+89
+00:04:46,618 --> 00:04:50,258
+fierce sideways wind shear, and huge
+tilting torque all at the same instant.
+
+90
+00:04:51,118 --> 00:04:54,718
+Inside its hardened steel raceway,
+cylindrical rollers sit tilted in alternating
+
+91
+00:04:54,738 --> 00:04:58,698
+90-degree criss-cross angles, one leaning
+inward and the next leaning outward.
+
+92
+00:04:59,318 --> 00:05:02,958
+That geometry locks vertical weight and
+overturning moments together while small
+
+93
+00:05:02,978 --> 00:05:05,318
+electric pinion gears turn
+the upper boom smoothly.
+
+94
+00:05:06,098 --> 00:05:09,338
+Then storm season rolls in, and
+moving air stops feeling light.
+
+95
+00:05:09,798 --> 00:05:13,558
+Wind force grows with the square of wind
+speed, so doubling a gust quadruples the
+
+96
+00:05:13,578 --> 00:05:14,578
+push on steel.
+
+97
+00:05:16,018 --> 00:05:19,598
+If you clamp the slewing brakes shut
+during a 150 kilometer per hour hurricane,
+
+98
+00:05:20,158 --> 00:05:24,698
+broadside gusts slam that 70-meter lattice
+jib like a giant rigid sail on a crowbar.
+
+99
+00:05:25,538 --> 00:05:29,358
+Twisting torque spikes past design limits
+until tower bolts shear straight off.
+
+100
+00:05:29,778 --> 00:05:32,058
+So when storm warnings flash
+across the cab anemometer,
+
+101
+00:05:32,418 --> 00:05:35,078
+operators do the exact opposite
+of what your instincts shout.
+
+102
+00:05:35,578 --> 00:05:37,938
+They flip a switch and release
+the slewing brakes completely.
+
+103
+00:05:38,458 --> 00:05:40,998
+Engineers call this mode
+free-slew weathervaning.
+
+104
+00:05:41,018 --> 00:05:44,798
+Because the long front jib catches far
+more wind than the stubby rear counter-jib,
+
+105
+00:05:44,818 --> 00:05:47,098
+passing gusts push the
+boom straight downwind.
+
+106
+00:05:47,398 --> 00:05:51,038
+The whole crane spins tail-first into
+the gale like a giant steel wind sock,
+
+107
+00:05:51,478 --> 00:05:54,878
+and lateral overturning torque
+drops by roughly 75 percent.
+
+108
+00:05:54,898 --> 00:05:57,078
+Yet weathervaning runs
+into a hard urban limit.
+
+109
+00:05:57,538 --> 00:06:01,378
+Spinning freely demands a wide open
+circle, which packed Midtown Manhattan doesn't
+
+110
+00:06:01,398 --> 00:06:01,938
+have.
+
+111
+00:06:01,958 --> 00:06:06,998
+In October 2012, Hurricane Sandy hit
+the 74-floor One57 tower 300 meters
+
+112
+00:06:07,018 --> 00:06:08,238
+above West 57th Street.
+
+113
+00:06:08,698 --> 00:06:10,758
+Its steep luffing-jib
+boom couldn't lower flat,
+
+114
+00:06:11,298 --> 00:06:14,178
+so storm gusts caught it from underneath
+and flipped the boom backward over its
+
+115
+00:06:14,198 --> 00:06:17,418
+counterweight, where bent steel dangled
+above evacuated streets for days.
+
+116
+00:06:19,072 --> 00:06:22,692
+Once skyscrapers climb past 300
+meters on cramped urban lots,
+
+117
+00:06:22,992 --> 00:06:27,052
+running an external steel mast all the
+way to the sidewalk stops making sense.
+
+118
+00:06:27,592 --> 00:06:29,872
+So engineers move the crane
+right inside the building.
+
+119
+00:06:30,132 --> 00:06:33,712
+They drop it straight down an empty
+concrete elevator shaft in the central core.
+
+120
+00:06:34,152 --> 00:06:36,832
+Here there's no full-height
+tower reaching the dirt at all.
+
+121
+00:06:37,212 --> 00:06:41,992
+The crane rides on a short 25-meter steel
+trunk held by two heavy hydraulic floor
+
+122
+00:06:42,012 --> 00:06:44,592
+collars wedged into pockets
+cast in the concrete walls.
+
+123
+00:06:45,352 --> 00:06:49,512
+Every few stories, hydraulic rams push
+that short trunk upward to the next cured
+
+124
+00:06:49,532 --> 00:06:50,512
+floor slab.
+
+125
+00:06:50,532 --> 00:06:52,752
+Heavy steel support dogs
+snap under the base,
+
+126
+00:06:53,032 --> 00:06:55,292
+and the crane abandons the
+lower stories behind it.
+
+127
+00:06:56,932 --> 00:07:01,212
+Like a steel inchworm, it crawls up the
+skyscraper's ribs while elevator crews
+
+128
+00:07:01,232 --> 00:07:02,932
+finish wiring the shaft right underneath.
+
+129
+00:07:03,893 --> 00:07:06,973
+That clever shortcut leaves you
+staring at an absurd final puzzle.
+
+130
+00:07:07,333 --> 00:07:10,353
+The top roof slab finally cures,
+and the skyscraper is finished,
+
+131
+00:07:11,113 --> 00:07:15,793
+except an 80-ton crane sits stranded 300
+meters up with no mast underneath it.
+
+132
+00:07:16,093 --> 00:07:19,353
+No street rig reaches that roof, and no
+helicopter lifts that weight over downtown.
+
+133
+00:07:19,893 --> 00:07:22,873
+Engineers escape with a recursive
+chain of shrinking cranes.
+
+134
+00:07:23,233 --> 00:07:28,113
+Before retiring, the giant uses its own
+hook to hoist parts for a smaller 15-ton
+
+135
+00:07:28,133 --> 00:07:29,713
+recovery derrick onto the roof deck.
+
+136
+00:07:30,133 --> 00:07:33,593
+Crews bolt the derrick down, and the
+little brother unbolts the main tower crane
+
+137
+00:07:33,613 --> 00:07:34,613
+piece by piece.
+
+138
+00:07:35,093 --> 00:07:36,693
+It lowers counterweights, boom sections,
+
+139
+00:07:37,153 --> 00:07:39,293
+and cab down the glass facade
+to waiting street trucks.
+
+140
+00:07:39,793 --> 00:07:43,213
+Next, a compact 2-ton portable
+roof hoist dismantles the derrick.
+
+141
+00:07:43,513 --> 00:07:47,713
+Finally, ironworkers break that tiny hoist
+apart with hand wrenches and roll its
+
+142
+00:07:47,733 --> 00:07:49,893
+final pieces straight down the
+building's freight elevator.
+
+143
+00:07:51,675 --> 00:07:55,255
+Put every piece together and a skyscraper
+crane stops looking like an impossible
+
+144
+00:07:55,275 --> 00:07:56,215
+magic trick.
+
+145
+00:07:56,235 --> 00:07:59,575
+It's a self-bootstrapping steel loop
+built around counterintuitive physics.
+
+146
+00:07:59,995 --> 00:08:03,095
+Heavy rear concrete blocks intentionally
+pull the empty tower backward
+
+147
+00:08:03,635 --> 00:08:06,295
+so loaded swings stay
+inside safe steel margins.
+
+148
+00:08:06,315 --> 00:08:11,195
+One hydraulic piston the width of a dinner
+plate lifts 80 tons unbolted in open air
+
+149
+00:08:11,535 --> 00:08:13,335
+so fresh lattice slides
+straight into its spine.
+
+150
+00:08:13,675 --> 00:08:17,355
+When hurricanes roar across city skylines,
+smart operators don't fight the wind with
+
+151
+00:08:17,375 --> 00:08:18,195
+locked brakes.
+
+152
+00:08:18,215 --> 00:08:22,555
+They unlock the cross-roller ring and let
+physics swing a 70-meter boom harmlessly
+
+153
+00:08:22,575 --> 00:08:23,575
+downwind.
+
+154
+00:08:24,595 --> 00:08:27,275
+Even teardown obeys the same rule:
+big steel builds medium steel,
+
+155
+00:08:27,555 --> 00:08:29,855
+medium builds small, and
+small rides the elevator.
+
+156
+00:08:30,766 --> 00:08:33,226
+Without that chain of balanced
+levers, hydraulic sleeves,
+
+157
+00:08:33,586 --> 00:08:37,506
+and shrinking rooftop derricks, modern
+supertall cities simply couldn't rise past
+
+158
+00:08:37,526 --> 00:08:38,526
+street-crane height.
+
+159
+00:08:38,646 --> 00:08:42,666
+Every glass skyline you walk beneath was
+hoisted up by machines that quite literally
+
+160
+00:08:42,686 --> 00:08:44,966
+grew their own legs and then
+vanished down the hallway.
+
+161
+00:08:45,346 --> 00:08:47,826
+Yet once that final wrench
+rides down the freight elevator,
+
+162
+00:08:48,206 --> 00:08:52,566
+the finished 300-meter glass tower is left
+completely alone against those exact same
+
+163
+00:08:52,586 --> 00:08:54,946
+150 kilometer per hour storm gusts.
+
+164
+00:08:55,206 --> 00:08:58,766
+How do structural engineers stop the
+penthouse from swaying meters sideways and
+
+165
+00:08:58,786 --> 00:09:00,006
+making everyone inside dizzy?
+
+166
+00:09:00,026 --> 00:09:02,886
+They hang an 800-ton steel
+pendulum near the roof,
+
+167
+00:09:03,126 --> 00:09:04,886
+tuned to swing opposite every gust.
