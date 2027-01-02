@@ -3,9 +3,9 @@
   "thumbnailText": "ZERO SENSORS",
   "short1Title": "How a Dumb Brass Spring Tames a 200-Bar Scuba Tank",
   "short2Title": "Why Scuba Regulators Freeze Solid at Minus 40 Underwater",
-  "youtubeDescription": "Strapped inches behind a scuba diver's head sits 200 bar of compressed air — over eighty times the pressure inside a car tire, inside a vessel that could tear human lung tissue at just 0.14 bar above ambient water pressure. Yet sitting right between that violent aluminum cylinder and your lungs is a palm-sized chunk of machined brass with zero microchips, zero batteries, zero sensors, and zero software.\n\nInside the mechanical negative-feedback physics, area-leverage geometry, hollow balanced poppet stems, Joule-Thomson -40 °C expansion freeze, and the 2018 Merrimack Valley gas disaster that explain how passive pressure regulators guard scuba divers, neighborhood gas grids, orbital rockets, and hospital ventilators:\n- Why a plain cracked needle valve explodes your hose: fixed pinholes only drop pressure through friction while air is moving. Pause for two seconds between breaths or flick off a kitchen burner, flow hits zero, friction vanishes, and full 200 bar supply pressure creeps downstream until both sides equalize.\n- Inside the F = P × A brass analog computer: a 30 mm flexible elastomer diaphragm (707 mm²) faces a tiny 3 mm brass poppet seat (7.07 mm²) — a 100-to-1 geometric amplifier. A heavy steel spring pushes down with 707 N to crack the pin open until 10 bar chamber air pushes back with an exact 707 N tie, slamming the poppet dead shut. One 0.02 bar inhale dip lets the spring win instantly.\n- How engineers beat tank drain and ocean depth with zero electronics: on an unbalanced valve, draining from 200 bar to 20 bar drops poppet push from 141 N to 14 N (-127 N -> 1.8 bar drift). Drilling a hollow balance channel through the brass stem applies +141 N forward and -141 N backward simultaneously (0 N net tank force). Open bonnet ports let 4 bar seawater at 30 m depth flood directly onto the spring bonnet, boosting Stage-1 output from 11 bar to 14 bar automatically while your Stage-2 mouthpiece triggers on a -0.02 bar sip.\n- The two killer failure modes: rapid 200 bar -> 10 bar Joule-Thomson expansion chills air by ~45 °C (plunging 5 °C lake dives to -40 °C metal and jamming poppets into runaway <3-minute free-flow — solved by non-freezing silicone-oil dry seals). Above ground on September 13, 2018 in Massachusetts, severing an abandoned main's copper sensing pipe blinded a street regulator to 0 psi, slamming 12x normal pressure (6 psi vs 0.5 psi) into three towns, sparking 60–80 fires and damaging 131 structures — proving why modern vaults stack dual worker + monitor tandem regulators with millisecond slam-shut cutoffs.\n- Where dumb metal still beats software: 60 bar -> 4 bar -> 0.02 bar home gas cascades (3,000:1), 300 bar helium dome-loaded orbital rocket tank regulators, and blackout-proof hospital ICU oxygen manifolds.\n\nChapters:\n00:00 200 Bar Inches From Your Lungs\n01:13 Why a Pinched Valve Explodes\n02:31 The Brass Analog Computer\n04:19 Balanced Stems and Ocean Depth\n06:10 Ice Lock and Sensing Blindness\n07:46 Where Dumb Metal Beats Software\n\nEngineering Sources: EN 250 European Standard for Open-Circuit Self-Contained Compressed Air Diving Apparatus & Cold-Water Environmental Sealing; US Navy Diving Manual (Rev. 7) — Pulmonary Barotrauma Thresholds (0.14 bar / 2 psi) & Two-Stage Demand Regulator Hydrostatic Compensation; NTSB Pipeline Accident Report PAR-19/02 — Overpressurization of Natural Gas Distribution System, Explosions, and Fires in Merrimack Valley, Massachusetts (September 13, 2018); ASME B31.8 Gas Transmission and Distribution Piping Systems — Worker-Monitor Tandem Regulation & Overpressure Slam-Shut Protection.",
-  "pinnedComment": "Would you ever trust a software-controlled electronic scuba regulator 30 meters underwater, or does pure brass F = P × A physics win every time? Drop your take below!",
-  "description": "How a palm-sized brass pressure regulator with zero sensors, zero batteries, and zero software drops 200-bar scuba air to exact lung pressure — covering static orifice equalization, 100:1 diaphragm-to-poppet F = P × A negative feedback (707 N balance), hollow balanced poppet stems, 30 m ambient ocean depth tracking, -40 °C Joule-Thomson ice free-flow, and the 2018 Merrimack Valley sensing-line disaster.",
+  "youtubeDescription": "Strapped inches behind a scuba diver's head sits 200 bar of compressed air \u2014 over eighty times the pressure inside a car tire, inside a vessel that could tear human lung tissue at just 0.14 bar above ambient water pressure. Yet sitting right between that violent aluminum cylinder and your lungs is a palm-sized chunk of machined brass with zero microchips, zero batteries, zero sensors, and zero software.\n\nInside the mechanical negative-feedback physics, area-leverage geometry, hollow balanced poppet stems, Joule-Thomson -40 \u00b0C expansion freeze, and the 2018 Merrimack Valley gas disaster that explain how passive pressure regulators guard scuba divers, neighborhood gas grids, orbital rockets, and hospital ventilators:\n- Why a plain cracked needle valve explodes your hose: fixed pinholes only drop pressure through friction while air is moving. Pause for two seconds between breaths or flick off a kitchen burner, flow hits zero, friction vanishes, and full 200 bar supply pressure creeps downstream until both sides equalize.\n- Inside the F = P \u00d7 A brass analog computer: a 30 mm flexible elastomer diaphragm (707 mm\u00b2) faces a tiny 3 mm brass poppet seat (7.07 mm\u00b2) \u2014 a 100-to-1 geometric amplifier. A heavy steel spring pushes down with 707 N to crack the pin open until 10 bar chamber air pushes back with an exact 707 N tie, slamming the poppet dead shut. One 0.02 bar inhale dip lets the spring win instantly.\n- How engineers beat tank drain and ocean depth with zero electronics: on an unbalanced valve, draining from 200 bar to 20 bar drops poppet push from 141 N to 14 N (-127 N -> 1.8 bar drift). Drilling a hollow balance channel through the brass stem applies +141 N forward and -141 N backward simultaneously (0 N net tank force). Open bonnet ports let 4 bar seawater at 30 m depth flood directly onto the spring bonnet, boosting Stage-1 output from 11 bar to 14 bar automatically while your Stage-2 mouthpiece triggers on a -0.02 bar sip.\n- The two killer failure modes: rapid 200 bar -> 10 bar Joule-Thomson expansion chills air by ~45 \u00b0C (plunging 5 \u00b0C lake dives to -40 \u00b0C metal and jamming poppets into runaway <3-minute free-flow \u2014 solved by non-freezing silicone-oil dry seals). Above ground on September 13, 2018 in Massachusetts, severing an abandoned main's copper sensing pipe blinded a street regulator to 0 psi, slamming 12x normal pressure (6 psi vs 0.5 psi) into three towns, sparking 60\u201380 fires and damaging 131 structures \u2014 proving why modern vaults stack dual worker + monitor tandem regulators with millisecond slam-shut cutoffs.\n- Where dumb metal still beats software: 60 bar -> 4 bar -> 0.02 bar home gas cascades (3,000:1), 300 bar helium dome-loaded orbital rocket tank regulators, and blackout-proof hospital ICU oxygen manifolds.\n\nChapters:\n00:00 200 Bar Inches From Your Lungs\n01:13 Why a Pinched Valve Explodes\n02:31 The Brass Analog Computer\n04:19 Balanced Stems and Ocean Depth\n06:10 Ice Lock and Sensing Blindness\n07:46 Where Dumb Metal Beats Software\n\nEngineering Sources: EN 250 European Standard for Open-Circuit Self-Contained Compressed Air Diving Apparatus & Cold-Water Environmental Sealing; US Navy Diving Manual (Rev. 7) \u2014 Pulmonary Barotrauma Thresholds (0.14 bar / 2 psi) & Two-Stage Demand Regulator Hydrostatic Compensation; NTSB Pipeline Accident Report PAR-19/02 \u2014 Overpressurization of Natural Gas Distribution System, Explosions, and Fires in Merrimack Valley, Massachusetts (September 13, 2018); ASME B31.8 Gas Transmission and Distribution Piping Systems \u2014 Worker-Monitor Tandem Regulation & Overpressure Slam-Shut Protection.",
+  "pinnedComment": "Would you ever trust a software-controlled electronic scuba regulator 30 meters underwater, or does pure brass F = P \u00d7 A physics win every time? Drop your take below!",
+  "description": "How a palm-sized brass pressure regulator with zero sensors, zero batteries, and zero software drops 200-bar scuba air to exact lung pressure \u2014 covering static orifice equalization, 100:1 diaphragm-to-poppet F = P \u00d7 A negative feedback (707 N balance), hollow balanced poppet stems, 30 m ambient ocean depth tracking, -40 \u00b0C Joule-Thomson ice free-flow, and the 2018 Merrimack Valley sensing-line disaster.",
   "tags": [
     "pressure regulator",
     "scuba regulator",
@@ -26,10 +26,10 @@
   "domain": "Mechanical & Everyday Infrastructure",
   "thumbnailHook": "ZERO SENSORS",
   "primarySources": [
-    "EN 250 / US Navy Diving Manual (Rev. 7) — 200 bar Scuba Cylinders, 0.14 bar Pulmonary Barotrauma Limit, Balanced Two-Stage Demand Valve Hydrostatic Depth Compensation & Silicone-Oil Cold-Water Sealing",
-    "NTSB Pipeline Accident Report PAR-19/02 (2019) — Merrimack Valley, Massachusetts Natural Gas Overpressurization (September 13, 2018: Disconnected Sensing Line -> 12x Pressure Surge, 60-80 Fires, 131 Structures Damaged)",
-    "ASME B31.8 Gas Transmission and Distribution Piping Systems — 60 bar -> 4 bar -> 0.02 bar Cascade Regulation, Worker-Monitor Tandem Vaults & Spring-Loaded Overpressure Slam-Shut Cutoffs",
-    "Joule-Thomson Gas Expansion Thermodynamics — ~0.25 °C/bar Air Expansion Cooling (-45 °C Throat Drop across 200 -> 10 bar Orifice) & Aerospace 300 bar Dome-Loaded Regulator Design"
+    "EN 250 / US Navy Diving Manual (Rev. 7) \u2014 200 bar Scuba Cylinders, 0.14 bar Pulmonary Barotrauma Limit, Balanced Two-Stage Demand Valve Hydrostatic Depth Compensation & Silicone-Oil Cold-Water Sealing",
+    "NTSB Pipeline Accident Report PAR-19/02 (2019) \u2014 Merrimack Valley, Massachusetts Natural Gas Overpressurization (September 13, 2018: Disconnected Sensing Line -> 12x Pressure Surge, 60-80 Fires, 131 Structures Damaged)",
+    "ASME B31.8 Gas Transmission and Distribution Piping Systems \u2014 60 bar -> 4 bar -> 0.02 bar Cascade Regulation, Worker-Monitor Tandem Vaults & Spring-Loaded Overpressure Slam-Shut Cutoffs",
+    "Joule-Thomson Gas Expansion Thermodynamics \u2014 ~0.25 \u00b0C/bar Air Expansion Cooling (-45 \u00b0C Throat Drop across 200 -> 10 bar Orifice) & Aerospace 300 bar Dome-Loaded Regulator Design"
   ],
   "episodeCode": "EP41",
   "pipelineVersion": "v12.6",
@@ -39,5 +39,259 @@
   "bgmActs": [
     "bgm_bpe_anchor.mp3"
   ],
-  "durationSec": 534.8
+  "durationSec": 534.8,
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2027-01-02T02:39:01Z",
+    "firstDispatchedUtc": "2027-01-02T03:46:57Z",
+    "dispatchedUtc": "2027-01-02T03:46:57Z",
+    "completedUtc": "2027-01-02T04:04:02Z",
+    "totalCycleMinutes": 85.0,
+    "preProdMinutes": 67.9,
+    "cloudRenderMinutes": 15.0,
+    "cloudActiveMinutes": 15.0,
+    "cloudQueueMinutes": 0.4,
+    "cloudRetryMinutes": 0.0,
+    "proofQaMinutes": 1.7,
+    "phantomGapMinutes": 0.0,
+    "criticRound1Score": 84,
+    "criticFinalScore": 94,
+    "polishRounds": 2,
+    "reviewRounds": {
+      "gateA": null,
+      "scriptCritic": 1,
+      "visualCritic": 1
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 1.9,
+      "audio": 28.0,
+      "tsx": 3.6,
+      "stills_critic": 34.4,
+      "qa_handoff": 1.7,
+      "cloudRender": 15.0,
+      "cloudQueue": 0.4
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:42:14Z",
+        "endUtc": "2027-01-02T02:42:15Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:42:15Z",
+        "endUtc": "2027-01-02T02:42:16Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:42:14Z",
+        "endUtc": "2027-01-02T02:42:16Z",
+        "durMin": 0.0,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 252367
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:46:13Z",
+        "endUtc": "2027-01-02T02:46:14Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "wave1_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:40:53Z",
+        "endUtc": "2027-01-02T02:46:14Z",
+        "durMin": 5.3,
+        "meta": {
+          "winner": "OptB",
+          "score": 92,
+          "round": 1,
+          "family": "ThermalMaterialReveal"
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:50:58Z",
+        "endUtc": "2027-01-02T02:56:19Z",
+        "durMin": 5.3,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 43.71
+        }
+      },
+      {
+        "name": "wave1_broll",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:40:53Z",
+        "endUtc": "2027-01-02T02:57:18Z",
+        "durMin": 16.4,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 43.71
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:58:44Z",
+        "endUtc": "2027-01-02T02:59:15Z",
+        "durMin": 0.5,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.28
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-02T02:59:16Z",
+        "endUtc": "2027-01-02T02:59:52Z",
+        "durMin": 0.6,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.44
+        }
+      },
+      {
+        "name": "script_critic",
+        "category": "review",
+        "startUtc": "2027-01-02T02:54:05Z",
+        "endUtc": "2027-01-02T03:01:58Z",
+        "durMin": 7.9,
+        "meta": {
+          "round": 2,
+          "score": 92,
+          "approved": true
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2027-01-02T03:01:59Z",
+        "endUtc": "2027-01-02T03:08:02Z",
+        "durMin": 6.0,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 534.841
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2027-01-02T03:01:59Z",
+        "endUtc": "2027-01-02T03:08:54Z",
+        "durMin": 6.9,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 534.841
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T03:20:00Z",
+        "endUtc": "2027-01-02T03:21:27Z",
+        "durMin": 1.4,
+        "meta": {
+          "renderedCount": 84,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "polish_r1",
+        "category": "authoring",
+        "startUtc": "2027-01-02T03:27:16Z",
+        "endUtc": "2027-01-02T03:34:35Z",
+        "durMin": 7.3,
+        "meta": {
+          "fixesClosed": 7
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T03:35:25Z",
+        "endUtc": "2027-01-02T03:36:45Z",
+        "durMin": 1.3,
+        "meta": {
+          "renderedCount": 84,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "visual_critic_r2",
+        "category": "review",
+        "startUtc": "2027-01-02T03:37:59Z",
+        "endUtc": "2027-01-02T03:39:59Z",
+        "durMin": 2.0,
+        "meta": {
+          "round": 2,
+          "score": 87,
+          "pass": false,
+          "autoFails": 2,
+          "p1Fixes": 3
+        }
+      },
+      {
+        "name": "polish_r2",
+        "category": "authoring",
+        "startUtc": "2027-01-02T03:39:59Z",
+        "endUtc": "2027-01-02T03:40:58Z",
+        "durMin": 1.0,
+        "meta": {
+          "fixesClosed": 3
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T03:41:34Z",
+        "endUtc": "2027-01-02T03:42:52Z",
+        "durMin": 1.3,
+        "meta": {
+          "renderedCount": 84,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 45.0,
+      "review": 9.9,
+      "authoring": 8.3
+    },
+    "topBottleneck": "stills_critic (34.4m: R1 84 -> R2 87 -> closure 94/100, 2 targeted polish rounds) + wave1_audio (28.0m, -31% vs Ep40); cloud 15.0m 14/14 1st-try green (0.5s expansion, 0 retries)",
+    "deltaVsPrevMinutes": -37.6
+  }
 }

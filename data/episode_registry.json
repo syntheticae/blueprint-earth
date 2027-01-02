@@ -55,7 +55,7 @@
     },
     {
       "id": "ep04",
-      "title": "How Stealth Bombers Hide From Radar — The Impossible Physics of Invisibility",
+      "title": "How Stealth Bombers Hide From Radar \u2014 The Impossible Physics of Invisibility",
       "status": "completed",
       "pipelineVersion": "v6",
       "openingArchetype": "LiveFootageKineticSlam",
@@ -81,7 +81,7 @@
     },
     {
       "id": "ep06",
-      "title": "How 30-Meter Rogue Waves Break 100,000-Ton Ships — The Impossible Ocean Physics",
+      "title": "How 30-Meter Rogue Waves Break 100,000-Ton Ships \u2014 The Impossible Ocean Physics",
       "status": "completed",
       "pipelineVersion": "v7",
       "openingArchetype": "TelemetryCountdownHook",
@@ -116,7 +116,7 @@
     },
     {
       "id": "ep08",
-      "title": "Why Gigawatt AI Data Centers Boil Air — The Extreme Liquid Cooling & Nuclear Grid Physics",
+      "title": "Why Gigawatt AI Data Centers Boil Air \u2014 The Extreme Liquid Cooling & Nuclear Grid Physics",
       "status": "completed",
       "pipelineVersion": "v7.2",
       "openingArchetype": "BlueprintUnfoldStage",
@@ -153,7 +153,7 @@
     },
     {
       "id": "ep10",
-      "title": "Why Solar Won't Work on the Moon — Surviving the 14-Day Lunar Night",
+      "title": "Why Solar Won't Work on the Moon \u2014 Surviving the 14-Day Lunar Night",
       "status": "completed",
       "pipelineVersion": "v7.4",
       "openingArchetype": "MacroPortalZoom",
@@ -187,7 +187,7 @@
     },
     {
       "id": "ep11",
-      "title": "How Jet Engine Blades Survive 1,700°C — Hotter Than Melting Metal",
+      "title": "How Jet Engine Blades Survive 1,700\u00b0C \u2014 Hotter Than Melting Metal",
       "status": "completed",
       "pipelineVersion": "v7.5",
       "openingArchetype": "TelemetryCountdownHook",
@@ -221,7 +221,7 @@
     },
     {
       "id": "ep12",
-      "title": "How 2-Kilometer Suspension Bridges Don't Snap in Hurricanes — The Physics of Impossible Spans",
+      "title": "How 2-Kilometer Suspension Bridges Don't Snap in Hurricanes \u2014 The Physics of Impossible Spans",
       "status": "completed",
       "pipelineVersion": "v8",
       "openingArchetype": "SplitCompareReveal",
@@ -254,7 +254,7 @@
     },
     {
       "id": "ep13",
-      "title": "How 600 km/h Maglev Trains Float Without Touching the Track — The Impossible Physics of Superconducting Rail",
+      "title": "How 600 km/h Maglev Trains Float Without Touching the Track \u2014 The Impossible Physics of Superconducting Rail",
       "status": "completed",
       "pipelineVersion": "v8.2",
       "openingArchetype": "BlueprintUnfoldStage",
@@ -265,7 +265,7 @@
         "v8.2 Hard <7.5s Multi-Angle Editing Kit (MultiAngleShotDirector + clampShotStarts enforcing 16:9 3.17s-6.27s & 9:16 3.43s-4.20s across all 38 beats, full-bleed SplitScreenEvidence, KineticMatchCutCard, VisualMetaphorStage Phase-2 camera punch, DepthLayeredHero vertical axis symmetry)",
         "4 Bespoke Canonical-ViewBox Animated Physics Simulators (CryoSuperconductorLoopSim -269C 0.000 Ohm vs 1,085C copper melt, NullFluxLevitationSim passive Figure-8 Faraday+Lenz self-centering 10 cm gap, LinearSyncMotorSim strictly alternating N/S/N/S wave + 150 km/h retractable wheel liftoff, TunnelSonicBoomSim 1,225 km/h Mach 1.0 piston boom vs 15m duckbill + perforated concrete hood <70 dB)",
         "11x Zero-Upscale 4K Daylight Seamless-Loop B-Roll (41.6 MB <= 44.5 MB, 6/11 preserved at native CRF 18, 11/11 seamlessLoop, 0 strobeFlashes, meanLuma 91.8-196.6) + 15x 1080p daylight plates + 8x zero-halo studio cutouts",
-        "Bespoke 3-Color Daylight Mount Fuji Thumbnail (ZERO WHEELS • ZERO TRACK POWER / FLOATING AT 600 KM/H + 10 CM AIR GAP hover caliper, 100% clear of 320px 8:19 YouTube pill)"
+        "Bespoke 3-Color Daylight Mount Fuji Thumbnail (ZERO WHEELS \u2022 ZERO TRACK POWER / FLOATING AT 600 KM/H + 10 CM AIR GAP hover caliper, 100% clear of 320px 8:19 YouTube pill)"
       ],
       "completedUtc": "2026-12-21T15:52:00Z",
       "productionTiming": {
@@ -286,7 +286,7 @@
     },
     {
       "id": "ep14",
-      "title": "How Engineers Are Drilling 20 Kilometers Into Earth Without Drill Bits — The Impossible Physics of Vaporizing Granite",
+      "title": "How Engineers Are Drilling 20 Kilometers Into Earth Without Drill Bits \u2014 The Impossible Physics of Vaporizing Granite",
       "status": "completed",
       "pipelineVersion": "v8.3",
       "openingArchetype": "LiveFootageKineticSlam",
@@ -296,7 +296,7 @@
         "v8.3 Stacked Mobile-First Dual-Layout Simulators (AnnotatedCutawayOverlay tallDiagram + dual-mode 16:9 & stacked 9:16 MillimeterWaveWaveguideSim, SupercriticalEnthalpySim, DrillBitMeltVsGyrotronSim, VitrifiedBoreholeGlassSim)",
         "4-Source $0 Full-HD B-Roll Mix (44.16 MB <= 44.5 MB, 13/13 seamlessLoop, 0 strobeFlashes, 6/13 native CRF 18: 10x Pixabay 4K + 1x IA US NPS Yellowstone 1080p PD + 1x Wikimedia NASA 4K ISS Earth 0px-cropped PD + 1x NASA JPL Class-1 Cleanroom Optical Laser 1080p PD)",
         "Exact Acoustic VO Sync & <6.5s Multi-Angle Pacing (8/8 faster-whisper, maxInternalSilenceSec 0.70-0.82s, 16:9 3.20-6.20s & 9:16 2.47-4.43s, avgMeanLuma 109.25, 0 murky tiles, 0 prose paragraphs)",
-        "Bespoke 3-Color Daylight Geothermal Rig Thumbnail (NO DRILL BITS • 1 MW BEAM / VAPORIZING 20 KM OF ROCK + basalt-horizon-anchored 20 KM ↓ 500°C GRANITE depth caliper, 100% clear of 320px 7:51 pill)"
+        "Bespoke 3-Color Daylight Geothermal Rig Thumbnail (NO DRILL BITS \u2022 1 MW BEAM / VAPORIZING 20 KM OF ROCK + basalt-horizon-anchored 20 KM \u2193 500\u00b0C GRANITE depth caliper, 100% clear of 320px 7:51 pill)"
       ],
       "completedUtc": "2026-12-21T17:58:00Z",
       "productionTiming": {
@@ -369,7 +369,7 @@
         "v9.2 Clean 16:9 Cinema + Hardened Dual 1-to-1 SRT Sidecars (0 burned-in subtitles across Ep16Ch01-Ch06; 178-cue faster-whisper aligned Ep16_Master_16x9.en.srt & Ep16_Master_16x9.id.srt with strict cue-ID validation, shift anomaly guard & auto-bisect in scripts/srt_exporter.py)",
         "v9.2 3-Vertical Value-First Funnel (15/15 TTS calls + verified Whisper anti-hallucination guard on ch02_seg1: 1x Launch Funnel Teaser 31.1s + 2x independent Standalone Seamless-Loop Explainer Shorts 55.0s & 54.8s with ZERO promo outro, fgBottomPx=630 caption clearance, 0px letterboxing)",
         "v9.2 Full Visual Diversity + Single-Pass Drei 3D CAD Wireframes (SpatialProgressAnchor 5-stage continental black-start spine, Blueprint3DCutawayStage turbine-ring & coil-torus, Blueprint3DFieldStage wave-interference & magnetic-flux synthetic inertia, StudioLightCanvas + PeriodicElementTile Cu/Fe + 3-stage DC Field Exciter schematic, VisualMultiplicationStage 40 MW vs 1,000 MW & 5x cold-load surge, PrimarySourceProofCard NYISO 2003 & ENTSO-E Iberia Apr 2025, CircularMagnifierLoupe, CleanSpectrumChart 58.5 Hz blade resonance, light-theme LogScaleRuler 0.46 ms -> 24 h)",
-        "4 Dual-Mode Museum-Paper & Cyanotype Electrical Grid Simulators (GridInertiaFrequencySim 180/3,600/1,800 RPM lockstep & mathematically exact 4m23s+4m37s=9:00 ERCOT Feb 2021 cliff, BlackStartDeadlockSim architectural boiler/turbine/generator schematic + 125V DC battery -> 50 MW hydro -> 345 kV cranking path -> 1,000 MW bootstrap, SynchroscopePhaseSim ±10 deg / 0.46 ms dual AC phasor lock & 45 deg shaft-shear hazard, ColdLoadInrushInverterSim 5x inrush vs 5 MW slices & Kapolei 185 MW / Dalrymple 30 MW grid-forming BESS)",
+        "4 Dual-Mode Museum-Paper & Cyanotype Electrical Grid Simulators (GridInertiaFrequencySim 180/3,600/1,800 RPM lockstep & mathematically exact 4m23s+4m37s=9:00 ERCOT Feb 2021 cliff, BlackStartDeadlockSim architectural boiler/turbine/generator schematic + 125V DC battery -> 50 MW hydro -> 345 kV cranking path -> 1,000 MW bootstrap, SynchroscopePhaseSim \u00b110 deg / 0.46 ms dual AC phasor lock & 45 deg shaft-shear hazard, ColdLoadInrushInverterSim 5x inrush vs 5 MW slices & Kapolei 185 MW / Dalrymple 30 MW grid-forming BESS)",
         "16-Clip Multi-Source Seamless Full-HD B-Roll (44.20 MB <= 44.5 MB, 12x 1920x1080 + 4x native 1080x1920 verticals, 16/16 seamlessLoop, 0 strobeFlashes, Pixabay 4K + IA Wind Turbines PD, clean European twilight grid broll_12 for Iberia & golden-hour Manhattan broll_10 for 2003 Northeast) + 5 reusable CC0 field ambience tracks (9.31 LU BGM LRA)",
         "BespokeThumbnailV2 VisualParadoxSplit Archetype (strictly 4 words: STUCK AT ZERO + 59.3HZ, diagonal oxidized-brass pin divider starting cleanly below subTag at y=246 splitting pixel-aligned golden Manhattan vs dead blackout Manhattan, zero boxes, 100% clear of 320px 11:24 pill; 53-char curiosity-gap title scoring 100/100)"
       ],
@@ -541,7 +541,7 @@
         "v12 2-World Bright Architectural Cyanotype + Living Blueprint Motion & Hybrid 3D/2.5D (World 1 57.1% cyanotype/lit-drafting/deep-lab with 4 bespoke aerospace/thermodynamics sims ThermalExpansionSealSim, AerodynamicStagnationSim, Jp7HeatSinkTebSim, J58TurboramjetUnstartSim + 2 sculpted 3D CAD stages with shared CadCalloutOverlay staggered 6/34/62/90 + SpecimenSpine [0,1,2,3] with upgraded Signal Crimson stress pills; World 2 Daylight Single-Pass Live B-Roll 36.7% loopVideo=false; static photo 5.1%; 27 transient B-roll overlays, 12 zero-halo RGBA cutout mounts, 41 v11 tactile widgets including high-contrast BlueprintSplitFlap)",
         "v12 All-Sub-Beat Pre-Cloud Shorts QA & First-Class 9:16 Standalone Explainer Shorts (new shorts_all_subbeats_grid.png in single-browser render_episode_stills.py audited 100% of Short1 & Short2 sub-beats locally in 79.5s alongside sims_audit_grid.png, eliminating un-sampled Short cloud re-renders; Ep20Short1Vertical 47.6s & Ep20Short2Vertical 46.6s with ShortsParadoxHookV10 split-tension guard, max shot hold <= 3.4s, leadSec=0.0, zero-lag karaoke9x16, logical seamless loops, zero promo outro)",
         "21-Clip Single-Pass Full-HD B-Roll Under Budget (43.89 MiB <= 45 MB, 18x 1920x1080 daylight clips + 3x native 1080x1920 verticals, seamlessLoop=false, 0 strobeFlashes, 0 green-screen/neon-CGI clips after visual audit swaps, <= 2x reuse) + 5 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts",
-        "BespokeThumbnailV2 XRayGlowCutaway Archetype (crisp 3-word SEALS AT 300°C with reticle centered on runway drip pan, 0% overlap with 46-char non-Why/How title title.py=98/100, 100% clear of 320px 9:07 pill)"
+        "BespokeThumbnailV2 XRayGlowCutaway Archetype (crisp 3-word SEALS AT 300\u00b0C with reticle centered on runway drip pan, 0% overlap with 46-char non-Why/How title title.py=98/100, 100% clear of 320px 9:07 pill)"
       ],
       "completedUtc": "2026-12-28T12:01:53Z",
       "productionTiming": {
@@ -1337,7 +1337,7 @@
         "v12.4 Direct Nano Banana Gate A Thumbnail (TactileEngineeringArtifact sunlit Kasukabe soccer pitch cutaway above 50m subterranean concrete pillar cathedral, bold 2-word 200 TONS/SEC with 0% overlap vs 48-char non-Why/How title title.py=98/100, Gate A Blind Critic R1 93/100 PASS with 0 VETO on single combined 257 KB Ep25_GateA_Sheet.jpg in 2.8m)",
         "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep25Ch01-Ch06; 175-cue faster-whisper synchronized Ep25_Master_16x9.en.srt; permanently 0 .id.srt generated)",
         "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (World 1 56.9% cyanotype/lit-drafting/deep-lab with 4 civil/hydraulic physics sims VortexDropShaftSim, SlurryShieldTunnelSim, SurgeBuoyancyTankSim, GasTurbinePumpFlowSim + 2 sculpted 3D CAD stages GCansTempleVaultCad3D and GasTurbinePumpCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3] + borderless LogScaleRuler; World 2 Daylight Single-Pass Live B-Roll 35.3% loopVideo=false with staggered startFromSec on all 2nd-use clips and 0 adjacent-chapter repeats; static photo 2.9%; 38 transient B-roll overlays, 19 zero-halo RGBA cutout mounts, 74 tactile v11 widgets)",
-        "3 Permanent Systemic Upgrades Shipped (scripts/audit_v82_pacing.py Check #11 static anchor3D CadCalloutOverlay vertical right-rail & revealFrame linter + unit test [123/123 Python tests]; src/components/v10/siText.ts PROTECTED_SI_TOKEN_RX preserving lowercase hp/atm/m³/m²/km²/t/s/m³/s across all formatBlueprintCaps headers/pills/steppers [44/44 Node tests]; src/components/v11/TactileDiagramKit.tsx tightened BlueprintSpecCard reveal ramp + BlueprintVersusBeat staggerFrames=4 so both compare columns & corner x-slash settle crisply by frame 14)",
+        "3 Permanent Systemic Upgrades Shipped (scripts/audit_v82_pacing.py Check #11 static anchor3D CadCalloutOverlay vertical right-rail & revealFrame linter + unit test [123/123 Python tests]; src/components/v10/siText.ts PROTECTED_SI_TOKEN_RX preserving lowercase hp/atm/m\u00b3/m\u00b2/km\u00b2/t/s/m\u00b3/s across all formatBlueprintCaps headers/pills/steppers [44/44 Node tests]; src/components/v11/TactileDiagramKit.tsx tightened BlueprintSpecCard reveal ramp + BlueprintVersusBeat staggerFrames=4 so both compare columns & corner x-slash settle crisply by frame 14)",
         "23-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (42.59 MB <= 44.5 MB Pass 1, 18x 1920x1080 daylight river/tunnel/turbine/cityscape clips + 5x native 1080x1920 verticals, seamlessLoop=false, 0 dark/green/neon warnings, exact 2x reuse with staggered startFromSec) + 2 Daylight Architectural Plates + 3 Zero-Halo RGBA Cutouts"
       ],
       "completedUtc": "2026-12-29T14:04:28Z",
@@ -2407,7 +2407,7 @@
         "v12.4 Direct Nano Banana Gate A Thumbnail (MacroStructuralCutaway physical cutaway white rooftop flat dish exposing hexagonal gold-copper RF patch matrix & tiny silicon beamformer dies against alpine sky, bold 2-word NO MOTORS with 0% overlap vs 43-char title title.py=98/100, Gate A Blind Critic R1 94/100 PASS with 0 VETO on single combined 229.4 KB Ep29_GateA_Sheet.jpg in 3.5m)",
         "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep29Ch01-Ch06; 181-cue faster-whisper synchronized Ep29_Master_16x9.en.srt; permanently 0 .id.srt generated)",
         "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (102 shots: World 1 52.0% cyanotype/lit-drafting/deep-lab with 4 RF/orbital physics sims PhasedArrayBeamSteerSim, LeoOrbitHandoffSim, CosineApertureRainSim, DopplerSweepThermalSim + 2 sculpted 3D CAD stages PhasedArrayPcbCad3D and ThermalChassisRadarCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard IEEE/FCC Half-Wavelength Law & ITU-R P.838; World 2 Daylight Single-Pass Live B-Roll 35.3% loopVideo=false with staggered startFromSec + dolly-out on reused clips and 0 adjacent-chapter repeats; static photo 6.9%; 42 transient B-roll overlays, 23 zero-halo RGBA cutout mounts, 46 tactile v11 widgets)",
-        "4 Permanent Systemic Platform Upgrades Shipped & Unit-Tested (siText.ts PROTECTED_SI_TOKEN_RX preserving RF/telecom tokens λ/2, λ, θ, Ku-band, Ka-band, SiGe, dBi, dBW, kbps/Mbps/Gbps/Tbps; audit_v82_pacing.py Check #18 Ep29+ 9:16 CadCalloutOverlay center-mesh collision band & upper-rail diagonal stagger guard; render_episode_stills.py _resolve_sequence_windows exact splitBeatsToFive 50/50 longest-beat support unlocking live 3D CAD + SpecimenSpine verification in sims_audit_grid.jpg; PrimarySourceProofCard.tsx tightened vertical width=750px & sticker clearance <=860px eliminating Shorts right-rail encroachment permanently)",
+        "4 Permanent Systemic Platform Upgrades Shipped & Unit-Tested (siText.ts PROTECTED_SI_TOKEN_RX preserving RF/telecom tokens \u03bb/2, \u03bb, \u03b8, Ku-band, Ka-band, SiGe, dBi, dBW, kbps/Mbps/Gbps/Tbps; audit_v82_pacing.py Check #18 Ep29+ 9:16 CadCalloutOverlay center-mesh collision band & upper-rail diagonal stagger guard; render_episode_stills.py _resolve_sequence_windows exact splitBeatsToFive 50/50 longest-beat support unlocking live 3D CAD + SpecimenSpine verification in sims_audit_grid.jpg; PrimarySourceProofCard.tsx tightened vertical width=750px & sticker clearance <=860px eliminating Shorts right-rail encroachment permanently)",
         "24-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (42.33 MB <= 45 MB Pass 1, 18x 1920x1080 daylight rooftop/orbit/ripple/PCB/weather clips + 6x native 1080x1920 verticals, seamlessLoop=false, 0 strobe/dark/neon warnings, <=2x reuse) + 4 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
       ],
       "completedUtc": "2026-12-30T09:30:08Z",
@@ -2669,7 +2669,7 @@
         "v12.4 Direct Nano Banana Gate A Thumbnail (SplitFailureVsSurvival split bolted concrete shear vs glowing ceramic ball-and-socket base pin under 600 m steel tower, bold 2-word ZERO BOLTS with 0% overlap vs 51-char title title.py=98/100, Gate A Blind Critic R1 92/100 PASS with 0 VETO on single combined 225.5 KB Ep30_GateA_Sheet.jpg in 2.4m)",
         "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep30Ch01-Ch06; 167-cue faster-whisper synchronized Ep30_Master_16x9.en.srt; permanently 0 .id.srt generated)",
         "v12.4 2-World Bright Architectural Cyanotype + Live 3D-Tracked anchor3D CadCalloutOverlay (97 shots: World 1 55.7% cyanotype/lit-drafting with 4 guyed-mast physics sims GuyedMastPinPivotSim, PorcelainCompressionRfSim, GuyWireEulerCatenarySim, IceGallopingTorqueSim + 2 sculpted 3D CAD stages PorcelainBasePivotCad3D and TorqueStarAndGuyAnchorCad3D with live anchor3D projection + cameraRig + groupTransform + showTelemetry + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard ANSI/TIA-222-H & 1991 Warsaw Commission + full-canvas BlueprintVersusBeat & specimen-backed SplitFlap consoles; World 2 Daylight Single-Pass Live B-Roll 36.1% loopVideo=false with staggered startFromSec=1.4 + dolly-out on reused clips and 0 adjacent-chapter repeats; static photo 6.2%; 40 transient B-roll overlays, 18 zero-halo RGBA cutout mounts, 39 tactile v11 widgets)",
-        "5 Permanent Systemic Platform Upgrades Shipped & Unit-Tested (audit_v82_pacing.py Check #17 Ep30+ 16:9 BrollKineticStatPill/BrollStickerCallout durationFrames>=140 guard + full BlueprintVersusBeat World-1/Shorts support; render_episode_stills.py BlueprintVersusBeat audit-grid discovery; gemini_tts_pool.py check_quota_headroom() --check-headroom CLI; siText.ts Al₂O₃/SiO₂ Unicode-subscript & MN·m/kN·m/GN·m/N·m torque unit preservation; TactileDiagramKit.tsx bolder BlueprintBarChart fills/bar height, white-bordered crimson BlueprintSpecCard eyebrow pills & wider BlueprintVersusBeat cards — 44/44 Node + 130/130 Python tests PASS)",
+        "5 Permanent Systemic Platform Upgrades Shipped & Unit-Tested (audit_v82_pacing.py Check #17 Ep30+ 16:9 BrollKineticStatPill/BrollStickerCallout durationFrames>=140 guard + full BlueprintVersusBeat World-1/Shorts support; render_episode_stills.py BlueprintVersusBeat audit-grid discovery; gemini_tts_pool.py check_quota_headroom() --check-headroom CLI; siText.ts Al\u2082O\u2083/SiO\u2082 Unicode-subscript & MN\u00b7m/kN\u00b7m/GN\u00b7m/N\u00b7m torque unit preservation; TactileDiagramKit.tsx bolder BlueprintBarChart fills/bar height, white-bordered crimson BlueprintSpecCard eyebrow pills & wider BlueprintVersusBeat cards \u2014 44/44 Node + 130/130 Python tests PASS)",
         "24-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (41.32 MB <= 45 MB Pass 1, 18x 1920x1080 daylight mast/truss/cable/winter clips + 6x native 1080x1920 verticals, seamlessLoop=false, 0 strobe/dark/neon warnings, <=2x reuse) + 3 Daylight 1920x1080 Plates + 3 Zero-Halo RGBA Cutouts"
       ],
       "completedUtc": "2026-12-30T11:49:35Z",
@@ -3200,7 +3200,7 @@
         "v12.4 Direct Nano Banana Gate A Thumbnail (ExtremeEnvironmentHero rotated away from last 3 families: 1954 silver jetliner fuselage high above clouds with glowing stress crack splitting a 90-degree square cabin window corner, bold 2-word CORNER CRACK with 0% overlap vs 51-char title title.py=98/100, Gate A Blind Critic R1 94/100 PASS with 0 VETO on single 231.3 KB Ep32_GateA_Sheet.jpg in 2.9m)",
         "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep32Ch01-Ch06; 169-cue faster-whisper synchronized Ep32_Master_16x9.en.srt; permanently 0 .id.srt generated)",
         "v12.4 2-World Bright Architectural Cyanotype + Autonomous Inglis-Kirsch Stress-Flow Craft Elevation (World 1 56.6% bright cyanotype with 4 parametric aerospace fracture sims HoopStressBalloonSim, WaterTankFatigueRigSim, StressConcentrationCrackSim with live Kt = 1 + 2*sqrt(a/rho) streamlines & photoelastic fringes, FatigueAndTearStopperSim with Paris-law curve + 50 cm 90-degree crack deflection + 2 sculpted 3D CAD rigs CometFuselageCad3D & WaterTankRigCad3D with anchor3D live projection + vertical={vertical} forwarding + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard 1955 RAE Farnborough Inquiry; World 2 Daylight Single-Pass Live B-Roll 35.8% across 25 Full-HD clips totaling 37.60 MB <= 44.5 MB, loopVideo=false, exact 2x staggered startFromSec reuse, static photo 6.6%, 44 B-roll overlays, 18 zero-halo RGBA cutout mounts, 26 tactile v11 widgets)",
-        "3 Permanent Systemic Studio Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v10/siText.ts preserves Greek rho (ρ) and numeric/hyphenated lowercase SI minute unit (min, 5-min); (2) src/components/v10/CadCalloutOverlay.tsx enlarges 9:16 portrait callout legibility (18/16px, 74px boxH) while preserving <= 905px safe clamping; (3) scripts/topic_scout_v2.py adds ton/tons to STOPWORDS resolving pre-existing ep35/ep31 false overlap + registers Ep32 Comet/Farnborough/Inglis dedup entities"
+        "3 Permanent Systemic Studio Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v10/siText.ts preserves Greek rho (\u03c1) and numeric/hyphenated lowercase SI minute unit (min, 5-min); (2) src/components/v10/CadCalloutOverlay.tsx enlarges 9:16 portrait callout legibility (18/16px, 74px boxH) while preserving <= 905px safe clamping; (3) scripts/topic_scout_v2.py adds ton/tons to STOPWORDS resolving pre-existing ep35/ep31 false overlap + registers Ep32 Comet/Farnborough/Inglis dedup entities"
       ],
       "completedUtc": "2026-12-30T16:34:04Z",
       "productionTiming": {
@@ -3531,8 +3531,8 @@
         "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,605 master words; Ch01 hookscore 83 STRONG, Short1 81 STRONG, Short2 79 STRONG; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 12 reveal pauses; fresh-context bpe-script-reviewer R1 80 -> Delta-Only R2 92/100 APPROVED sealing natural causal Short loop seams before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls, 3.7 WPM chapter spread 184.3-188.0 WPM, exact 176.1/176.0 WPM Shorts 49.70s & 48.35s, 0 manual re-synths)",
         "v12.4 Direct Nano Banana Gate A Thumbnail (ThermalMaterialReveal rotated away from last 3 families: glowing molten fulgurite contact trench in dark wet earth beneath a 500 kV fault arc with bold 2-word NOT ABSORBED and 0% overlap vs 50-char non-streak title title.py=98/100, Gate A Blind Critic R1 68 veto -> R2 OptB 94/100 PASS with 0 VETO and 0.0% safe-zone edge clutter on 314 KB Ep33_GateA_Sheet.jpg in 7.3m)",
         "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep33Ch01-Ch06; 172-cue faster-whisper synchronized Ep33_Master_16x9.en.srt; permanently 0 .id.srt generated)",
-        "v12.4 2-World Bright Architectural Cyanotype + Autonomous Tactile Crushed-Granite 3D & Tall 9:16 Simulator Craft Elevation (World 1 55.6% bright cyanotype with 4 analytical IEEE Std 80 physics sims FaultReturnCircuitSim, StepPotentialGradientSim [1/r curve + concentric boot rings], CopperGridGraniteSim [dual mode: single 30 Ω rod vs 0.5 Ω exothermic waffle stacked vertically on 9:16 + 15 cm 3,000 Ω·m granite +13 kΩ series divider], DalzielHeartbeatCurveSim [1961 I_B=116/sqrt(t) mA] + 2 sculpted 3D CAD stages StepPotentialPylonCad3D & SubstationGroundGridCad3D featuring 44 procedural faceted 3D angular crushed-granite rock meshes + anchor3D live projection + vertical={vertical} forwarding + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard IEEE Std 80-2013 & Dalziel 1961 + Pacific DC Intertie BlueprintMapCanvas; World 2 Daylight Single-Pass Live B-Roll 35.2% across 25 Full-HD clips totaling 41.54 MB <= 45 MB, loopVideo=false, exact 2x staggered startFromSec reuse, 0 adjacent-chapter repeats, static photo 7.4%, 37 B-roll overlays, 18 zero-halo RGBA cutout mounts, 42 tactile v11 widgets)",
-        "2 Permanent Systemic Studio Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v10/siText.ts preserves electrical resistivity & resistance SI tokens (Ω·m, mΩ, kΩ, MΩ) with Unicode-safe lookahead (?=\\b|[\\s.,;:)/×+\\-]|$) fixing ASCII \\b failure after Ω + unit test in tests/test_v10_components_contract.mjs; (2) scripts/topic_scout_v2.py registers Ep33 IEEE Std 80 / step potential / fulgurite / exothermic weld / Dalziel / Pacific DC Intertie dedup entities"
+        "v12.4 2-World Bright Architectural Cyanotype + Autonomous Tactile Crushed-Granite 3D & Tall 9:16 Simulator Craft Elevation (World 1 55.6% bright cyanotype with 4 analytical IEEE Std 80 physics sims FaultReturnCircuitSim, StepPotentialGradientSim [1/r curve + concentric boot rings], CopperGridGraniteSim [dual mode: single 30 \u03a9 rod vs 0.5 \u03a9 exothermic waffle stacked vertically on 9:16 + 15 cm 3,000 \u03a9\u00b7m granite +13 k\u03a9 series divider], DalzielHeartbeatCurveSim [1961 I_B=116/sqrt(t) mA] + 2 sculpted 3D CAD stages StepPotentialPylonCad3D & SubstationGroundGridCad3D featuring 44 procedural faceted 3D angular crushed-granite rock meshes + anchor3D live projection + vertical={vertical} forwarding + SpecimenSpine [0,1,2,3] + PrimarySourceProofCard IEEE Std 80-2013 & Dalziel 1961 + Pacific DC Intertie BlueprintMapCanvas; World 2 Daylight Single-Pass Live B-Roll 35.2% across 25 Full-HD clips totaling 41.54 MB <= 45 MB, loopVideo=false, exact 2x staggered startFromSec reuse, 0 adjacent-chapter repeats, static photo 7.4%, 37 B-roll overlays, 18 zero-halo RGBA cutout mounts, 42 tactile v11 widgets)",
+        "2 Permanent Systemic Studio Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v10/siText.ts preserves electrical resistivity & resistance SI tokens (\u03a9\u00b7m, m\u03a9, k\u03a9, M\u03a9) with Unicode-safe lookahead (?=\\b|[\\s.,;:)/\u00d7+\\-]|$) fixing ASCII \\b failure after \u03a9 + unit test in tests/test_v10_components_contract.mjs; (2) scripts/topic_scout_v2.py registers Ep33 IEEE Std 80 / step potential / fulgurite / exothermic weld / Dalziel / Pacific DC Intertie dedup entities"
       ],
       "completedUtc": "2026-12-31T00:22:04Z",
       "productionTiming": {
@@ -3859,11 +3859,11 @@
       "signatureTechniques": [
         "v12.4 LiveFootageKineticSlam Daylight Flight-Deck Cold Open (rotated away from Ep33 BlueprintUnfoldStage; 7 rapid cuts in Ch01 0-30s, Ep34Ch01_f0 mean luma 100.51 / spread 165.14, avgMeanLuma 89.26, 0 murky tiles, 0 full-screen cream slides, 0 burned-in 16:9 subtitles)",
         "v12.4 Strict Single-Track Continuous Master qsin BGM + Cross-Episode Rotation (MAX_EPISODE_BGM_TRACKS=1; rotated away from Ep33 bgm_bpe_drive.mp3 & Ep32 bgm_bpe_anchor.mp3 to single unbroken bgm_bpe_resolve.mp3 Arpent across all 6 chapters; bgmMode=\"master\" across all 8 compositions, openingSting={null} on Ch02-Ch06, 0 *_bgm.mp3 committed, 0 cc0Ambience loops; post-mastered Master -14.60 LUFS / -4.30 dBTP / 2.60 LU LRA / bgmActCount=1, Short1 -14.60 LUFS / -4.00 dBTP, Short2 -14.70 LUFS / -4.60 dBTP, bgmMasterApplied=true across all 3 AES-256-GCM encrypted cloud finals)",
-        "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,614 master words; Ch01 hookscore 72 STRONG, Short1 76 STRONG, Short2 72 STRONG; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 12 reveal pauses; fresh-context bpe-script-reviewer R1 71 -> Delta-Only R2 90/100 APPROVED catching CVN-78 Wire #2 center-of-three, saturated 250°C/40 bar steam, steel shuttle, water-cooled blast deflector & Short loop seams before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls in 7.9m, 0.6 WPM chapter spread 187.4-188.0 WPM, exact 175.9/176.0 WPM Shorts 49.73s & 48.01s, 0 manual re-synths)",
+        "v12.4 Two-Sided Locked VO Tempo + Pre-TTS Script Critic (1,614 master words; Ch01 hookscore 72 STRONG, Short1 76 STRONG, Short2 72 STRONG; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders, 12 reveal pauses; fresh-context bpe-script-reviewer R1 71 -> Delta-Only R2 90/100 APPROVED catching CVN-78 Wire #2 center-of-three, saturated 250\u00b0C/40 bar steam, steel shuttle, water-cooled blast deflector & Short loop seams before TTS; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi AI Studio calls in 7.9m, 0.6 WPM chapter spread 187.4-188.0 WPM, exact 175.9/176.0 WPM Shorts 49.73s & 48.01s, 0 manual re-synths)",
         "v12.4 Direct Nano Banana Gate A Thumbnail (TactileEngineeringArtifact rotated away from last 3 families: forged EMALS deck catapult shuttle & coiled copper stator channel on carrier flight deck steel with bold 2-word 2.5 SECONDS and 0% overlap vs 47-char non-streak title title.py=98/100, Gate A Blind Critic R1 OptB 91/100 PASS with 0 VETO and 0.0% neon/safe-zone clutter on 261.7 KB Ep34_GateA_Sheet.jpg in 4.5m)",
         "v12.4 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep34Ch01-Ch06; 172-cue faster-whisper synchronized Ep34_Master_16x9.en.srt; permanently 0 .id.srt generated)",
         "v12.4 2-World Bright Architectural Cyanotype + Autonomous 3D EMALS/Flywheel Cutaways & 4 Naval Electromechanical Sims (World 1 52.4% bright cyanotype with 4 custom sims LinearMotorTravelWaveSim, FlywheelEnergyStorageSim [live dynamic rpm/KE/dumped %], SteamVsDroneEnvelopeSim, ArrestingGearImpulseSim [3 wires with stretched center Wire #2 & twin spinning water-twisters] + 2 sculpted 3D CAD stages EmalsTrackShuttleCad3D & FlywheelEnergyBankCad3D with live anchor3D projection + vertical={vertical} forwarding & clean 2-callout 9:16 layout + 4-stage CVN-78 SpecimenSpine [0,1,2,3] + PrimarySourceProofCard IEEE Trans. Magnetics 1995 & NAVAIR CVN-78 Sea Trials + zoomed East Coast BlueprintMapCanvas; World 2 Daylight Single-Pass Live B-Roll 36.9% across 25 Pass-1 Full-HD clips totaling 41.34 MB <= 44 MB with 0 swaps, loopVideo=false, exact 2x staggered startFromSec reuse, 0 adjacent-chapter repeats, static photo 8.7%, 46 B-roll overlays, 16 zero-halo RGBA cutout mounts, 44 tactile v11 widgets)",
-        "4 Permanent Systemic Studio Platform Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v11/TactileDiagramKit.tsx BlueprintMapCanvas bows near-vertical arcs horizontally away from endpoint pin dots and shifts/registers flow pills cleanly (fixing Ep33 N-1); (2) src/components/v11/TactileDiagramKit.tsx StagedBlueprintChart dynamically resolves crossing-curve point label sides (higher above, lower below), evaluates 3 top callout dock slots by max vertical clearance for X-charts, pads Y-axis X-origin to 58px, and bumps legend copy to 17px; (3) src/components/v10/siText.ts preserves lowercase Greek angular velocity ω / ω² in formatBlueprintCaps(); (4) scripts/topic_scout_v2.py registers Ep34 EMALS / flywheel / cycloconverter / linear induction / water-twister AAG dedup entities"
+        "4 Permanent Systemic Studio Platform Upgrades Shipped (44/44 Node, 131/131 Python, 0 TS errors, 0 leaks): (1) src/components/v11/TactileDiagramKit.tsx BlueprintMapCanvas bows near-vertical arcs horizontally away from endpoint pin dots and shifts/registers flow pills cleanly (fixing Ep33 N-1); (2) src/components/v11/TactileDiagramKit.tsx StagedBlueprintChart dynamically resolves crossing-curve point label sides (higher above, lower below), evaluates 3 top callout dock slots by max vertical clearance for X-charts, pads Y-axis X-origin to 58px, and bumps legend copy to 17px; (3) src/components/v10/siText.ts preserves lowercase Greek angular velocity \u03c9 / \u03c9\u00b2 in formatBlueprintCaps(); (4) scripts/topic_scout_v2.py registers Ep34 EMALS / flywheel / cycloconverter / linear induction / water-twister AAG dedup entities"
       ],
       "completedUtc": "2026-12-31T02:38:30Z",
       "productionTiming": {
@@ -5990,6 +5990,300 @@
         },
         "topBottleneck": "wave1_audio_and_broll (40.5m, 0 B-roll re-trims, 5.5m TTS) + wave3_r1_si_and_rail_polish (43.8m stills_critic); cloud 17.2m 14/14 1st-try green (0.4s expansion, 0 retries)",
         "deltaVsPrevMinutes": 8.5
+      }
+    },
+    {
+      "id": "ep41",
+      "title": "Why 200-Bar Tanks Don't Burst Your Lungs",
+      "status": "completed",
+      "pipelineVersion": "v12.6",
+      "openingArchetype": "TelemetryCountdownHook",
+      "bgmActs": [
+        "bgm_bpe_anchor.mp3"
+      ],
+      "thumbnailFamily": "ThermalMaterialReveal",
+      "signatureTechniques": [
+        "v12.6 Direct Nano Banana Gate A ThermalMaterialReveal Thumbnail (2 orthogonal candidates -> Gate A R1 92/100 PASS OptB Left-Side Stack 'ZERO SENSORS' over brass regulator cutaway with frosty high-pressure manifold vs calm downstream gauge, 0% overlap vs 40-char title.py=100/100 title, rotated cleanly away from Ep38-Ep40 families/quadrants)",
+        "v12.6 Strict Single-Track Continuous Master BGM Fresh 3-Track Cycle Opener (MAX_EPISODE_BGM_TRACKS=1: rotated cleanly from Ep40 bgm_bpe_resolve.mp3 -> bgm_bpe_anchor.mp3 'Planeteer Reaction', bgmActCount=1, bgmMasterApplied=true, Master -14.00 LUFS / -1.70 dBTP, Short1 -14.20/-1.80, Short2 -14.00/-1.90, 0 *_bgm.mp3 committed, 0 cc0Ambience, openingSting={null} Ch02-Ch06)",
+        "v12.6 Pre-TTS Script Critic (R1 77 -> Delta R2 92/100 APPROVED, 0 auto-fails) + Fail-Closed 14-Call Zubenelgenubi VO Tempo Lock (188.0-188.1 WPM across Ch01-Ch06 = 0.1 WPM intra-episode spread, 0 manual re-synths; Short1 33.02s @ 175.9 WPM, Short2 33.70s @ 176.0 WPM; 12 reveal pauses)",
+        "v12.6 Clean 16:9 Cinema + English-Only Synced SRT Sidecar (0 burned-in subtitles across Ep41Ch01-Ch06; 174-cue faster-whisper synchronized Ep41_Master_16x9.en.srt; permanently 0 .id.srt generated)",
+        "v12.6 Platform SI-Safe Karaoke9x16 Captions + Fast Headline Reveal + Autonomous Mechanical Feedback Simulators (upgraded BlueprintPrimitives.tsx karaoke9x16 from CSS textTransform uppercase to formatBlueprintCaps preventing 200-BAR corruption, tightened BlueprintMechanismBeat reveal to 10f eliminating mid-wipe proof cuts, extended siText.ts for N/mm2 / L/min / C/bar; World 1 60.9% Bright Cyanotype + 34 obsidian-lab shifts with 4 dual-orientation fluid/mechanical sims DiaphragmForceBalanceSim [orifice_equalize + force_balance w/ lockedPhase open/sealed], TwoStageBalancedDiveSim [unbalanced_drift + depth_ambient], JouleThomsonFreezeSim [freeze_lock + silicone_seal], MerrimackWorkerMonitorSim [blind_surge + worker_monitor] + 3 photoreal 2.5D border-BFS RGBA cutaway stages BrassRegulatorCutawayCad3D, ScubaDemandValveCad3D, CityGasRegulatorCad3D + 4-stage SpecimenSpine [0,1,2,3] + Massachusetts gas corridor BlueprintMapCanvas + NTSB PAR-19/02 PrimarySourceProofCard; World 2 Daylight Single-Pass Live B-Roll 36.5% across 24 Full-HD clips totaling 42.44 MB <= 45 MB Pass 1 w/ exact 2x staggered reuse & 0 adjacent-chapter repeats + 1 daylight plate + 24 extracted poster fallbacks; Gate C Visual Critic R1 84 -> R2 87 -> final closure 94/100 PASS with 0 auto-fails & 36/36 spotless cloud proof frames)"
+      ],
+      "completedUtc": "2027-01-02T04:04:44Z",
+      "cloudStats": {
+        "masterDurationSec": 535.01,
+        "masterPlainMB": 279.8,
+        "masterLufs": -14.0,
+        "masterTruePeak": -1.7,
+        "masterLra": 2.8,
+        "bgmMasterApplied": true,
+        "bgmActCount": 1,
+        "bgmTracks": [
+          "bgm_bpe_anchor.mp3"
+        ],
+        "short1DurationSec": 33.11,
+        "short1Lufs": -14.2,
+        "short1TruePeak": -1.8,
+        "short2DurationSec": 33.81,
+        "short2Lufs": -14.0,
+        "short2TruePeak": -1.9,
+        "proofBytesMB": 8.77,
+        "cloudWallSec": 901,
+        "jobsGreen": "14/14"
+      },
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2027-01-02T02:39:01Z",
+        "firstDispatchedUtc": "2027-01-02T03:46:57Z",
+        "dispatchedUtc": "2027-01-02T03:46:57Z",
+        "completedUtc": "2027-01-02T04:04:02Z",
+        "totalCycleMinutes": 85.0,
+        "preProdMinutes": 67.9,
+        "cloudRenderMinutes": 15.0,
+        "cloudActiveMinutes": 15.0,
+        "cloudQueueMinutes": 0.4,
+        "cloudRetryMinutes": 0.0,
+        "proofQaMinutes": 1.7,
+        "phantomGapMinutes": 0.0,
+        "criticRound1Score": 84,
+        "criticFinalScore": 94,
+        "polishRounds": 2,
+        "reviewRounds": {
+          "gateA": null,
+          "scriptCritic": 1,
+          "visualCritic": 1
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 1.9,
+          "audio": 28.0,
+          "tsx": 3.6,
+          "stills_critic": 34.4,
+          "qa_handoff": 1.7,
+          "cloudRender": 15.0,
+          "cloudQueue": 0.4
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:42:14Z",
+            "endUtc": "2027-01-02T02:42:15Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:42:15Z",
+            "endUtc": "2027-01-02T02:42:16Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:42:14Z",
+            "endUtc": "2027-01-02T02:42:16Z",
+            "durMin": 0.0,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 252367
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:46:13Z",
+            "endUtc": "2027-01-02T02:46:14Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "wave1_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:40:53Z",
+            "endUtc": "2027-01-02T02:46:14Z",
+            "durMin": 5.3,
+            "meta": {
+              "winner": "OptB",
+              "score": 92,
+              "round": 1,
+              "family": "ThermalMaterialReveal"
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:50:58Z",
+            "endUtc": "2027-01-02T02:56:19Z",
+            "durMin": 5.3,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 43.71
+            }
+          },
+          {
+            "name": "wave1_broll",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:40:53Z",
+            "endUtc": "2027-01-02T02:57:18Z",
+            "durMin": 16.4,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 43.71
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:58:44Z",
+            "endUtc": "2027-01-02T02:59:15Z",
+            "durMin": 0.5,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.28
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-02T02:59:16Z",
+            "endUtc": "2027-01-02T02:59:52Z",
+            "durMin": 0.6,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.44
+            }
+          },
+          {
+            "name": "script_critic",
+            "category": "review",
+            "startUtc": "2027-01-02T02:54:05Z",
+            "endUtc": "2027-01-02T03:01:58Z",
+            "durMin": 7.9,
+            "meta": {
+              "round": 2,
+              "score": 92,
+              "approved": true
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2027-01-02T03:01:59Z",
+            "endUtc": "2027-01-02T03:08:02Z",
+            "durMin": 6.0,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 534.841
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2027-01-02T03:01:59Z",
+            "endUtc": "2027-01-02T03:08:54Z",
+            "durMin": 6.9,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 534.841
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T03:20:00Z",
+            "endUtc": "2027-01-02T03:21:27Z",
+            "durMin": 1.4,
+            "meta": {
+              "renderedCount": 84,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "polish_r1",
+            "category": "authoring",
+            "startUtc": "2027-01-02T03:27:16Z",
+            "endUtc": "2027-01-02T03:34:35Z",
+            "durMin": 7.3,
+            "meta": {
+              "fixesClosed": 7
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T03:35:25Z",
+            "endUtc": "2027-01-02T03:36:45Z",
+            "durMin": 1.3,
+            "meta": {
+              "renderedCount": 84,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "visual_critic_r2",
+            "category": "review",
+            "startUtc": "2027-01-02T03:37:59Z",
+            "endUtc": "2027-01-02T03:39:59Z",
+            "durMin": 2.0,
+            "meta": {
+              "round": 2,
+              "score": 87,
+              "pass": false,
+              "autoFails": 2,
+              "p1Fixes": 3
+            }
+          },
+          {
+            "name": "polish_r2",
+            "category": "authoring",
+            "startUtc": "2027-01-02T03:39:59Z",
+            "endUtc": "2027-01-02T03:40:58Z",
+            "durMin": 1.0,
+            "meta": {
+              "fixesClosed": 3
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T03:41:34Z",
+            "endUtc": "2027-01-02T03:42:52Z",
+            "durMin": 1.3,
+            "meta": {
+              "renderedCount": 84,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 45.0,
+          "review": 9.9,
+          "authoring": 8.3
+        },
+        "topBottleneck": "stills_critic (34.4m: R1 84 -> R2 87 -> closure 94/100, 2 targeted polish rounds) + wave1_audio (28.0m, -31% vs Ep40); cloud 15.0m 14/14 1st-try green (0.5s expansion, 0 retries)",
+        "deltaVsPrevMinutes": -37.6
       }
     }
   ]
