@@ -6517,6 +6517,241 @@
         "topBottleneck": "audio/wave1 (39.4m: 9.8m Gate B R1->R2 + 11.9m 14/14 TTS incl. ch05_seg2 hyphen expansion fix + 16.6m 24-clip B-roll) + cloud (19.4m 14/14 1st-try green, 0.5s expansion, 0 retries); stills_critic cut -35% vs Ep41 to 22.4m (1 polish round)",
         "deltaVsPrevMinutes": 9.3
       }
+    },
+    {
+      "id": "ep43",
+      "title": "How 200m Tower Cranes Build Themselves",
+      "status": "completed",
+      "pipelineVersion": "v12.6",
+      "openingArchetype": "BlueprintUnfoldStage",
+      "bgmActs": [
+        "bgm_bpe_resolve.mp3"
+      ],
+      "thumbnailFamily": "MonumentalScaleContrast",
+      "thumbTextZone": "Top-Left",
+      "signatureTechniques": [
+        "v12.6 Two-Sided Locked VO Tempo + Delta-Only Pre-TTS Script Critic (1,651 master words; 7 reveal pauses; 0 em-dashes, 100% contractions, 0 buzzwords/cliches/-ing riders; fresh-context bpe-script-reviewer R1 79 -> Delta-Only R2 92/100 APPROVED; 14/14 fail-closed gemini-3.8-flash-tts Zubenelgenubi calls, TIED ALL-TIME STUDIO RECORD 0.1 WPM intra-episode chapter spread 188.0-188.1 WPM across Ch01-Ch06, Shorts 38.45s & 36.07s at 176.1 WPM, EN-only 167-cue faster-whisper Ep43_Master_16x9.en.srt, 0 .id.srt)",
+        "v12.6 Direct Nano Banana Gate A Thumbnail (MonumentalScaleContrast Top-Left rotated away from EP40-42 families/quadrants; sunlit 200m skyscraper crane silhouette climbing on unbolted hydraulic climbing sleeve, bold 2-word UNBOLTED MID-AIR with 0% overlap vs 38-char title title.py=100/100, Gate A Blind Critic R1 OptA 93/100 PASS with 0 VETO on single combined 243.8 KB Ep43_GateA_Sheet.jpg)",
+        "v12.6 2-World Bright Architectural Cyanotype + 3 Border-BFS Photoreal 2.5D Hardware Cutaways & 4 Structural Crane Physics Sims (109 directed 16:9 shots: World 1 58.7% with OverturningMomentBalanceSim [naive vs preload], ClimbingCageJackingSim [balance + jack_insert], FreeSlewWeathervaneSim [locked vs free_slew], KangarooRoofDisassemblySim, ClimbingCollarCad3D, SlewingRingBearingCad3D, CounterJibBallastCad3D, SpecimenSpine [0,1,2,4], NYC Midtown West 57th St BlueprintMapCanvas, EN 14439 / FEM 1.001 & NYC DOB / OSHA One57 Oct 2012 PrimarySourceProofCard; World 2 37.6% live B-roll exact 2x staggered startFromSec=1.2 reuse across 20/21 landscape clips + 1x on broll_20 with 0 adjacent-chapter repeats, 1.8% static plate, 35 transient B-roll overlays, 25 obsidian-lab contrast beats, 26 RGBA cutout mounts; Gate C R1 75 -> Delta-Only R2 94/100 PASS with 0 auto-fails & 0 P1 fixes)",
+        "5 Permanent Systemic Platform Upgrades Shipped & Unit-Tested (scripts/episode_audio_builder.py + scripts/audit_script_craft.py Ep42 N-1 hyphenated-compound spoken word tokenizer & >=8 dense numeric cluster pre-lint; src/components/DepthLayeredHero.tsx formatBlueprintCaps SI-safe typography replacing CSS textTransform uppercase; src/components/v10/siText.ts plus-suffixed numeric SI lookbehind preserving 300+ m lowercase + test_v10_components_contract.mjs; scripts/audit_v82_pacing.py Check #23 pre-still literal JSX unicode escape guard + test_v124_preflight_gates.py)",
+        "24-Clip Single-Pass Multi-Source Full-HD B-Roll Under Budget (42.99 MB <= 45 MB Pass 1, 21x 1920x1080 6.2s + 3x native 1080x1920 5.6s, 24/24 auto-emitted *_poster.jpg, seamlessLoop=false, <=2x reuse) + 3 Daylight 1920x1080 Plates + 5 Border-BFS Zero-Halo RGBA Cutouts"
+      ],
+      "completedUtc": "2027-01-02T09:56:36Z",
+      "productionTiming": {
+        "schemaVersion": 2,
+        "startedUtc": "2027-01-02T07:22:28Z",
+        "firstDispatchedUtc": "2027-01-02T09:07:06Z",
+        "dispatchedUtc": "2027-01-02T09:38:11Z",
+        "completedUtc": "2027-01-02T09:57:10Z",
+        "totalCycleMinutes": 154.7,
+        "preProdMinutes": 104.6,
+        "cloudRenderMinutes": 30.9,
+        "cloudActiveMinutes": 30.9,
+        "cloudQueueMinutes": 0.0,
+        "cloudRetryMinutes": 15.9,
+        "proofQaMinutes": 3.2,
+        "phantomGapMinutes": 0.1,
+        "criticRound1Score": 75,
+        "criticFinalScore": 94,
+        "polishRounds": 1,
+        "reviewRounds": {
+          "gateA": 1,
+          "scriptCritic": 2,
+          "visualCritic": 2
+        },
+        "phaseBreakdownMinutes": {
+          "bootstrap": 5.1,
+          "audio": 42.6,
+          "tsx": 16.9,
+          "stills_critic": 40.0,
+          "qa_handoff": 3.2,
+          "cloudRender": 30.9,
+          "cloudRetry": 15.9
+        },
+        "spans": [
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:29:48Z",
+            "endUtc": "2027-01-02T07:29:49Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptA",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:29:49Z",
+            "endUtc": "2027-01-02T07:29:50Z",
+            "durMin": 0.0,
+            "meta": {
+              "label": "OptB",
+              "install": false
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:29:48Z",
+            "endUtc": "2027-01-02T07:29:51Z",
+            "durMin": 0.1,
+            "meta": {
+              "mode": "compare",
+              "sheetBytes": 243812
+            }
+          },
+          {
+            "name": "gate_a_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:35:04Z",
+            "endUtc": "2027-01-02T07:35:07Z",
+            "durMin": 0.1,
+            "meta": {
+              "label": "single",
+              "install": true
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:50:08Z",
+            "endUtc": "2027-01-02T07:57:46Z",
+            "durMin": 7.6,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 41.9
+            }
+          },
+          {
+            "name": "broll_trim",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:59:25Z",
+            "endUtc": "2027-01-02T08:01:05Z",
+            "durMin": 1.7,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.99
+            }
+          },
+          {
+            "name": "tts_whisper",
+            "category": "compute",
+            "startUtc": "2027-01-02T08:00:39Z",
+            "endUtc": "2027-01-02T08:06:51Z",
+            "durMin": 6.2,
+            "meta": {
+              "chapters": 6,
+              "shorts": 2,
+              "totalMasterSec": 545.794
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T08:28:29Z",
+            "endUtc": "2027-01-02T08:31:10Z",
+            "durMin": 2.7,
+            "meta": {
+              "renderedCount": 79,
+              "changedOnly": false,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "stills_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T08:56:00Z",
+            "endUtc": "2027-01-02T08:58:51Z",
+            "durMin": 2.9,
+            "meta": {
+              "renderedCount": 79,
+              "changedOnly": true,
+              "reusedBundle": false,
+              "workers": 4,
+              "gridFormat": "jpg"
+            }
+          },
+          {
+            "name": "cloud_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T09:07:07Z",
+            "endUtc": "2027-01-02T09:22:18Z",
+            "durMin": 15.2,
+            "meta": {
+              "runId": 53276234033,
+              "conclusion": "success",
+              "activeSec": 909.0
+            }
+          },
+          {
+            "name": "wave1_thumb",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:27:46Z",
+            "endUtc": "2027-01-02T07:35:07Z",
+            "durMin": 7.3,
+            "meta": {
+              "winner": "OptA",
+              "score": 93,
+              "round": 1,
+              "family": "MonumentalScaleContrast"
+            }
+          },
+          {
+            "name": "wave1_broll",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:27:48Z",
+            "endUtc": "2027-01-02T08:01:53Z",
+            "durMin": 34.1,
+            "meta": {
+              "clipCount": 24,
+              "totalMB": 42.99
+            }
+          },
+          {
+            "name": "tts_build",
+            "category": "compute",
+            "startUtc": "2027-01-02T07:51:07Z",
+            "endUtc": "2027-01-02T08:06:52Z",
+            "durMin": 15.8,
+            "meta": {
+              "note": "includes 00:00 PST TTS quota rollover wait"
+            }
+          },
+          {
+            "name": "cloud_proof_r1_fix",
+            "category": "authoring",
+            "startUtc": "2027-01-02T09:26:01Z",
+            "endUtc": "2027-01-02T09:37:44Z",
+            "durMin": 11.7,
+            "meta": {
+              "supersededRunId": 53276234033,
+              "reason": "Short2 literal \\u00A0 JSX escape + siText 300+ m lookbehind + Check #23 guard"
+            }
+          },
+          {
+            "name": "cloud_render",
+            "category": "compute",
+            "startUtc": "2027-01-02T09:38:13Z",
+            "endUtc": "2027-01-02T09:53:55Z",
+            "durMin": 15.7,
+            "meta": {
+              "runId": 53279489921,
+              "conclusion": "success",
+              "activeSec": 942.0
+            }
+          }
+        ],
+        "categorySummaryMinutes": {
+          "compute": 109.4,
+          "authoring": 11.7
+        },
+        "topBottleneck": "cloud proof re-render (46.8m cloud wall: Run1 15.2m + 15.9m Short2 \\u00A0 & siText 300+ m fix + Run2 15.7m) + audio/wave1 (42.6m incl. 00:00 PST TTS rollover wait) + stills_critic (40.0m incl. shared DepthLayeredHero.tsx 79/79 R2 rebuild)",
+        "deltaVsPrevMinutes": 60.4
+      }
     }
   ]
 }

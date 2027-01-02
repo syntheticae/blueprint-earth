@@ -1,13 +1,13 @@
 {
   "primaryTitle": "How 200m Tower Cranes Build Themselves",
   "thumbnailText": "UNBOLTED MID-AIR",
-  "thumbnailHook": "UNBOLTED MID-AIR",
   "short1Title": "How 80-Ton Tower Cranes Unbolt Themselves Mid-Air",
   "short2Title": "Why Engineers Unlock Tower Cranes Before Hurricanes",
-  "domain": "Structural & Heavy Machinery Engineering",
-  "pinnedComment": "Would you rather step onto a climbing collar 200 meters up while 80 tons sits unbolted on one hydraulic ram, or ride out a 150 km/h storm watching the boom spin free-slew? Drop your pick below!",
-  "description": "How an 80-ton skyscraper tower crane climbs 200 meters midair without a helicopter — covering the 400-ton bedrock footing and backward counter-jib pre-load, unbolting midair on a single 300-bar hydraulic climbing collar, 2-meter cross-roller slewing rings and hurricane free-slew weathervaning (plus NYC One57 in Hurricane Sandy), internal elevator-shaft core climbing, and the recursive rooftop derrick step-down.",
-  "youtubeDescription": "How can an 80-ton tower crane climb 60 stories midair without a helicopter, yet never collapse while unbolted? No street crane reaches 200 meters up a tight downtown core, and even the world's largest cargo helicopters top out near 20 tons. Instead, top-slewing skyscraper cranes grow their own steel spine from the inside out.\n\nInside the counterintuitive mechanics that let tower cranes climb, survive 150 km/h hurricanes, and vanish down a finished building's freight elevator:\n- The 400-ton footing and backward pre-load: an 8 m × 8 m × 2.5 m (160 m³) reinforced concrete pad pinned into bedrock resists combined wind and lift overturning moments past 10 MN·m. Engineers bolt ~20 tons of concrete slabs onto the shorter rear counter-jib so the empty crane intentionally pulls 1.5 MN·m backward — swinging cleanly from -1.5 to +1.5 MN·m under a 3 MN·m working lift to cut peak lifting torque in half along those slender steel mast legs — while rigid steel tie-in collars anchor the mast to cured concrete floors every 40 m above the ~60 m free-standing limit.\n- Unbolted mid-air on one 300-bar piston: to climb without pitching backward, crews first park one fresh 3.5 m lattice mast section on the collar's side rail, then the operator trolleys a second 4-ton section out to ~38 m on the 70 m jib, creating 1.5 MN·m forward to zero the rear moment. Crews knock out the 4 corner pins while a single ~20 cm (dinner-plate diameter) 300-bar hydraulic ram (~96 tons max thrust) jacks the entire 80-ton upper crane up 3.5 m, opens a void in the spine, slides the parked section off the side rail into the gap, and hammers home 8 tapered steel pins (4 bottom + 4 top) — repeating up to five times on a calm afternoon (~17.5 m).\n- Cross-roller slewing rings and hurricane free-slew: a 2 m forged slewing ring with alternating 90-degree criss-cross cylindrical rollers handles 80 tons of vertical load, wind shear, and tilting moments at once. Because wind force scales with speed squared, locking brakes in a 150 km/h storm turns the 70 m jib into a broadside sail. Releasing brakes into free-slew weathervaning aligns the boom downwind like a wind sock and cuts lateral torque by ~75% — whereas tight urban sites like Midtown Manhattan's 74-floor One57 tower (300 m) forced steep luffing-jib cranes that couldn't lower flat and flipped backward during Hurricane Sandy in October 2012.\n- Internal elevator-shaft climbing and recursive rooftop teardown: supertall towers above 300 m drop a short 25 m crane mast straight down an empty elevator shaft on two hydraulic floor collars. Once topped out, the 80-ton crane hoists a 15-ton recovery derrick -> the derrick dismantles the 80-ton crane -> a 2-ton portable roof hoist dismantles the derrick -> hand wrenches break down the portable hoist to ride down the freight elevator.\n\nChapters:\n00:00 The Skyscraper Paradox\n01:13 The 400-Ton Footing and Backward Pre-Load\n02:43 Unbolted Mid-Air: The Climbing Collar\n04:33 The Slewing Ring and Hurricane Free-Slew\n06:18 Inside the Core and the Rooftop Escape\n07:51 Self-Bootstrapping Steel and the Wind Ahead\n\nEngineering Sources: Liebherr EC-H / Potain MD Top-Slewing Tower Crane Erection & Telescoping Climbing Manuals (hydraulic climbing collar, moment-zeroing balance radius, 4+4 tapered mast pinning); CPA TCIG 1101 Technical Information Note — Climbing of Tower Cranes (External Telescoping & Internal Floor-Collar Climbing); EN 14439 / FEM 1.001 Tower Crane Wind Action & Out-of-Service Free-Slew Weathervaning Standards; Liebherr Large-Diameter Cross-Roller Slewing Bearings Technical Catalogue; NYC DOB / ENR Engineering Reports on the One57 Luffing-Jib Tower Crane Failure during Hurricane Sandy (October 29, 2012, 74th floor / ~300 m).",
+  "short1Description": "Crews deliberately knock out all four corner pins on an 80-ton skyscraper crane 200 meters above the street — yet nothing tips over. Here is how one 4-ton balance block at 38 m zeros the backward counterweight pull, letting a single 300-bar hydraulic piston the width of a dinner plate jack the entire upper crane 3.5 meters into open air to slide fresh lattice steel into its spine. Tap the related video below to see how an internal elevator-shaft crane escapes a finished 300 m skyscraper roof using a chain of shrinking derricks. #engineering #towercrane #skyscraper #shorts",
+  "short2Description": "When a 150 km/h hurricane aims straight at a downtown skyline, locking a 70-meter tower crane's brakes is the fastest way to snap its mast bolts. Because wind force grows with the square of wind speed, operators flip one switch to release the slewing ring into free-slew weathervaning — letting the boom spin downwind like a steel wind sock to slash lateral torque by ~75%, and revealing why Midtown Manhattan's steep One57 luffing-jib crane flipped backward during Hurricane Sandy in October 2012. Tap the related video below to see how 80-ton cranes unbolt themselves mid-air to climb 60 stories. #engineering #towercrane #hurricanesandy #shorts",
+  "youtubeDescription": "Look up at any rising city skyline and you will spot an 80-ton yellow steel crane perched 200 meters above the concrete core — taller than every rig and building around it. No street mobile crane reaches past 100 meters on a tight downtown block, and even the world's largest cargo helicopter tops out near 20 tons. Yet week after week, as fresh concrete floors cure underneath, that giant climbs higher into the clouds on its own — and crews have to unbolt it completely off its own tower to make it happen.\n\nInside the counterintuitive structural mechanics, 300-bar hydraulic climbing collar, cross-roller slewing bearing, hurricane free-slew weathervaning, elevator-shaft core climbing, and recursive rooftop derrick escape that build modern skylines:\n- The 400-ton bedrock footing and backward pre-load: an 8 m × 8 m × 2.5 m (160 m³) reinforced concrete pad pinned into bedrock resists combined wind and lift overturning moments past 10 MN·m across a mast barely 2 m wide. Engineers bolt ~20 tons of precast concrete slabs onto the shorter rear counter-jib so the empty crane intentionally pulls 1.5 MN·m backward — swinging cleanly from -1.5 through zero to +1.5 MN·m under a 3 MN·m working lift to cut peak lifting torque in half along those slender mast legs — while steel tie-in collars anchor the mast to cured concrete floors every 40 m above the ~60 m free-standing limit.\n- Unbolted mid-air on one 300-bar piston: to climb without pitching backward, crews first park one fresh 3.5 m lattice mast section on the hydraulic climbing collar's side rail, then trolley a second 4-ton section out to ~38 m along the 70 m jib — creating 1.5 MN·m forward to zero the rear counterweight pull. Ironworkers knock out all 4 corner pins while a single ~20 cm (dinner-plate diameter) 300-bar hydraulic ram (~96 tons max thrust) jacks the entire unbolted 80-ton upper deck up 3.5 m, opens a void straight through the steel spine, slides the parked section off the side rail into the gap, and hammers home 8 tapered steel pins (4 bottom + 4 top) — repeating up to five times (~17.5 m) on a calm afternoon.\n- Cross-roller slewing rings and hurricane free-slew (EN 14439 / FEM 1.001): a 2 m forged slewing ring packed with alternating 90-degree criss-cross cylindrical rollers handles 80 tons of vertical weight, wind shear, and overturning torque simultaneously. Because wind force scales with the square of wind speed, locking brakes in a 150 km/h hurricane turns a 70 m jib into a broadside sail. Releasing brakes into free-slew weathervaning aligns the boom downwind like a wind sock and cuts lateral overturning torque by ~75% — whereas tight urban envelopes like Midtown Manhattan's 74-floor One57 tower (300 m) forced steep luffing-jib booms that could not lower flat and flipped backward during Hurricane Sandy on October 29, 2012.\n- Internal elevator-shaft climbing and the recursive rooftop escape: supertall towers above 300 m drop a short 25 m crane mast straight inside an empty concrete elevator shaft on two hydraulic floor collars, abandoning lower stories behind it like a steel inchworm. Once topped out, the 80-ton crane hoists a 15-ton recovery derrick -> the derrick unbolts and lowers the 80-ton crane -> a 2-ton portable roof hoist dismantles the derrick -> hand wrenches break down the portable hoist to ride down the freight elevator.\n\nChapters:\n00:00 The Skyscraper Paradox\n01:13 The 400-Ton Footing and Backward Pre-Load\n02:43 Unbolted Mid-Air: The Climbing Collar\n04:33 The Slewing Ring and Hurricane Free-Slew\n06:18 Inside the Core and the Rooftop Escape\n07:51 Self-Bootstrapping Steel and the Wind Ahead\n\nEngineering Sources: EN 14439 & FEM 1.001 Tower Crane Structural Wind Action & Out-of-Service Free-Slew Weathervaning Standards (~75% lateral overturning torque drop); Liebherr EC-H / Potain MD Top-Slewing Tower Crane Erection & Telescoping Climbing Manuals (hydraulic climbing collar, moment-zeroing balance radius, 300-bar ram & 4+4 tapered mast pinning) and Liebherr Large-Diameter Cross-Roller Slewing Bearings Technical Catalogue; CPA TCIG 1101 Technical Information Note — Climbing of Tower Cranes (External Telescoping Cage, Building Tie-In Collars & Internal Elevator-Shaft Floor Climbing); NYC DOB / OSHA Engineering Investigation Reports on the One57 Luffing-Jib Tower Crane Failure during Hurricane Sandy (October 29, 2012, 74th floor / ~300 m, West 57th Street, Midtown Manhattan).",
+  "pinnedComment": "Would you rather step onto an unbolted climbing collar 200 meters up while 80 tons rests on one hydraulic piston, or trust a free-slewing 70-meter crane spinning above Midtown in a 150 km/h hurricane? Drop your pick below!",
+  "description": "How an 80-ton skyscraper tower crane climbs 200 meters midair without a helicopter — covering the 400-ton bedrock footing and backward counter-jib pre-load, unbolting midair on a single 300-bar hydraulic climbing collar, 2-meter cross-roller slewing rings and EN 14439 / FEM 1.001 hurricane free-slew weathervaning (plus NYC DOB / OSHA One57 Hurricane Sandy Oct 2012), internal elevator-shaft core climbing, and the recursive rooftop derrick step-down.",
   "tags": [
     "tower crane",
     "how tower cranes build themselves",
@@ -17,24 +17,277 @@
     "slewing ring bearing",
     "free slew weathervaning",
     "one57 crane hurricane sandy",
-    "derrick crane",
+    "luffing jib crane",
+    "recovery derrick",
     "structural engineering",
     "mechanical engineering",
     "civil engineering",
-    "how it works",
     "engineering explained",
     "blueprint earth"
   ],
+  "domain": "Structural & Heavy Machinery Engineering",
+  "thumbnailHook": "UNBOLTED MID-AIR",
+  "thumbTextZone": "Top-Left",
   "primarySources": [
-    "Liebherr EC-H / Potain MD Top-Slewing Tower Crane Telescoping & Climbing Manuals (Hydraulic Climbing Collar, Moment-Zeroing Radius, 300-Bar Ram & 4+4 Tapered Mast Pinning)",
-    "Construction Plant-hire Association (CPA) TCIG 1101 — Climbing of Tower Cranes (External Telescoping Cage, Building Tie-In Collars & Internal Elevator-Shaft Floor Climbing)",
-    "EN 14439 & FEM 1.001 Tower Crane Structural Wind Standards — Out-of-Service Free-Slew Weathervaning (~75% Lateral Torque Reduction) & Cross-Roller Slewing Bearing Load Paths",
-    "NYC Department of Buildings / ENR Engineering Reports — One57 Midtown Manhattan Luffing-Jib Crane Back-Flip Failure during Hurricane Sandy (October 29, 2012, 74th Floor / ~300 m)"
+    "EN 14439 & FEM 1.001 Tower Crane Structural Wind Standards — Wind Speed-Squared Load Scaling, Out-of-Service Free-Slew Weathervaning (~75% Lateral Torque Reduction) & Mast Overturning Margins",
+    "Liebherr EC-H / Potain MD Top-Slewing Tower Crane Telescoping & Climbing Manuals — Hydraulic Climbing Collar, Moment-Zeroing Balance Radius (4 t @ 38 m), 300-Bar / 20 cm Ram (~96 t Thrust), 4+4 Tapered Mast Pinning & Large-Diameter Cross-Roller Slewing Bearings",
+    "Construction Plant-hire Association (CPA) TCIG 1101 — Climbing of Tower Cranes (External Telescoping Cage, Building Tie-In Collars Every 40 m Above ~60 m Free-Standing Limit & Internal Elevator-Shaft Floor-Collar Climbing)",
+    "NYC Department of Buildings (NYC DOB) & OSHA Engineering Reports — One57 Midtown Manhattan Luffing-Jib Tower Crane Back-Flip Failure during Hurricane Sandy (October 29, 2012, 74th Floor / ~300 m, West 57th Street)"
   ],
   "episodeCode": "EP43",
-  "pipelineVersion": "v12",
+  "pipelineVersion": "v12.6",
   "openingArchetype": "BlueprintUnfoldStage",
   "thumbnailArchetype": "MonumentalScaleContrast",
   "thumbnailFamily": "MonumentalScaleContrast",
-  "durationSec": 545.79
+  "bgmActs": [
+    "bgm_bpe_resolve.mp3"
+  ],
+  "durationSec": 545.79,
+  "cloudProof": {
+    "status": "qa_approved",
+    "runId": 53279489921,
+    "supersededRunId": 53276234033,
+    "headSha": "eac0dda66eabf7855b651a0aca8aed30e5c2108e",
+    "qaApprovedUtc": "2027-01-02T09:56:36Z",
+    "masterDurationSec": 546.01,
+    "masterPlainMB": 335.3,
+    "masterEncryptedBytes": 351584618,
+    "masterLoudnessLufs": -15.4,
+    "masterTruePeakDbtp": -2.7,
+    "masterLraLu": 3.1,
+    "short1DurationSec": 38.51,
+    "short1EncryptedBytes": 25270833,
+    "short1LoudnessLufs": -14.1,
+    "short1TruePeakDbtp": -1.9,
+    "short1LraLu": 2.3,
+    "short2DurationSec": 36.21,
+    "short2EncryptedBytes": 20995059,
+    "short2LoudnessLufs": -14.0,
+    "short2TruePeakDbtp": -1.9,
+    "short2LraLu": 1.5,
+    "proofBytesMB": 10.01,
+    "bgmActCount": 1,
+    "bgmMasterApplied": true,
+    "cipher": "AES-256-GCM",
+    "videoCodec": "h264",
+    "pixFmt": "yuv420p",
+    "colorPrimaries": "bt709",
+    "audioCodec": "aac",
+    "jobsGreen": "14/14"
+  },
+  "productionTiming": {
+    "schemaVersion": 2,
+    "startedUtc": "2027-01-02T07:22:28Z",
+    "firstDispatchedUtc": "2027-01-02T09:07:06Z",
+    "dispatchedUtc": "2027-01-02T09:38:11Z",
+    "completedUtc": "2027-01-02T09:57:10Z",
+    "totalCycleMinutes": 154.7,
+    "preProdMinutes": 104.6,
+    "cloudRenderMinutes": 30.9,
+    "cloudActiveMinutes": 30.9,
+    "cloudQueueMinutes": 0.0,
+    "cloudRetryMinutes": 15.9,
+    "proofQaMinutes": 3.2,
+    "phantomGapMinutes": 0.1,
+    "criticRound1Score": 75,
+    "criticFinalScore": 94,
+    "polishRounds": 1,
+    "reviewRounds": {
+      "gateA": 1,
+      "scriptCritic": 2,
+      "visualCritic": 2
+    },
+    "phaseBreakdownMinutes": {
+      "bootstrap": 5.1,
+      "audio": 42.6,
+      "tsx": 16.9,
+      "stills_critic": 40.0,
+      "qa_handoff": 3.2,
+      "cloudRender": 30.9,
+      "cloudRetry": 15.9
+    },
+    "spans": [
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:29:48Z",
+        "endUtc": "2027-01-02T07:29:49Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptA",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:29:49Z",
+        "endUtc": "2027-01-02T07:29:50Z",
+        "durMin": 0.0,
+        "meta": {
+          "label": "OptB",
+          "install": false
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:29:48Z",
+        "endUtc": "2027-01-02T07:29:51Z",
+        "durMin": 0.1,
+        "meta": {
+          "mode": "compare",
+          "sheetBytes": 243812
+        }
+      },
+      {
+        "name": "gate_a_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:35:04Z",
+        "endUtc": "2027-01-02T07:35:07Z",
+        "durMin": 0.1,
+        "meta": {
+          "label": "single",
+          "install": true
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:50:08Z",
+        "endUtc": "2027-01-02T07:57:46Z",
+        "durMin": 7.6,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 41.9
+        }
+      },
+      {
+        "name": "broll_trim",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:59:25Z",
+        "endUtc": "2027-01-02T08:01:05Z",
+        "durMin": 1.7,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.99
+        }
+      },
+      {
+        "name": "tts_whisper",
+        "category": "compute",
+        "startUtc": "2027-01-02T08:00:39Z",
+        "endUtc": "2027-01-02T08:06:51Z",
+        "durMin": 6.2,
+        "meta": {
+          "chapters": 6,
+          "shorts": 2,
+          "totalMasterSec": 545.794
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T08:28:29Z",
+        "endUtc": "2027-01-02T08:31:10Z",
+        "durMin": 2.7,
+        "meta": {
+          "renderedCount": 79,
+          "changedOnly": false,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "stills_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T08:56:00Z",
+        "endUtc": "2027-01-02T08:58:51Z",
+        "durMin": 2.9,
+        "meta": {
+          "renderedCount": 79,
+          "changedOnly": true,
+          "reusedBundle": false,
+          "workers": 4,
+          "gridFormat": "jpg"
+        }
+      },
+      {
+        "name": "cloud_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T09:07:07Z",
+        "endUtc": "2027-01-02T09:22:18Z",
+        "durMin": 15.2,
+        "meta": {
+          "runId": 53276234033,
+          "conclusion": "success",
+          "activeSec": 909.0
+        }
+      },
+      {
+        "name": "wave1_thumb",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:27:46Z",
+        "endUtc": "2027-01-02T07:35:07Z",
+        "durMin": 7.3,
+        "meta": {
+          "winner": "OptA",
+          "score": 93,
+          "round": 1,
+          "family": "MonumentalScaleContrast"
+        }
+      },
+      {
+        "name": "wave1_broll",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:27:48Z",
+        "endUtc": "2027-01-02T08:01:53Z",
+        "durMin": 34.1,
+        "meta": {
+          "clipCount": 24,
+          "totalMB": 42.99
+        }
+      },
+      {
+        "name": "tts_build",
+        "category": "compute",
+        "startUtc": "2027-01-02T07:51:07Z",
+        "endUtc": "2027-01-02T08:06:52Z",
+        "durMin": 15.8,
+        "meta": {
+          "note": "includes 00:00 PST TTS quota rollover wait"
+        }
+      },
+      {
+        "name": "cloud_proof_r1_fix",
+        "category": "authoring",
+        "startUtc": "2027-01-02T09:26:01Z",
+        "endUtc": "2027-01-02T09:37:44Z",
+        "durMin": 11.7,
+        "meta": {
+          "supersededRunId": 53276234033,
+          "reason": "Short2 literal \\u00A0 JSX escape + siText 300+ m lookbehind + Check #23 guard"
+        }
+      },
+      {
+        "name": "cloud_render",
+        "category": "compute",
+        "startUtc": "2027-01-02T09:38:13Z",
+        "endUtc": "2027-01-02T09:53:55Z",
+        "durMin": 15.7,
+        "meta": {
+          "runId": 53279489921,
+          "conclusion": "success",
+          "activeSec": 942.0
+        }
+      }
+    ],
+    "categorySummaryMinutes": {
+      "compute": 109.4,
+      "authoring": 11.7
+    },
+    "topBottleneck": "cloud proof re-render (46.8m cloud wall: Run1 15.2m + 15.9m Short2 \\u00A0 & siText 300+ m fix + Run2 15.7m) + audio/wave1 (42.6m incl. 00:00 PST TTS rollover wait) + stills_critic (40.0m incl. shared DepthLayeredHero.tsx 79/79 R2 rebuild)",
+    "deltaVsPrevMinutes": 60.4
+  }
 }
