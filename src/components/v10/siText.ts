@@ -26,24 +26,27 @@ const PROTECTED_SI_TOKEN_RX = new RegExp(
     String.raw`Δ[a-zA-Z]`,
     // Chemical formulas, semiconductor compounds, RF bands, phosphors, dopants & radioisotopes (case-sensitive!)
     String.raw`\b(?:Rb|Cs|Sr|Si|Ti|Al|Fe|Cu|Au|Ag|Pt|He|Ne|Ar|Kr|Xe|Li|Na|Mg|Ca|Ba|Pb|Hg|Zn|Ni|Cr|Mn|Co|Zr|Nb|Mo|Ta|Re|Ir|Os|Th|Pu|Am|Be|Cl|Br|Ge|Ga|In|Sn|Bi|Ra)-\d+\b`,
-    String.raw`\b(?:YAG:Ce|Mg-GaN|p-GaN|n-GaN|p-type|n-type|p-Type|n-Type|Ni-Cr-Mo|Ni-Al-Cu|Cu-Ni|Ku-band|Ka-band|Ku-Band|Ka-Band|SiGe|H2O|CO2|SO2|NO2|CH4|H2S|NH3|O2|VOCs|SiO2|Fe2O3|CaCO3|NaCl|Al2O3|InGaN|AlGaN|GaN|AlN|SiC|ZnSe|GaAs|GaP|Mg-H|H2|N2)\b`,
-    String.raw`\b(?:CH₄|CO₂|H₂S|H₂O|O₂|Al₂O₃|SiO₂)(?=\b|[\s.,;:)/×+\-]|$)`,
+    String.raw`\b(?:YAG:Ce|Mg-GaN|p-GaN|n-GaN|p-type|n-type|p-Type|n-Type|Ni-Cr-Mo|Ni-Al-Cu|Cu-Ni|Ku-band|Ka-band|Ku-Band|Ka-Band|SiGe|H2O|CO2|SO2|NO2|CH4|H2S|NH3|O2|VOCs|SiO2|Fe2O3|CaCO3|NaCl|Al2O3|InGaN|AlGaN|GaN|AlN|SiC|ZnSe|GaAs|GaP|Mg-H|SF6|C4F8|He-Ne|H2|N2)\b`,
+    String.raw`\b(?:CH₄|CO₂|H₂S|H₂O|O₂|Al₂O₃|SiO₂|SF₆|C₄F₈)(?=\b|[\s.,;:)/×+\-]|$)`,
     // Unambiguous exact mixed-case chemical element symbols & charge carrier notations
-    String.raw`\b(?:Mg|Ce|Zn|Ga|Ge|Fe|Cu|Au|Ag|Pt|Ti|Zr|Ca|Na|Li|Cl|Pb|Hg|Sr|Cs|Rb|Ku|Ka)\b`,
+    String.raw`\b(?:Mg|Ce|Zn|Ga|Ge|Fe|Cu|Au|Ag|Pt|Ti|Zr|Ca|Na|Li|Cl|Pb|Hg|Sr|Cs|Rb|Si|Ne|Ku|Ka)\b`,
     String.raw`(?:\+h|\be-|e⁻)`,
     // Trig / log mathematical functions (e.g. sin(E), cos(θ), tan(x), ln(x))
     String.raw`\b(?:sin|cos|tan|log|ln)(?=\()`,
     // Physics lowercase equation variables before operators (e.g. c = 30, e ≤ 0.02, d = c)
     String.raw`\b[cde](?=\s*(?:=|≤|≥|<|>|≈))`,
-    // Compound SI rates with slash (exact scientific lowercase/mixed case preserved, incl. lm/W, L/day, L/s, hops/s)
-    String.raw`\b(?:km|cm|mm|nm|m³|m²|m|kg|g|t|L|mL|lm|W|kW|MW|GW|N|kN|J|kJ|MJ|ms|ns|ps|s|hops|jumps)\/(?:h|s²|s|d|day|ha|ns|ms|m²|m³|cm²|km|W)\b`,
+    // Compound SI rates with slash (exact scientific lowercase/mixed case preserved, incl. lm/W, L/day, L/s, hops/s, deg/h, rad/s, °/h, °/s)
+    String.raw`°\/(?:h|s|min)\b`,
+    String.raw`\b(?:km|cm|mm|nm|m³|m²|m|kg|g|t|L|mL|lm|W|kW|MW|GW|N|kN|J|kJ|MJ|ms|ns|ps|s|hops|jumps|deg|rad)\/(?:h|s²|s|d|day|ha|ns|ms|m²|m³|cm²|km|W)\b`,
     // Standalone superscript area/volume/density & torque/moment SI units (e.g. "MILLION m³", "100 km²", "180 MN·m", "Ω·cm")
     String.raw`\b(?:km²|km³|cm²|cm³|cm⁻²|cm⁻³|mm²|mm³|m²|m³|m⁻²|m⁻³)(?=\b|[\s.,;:)/×+\-]|$)`,
     String.raw`(?:Ω[·\-](?:cm|m)|\b(?:MN|kN|GN|N)[·\-]m)\b`,
     // Unicode-terminated resistance units (Ω is non-ASCII, so \b fails after Ω)
     String.raw`\b(?:mΩ|kΩ|MΩ)(?=\b|[\s.,;:)/×+\-]|$)`,
     // Explicit multi-character SI, RF, telecom, photometric & mechanical units (unambiguous — never ordinary English words)
-    String.raw`\b(?:mHz|kHz|MHz|GHz|THz|Hz|ms|ns|ps|fs|km|cm|mm|nm|kg|mg|ng|mW|kW|MW|GW|TW|kWh|MWh|GWh|kPa|MPa|GPa|hPa|Pa|mbar|kJ|MJ|GJ|kN|MN|GN|keV|MeV|GeV|TeV|eV|dBi|dBm|dBW|dBA|dB|kbps|Mbps|Gbps|Tbps|mV|kV|MV|mA|kA|pF|nF|mH|mL|dL|kL|pH|ppm|ppb|rpm|psi|mmol|hp|atm|lm)\b`,
+    String.raw`\b(?:mHz|kHz|MHz|GHz|THz|Hz|ms|ns|ps|fs|km|cm|mm|nm|kg|mg|ng|mW|kW|MW|GW|TW|kWh|MWh|GWh|kPa|MPa|GPa|hPa|Pa|mbar|kJ|MJ|GJ|kN|MN|GN|keV|MeV|GeV|TeV|eV|dBi|dBm|dBW|dBA|dB|kbps|Mbps|Gbps|Tbps|mV|kV|MV|mA|kA|aF|fF|pF|nF|mH|mL|dL|kL|pH|ppm|ppb|rpm|psi|mmol|hp|atm|lm)\b`,
+    // Parenthesized SI axis/title units (e.g. "(pm)", "(nm)", "(μm)", "(aF)", "(mbar)", "(°/s)")
+    String.raw`\((?:pm|nm|mm|cm|km|fm|ms|ns|ps|fs|aF|fF|pF|nF|Hz|kHz|MHz|GHz|THz|mbar|bar|Pa|kPa|MPa|GPa|eV|keV|MeV|GeV|dB|ppm|ppb|rpm)\)`,
     // Temperature units
     String.raw`°[CFK]\b`,
     // Numeric-adjacent single/short lowercase units (e.g. 0.06 g, ±14 m, 5 min, 5-min, 10⁻⁹ s, 200 m, 80 mil, 1 ha, 3 bar, 20 kt; excludes ambiguous am/pm clock suffixes)

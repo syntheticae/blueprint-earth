@@ -181,6 +181,7 @@ test("v12.4 SvgPrimitives, BlueprintPaper parallax, startFromSec/trimBefore, and
   assert.equal(formatBlueprintCaps("Al₂O₃ porcelain · 180 MN·m torque · 420 kN·m"), "Al₂O₃ PORCELAIN · 180 MN·m TORQUE · 420 kN·m");
   assert.equal(formatBlueprintCaps("100 Ω·m damp clay vs 3,000 Ω·m granite · 13 kΩ · 10 MΩ · 5 mΩ · 6 kV/m"), "100 Ω·m DAMP CLAY VS 3,000 Ω·m GRANITE · 13 kΩ · 10 MΩ · 5 mΩ · 6 kV/m");
   assert.equal(formatBlueprintCaps("30 t fighter · 260 km/h · 29 m/s² · 100 MW · 121 MJ · 350 kN · 40 bar · 250°C · 1 ms · 6,400 rpm · E = ½ · I · ω²"), "30 t FIGHTER · 260 km/h · 29 m/s² · 100 MW · 121 MJ · 350 kN · 40 bar · 250°C · 1 ms · 6,400 rpm · E = ½ · I · ω²");
+  assert.equal(formatBlueprintCaps("coriolis shift (pm) · 0.01 nm · 100 aF · 0.1 fF · 1 mbar · 10 °/h · 90 °/s · SF6 · C4F8 · He-Ne"), "CORIOLIS SHIFT (pm) · 0.01 nm · 100 aF · 0.1 fF · 1 mbar · 10 °/h · 90 °/s · SF6 · C4F8 · He-Ne");
 
   const tactileSrc = fs.readFileSync(path.join(ROOT, "src", "components", "v11", "TactileDiagramKit.tsx"), "utf-8");
   assert.ok(

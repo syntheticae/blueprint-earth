@@ -223,6 +223,7 @@ DISTINCTIVE_ENTITIES = {
     "formula 1", "formula one", "f1 car", "f1 cars", "drive upside down", "upside down", "venturi tunnel", "venturi tunnels", "ground effect", "ground-effect", "downforce", "porpoising", "lotus 79", "sliding skirts", "sliding skirt", "outwash vortex", "outwash vortices", "titanium skid plank", "skid plank", "td039", "mcmurtry", "speirling", "active fan car", "160km/h", "160 km/h",
     "kansai", "kansai airport", "kansai international", "kix", "osaka bay", "sinking airport", "900 jacks", "hydraulic jacks", "steel shims", "sand drain", "sand drains", "holocene clay", "pleistocene clay", "preconsolidation", "terzaghi", "typhoon jebi", "sky gate bridge", "renzo piano", "itami airport", "awaji", "tetrapod", "tetrapods",
     "chernobyl", "chornobyl", "new safe confinement", "chernobyl arch", "chernobyl sarcophagus", "object shelter", "prypiat", "pripyat", "reactor 4", "reactor four", "mammoth beam", "axis 50", "elena lid", "corium", "novarka", "mammoet", "skid shoes", "teflon pads", "ptfe skids", "224 jacks", "annular cavity", "ebrd",
+    "mems", "mems gyro", "mems gyroscope", "phone gyro", "phone gyroscope", "spinning gyros", "spinning gyroscopes", "tuning fork gyro", "coriolis gyro", "draper laboratory", "interdigitated comb", "comb fingers", "attofarad", "bosch drie", "deep reactive ion etching", "squeeze-film damping", "titanium getter", "ring laser gyroscope", "zerodur", "piezo dither", "hemispherical resonator", "wine-glass gyro", "george bryan",
 }
 
 
