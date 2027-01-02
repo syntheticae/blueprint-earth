@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { SAFE_9X16 } from "../../design/tokens";
+import { formatBlueprintCaps } from "./siText";
 import { V10_COLORS, V10_FONTS } from "./tokens";
 
 export type DraftingDeskCompareBeatProps = {
@@ -80,11 +81,11 @@ export const DraftingDeskCompareBeat: React.FC<DraftingDeskCompareBeatProps> = (
           pointerEvents: "none",
         }}
       >
-        <div style={{ fontFamily: V10_FONTS.mono, fontSize: vertical ? 15 : 14, fontWeight: 700, letterSpacing: "0.12em", color: accent, textTransform: "uppercase" }}>
-          {eyebrow}
+        <div style={{ fontFamily: V10_FONTS.mono, fontSize: vertical ? 15 : 14, fontWeight: 700, letterSpacing: "0.12em", color: accent }}>
+          {formatBlueprintCaps(eyebrow)}
         </div>
-        <div style={{ marginTop: 6, fontFamily: V10_FONTS.condensed, fontSize: vertical ? 52 : 64, fontWeight: 700, lineHeight: 0.95, color: V10_COLORS.deskInk, textTransform: "uppercase" }}>
-          {headline}
+        <div style={{ marginTop: 6, fontFamily: V10_FONTS.condensed, fontSize: vertical ? 52 : 64, fontWeight: 700, lineHeight: 0.95, color: V10_COLORS.deskInk }}>
+          {formatBlueprintCaps(headline)}
         </div>
       </div>
 

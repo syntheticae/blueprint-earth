@@ -9,6 +9,7 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { EDITORIAL, FONTS } from "../../design/tokens";
+import { formatBlueprintCaps } from "../v10/siText";
 
 const CLAMP = {
   extrapolateLeft: "clamp" as const,
@@ -141,10 +142,9 @@ export const ScaleComparator: React.FC<{
           letterSpacing: 3,
           color: EDITORIAL.oxidizedBrass,
           marginBottom: 16,
-          textTransform: "uppercase",
         }}
       >
-        {title}
+        {formatBlueprintCaps(title)}
       </div>
       {items.map((it, idx) => {
         const pct =

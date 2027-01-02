@@ -211,3 +211,32 @@ test("v12.5 tokens.ts exposes obsidian-lab high-contrast BlueprintTone while kee
   assert.equal(/#FAFAF7\b/i.test(tokSrc), false, "Blueprint tokens must never leak NBE warm cream paper (#FAFAF7)");
 });
 
+test("v12.6 active shared component dirs forbid raw CSS textTransform uppercase (use SI-safe formatBlueprintCaps)", () => {
+  const activeDirs = [
+    path.join(ROOT, "src", "components", "v10"),
+    path.join(ROOT, "src", "components", "v11"),
+    path.join(ROOT, "src", "components", "v6"),
+  ];
+  const exemptFiles = new Set(["BpeV10Showcase.tsx"]);
+  for (const dir of activeDirs) {
+    for (const fname of fs.readdirSync(dir).filter((f) => f.endsWith(".tsx") && !exemptFiles.has(f))) {
+      const src = fs.readFileSync(path.join(dir, fname), "utf-8");
+      assert.equal(
+        /textTransform:\s*["']uppercase["']/.test(src),
+        false,
+        `${path.relative(ROOT, path.join(dir, fname))} must use formatBlueprintCaps instead of raw CSS textTransform: "uppercase"`,
+      );
+    }
+  }
+  for (const coreFile of ["BlueprintPrimitives.tsx", "DepthLayeredHero.tsx"]) {
+    const p = path.join(ROOT, "src", "components", coreFile);
+    const src = fs.readFileSync(p, "utf-8");
+    assert.equal(
+      /textTransform:\s*["']uppercase["']/.test(src),
+      false,
+      `src/components/${coreFile} must use formatBlueprintCaps instead of raw CSS textTransform: "uppercase"`,
+    );
+  }
+});
+
+

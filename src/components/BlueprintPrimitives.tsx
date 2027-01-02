@@ -277,10 +277,9 @@ export const KineticStatCard: React.FC<{
           letterSpacing: 2,
           color: accentColor,
           marginBottom: 8,
-          textTransform: "uppercase",
         }}
       >
-        {label}
+        {formatBlueprintCaps(label)}
       </div>
       <div
         style={{

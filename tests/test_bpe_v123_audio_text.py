@@ -165,6 +165,8 @@ class TestBpeV123AudioAndTempo(unittest.TestCase):
     def test_v126_audio_headroom_and_title_mobile_spec_cap(self) -> None:
         ms_txt = (ROOT / "scripts" / "master_v5_singlepass.py").read_text(encoding="utf-8")
         self.assertIn("alimiter=limit=0.80:attack=5:release=60:level=disabled:latency=1", ms_txt)
+        self.assertIn("alimiter=limit=0.78:attack=5:release=60:level=disabled:latency=1", ms_txt)
+        self.assertGreaterEqual(ms_txt.count("[apre]"), 4)
         self.assertNotIn("alimiter=limit=0.58", ms_txt)
         pol_txt = (ROOT / "scripts" / "bpe_tts_polish.py").read_text(encoding="utf-8")
         self.assertIn("alimiter=limit=0.92:attack=5:release=50:level=disabled:latency=1", pol_txt)

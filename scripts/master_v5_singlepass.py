@@ -388,7 +388,14 @@ def measure_loudnorm(
         parts.append(f"{a_src}aresample=48000,asetpts=PTS-STARTPTS[avo]")
         parts.append(f"[{n}:a]aresample=48000,asetpts=PTS-STARTPTS[abgm]")
         parts.append("[avo][abgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[amix]")
-        a_src = "[amix]"
+        # Pre-loudnorm transparent peak-headroom guard (Ep43 N-1 fix): tame stray 2ms SFX+VO spikes
+        # below -2.1 dBTP so single-pass linear=true loudnorm lands cleanly at -14.0 LUFS instead of backing off.
+        parts.append(
+            "[amix]aresample=192000,"
+            "alimiter=limit=0.78:attack=5:release=60:level=disabled:latency=1,"
+            "aresample=48000[apre]"
+        )
+        a_src = "[apre]"
     parts.append(f"{a_src}loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}:print_format=json")
     cmd.extend(["-filter_complex", ";".join(parts), "-vn", "-f", "null", "NUL" if sys.platform == "win32" else "/dev/null"])
     proc = run_capture(cmd)
@@ -455,7 +462,12 @@ def single_pass_encode(
     if bgm_wav is not None:
         parts.append(f"[{n}:a]aresample=48000,asetpts=PTS-STARTPTS[abgm]")
         parts.append(f"{a_src}[abgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[amix]")
-        a_src = "[amix]"
+        parts.append(
+            "[amix]aresample=192000,"
+            "alimiter=limit=0.78:attack=5:release=60:level=disabled:latency=1,"
+            "aresample=48000[apre]"
+        )
+        a_src = "[apre]"
 
     parts.append(
         f"{v_src}scale=in_range=pc:out_range=tv:out_color_matrix=bt709,setsar=1,format=yuv420p,"

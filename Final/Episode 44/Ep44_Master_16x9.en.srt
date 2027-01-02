@@ -1,0 +1,792 @@
+1
+00:00:00,650 --> 00:00:03,230
+Lock your car wheels
+solid and you crash fast,
+
+2
+00:00:03,790 --> 00:00:07,230
+yet how do 10,000-ton trains
+steer curves without gears?
+
+3
+00:00:07,750 --> 00:00:10,050
+Watch a heavy freight train
+bend through a mountain valley.
+
+4
+00:00:10,490 --> 00:00:12,210
+There's no steering wheel inside the cab.
+
+5
+00:00:12,610 --> 00:00:15,450
+There's no differential gear box
+tucked under the floor either.
+
+6
+00:00:15,930 --> 00:00:19,850
+Both forged steel wheels are pressed
+rock-solid onto one rigid axle,
+
+7
+00:00:20,470 --> 00:00:23,450
+so left and right wheels always
+spin at the exact same rate.
+
+8
+00:00:25,080 --> 00:00:28,920
+Ask most riders how that iron giant turns,
+and they'll point straight at the inner
+
+9
+00:00:28,940 --> 00:00:29,940
+rim flange.
+
+10
+00:00:30,000 --> 00:00:33,980
+Everyone figures that steel lip just
+scrapes against the rail and shoves the cars
+
+11
+00:00:34,000 --> 00:00:35,000
+around the corner.
+
+12
+00:00:35,526 --> 00:00:39,426
+That sounds reasonable until you
+test steel grinding hard into steel.
+
+13
+00:00:39,966 --> 00:00:43,006
+If a flange actually steered a
+heavy locomotive at highway speed,
+
+14
+00:00:43,306 --> 00:00:45,706
+friction would scream loud
+enough to wake a town.
+
+15
+00:00:46,166 --> 00:00:49,906
+Worse, the biting rim would try to climb
+straight over the rail head and derail the
+
+16
+00:00:49,926 --> 00:00:50,626
+train.
+
+17
+00:00:50,646 --> 00:00:53,786
+Look closely at a well-tuned mountain
+bend and you'll catch a surprise.
+
+18
+00:00:54,346 --> 00:00:58,046
+A crisp sliver of daylight sits right
+between the flange and the rail side.
+
+19
+00:00:59,536 --> 00:01:01,936
+Those rims are strictly
+a last-resort guardrail.
+
+20
+00:01:01,956 --> 00:01:05,296
+Something far subtler steers
+all that mass automatically,
+
+21
+00:01:05,776 --> 00:01:08,216
+and it's machined right into
+the rolling steel surface.
+
+22
+00:01:09,776 --> 00:01:12,336
+Picture two flat tin cans
+glued to a wooden stick.
+
+23
+00:01:12,656 --> 00:01:15,196
+Set them onto a curved
+toy track and push gently.
+
+24
+00:01:15,216 --> 00:01:18,436
+Because the outer rail forms a
+longer arc than the inner rail,
+
+25
+00:01:18,696 --> 00:01:22,316
+both flat cans can't cover different
+distances at the same spin rate.
+
+26
+00:01:22,696 --> 00:01:25,356
+One drags sideways, binds
+hard, and jumps off.
+
+27
+00:01:25,796 --> 00:01:28,576
+Now tape two paper coffee
+cups rim to rim instead.
+
+28
+00:01:29,056 --> 00:01:33,276
+That's the exact hidden geometry machined
+into modern wheelsets under North American
+
+29
+00:01:33,296 --> 00:01:34,836
+and European rail standards.
+
+30
+00:01:35,256 --> 00:01:38,816
+Each steel tread tapers gently
+outward at a 1-in-20 ratio,
+
+31
+00:01:38,836 --> 00:01:42,276
+wider near the inner flange and
+narrower toward the outside edge.
+
+32
+00:01:42,516 --> 00:01:45,656
+Track crews tilt the rails
+inward at 1-in-40 too,
+
+33
+00:01:45,676 --> 00:01:47,776
+so contact stays centered
+on the rail crown.
+
+34
+00:01:49,436 --> 00:01:51,776
+From a station platform,
+the rim looks totally flat.
+
+35
+00:01:52,682 --> 00:01:55,942
+Watch what happens the instant
+that rigid axle hits a left curve.
+
+36
+00:01:56,262 --> 00:02:00,562
+Forward momentum nudges the whole wheelset
+just five millimeters outward toward the
+
+37
+00:02:00,582 --> 00:02:01,222
+right rail.
+
+38
+00:02:01,242 --> 00:02:05,522
+Instantly, the outer wheel climbs up onto
+the thicker inner slice of its steel cone
+
+39
+00:02:05,542 --> 00:02:06,542
+near the flange.
+
+40
+00:02:06,582 --> 00:02:09,162
+The inner wheel drops onto
+its narrower outer edge.
+
+41
+00:02:09,502 --> 00:02:12,382
+Both wheels still turn together
+on one solid steel bar.
+
+42
+00:02:12,922 --> 00:02:17,102
+Yet the wider outer circle rolls farther
+on each full turn than the smaller inner
+
+43
+00:02:17,122 --> 00:02:17,422
+circle.
+
+44
+00:02:17,442 --> 00:02:21,882
+That tiny mismatch swings the
+entire rigid axle smoothly around a
+
+45
+00:02:21,902 --> 00:02:24,422
+1,400-meter bend without
+a single gear, joint,
+
+46
+00:02:24,642 --> 00:02:25,602
+or flange scrape.
+
+47
+00:02:25,622 --> 00:02:28,402
+Even a stray track bump self-centers
+the axle right back to the middle.
+
+48
+00:02:28,722 --> 00:02:33,202
+That solves steering beautifully, until
+you look down and realize each fifteen-ton
+
+49
+00:02:33,222 --> 00:02:35,702
+wheel balances on steel
+smaller than a dime.
+
+50
+00:02:37,274 --> 00:02:39,854
+You'd swear forged railroad
+steel is completely rigid.
+
+51
+00:02:40,174 --> 00:02:43,894
+Drop fifteen tons onto a single wheel,
+though, and both steel surfaces actually
+
+52
+00:02:43,914 --> 00:02:45,774
+squish like ultra-stiff rubber.
+
+53
+00:02:46,134 --> 00:02:50,214
+German physicist Heinrich Hertz worked
+out this elastic flattening back in 1881.
+
+54
+00:02:50,614 --> 00:02:54,334
+Where a round wheel meets a crowned rail
+head, the steel compresses into a tiny oval
+
+55
+00:02:54,354 --> 00:02:56,934
+footprint roughly 1.3
+square centimeters in area.
+
+56
+00:02:57,314 --> 00:02:58,614
+That's smaller than a dime in your pocket.
+
+57
+00:03:00,074 --> 00:03:03,154
+Pack fifteen tons of locomotive
+weight onto one coin-sized patch,
+
+58
+00:03:03,474 --> 00:03:07,074
+and localized contact stress
+explodes past 1,100 megapascals.
+
+59
+00:03:07,094 --> 00:03:10,514
+That's more than eleven thousand times
+sea-level air pressure right at the surface.
+
+60
+00:03:10,854 --> 00:03:14,414
+Because steel springs right back instead
+of flexing like hot rubber truck tires,
+
+61
+00:03:14,774 --> 00:03:17,012
+rolling resistance drops to 0.001,
+
+62
+00:03:17,032 --> 00:03:18,714
+ten times lower than highway asphalt.
+
+63
+00:03:19,174 --> 00:03:22,634
+One diesel freight locomotive can haul
+what takes over three hundred semi-trucks.
+
+64
+00:03:23,397 --> 00:03:27,437
+That tiny low-drag contact patch hides a
+frustrating weakness that hits railroads
+
+65
+00:03:27,457 --> 00:03:28,537
+hard each autumn.
+
+66
+00:03:28,557 --> 00:03:32,937
+Dry steel on dry steel offers a
+modest friction coefficient near 0.30.
+
+67
+00:03:32,957 --> 00:03:36,257
+That's just enough bite for heavy freight
+locomotives to start moving and climb
+
+68
+00:03:36,277 --> 00:03:37,277
+steady mountain grades.
+
+69
+00:03:37,697 --> 00:03:39,617
+Let damp fallen leaves
+drift across the steel,
+
+70
+00:03:40,097 --> 00:03:41,397
+and the math collapses overnight.
+
+71
+00:03:41,877 --> 00:03:45,637
+As fifteen-ton wheels roll over
+wet foliage at 1,100 megapascals,
+
+72
+00:03:45,877 --> 00:03:49,997
+they pressure-cook the leaves into a hard
+black pectin film bonded directly to the
+
+73
+00:03:50,017 --> 00:03:50,357
+rail head.
+
+74
+00:03:50,377 --> 00:03:54,037
+Grip plunges from 0.30
+all the way down to 0.04,
+
+75
+00:03:54,057 --> 00:03:56,977
+over seven times slicker than
+dry steel and worse than wet ice.
+
+76
+00:03:58,177 --> 00:04:02,517
+Braking distances triple, and locked
+wheels slide flat spots right into forged steel
+
+77
+00:04:02,537 --> 00:04:04,777
+treads that hammer every
+kilometer afterward.
+
+78
+00:04:05,157 --> 00:04:08,857
+Locomotives fight back with air nozzles
+that blast sharp dry quartz sand inches
+
+79
+00:04:08,877 --> 00:04:10,997
+ahead of the wheels to chew
+straight through the glaze.
+
+80
+00:04:11,357 --> 00:04:15,077
+Still, when engineers pushed conical
+wheels past 180 kilometers per hour,
+
+81
+00:04:15,097 --> 00:04:16,897
+self-steering suddenly turned violent.
+
+82
+00:04:18,449 --> 00:04:20,949
+Here's the twist nobody expected
+in the nineteenth century.
+
+83
+00:04:21,249 --> 00:04:26,109
+The exact cone that guides a train
+gracefully around mountain curves refuses to ride
+
+84
+00:04:26,129 --> 00:04:27,649
+straight on a dead-flat track.
+
+85
+00:04:28,189 --> 00:04:32,789
+German engineer Johannes Klingel derived
+the exact wave motion back in 1883.
+
+86
+00:04:33,309 --> 00:04:36,989
+Bump a conical axle one millimeter right,
+and its wider outer wheel immediately
+
+87
+00:04:37,009 --> 00:04:38,449
+steers it left toward center.
+
+88
+00:04:38,829 --> 00:04:40,449
+It doesn't stop cleanly at zero, though.
+
+89
+00:04:40,889 --> 00:04:43,649
+Momentum carries the axle past
+center onto the opposite slope,
+
+90
+00:04:43,989 --> 00:04:47,750
+which steers it right back again in an
+endless sinusoidal snake weave called hunting
+
+91
+00:04:47,769 --> 00:04:48,769
+oscillation.
+
+92
+00:04:49,939 --> 00:04:53,219
+At normal freight speeds, suspension
+friction easily smothers that wiggle,
+
+93
+00:04:53,439 --> 00:04:54,699
+so you'd barely feel a mild sway.
+
+94
+00:04:55,139 --> 00:04:57,620
+Push a basic bogie past
+180 kilometers per hour,
+
+95
+00:04:57,639 --> 00:05:01,579
+however, and forward motion pumps energy
+into the weave faster than friction can
+
+96
+00:05:01,599 --> 00:05:02,299
+drain it.
+
+97
+00:05:02,319 --> 00:05:06,359
+The whole bogie slams wildly rail to rail
+until wheels climb the steel and wreck the
+
+98
+00:05:06,379 --> 00:05:07,379
+line.
+
+99
+00:05:07,489 --> 00:05:11,289
+Early high-speed prototypes shook so badly
+engineers wondered if steel wheels had
+
+100
+00:05:11,309 --> 00:05:12,189
+hit a wall.
+
+101
+00:05:12,209 --> 00:05:14,829
+Then Japan opened the
+Tokaido Shinkansen in 1964,
+
+102
+00:05:15,449 --> 00:05:19,370
+and British Rail researcher Alan Wickens
+solved full bogie dynamics on spinning
+
+103
+00:05:19,389 --> 00:05:20,609
+roller rigs in 1965.
+
+104
+00:05:21,249 --> 00:05:22,809
+They didn't abandon conical wheels at all.
+
+105
+00:05:23,189 --> 00:05:26,009
+Instead, they tamed hunting with
+three clean mechanical fixes.
+
+106
+00:05:26,769 --> 00:05:30,409
+First, high-speed wheel treads flatten
+from a sharp 1-in-20 taper to a gentle
+
+107
+00:05:30,429 --> 00:05:35,109
+1-in-40 slope, stretching the snake wave
+longer and calmer across smooth welded
+
+108
+00:05:35,129 --> 00:05:35,349
+steel.
+
+109
+00:05:35,369 --> 00:05:39,709
+Second, stiff rubber-and-steel primary
+bushings anchor each axle tightly inside the
+
+110
+00:05:39,729 --> 00:05:42,109
+bogie frame so it can't twist
+wildly out of alignment.
+
+111
+00:05:43,669 --> 00:05:47,309
+Finally, twin hydraulic yaw dampers bridge
+the bogie straight to the passenger car.
+
+112
+00:05:47,589 --> 00:05:50,889
+Whenever the truck tries to oscillate,
+pressurized oil inside those cylinders turns
+
+113
+00:05:50,909 --> 00:05:52,569
+rapid twist into harmless heat.
+
+114
+00:05:52,949 --> 00:05:57,010
+That exact trio lets modern Shinkansen
+and TGV trains cruise smoothly at 320
+
+115
+00:05:57,029 --> 00:05:59,909
+kilometers per hour while your
+coffee stays flat on the tray,
+
+116
+00:05:59,929 --> 00:06:04,969
+and it carried a French steel-wheel
+test train to 574.8 kilometers per hour
+
+117
+00:06:04,989 --> 00:06:05,989
+in 2007.
+
+118
+00:06:07,347 --> 00:06:11,627
+Even a rock-steady 320-kilometer-per-hour
+bogie gets shredded by the old
+
+119
+00:06:11,647 --> 00:06:13,727
+clickety-clack tracks you
+hear in vintage films.
+
+120
+00:06:14,147 --> 00:06:18,407
+That familiar rhythm came from tiny bolted
+gaps left every twelve meters so steel
+
+121
+00:06:18,427 --> 00:06:20,987
+rails could expand safely
+on hot summer afternoons.
+
+122
+00:06:21,267 --> 00:06:24,667
+At express speeds, each gap hits
+wheels like a steel sledgehammer,
+
+123
+00:06:24,827 --> 00:06:28,187
+cracking rail ends and pounding
+flat spots onto fresh treads.
+
+124
+00:06:28,207 --> 00:06:30,987
+So modern mainlines flash-butt
+weld rails in factories,
+
+125
+00:06:31,567 --> 00:06:35,047
+then pour white-hot thermite right in
+the field to fuse unbroken steel ribbons
+
+126
+00:06:35,067 --> 00:06:36,067
+stretching for kilometers.
+
+127
+00:06:37,047 --> 00:06:38,047
+Wait a second.
+
+128
+00:06:38,647 --> 00:06:42,847
+Steel expands roughly 11.5 parts per
+million for each degree Celsius it warms up.
+
+129
+00:06:43,147 --> 00:06:46,767
+Across a 50-degree Celsius swing from
+winter freeze to blazing summer sun,
+
+130
+00:06:47,007 --> 00:06:51,007
+a single kilometer of welded rail wants
+to stretch nearly 58 centimeters longer.
+
+131
+00:06:51,467 --> 00:06:54,787
+Without expansion gaps, why doesn't the
+whole railroad buckle off the ground?
+
+132
+00:06:55,682 --> 00:06:57,962
+Track engineers don't let
+the steel move an inch.
+
+133
+00:06:58,302 --> 00:07:02,582
+Under federal continuous welded rail
+rules, crews heat or hydraulically stretch each
+
+134
+00:07:02,602 --> 00:07:04,082
+steel ribbon before bolting it tight.
+
+135
+00:07:04,602 --> 00:07:08,662
+That sets a stress-free rail neutral
+temperature near 35 to 40 degrees Celsius.
+
+136
+00:07:09,462 --> 00:07:13,342
+Then forged Pandrol spring clips clamp
+each rail foot down with 20 kilonewtons of
+
+137
+00:07:13,362 --> 00:07:15,742
+force onto 300-kilogram concrete sleepers.
+
+138
+00:07:16,142 --> 00:07:19,642
+Those heavy sleepers lock inside jagged
+angular granite ballast that resists
+
+139
+00:07:19,662 --> 00:07:21,902
+sideways slide under
+brutal thermal pressure.
+
+140
+00:07:22,442 --> 00:07:26,202
+All that grip traps thermal expansion as
+pure locked-in stress inside the steel.
+
+141
+00:07:26,622 --> 00:07:29,642
+On a freezing winter night, the rail pulls
+tightly in tension like a giant guitar
+
+142
+00:07:29,662 --> 00:07:30,482
+string.
+
+143
+00:07:30,502 --> 00:07:33,462
+Yet if a brutal heatwave bakes
+the steel past 55 degrees Celsius,
+
+144
+00:07:33,482 --> 00:07:35,822
+or storm runoff loosens
+the granite shoulder,
+
+145
+00:07:36,262 --> 00:07:40,702
+compressive force tops 100 tons and snaps
+the track sideways into a deadly sun kink.
+
+146
+00:07:42,186 --> 00:07:46,106
+Clever as conical steel is, physics still
+draws three firm lines where the system
+
+147
+00:07:46,126 --> 00:07:47,126
+finally quits.
+
+148
+00:07:47,326 --> 00:07:51,066
+First, smooth steel wheels lose reliable
+traction on mountain grades steeper than
+
+149
+00:07:51,086 --> 00:07:51,746
+four percent.
+
+150
+00:07:51,766 --> 00:07:55,246
+To climb Switzerland's extreme
+48-percent Mount Pilatus slope,
+
+151
+00:07:55,506 --> 00:07:59,646
+engineers ditch friction entirely and lock
+twin toothed rack-and-pinion gears down
+
+152
+00:07:59,666 --> 00:08:00,666
+the center track.
+
+153
+00:08:01,146 --> 00:08:05,186
+Second, tight downtown subway curves bend
+far sharper than a shallow 1-in-20 cone
+
+154
+00:08:05,206 --> 00:08:06,806
+can ever self-steer.
+
+155
+00:08:06,826 --> 00:08:10,646
+There, flanges do press the outer rail,
+and automatic trackside injectors coat the
+
+156
+00:08:10,666 --> 00:08:12,946
+steel corner in grease just
+to kill the metallic shriek.
+
+157
+00:08:14,839 --> 00:08:18,619
+Third, past 400 kilometers per hour,
+overhead power wire waves and brutal
+
+158
+00:08:18,639 --> 00:08:21,440
+aerodynamic drag drown out
+steel's rolling efficiency.
+
+159
+00:08:21,999 --> 00:08:26,520
+Even with those limits, two quiet slopes
+first shaped in the 1830s still move
+
+160
+00:08:26,540 --> 00:08:30,240
+roughly forty percent of America's
+long-distance freight on coin-sized contact
+
+161
+00:08:30,260 --> 00:08:32,800
+patches, with zero
+steering wheel in sight.
+
+162
+00:08:33,079 --> 00:08:35,800
+Still, once steel hits that
+400-kilometer-per-hour wall,
+
+163
+00:08:36,120 --> 00:08:37,779
+engineers asked an even bolder question:
+
+164
+00:08:38,279 --> 00:08:41,399
+what happens when you strip the wheels
+away completely and float a train ten
+
+165
+00:08:41,419 --> 00:08:44,039
+centimeters above the track
+at 600 kilometers per hour?
+
+166
+00:08:44,059 --> 00:08:48,179
+Check out our maglev breakdown right here
+to see how superconducting coils take over
+
+167
+00:08:48,199 --> 00:08:49,199
+where steel quits.

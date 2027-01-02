@@ -57,6 +57,7 @@ import { Ep40Compositions } from "./episodes/ep40/compositions";
 import { Ep41Compositions } from "./episodes/ep41/compositions";
 import { Ep42Compositions } from "./episodes/ep42/compositions";
 import { Ep43Compositions } from "./episodes/ep43/compositions";
+import { Ep44Compositions } from "./episodes/ep44/compositions";
 import { BpeV10Showcase16x9, BpeV10Showcase9x16 } from "./components/v10/BpeV10Showcase";
 import {
   BlueprintBannerFacebook,
@@ -245,6 +246,7 @@ export const RemotionRoot: React.FC = () => {
       <Ep41Compositions />
       <Ep42Compositions />
       <Ep43Compositions />
+      <Ep44Compositions />
       <Folder name="BlueprintEarth-v10-Showcase">
         <Composition
           id="BpeV10Showcase16x9"
