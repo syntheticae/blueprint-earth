@@ -35,9 +35,9 @@ const PROTECTED_SI_TOKEN_RX = new RegExp(
     String.raw`\b(?:sin|cos|tan|log|ln)(?=\()`,
     // Physics lowercase equation variables before operators (e.g. c = 30, e ≤ 0.02, d = c)
     String.raw`\b[cde](?=\s*(?:=|≤|≥|<|>|≈))`,
-    // Compound SI rates with slash (exact scientific lowercase/mixed case preserved, incl. lm/W, L/day, L/s, hops/s, deg/h, rad/s, °/h, °/s)
-    String.raw`°\/(?:h|s|min)\b`,
-    String.raw`\b(?:km|cm|mm|nm|m³|m²|m|kg|g|t|L|mL|lm|W|kW|MW|GW|N|kN|J|kJ|MJ|ms|ns|ps|s|hops|jumps|deg|rad)\/(?:h|s²|s|d|day|ha|ns|ms|m²|m³|cm²|km|W)\b`,
+    // Compound SI rates with slash (exact scientific lowercase/mixed case preserved, incl. lm/W, L/day, L/s, L/min, N/mm², °C/bar, hops/s, deg/h, rad/s, °/h, °/s)
+    String.raw`°[CFK]?\/(?:h|s|min|bar)\b`,
+    String.raw`\b(?:km|cm|mm|nm|m³|m²|m|kg|g|t|L|mL|lm|W|kW|MW|GW|N|kN|J|kJ|MJ|ms|ns|ps|s|hops|jumps|deg|rad)\/(?:h|min|s²|s|d|day|ha|ns|ms|mm²|m²|m³|cm²|km|W|bar)\b`,
     // Standalone superscript area/volume/density & torque/moment SI units (e.g. "MILLION m³", "100 km²", "180 MN·m", "Ω·cm")
     String.raw`\b(?:km²|km³|cm²|cm³|cm⁻²|cm⁻³|mm²|mm³|m²|m³|m⁻²|m⁻³)(?=\b|[\s.,;:)/×+\-]|$)`,
     String.raw`(?:Ω[·\-](?:cm|m)|\b(?:MN|kN|GN|N)[·\-]m)\b`,

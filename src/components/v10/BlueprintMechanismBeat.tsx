@@ -78,8 +78,8 @@ export const BlueprintMechanismBeat: React.FC<BlueprintMechanismBeatProps> = ({
           />
           <BlueprintHeadlineReveal
             text={headline}
-            startFrame={2}
-            durationFrames={12}
+            startFrame={0}
+            durationFrames={10}
             fontSize={vertical ? 50 : 60}
             lineHeight={0.96}
             color={V10_COLORS.line}

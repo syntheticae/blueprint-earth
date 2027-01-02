@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BP_COLORS, EDITORIAL, FONTS } from "../design/tokens";
+import { formatBlueprintCaps } from "./v10/siText";
 
 export type WordCue = {
   word: string;
@@ -607,14 +608,13 @@ export const DocumentarySubtitles: React.FC<{
                   fontSize: 56,
                   fontWeight: 700,
                   letterSpacing: 0.8,
-                  textTransform: "uppercase",
                   textAlign: "center",
                   color: isCurrent ? "#E6C17A" : EDITORIAL.boneWhite,
                   textShadow: "0 3px 12px rgba(0,0,0,0.92)",
                   transform: isCurrent ? "scale(1.04)" : "scale(1)",
                 }}
               >
-                {w.word}
+                {formatBlueprintCaps(w.word)}
               </span>
             );
           })}
